@@ -19,6 +19,19 @@ Two switches decide who is asked for a second factor. The second one exists beca
 | **Require MFA** | Every user must set up a second factor at the next sign-in |
 | **Local MFA Only** | Users who sign in through an external identity provider are not asked: their provider is trusted for it |
 
+## Reminder for an account without a second factor
+
+An account created by self-registration is signed in at once, before any enrollment. When a
+switch above applies to a signed-in user who has no second factor, the console says so in an
+orange band at the top of the home page, with a link to the **Security** tab of the profile.
+
+| Behaviour | Detail |
+|---|---|
+| What triggers it | **Require MFA** or **Local MFA Only** is on, and the user has neither a second factor nor a passkey set up |
+| With **Local MFA Only** | Shown only to a user who signed in with a password |
+| What it blocks | Nothing: it is a reminder, the user keeps working |
+| When it goes | On the next visit of the home page once a second factor is set up |
+
 ## Second-Factor Methods
 
 You choose which methods users may enroll. They are not equivalent: a code typed by the user can be captured by a fake sign-in page, a security key cannot.

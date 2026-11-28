@@ -25,6 +25,24 @@ A password can be guessed, reused from another site, or typed into a fake sign-i
 factor means that the password alone is no longer enough. For the console — from which
 production can be deployed, exposed and deleted — it is the single most effective protection.
 
+## Why the email address is verified after sign-up, not before
+
+Registering signs the user in at once. Nothing is asked first — no code to copy from an email,
+no second factor to enroll — so that a first visit goes straight to building an integration.
+
+The address still has to be verified: it is how an account is recovered and how notifications
+reach its owner. The console asks for it afterwards, in a dialog shown after sign-in:
+
+- **not on the sign-in that created the account**, only from the next one on;
+- **once per sign-in**, for as long as the address is not verified;
+- **Skip for now** closes it until the next sign-in; nothing is blocked;
+- **Verify my email** sends the same verification email as **Resend verification** on the
+  profile page.
+
+What an organization requires for the security of an account — a second factor — is reminded
+the same way, in a band at the top of the home page: see
+[MFA Policy Reference](/access/mfa-policy#reminder-for-an-account-without-a-second-factor).
+
 ## Why programs get their own identity
 
 A pipeline or a script that uses a person's credentials stops working when that person leaves,
