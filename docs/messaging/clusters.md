@@ -27,7 +27,7 @@ finds its topics, messages and users.
 
 :::warning[Local memory is for development]
 Its messages are lost when the broker restarts, and it cannot have more than one broker nor be
-autoscaled.
+autoscaled. It cannot have SCRAM either: the operator refuses accounts that a restart would lose.
 :::
 
 ## Security
@@ -37,7 +37,7 @@ autoscaled.
 | **Encrypt connections (TLS)** | TLS on the Kafka listener | Off |
 | **Certificate** | A [TLS Certificate](/config-sources/templates#tls-certificate) configuration: `tls.crt`, `tls.key` and `ca.crt` | — |
 | **Automatic certificate** | A cert-manager issuer that signs and renews the certificate, instead of a configuration | — |
-| **Clients sign in** | SCRAM authentication | Off |
+| **Clients sign in** | SCRAM authentication. Not offered on **Local memory**. | Off |
 | **Administrator account** | A [Kafka SASL Credentials](/config-sources/templates#kafka-sasl-credentials) configuration. Without it, the operator creates one. | Created |
 | **Sign-in methods** | `SCRAM-SHA-256`, `SCRAM-SHA-512` | `SCRAM-SHA-512` |
 
