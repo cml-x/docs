@@ -19,7 +19,7 @@ Open the environment, go to **Camel Integration**, then **Activate Camel integra
 
 | Field | What it is | Default |
 |---|---|---|
-| **Camel K Version** | The version of Camel K that builds and runs the integrations of this environment. | `2.11.0` |
+| **Version** | The version of Camel K that builds and runs the integrations of this environment. | `2.11.0` |
 
 Then click **Apply** on the environment. The page shows whether the service is healthy.
 
@@ -37,9 +37,9 @@ The container registry the integrations of this environment are published to.
 |---|---|---|
 | **Address** | The address of the registry, such as `ghcr.io` or `registry.example.com:5000`. | `ghcr.io` |
 | **Organization** | The organization, or the prefix of the repositories, inside the registry. | — |
-| **Pull Secret** | The credentials of the registry: a configuration of the kind [Image Registry](/config-sources/templates#image-registry). | — |
-| **CA Secret** | The certificate authority of the registry, when it is a private one: a [TLS Certificate](/config-sources/templates#tls-certificate) or a [Secure Resources File](/config-sources/templates#secure-resources-file). | None |
-| **Insecure** | Allow connections to the registry without verifying its certificate. | Off |
+| **Credentials** | The credentials of the registry: a configuration of the kind [Image Registry](/config-sources/templates#image-registry). | — |
+| **Certificate Authority** | The certificate authority of the registry, when it is a private one: a [TLS Certificate](/config-sources/templates#tls-certificate) or a [Secure Resources File](/config-sources/templates#secure-resources-file). | None |
+| **Skip Certificate Check** | Allow connections to the registry without verifying its certificate. | Off |
 
 :::warning[A wrong registry setting fails every build]
 If the address, the pull secret or the CA of the registry is wrong, **every** integration of the

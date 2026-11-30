@@ -22,7 +22,9 @@ Every configuration is created from a template. The table lists them by who cons
 | [Git Repository Credentials](#git-repository-credentials) | Access to a private Git repository | Integrations built from a private repository |
 | [Image Registry](#image-registry) | Access to a container registry | Camel Integration Service |
 | [Maven Settings](#maven-settings) | Maven `settings.xml` | Camel Integration Service |
-| [TLS Certificate](#tls-certificate) | A certificate and its private key | Gateways |
+| [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging clusters, the Kafka log destination |
+| [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
+| [Kafka SASL Credentials](#kafka-sasl-credentials) | Kafka user name, password and mechanism | Kafka log destination, messaging clusters and users |
 | [API Keys](#api-keys) | Keys, one per client | API key policy |
 | [Basic Auth Users](#basic-auth-users) | Users and passwords | User name and password policy |
 | [Client Credentials](#client-credentials) | A client ID and its secret | Sign-in policy |
@@ -30,8 +32,6 @@ Every configuration is created from a template. The table lists them by who cons
 | [Auth Gateway Clients](#auth-gateway-clients) | Applications allowed to obtain tokens | Auth gateways |
 | [Logging API Key](#logging-api-key) | One API key | Log destinations |
 | [Logging Basic Auth](#logging-basic-auth) | A user name and a password | Log destinations |
-| [Logging Kafka SASL Credentials](#logging-kafka-sasl-credentials) | Kafka user name, password and mechanism | Kafka log destination |
-| [Logging Kafka TLS Certificates](#logging-kafka-tls-certificates) | Certificates for Kafka | Kafka log destination |
 | [Logging Splunk HEC Token](#logging-splunk-hec-token) | A Splunk token | Splunk log destination |
 | [Private Link Shared Key](#private-link-shared-key) | A key shared with a remote network | IPsec private links |
 
@@ -136,13 +136,45 @@ generated on its page.
 
 ### TLS Certificate
 
-A certificate and its private key, both in PEM format, pasted or loaded from a file.
+A certificate, its private key and the certificate of the authority that signed it, in PEM format,
+pasted or loaded from a file. It is stored as a `kubernetes.io/tls` Secret with the keys `tls.crt`,
+`tls.key` and `ca.crt`.
+
+| Field | What it is |
+|---|---|
+| **Certificate** | The certificate, with its intermediates |
+| **Private Key** | The key of that certificate |
+| **Certificate Authority** | The certificate of the authority that signed it: what the other side trusts |
+
+`ca.crt` is the authority, never a copy of the certificate: the platform does not use self-signed
+certificates.
 
 Used for:
 
 - the **HTTPS access points** of a [gateway](/api-manager/gateway);
 - the certificate a gateway presents to a backend that requires one;
-- the certificate authority of the registry of an environment.
+- the certificate authority of the registry of an environment;
+- the certificate of the brokers of a [messaging cluster](/messaging/clusters#security);
+- the authority and the client certificate of a Kafka [log destination](/infra/log-exporter#log-destinations).
+
+## For messaging
+
+### S3 Credentials
+
+An AWS access key: **Access key ID** and **Secret access key**, stored under `AWS_ACCESS_KEY_ID` and
+`AWS_SECRET_ACCESS_KEY`. Chosen as the **Access key** of a
+[messaging cluster on S3](/messaging/clusters#storage).
+
+### Kafka SASL Credentials
+
+A user name, a password and the mechanism: `PLAIN`, `SCRAM-SHA-256` or `SCRAM-SHA-512`. It is
+stored under the keys `username` and `password`.
+
+Used for:
+
+- the authentication of a Kafka [log destination](/infra/log-exporter#log-destinations);
+- the **Administrator account** of a [messaging cluster](/messaging/clusters#security);
+- the **Password** of a [messaging user](/messaging/users#user-settings).
 
 ### API Keys
 
@@ -189,14 +221,8 @@ One API key, for destinations that authenticate with a key, such as Datadog or E
 
 A user name and a password, for Elasticsearch, OpenSearch, Loki or an HTTP endpoint.
 
-### Logging Kafka SASL Credentials
-
-A user name, a password and the mechanism: `PLAIN`, `SCRAM-SHA-256` or `SCRAM-SHA-512`.
-
-### Logging Kafka TLS Certificates
-
-The certificate of the authority that signed the brokers, and the certificate and private key
-the log exporter presents to them.
+A Kafka destination takes its credentials from [Kafka SASL Credentials](#kafka-sasl-credentials)
+and its certificates from [TLS Certificate](#tls-certificate).
 
 ### Logging Splunk HEC Token
 

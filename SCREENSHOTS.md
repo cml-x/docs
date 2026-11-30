@@ -36,7 +36,7 @@ While capturing, compare what the page says with what the screen shows — names
 of fields — and correct the page where they differ: the pages were written from the code and the
 forms of the platform, not from the screens.
 
-## The captures (100)
+## The captures (110)
 
 ### `docs/access/connected-apps.md`
 
@@ -252,6 +252,12 @@ forms of the platform, not from the screens.
 | `env-camel-registry` | Registry | The Registry setting: address, organization, pull secret, CA secret | Infrastructure > Environments > an environment > Camel Integration > Registry | to do |
 | `env-camel-maven` | Maven | The Maven setting, with Advanced parameters turned on | Infrastructure > Environments > an environment > Camel Integration > Maven | to do |
 
+### `docs/infra/camel-messaging-service.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `env-messaging-activate` | Service Activation | The Camel Messaging page of an environment where the service is not active yet, with its Version field and the Activate Camel messaging button | Infrastructure > Environments > an environment > Camel Messaging | to do |
+
 ### `docs/infra/environments.md`
 
 | ID | After | Screen | How to reach it | Status |
@@ -307,6 +313,31 @@ forms of the platform, not from the screens.
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
 | `library-tasks-publish-an-asset` | Procedure | The Create a New Asset screen, on the choice of the type | Assets Explorer > Create a New Asset | to do |
+
+### `docs/messaging/clusters.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `cms-cluster-overview` | introduction | The overview of a cluster that runs: the Component block with its Deployment request link, the Properties block and the Service block with its connection address | Camel Messaging > Clusters > a cluster | to do |
+
+### `docs/messaging/create-cluster.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `cms-create-storage` | Procedure, step 1 | The Create cluster panel on its first step: the three storages, S3 selected | Camel Messaging > Clusters > Create cluster | to do |
+| `cms-create-settings` | Procedure, step 2 | The second step for S3: name, bucket, region and access key filled, TLS and Clients sign in turned on | Camel Messaging > Clusters > Create cluster > Next | to do |
+
+### `docs/messaging/topics.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `cms-cluster-topics` | introduction | The Topics tab of a cluster with two topics, their partitions and their status | Camel Messaging > Clusters > a cluster > Topics | to do |
+
+### `docs/messaging/users.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `cms-cluster-users` | introduction | The Users tab of a cluster with two users, their username and their status | Camel Messaging > Clusters > a cluster > Users | to do |
 
 ### `docs/monitoring/getting-start.md`
 

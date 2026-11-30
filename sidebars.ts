@@ -144,6 +144,14 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
+          "label": "Run Kafka Messaging",
+          "collapsed": true,
+          "items": [
+            "messaging/create-cluster"
+          ]
+        },
+        {
+          "type": "category",
           "label": "Query Telemetry and Alert",
           "collapsed": true,
           "items": [
@@ -326,6 +334,20 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
+          "label": "Kafka Messaging",
+          "collapsed": true,
+          "items": [
+            "messaging/getting-start"
+          ],
+          "link": {
+            "type": "generated-index",
+            "slug": "/messaging",
+            "title": "Kafka Messaging",
+            "description": "How diskless Kafka clusters, their users and their topics are run in an environment."
+          }
+        },
+        {
+          "type": "category",
           "label": "Configuration and Telemetry",
           "collapsed": true,
           "items": [
@@ -405,11 +427,22 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
+          "label": "Kafka Clusters",
+          "collapsed": true,
+          "items": [
+            "messaging/clusters",
+            "messaging/users",
+            "messaging/topics"
+          ]
+        },
+        {
+          "type": "category",
           "label": "Environment Services",
           "collapsed": true,
           "items": [
             "infra/targets",
             "infra/camel-integration-service",
+            "infra/camel-messaging-service",
             "infra/log-exporter",
             "infra/network",
             "infra/private-links"
