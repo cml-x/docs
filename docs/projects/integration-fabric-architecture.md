@@ -32,7 +32,7 @@ The consequence is that a Kamelet or a template published by one team appears in
 of the others, without an upgrade of anything. See
 [Camel dependencies](/projects/use-a-component) for how a component reaches a build.
 
-## Git provider: built-in or your own
+## Built-in or external Git provider
 
 Every organization starts on the built-in Git provider, with nothing to set up. An organization
 can connect its own instead, so that the source stays where its teams and its pipelines already

@@ -318,7 +318,7 @@ machines of its network, those machines see **that host's address**, not the tun
 Allowlist that host instead.
 :::
 
-## Guide: a WireGuard link
+## Set up a WireGuard link
 
 A complete setup with WireGuard, from the console to a working tunnel.
 
@@ -395,7 +395,7 @@ answer.
 | The link is **Connected** but calls time out | The remote application cannot answer: missing route or translation (step 4), or its firewall does not allow the tunnel address. |
 | Small requests work, large transfers stall | Lower **Largest packet** on the link. |
 
-## Guide: an IPsec link
+## Set up an IPsec link
 
 Choose IPsec when the remote equipment does not support WireGuard. More has to be agreed on,
 so settle these values with the remote administrator first:

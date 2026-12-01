@@ -56,7 +56,7 @@ your PEM file in it. Make it available to the environment the integration runs i
 You can also do it from the integration itself: in the field described below, **New secret**
 opens the same creation panel and selects what you created.
 
-### 2. JVM setting: Trusted CA Certificates
+### 2. Set Trusted CA Certificates in the JVM settings
 
 {/* screenshot: runtime-jvm-trusted-ca */}
 

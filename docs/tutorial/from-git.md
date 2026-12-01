@@ -36,7 +36,7 @@ orders-api/
 Commit it. When the route is ready to be deployed, create a **release**: a named, fixed version
 of the repository.
 
-## Git source mode: repository, branch, release
+## Git source by repository, branch or release
 
 {/* screenshot: tutorial-git-project */}
 

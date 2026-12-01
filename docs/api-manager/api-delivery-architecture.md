@@ -8,7 +8,7 @@ on the exposure of the gateway, the proxy of the gateway, a route, and the servi
 
 ![A caller enters through the exposure of the gateway — public, private or internal — then the gateway proxy ends TLS on an access point, matches an API instance, applies its policies and forwards to an integration or to an upstream](/img/api-manager/api-delivery.drawio.png)
 
-## Entry: public, private or internal
+## Public, private or internal entry
 
 A gateway has one exposure, chosen when it is created. It decides from where the gateway can be
 reached at all, before any route or policy is looked at.
@@ -23,7 +23,7 @@ To publish the same service to partners and to other teams, use two gateways wit
 exposures: nothing has to change in the service. [API Gateway Reference](/api-manager/gateway)
 describes each mode.
 
-## Proxy: access point, route, policies
+## Proxy access point, route and policies
 
 Behind the entry, the proxy of the gateway does three things, in this order.
 
@@ -38,7 +38,7 @@ The proxy checks a caller only if a security policy says so. On a public gateway
 instance answers anyone until its policy is added.
 :::
 
-## Backend: integration or upstream
+## Integration or upstream backend
 
 An accepted request is forwarded to the service chosen in the API instance.
 

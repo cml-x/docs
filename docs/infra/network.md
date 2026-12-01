@@ -46,7 +46,7 @@ Rules come in two lists, each a tab of the policy's page:
 | **Ingress Rules** | Traffic coming **into** the environment: who may call what runs in it |
 | **Egress Rules** | Traffic going **out of** the environment: what it may call |
 
-### Rule definition: peers and ports
+### Defining a rule with peers and ports
 
 {/* screenshot: env-network-rule */}
 

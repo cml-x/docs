@@ -71,7 +71,7 @@ While a deployment is in progress, the page follows it and shows when it has set
 - [Configurations](/config-sources/templates) are made available to the environments that need
   them.
 
-## Current environment: the selector in the console header
+## Choosing the current environment in the console header
 
 {/* screenshot: environment-header-selector */}
 

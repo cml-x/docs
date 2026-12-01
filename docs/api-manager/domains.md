@@ -17,7 +17,7 @@ Add the domain ──► Apply ──► Delegate at the registrar ──► Cho
                    created)
 ```
 
-## Scope: one hosted zone per domain, owned by the business unit
+## One hosted zone per domain, owned by the business unit
 
 - A domain belongs to the **business unit as a whole**, not to one of its deployment
   environments. It lives in the environment the business unit is created with
@@ -26,7 +26,7 @@ Add the domain ──► Apply ──► Delegate at the registrar ──► Cho
   as the application `example-com` with the component `dns-example-com`.
 - The same domain is offered to the gateways of every environment of the business unit.
 
-## Add a domain: hosted zone creation and apply
+## Add a domain and create its hosted zone
 
 {/* screenshot: domain-add */}
 
@@ -47,7 +47,7 @@ Delegating `api.example.com` rather than `example.com` keeps the rest of your DN
 and limits what the platform manages to the names of your APIs.
 :::
 
-## Provisioning status: `Ready` and `Synced` conditions of the hosted zone
+## `Ready` and `Synced` conditions of the hosted zone
 
 {/* screenshot: domain-overview */}
 
@@ -68,7 +68,7 @@ user, a pipeline — is picked up the same way.
 The same conditions decide the health of the component: a domain is healthy once its zone is
 `Ready` and not refused, not as soon as it is submitted.
 
-## Delegation: declare the name servers at the registrar
+## Delegate the domain by declaring its name servers at the registrar
 
 A hosted zone answers for your domain only once the domain is **delegated** to it.
 
@@ -113,7 +113,7 @@ The same field also offers, whatever your domains:
 An access point serves one domain. To serve two domains, or a domain both by host name and by
 path, add one access point per choice. Apply the gateway for the change to take effect.
 
-### HTTPS on a custom domain: the certificate is yours
+### Bring your own certificate for HTTPS on a custom domain
 
 An **HTTPS** access point ends the encryption with a certificate you provide, stored as a
 [TLS Certificate](/config-sources/templates#tls-certificate) configuration and made available
@@ -138,7 +138,7 @@ access point that carries the domain. The access point decides how the API is ad
 A route is accepted by the gateway only if its host name matches the domain of the access
 point: `orders.example.org` is refused on an access point for `*.example.com`.
 
-## DNS records: what is written, and when
+## DNS records written by the platform, and when
 
 Records are written into the hosted zone by the cluster the gateway runs on, as `A` or `CNAME`
 records pointing at the load balancer of the gateway.
@@ -171,7 +171,7 @@ On the page of the domain, under **Actions**:
 Before removing a domain, change the access points and API instances that use it: their host
 names stop resolving as soon as the zone is gone.
 
-## Permissions: the `Cloud Resource` scope
+## Permissions of the `Cloud Resource` scope
 
 Every operation on a domain is governed by the **Cloud Resource** permissions of API Manager,
 checked on the business unit:

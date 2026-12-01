@@ -31,7 +31,7 @@ API Manager works with a handful of objects. A request crosses them in this orde
 | [Auth Gateway](/auth/auth-gateway) | The identity provider of the environment, compatible with OpenID Connect, that issues JWT access tokens to the applications calling your APIs |
 | [Domain](/api-manager/domains) | A domain name of your own, for the addresses of your APIs |
 
-## Quick start: publish an API
+## Publish a first API
 
 You need a service to publish — an [integration](/runtime/getting-start) that is running, for
 example.

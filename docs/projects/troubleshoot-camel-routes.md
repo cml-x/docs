@@ -551,7 +551,7 @@ Symptoms met when running a template on a workstation with the commands of its w
 - **Possible cause** — the application started from `target/` is still running and holds its jars.
 - **Fix** — stop it before building.
 
-### Flyway refuses to start: validation of the migrations fails
+### Flyway refuses to start because migration validation fails
 
 - **Possible cause** — two templates use the same test database: each finds the other's history.
 - **Fix** — one database per template.

@@ -7,8 +7,8 @@ A service account is a machine identity: a CI pipeline, a script or another syst
 the platform API without a person signing in. It is granted roles exactly like a user.
 
 :::info[Not for the clients of your APIs]
-Applications that call the APIs **you expose** are OAuth clients of an
-[auth gateway](/auth/client-lists), not service accounts.
+Applications that call the APIs **you expose** are declared as OAuth clients of an
+[Auth Gateway](/auth/client-lists); service accounts do not apply to them.
 :::
 
 Rationale: [Why programs get their own identity](/access/sign-in-and-identity-model#why-programs-get-their-own-identity).

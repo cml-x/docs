@@ -14,8 +14,8 @@ passwords and lockout.
 Where they sit in a sign-in is shown in [MFA policy](/access/mfa-policy#enforcement-switches).
 
 Tighten them in proportion to how many local accounts remain. An organization that signs in
-entirely through its identity provider needs strong rules for a handful of emergency accounts,
-not for everyone.
+entirely through its identity provider needs strong rules only for its handful of emergency
+accounts.
 
 ## Login settings
 

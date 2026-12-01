@@ -51,8 +51,8 @@ that are released on different schedules are easier to manage in separate reposi
 
 ## Branches and releases
 
-A **branch** moves: its head is the last commit. A **release** does not: it is a tag,
-`v1.2.0`, on one commit.
+The head of a **branch** follows its last commit, whereas a **release** is a tag, such as
+`v1.2.0`, fixed on one commit.
 
 Build from a branch in development, where you want every commit to be testable at once. Build
 from a release everywhere else, so that what was tested is exactly what runs in production and

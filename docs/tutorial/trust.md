@@ -6,7 +6,7 @@ sidebar_position: 5
 The orders service now has to call a partner system over HTTPS. That system presents a
 certificate signed by your company's own authority.
 
-## Symptom: TLS handshake failure on a private CA
+## TLS handshake failure on a private CA
 
 Add the call to the route:
 
@@ -47,7 +47,7 @@ MIIDqDCCApCgAwIBAgIJ...          an intermediate authority, if there is one
 In **Secret Manager**, create a **Resources File** configuration named `corp-ca` and drop the file
 in it. Make it available to the environment.
 
-### 2. JVM setting: Trusted CA Certificates
+### 2. Set Trusted CA Certificates in the JVM settings
 
 {/* screenshot: tutorial-jvm-trusted-ca */}
 
@@ -60,7 +60,7 @@ On `orders-api`, add the setting **JVM**. In **Trusted CA Certificates**, choose
 authorities, plus yours. The call to the partner now succeeds, and calls to public services keep
 working.
 
-## Keep Public Authorities: public CAs plus yours, or yours only
+## Trusting public CAs along with yours, or yours only
 
 One switch decides whether your authorities are added to the public ones or replace them.
 

@@ -26,7 +26,7 @@ An integration takes its source from one of two places. The choice is made at cr
 3. Add one or several source files — YAML, Java or XML DSL.
 4. Leave **Expose HTTP Endpoint** on if a route consumes HTTP, then create.
 
-### Example: an HTTP route
+### Example of an HTTP route
 
 Paste this as a source file named `orders.camel.yaml`. It answers `GET /orders/{id}` with a JSON
 document that carries the identifier from the path:
@@ -58,7 +58,7 @@ curl https://<address-of-the-integration>/orders/42
 {"id":"42","status":"shipped"}
 ```
 
-### Example: a scheduled route
+### Example of a scheduled route
 
 This one consumes no HTTP: it writes a line to the log every ten seconds. Turn **Expose HTTP
 Endpoint** off for it.

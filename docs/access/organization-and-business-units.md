@@ -73,7 +73,7 @@ deployments in `development` and not in `production` — see
 
 ## Designing your business units
 
-The right split follows **who must be kept apart**, not the org chart.
+Split according to **who must be kept apart**, which often differs from the org chart.
 
 | Situation | Choice |
 |---|---|

@@ -9,7 +9,7 @@ Only a **healthy** [runtime plane](/infra/runtime-planes) can host a target. The
 gives the reason of its state. For a cluster of yours, check that its Kubernetes API is reachable
 from the control plane and that the kubeconfig is still valid.
 
-### Target refused: already used by an environment
+### Target refused because another environment uses it
 
 A target backs one environment by default. Create another target, or create the environment with
 **Allow target conflict** — see [Target binding](/infra/environments#target-binding).
@@ -24,7 +24,7 @@ A service of the environment does not reach the healthy state.
 | A referenced configuration is not available in the environment | The secret selectors of the service | **Make available** on the configuration |
 | The deployment did not settle | The state shown while it is followed | Open the service, read its status |
 
-### Camel Integration Service: builds fail for every integration
+### Builds fail for every integration of the Camel Integration Service
 
 The cause is in the environment, not in the integrations: the Registry or Maven setting of the
 [Camel Integration Service](/infra/camel-integration-service). Check the registry address, the

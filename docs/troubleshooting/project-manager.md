@@ -13,7 +13,7 @@ The wizard refuses to create the repository.
 | Invalid name | Start with a letter or a digit; letters, digits, dashes, dots, underscores |
 | Description over 100 characters | Shorten it |
 
-### Repository creation fails: `Failed to create temp dir`
+### Repository creation fails with `Failed to create temp dir`
 
 The Git service is restarting. Try again a few minutes later; if it lasts, the platform team
 checks the Git service.
@@ -35,12 +35,12 @@ A template is indexed when it is created as a template, from what it holds then.
 the category and the topics before marking the repository as a template; otherwise the platform
 team indexes it again.
 
-### Release refused: invalid version format
+### Release refused because of an invalid version format
 
 The version must be semantic: `MAJOR.MINOR.PATCH`, optionally `-prerelease` — `1.2.0`,
 `1.2.0-rc.1`. No `v` prefix: the tag adds it.
 
-### Release refused: version must be greater than the latest release
+### Release refused because the version is not greater than the latest release
 
 Versions only go up. Use the next PATCH, MINOR or MAJOR — see
 [Releases](/projects/create-release).
@@ -64,7 +64,7 @@ What is built depends on what the integration points at.
 Repositories are listed per business unit. Check the business unit selected, and that your role
 gives access to the repository.
 
-### Schema: artifact ID cannot be changed
+### The artifact ID of a schema cannot be changed
 
 By design. Create a new artifact and retire the old one — see
 [Schema Registry](/projects/schemas).

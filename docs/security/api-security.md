@@ -51,7 +51,7 @@ soon as it is created. Add its security policy before publishing the host name.
 
 :::info[Policy precedence]
 A security policy on an API instance replaces the gateway's for that API — see
-[Policies](/api-manager/policies#policy-targets-gateway-or-api-instance).
+[Policies](/api-manager/policies#attaching-a-policy-to-a-gateway-or-an-api-instance).
 :::
 
 ## Secrets used by security rules

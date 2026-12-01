@@ -27,7 +27,7 @@ Policies are grouped by the side of the gateway they act on. Knowing the family 
 | **Custom policy** | Anything else, in Lua | Script on request and response | [Lua Policy](/api-manager/reference/lua-policy) |
 | Route filters | The request and response of one API | Headers, URL rewrite | [Route Filters](/api-manager/reference/route-filters) |
 
-## Policy targets: gateway or API instance
+## Attaching a policy to a gateway or an API instance
 
 {/* screenshot: api-policies-overview */}
 

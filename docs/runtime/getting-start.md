@@ -37,7 +37,7 @@ Create integrations with **None — create it on its own**. Group them only when
 without the others would break something.
 :::
 
-## Quick start: create and deploy an integration
+## Create and deploy an integration
 
 The environment must have its
 [Camel Integration Service](/infra/camel-integration-service) activated.

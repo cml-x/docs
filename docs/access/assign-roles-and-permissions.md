@@ -9,7 +9,7 @@ define yourself and grant through **Authorizations** (shown as **RBAC** in the m
 
 ![A user holds organization-level admin roles on the account and business-unit roles through a grant; each role is a set of permissions scoped to the unit or to chosen environments](/img/access/rbac-model.drawio.png)
 
-## Assignment model: permission, role, grant
+## How permissions, roles and grants fit together
 
 ```
 User → Role → Permission → Scope (business unit / environments) → Resource

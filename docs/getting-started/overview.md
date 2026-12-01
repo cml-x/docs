@@ -51,7 +51,7 @@ deployed, exposed, secured, observed.
 | [Monitoring](/monitoring/getting-start) | What is it doing? | Logs, metrics, traces, dashboards, alerts |
 | [Assets Explorer](/library/assets) | Does it already exist? | Templates and releases, searchable |
 
-## Two scopes: business unit and environment
+## Business unit and environment scopes
 
 Your company is an **organization**, divided into **business units** — see
 [Organization and units](/access/organization-and-business-units). Everything you create belongs

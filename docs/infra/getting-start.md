@@ -38,7 +38,7 @@ A cluster you operate — in a public cloud account of yours, a private cloud or
 connected as a runtime plane. Targets and environments are then created on it exactly as on a
 managed one. See [Runtime planes](/infra/runtime-planes#bring-your-own-cluster-byoc).
 
-## Quick start: first environment
+## Create a first environment
 
 1. In **Targets**, create a target on a healthy runtime plane — see [Targets](/infra/targets).
 2. In **Environments**, create an environment bound to that target.

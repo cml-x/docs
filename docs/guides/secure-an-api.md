@@ -18,7 +18,7 @@ The right authentication method depends on who calls the API. Pick the row that 
 | A few known partners, simple tooling | API key | [API key authentication](/api-manager/policy-tasks/api-key) |
 | Decision taken by your own service | External authorization | [External authorization](/api-manager/policy-tasks/external-auth) |
 
-## Procedure: JWT with client credentials
+## Secure an API with JWT and client credentials
 
 1. **Identity provider** — in **API Manager**, **Auth Gateways**, create an
    [auth gateway](/auth/auth-gateway) on an HTTPS access point. Its address is the issuer.

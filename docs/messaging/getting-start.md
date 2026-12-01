@@ -51,7 +51,7 @@ Until the [Camel Messaging Service](/infra/camel-messaging-service) is activated
 the console offers to activate it instead of creating a cluster there.
 :::
 
-## Quick start: a development cluster
+## Create a development cluster
 
 1. **Activate the service.** Open the environment, go to **Camel Messaging**, then **Activate Camel
    messaging**, and **Apply**.

@@ -3,7 +3,7 @@ title: Troubleshoot Builds and Deployments
 sidebar_position: 2
 ---
 
-### Build fails: dependency not resolved
+### Build fails on an unresolved dependency
 
 Maven cannot download an artifact. The build log names it.
 
@@ -13,7 +13,7 @@ Maven cannot download an artifact. The build log names it.
 | Wrong notation | `camel:<name>` or `mvn:group:artifact:version` | Correct the entry in **Dependencies** |
 | The repository needs credentials or a private CA | `401` or a TLS error in the build log | Maven Settings configuration; CA secret of the Maven setting |
 
-### Build fails: image push refused
+### Build fails because the image push is refused
 
 The image was built but the registry of the environment refused it.
 
@@ -22,7 +22,7 @@ The image was built but the registry of the environment refused it.
 | Registry credentials missing or expired | `unauthorized` in the build log | Pull secret of the Registry setting of the environment |
 | Registry signed by a private CA | `x509` in the build log | CA secret of the Registry setting |
 
-### Build fails: source does not compile or parse
+### Build fails because the source does not compile or parse
 
 The build log gives the file and the line. For YAML DSL, check indentation and that `steps` is
 under `from`.

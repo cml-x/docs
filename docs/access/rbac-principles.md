@@ -131,7 +131,7 @@ Roles are defined **per business unit**, on the **Roles Base Access** tab of the
   `Editor Access`. This keeps role names consistent and readable in member lists.
 - Deleting a role removes it from every user who had it.
 
-## Permissions: the catalog
+## Permission catalog
 
 Permissions come from a **closed catalog**, one category per application. You pick from the
 catalog — you cannot invent new permissions.
@@ -169,7 +169,7 @@ In the role editor these are presented as plain-language choices — **"Create a
 obviously see them. That is why you will not find a standalone "View" checkbox for most resources.
 :::
 
-## Role scope: all environments or selected ones
+## Role scope over all or selected environments
 
 Three categories — **API Manager, Applications Manager and Environment Services** — hold
 resources that live *inside* an environment (gateways, integration groups, integrations, the

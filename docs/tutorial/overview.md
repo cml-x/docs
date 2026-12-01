@@ -1,5 +1,5 @@
 ---
-title: "Orders API Tutorial: Scope and Prerequisites"
+title: "Orders API tutorial scope and prerequisites"
 sidebar_position: 1
 ---
 
@@ -12,7 +12,7 @@ works.
 
 ![The example, from the caller to the integration](/img/tutorial/architecture.drawio.png)
 
-## Example: the orders REST service
+## The orders REST service used as an example
 
 An **orders** service:
 

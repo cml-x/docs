@@ -28,7 +28,7 @@ A team governs access to source. What someone may deploy or expose is granted by
 ## Behavior and limits
 
 - A team can cover all the repositories of the business unit, or a chosen few.
-- Access to what runs — environments, gateways, integrations — is granted in [Access Manager](/access/rbac-principles), not here.
+- Access to environments, gateways and integrations is granted in [Access Manager](/access/rbac-principles).
 
 ## See also
 

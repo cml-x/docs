@@ -1,5 +1,5 @@
 ---
-title: "Access Design: Profiles, Recommendations and Reference Matrix"
+title: "Designing access with profiles and a reference matrix"
 sidebar_label: Access Design and Reference Matrix
 sidebar_position: 3.5
 ---

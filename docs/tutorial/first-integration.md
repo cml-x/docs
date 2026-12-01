@@ -22,7 +22,7 @@ Open **Runtime Manager**, go to **Integrations**, then **Create Integration**.
    integrations of the group; a group suits integrations that are always released together.
 3. **Source mode** — keep **Inline**.
 
-## Route source: YAML, Java or XML DSL
+## Writing the route in the YAML, Java or XML DSL
 
 {/* screenshot: tutorial-inline-source */}
 

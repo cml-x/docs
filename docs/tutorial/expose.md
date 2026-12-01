@@ -6,7 +6,7 @@ sidebar_position: 9
 The orders service answers inside the environment. To be called from outside, it is **published
 on a gateway**. The integration itself does not change, and is never reachable directly.
 
-## Request path: client, gateway, route, service
+## Request path from the client to the service
 
 ![The path of a request, from the caller to the integration](/img/tutorial/exposure.drawio.png)
 
