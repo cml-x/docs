@@ -16,7 +16,7 @@ a topic for a first client.
 - The [Camel Messaging Service](/infra/camel-messaging-service) is active in the environment.
 - For S3: a bucket, its region, and an [S3 Credentials](/config-sources/templates#s3-credentials)
   configuration made available to the environment.
-- For PostgreSQL: a database, and a [Logging Basic Auth](/config-sources/templates#logging-basic-auth)
+- For PostgreSQL: a database, and a [Username and Password](/config-sources/templates#username-and-password)
   configuration with its user name and password.
 - For TLS: a [TLS Certificate](/config-sources/templates#tls-certificate) configuration holding the
   certificate of the brokers, its key and the authority that signed it.
@@ -50,7 +50,7 @@ a topic for a first client.
 | **Access key** | An [S3 Credentials](/config-sources/templates#s3-credentials) configuration. |
 | **Provider address** | The endpoint of an S3 service other than AWS. |
 | **Address**, **Port**, **Database name** | The PostgreSQL database every broker reads and writes. |
-| **Credentials** | A [Logging Basic Auth](/config-sources/templates#logging-basic-auth) configuration: the user name and password of the database. |
+| **Credentials** | A [Username and Password](/config-sources/templates#username-and-password) configuration: the user name and password of the database. |
 | **Encrypt connections (TLS)**, **Certificate** | TLS on the Kafka listener, with a [TLS Certificate](/config-sources/templates#tls-certificate) configuration. |
 | **Keep messages across restarts**, **Disk size** | Local: a disk of that size, or a temporary directory limited to it. Sign-in needs the disk. |
 | **Clients sign in** | SCRAM authentication. The operator creates the administrator account. |

@@ -18,7 +18,7 @@ Where the brokers keep topics, messages and accounts. One of three, chosen at cr
 | Storage | Fields | Brokers |
 |---|---|---|
 | **S3** | **Bucket name**, **Region**, **Access key** ([S3 Credentials](/config-sources/templates#s3-credentials)), **Provider address** for an S3 service other than AWS | Any number |
-| **PostgreSQL** | **Address**, **Port**, **Database name**, **Credentials** ([Logging Basic Auth](/config-sources/templates#logging-basic-auth)) | Any number |
+| **PostgreSQL** | **Address**, **Port**, **Database name**, **Credentials** ([Username and Password](/config-sources/templates#username-and-password)) | Any number |
 | **Local** | **Keep messages across restarts**, and a size: a SQLite file on a disk of that size (a PersistentVolumeClaim with the default storage class), or on an `emptyDir` volume limited to that size (500Mi without one) | One |
 
 The **Cluster Id**, under which the store keeps the data of the cluster, is not a field: it is a hash

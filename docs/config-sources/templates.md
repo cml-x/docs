@@ -24,14 +24,13 @@ Every configuration is created from a template. The table lists them by who cons
 | [Maven Settings](#maven-settings) | Maven `settings.xml` | Camel Integration Service |
 | [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging clusters, the Kafka log destination |
 | [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
-| [Kafka SASL Credentials](#kafka-sasl-credentials) | Kafka user name, password and mechanism | Kafka log destination, messaging clusters and users |
+| [Username and Password](#username-and-password) | A user name and its password | Log destinations, PostgreSQL storage of messaging clusters |
 | [API Keys](#api-keys) | Keys, one per client | API key policy |
 | [Basic Auth Users](#basic-auth-users) | Users and passwords | User name and password policy |
 | [Client Credentials](#client-credentials) | A client ID and its secret | Sign-in policy |
 | [Lua Script](#lua-script) | A script | Custom policies |
 | [Auth Gateway Clients](#auth-gateway-clients) | Applications allowed to obtain tokens | Auth gateways |
 | [Logging API Key](#logging-api-key) | One API key | Log destinations |
-| [Logging Basic Auth](#logging-basic-auth) | A user name and a password | Log destinations |
 | [Logging Splunk HEC Token](#logging-splunk-hec-token) | A Splunk token | Splunk log destination |
 | [Private Link Shared Key](#private-link-shared-key) | A key shared with a remote network | IPsec private links |
 
@@ -165,16 +164,20 @@ An AWS access key: **Access key ID** and **Secret access key**, stored under `AW
 `AWS_SECRET_ACCESS_KEY`. Chosen as the **Access key** of a
 [messaging cluster on S3](/messaging/clusters#storage).
 
-### Kafka SASL Credentials
+### Username and Password
 
-A user name, a password and the mechanism: `PLAIN`, `SCRAM-SHA-256` or `SCRAM-SHA-512`. It is
-stored under the keys `username` and `password`.
+A user name and its password, stored under the keys `username` and `password`. Every
+configuration that holds only these two values uses this template, whatever signs in with them.
 
 Used for:
 
-- the authentication of a Kafka [log destination](/infra/log-exporter#log-destinations);
-- the **Administrator account** of a [messaging cluster](/messaging/clusters#security);
-- the **Password** of a [messaging user](/messaging/users#user-settings).
+- the authentication of a [log destination](/infra/log-exporter#log-destinations): Elasticsearch,
+  OpenSearch, Loki, an HTTP endpoint or Kafka over SASL, whose mechanism is set on the destination;
+- the **Credentials** of a [messaging cluster on PostgreSQL](/messaging/clusters#storage).
+
+Configurations made with the former templates **Logging Basic Auth** and **Kafka SASL
+Credentials** hold the same keys. They are still shown and changed in Secret Manager, but
+selectors offer them again only once they carry the `username-password` label.
 
 ### API Keys
 
@@ -217,11 +220,7 @@ These hold the credentials a [log destination](/infra/log-exporter#log-destinati
 
 One API key, for destinations that authenticate with a key, such as Datadog or Elasticsearch.
 
-### Logging Basic Auth
-
-A user name and a password, for Elasticsearch, OpenSearch, Loki or an HTTP endpoint.
-
-A Kafka destination takes its credentials from [Kafka SASL Credentials](#kafka-sasl-credentials)
+A Kafka destination takes its credentials from [Username and Password](#username-and-password)
 and its certificates from [TLS Certificate](#tls-certificate).
 
 ### Logging Splunk HEC Token
