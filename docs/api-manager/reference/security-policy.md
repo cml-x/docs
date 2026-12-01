@@ -93,7 +93,7 @@ Procedure: [API key authentication](/api-manager/policy-tasks/api-key).
 
 ## HTTP Basic authentication
 
-**Why.** A user name and password checked by the gateway: supported by every HTTP client and every browser, with no token service to run. Suitable for internal tools and legacy callers.
+**Why.** A user name and password checked by the gateway: supported by every HTTP client and every browser, with no identity provider to run. Suitable for internal tools and legacy callers.
 
 | Parameter | Default | Meaning |
 |---|---|---|

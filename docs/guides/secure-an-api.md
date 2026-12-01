@@ -20,7 +20,7 @@ The right authentication method depends on who calls the API. Pick the row that 
 
 ## Procedure: JWT with client credentials
 
-1. **Token service** — in **API Manager**, **Auth Gateways**, create an
+1. **Identity provider** — in **API Manager**, **Auth Gateways**, create an
    [auth gateway](/auth/auth-gateway) on an HTTPS access point. Its address is the issuer.
 2. **Audience** — open the API instance and copy its **audience ID**.
 3. **Client** — in a [client list](/auth/client-lists) attached to the auth gateway, register

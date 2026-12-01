@@ -21,8 +21,9 @@ An API key is a shared secret that never expires and says nothing about what it 
 for. A token is issued for a short time, for named APIs, and is verified by the gateway from its
 signature alone: no lookup, no shared secret travelling with every call.
 
-The price is one more component — the token service — and one more call for the application.
-The platform provides the token service: the **auth gateway**.
+The price is one more component, an identity provider, and one more call for the application. The
+platform provides it as the **Auth Gateway**, an identity provider compatible with OpenID Connect
+that issues JWT access tokens.
 
 :::tip[When an API key is enough]
 A handful of internal callers, a tool that cannot run OAuth, a quick integration test: an API key
@@ -32,7 +33,7 @@ open every API.
 
 ## Client credentials flow in four steps
 
-1. **Create an auth gateway.** It is the token service of the environment.
+1. **Create an Auth Gateway.** It is the identity provider of the environment.
 2. **Register your applications as clients**, in a list of clients, and attach the list to the
    auth gateway.
 3. **Protect the API** with a JWT policy that trusts the auth gateway.
@@ -60,7 +61,8 @@ Start with [Auth Gateways](/auth/auth-gateway).
 
 ## What an auth gateway does
 
-It is an OAuth 2.0 token service for the environment. An application presents its client
+It is the identity provider of the environment, compatible with OAuth 2.0 and OpenID Connect. Its
+discovery document, token endpoint and JWKS follow those standards. An application presents its client
 credentials; the auth gateway answers with a signed token naming the APIs the client may call.
 The gateways in front of your APIs then verify that signature with the public keys the auth
 gateway publishes.

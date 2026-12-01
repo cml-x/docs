@@ -411,7 +411,7 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
-          "label": "Token Service",
+          "label": "Auth Gateway",
           "collapsed": true,
           "items": [
             "auth/auth-gateway",
@@ -420,8 +420,8 @@ const sidebars: SidebarsConfig = {
           "link": {
             "type": "generated-index",
             "slug": "/auth",
-            "title": "Token Service",
-            "description": "Auth gateways and OAuth clients."
+            "title": "Auth Gateway",
+            "description": "The identity provider of an environment, compatible with OpenID Connect and JWT, and its OAuth clients."
           }
         },
         {

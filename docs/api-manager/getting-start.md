@@ -28,7 +28,7 @@ API Manager works with a handful of objects. A request crosses them in this orde
 | [API instance](/api-manager/api-instances) | One service published on a gateway, at an address |
 | [Upstream](/api-manager/upstreams) | A service outside the environment that an API can route to |
 | [Policy](/api-manager/policies) | A rule on who may call an API, how fast, and what happens when its service is slow |
-| [Auth gateway](/auth/auth-gateway) | The service that issues tokens to the applications calling your APIs |
+| [Auth Gateway](/auth/auth-gateway) | The identity provider of the environment, compatible with OpenID Connect, that issues JWT access tokens to the applications calling your APIs |
 | [Domain](/api-manager/domains) | A domain name of your own, for the addresses of your APIs |
 
 ## Quick start: publish an API
@@ -65,7 +65,7 @@ The [tutorial](/tutorial/secure) goes through each of them on the same example.
 ## Responsibilities per application
 
 - **API Manager** publishes the API and applies its policies at the gateway.
-- An **[auth gateway](/auth/getting-start)** issues the tokens those policies check.
+- An **[Auth Gateway](/auth/getting-start)**, the identity provider of the environment, issues the JWT those policies check.
 - **[Access Manager](/access/users)** decides which users may manage the API and its gateway — a
   separate matter from who may *call* it.
 

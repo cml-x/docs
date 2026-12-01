@@ -94,7 +94,7 @@ Once created, a gateway is tuned through its settings.
 ## Routes attached to a gateway
 
 - [API Instances](/api-manager/api-instances) — your APIs, each on an access point.
-- [Auth Gateways](/auth/auth-gateway) — the token service of the environment, on an HTTPS access
+- [Auth Gateways](/auth/auth-gateway) — the identity provider of the environment (OpenID Connect, JWT), on an HTTPS access
   point.
 
 [Policies](/api-manager/policies) can be attached to the whole gateway, in which case they apply

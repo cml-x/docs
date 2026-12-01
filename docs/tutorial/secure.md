@@ -100,7 +100,7 @@ The way to protect APIs called by applications. The caller first obtains a **tok
 gateway, valid for a limited time, then sends it with each request. The gateway checks the
 signature of the token, that it has not expired, and that it was issued **for this API**.
 
-1. **Create the token service.** In **API Manager**, **Auth Gateways**, create one on the HTTPS
+1. **Create the Auth Gateway.** In **API Manager**, **Auth Gateways**, create one on the HTTPS
    access point of your gateway, at `auth.example.com`.
 2. **Register the caller.** Copy the **audience ID** shown on the orders API. In a list of
    clients, add a client: a name, a generated secret, the permission `orders.read`, and the

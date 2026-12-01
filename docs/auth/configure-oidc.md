@@ -56,5 +56,5 @@ Deploy.
   included.
 - When two sign-in policies protect two APIs on the same host name, give each a different
   **Cookie Suffix**.
-- The [auth gateway](/auth/auth-gateway) of an environment issues tokens to applications; it is
+- The [Auth Gateway](/auth/auth-gateway) of an environment is an identity provider that issues tokens to applications; it is
   not an identity provider for signing people in.

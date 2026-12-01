@@ -3,9 +3,9 @@ title: Auth Gateway Reference
 sidebar_position: 2
 ---
 
-An **Auth Gateway** is the token service of an [environment](/infra/environments). The
-applications registered with it as [clients](/auth/client-lists) obtain the tokens your APIs
-ask for.
+An **Auth Gateway** is the identity provider (IdP) of an [environment](/infra/environments),
+compatible with OpenID Connect and issuing JWT access tokens. The applications registered with it as
+[clients](/auth/client-lists) obtain the tokens your APIs ask for.
 
 It issues tokens to **applications**, with the OAuth 2.0 *client credentials* flow. It is not a
 sign-in page for people: for that, see
@@ -22,7 +22,7 @@ Open **API Manager**, go to **Auth Gateways**, then create one.
 | Field | What it is |
 |---|---|
 | **Gateway & Access Point** | The [gateway](/api-manager/gateway) and the access point the service is reached through, and the host name it answers on, such as `auth.example.com`. Only an **HTTPS** access point can carry it. |
-| **Version** | The version of the token service to run. |
+| **Version** | The version of the Auth Gateway to run. |
 
 :::info[The address is the issuer]
 Tokens are issued in the name of the address you choose here: `https://auth.example.com`. APIs
@@ -31,7 +31,7 @@ issued is refused.
 :::
 
 The gateway ends the encryption with the certificate of its access point; nothing has to be
-installed on the token service.
+installed on the Auth Gateway.
 
 ## Issuer, token endpoint, JWKS and discovery URLs
 
