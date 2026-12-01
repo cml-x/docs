@@ -31,7 +31,6 @@ A budget requiring one available instance on an integration with one replica blo
 
 | Field | What it is | Default |
 |---|---|---|
-| **Disruption Budget** | Whether the budget is set (`pdb.enabled`). | On |
 | **Always Available** | `minAvailable`: the share of instances that must stay up — 25%, 50%, 75% or 100%. | Not set |
 | **At Most Stopped** | `maxUnavailable`: the share of instances that may be down at once — 25%, 50% or 75%. Shown while **Always Available** is not set. | `25%` |
 
