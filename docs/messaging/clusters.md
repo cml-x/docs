@@ -114,8 +114,8 @@ when it is on.
 | **Autoscaling** | Whether the autoscaler sets the number of brokers | Off |
 | **Fewest servers** | `minReplicas` | `2` |
 | **Most servers** | `maxReplicas` | `5` |
-| **CPU target (%)** | Average CPU utilization, as a share of the reserved CPU | `80` when no target is set |
-| **Memory target (%)** | Average memory utilization, as a share of the reserved memory | None |
+| **CPU target** | Average CPU utilization, as a share of the reserved CPU: 50% to 90%, or no target | `80%` |
+| **Memory target** | Average memory utilization, as a share of the reserved memory: 50% to 90%, or no target | `80%` |
 
 A utilization target needs the matching reservation in [Resources](#resources), and a metrics
 server in the cluster. Autoscaling is refused on a local storage.
