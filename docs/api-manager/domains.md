@@ -3,7 +3,7 @@ title: Custom Domain Reference
 sidebar_position: 4
 ---
 
-A **custom domain** is a DNS domain of your own — `example.com` — managed by the platform for
+A **custom domain** is a DNS domain of your own (`example.com`) managed by the platform for
 a business unit, so that gateways and APIs are published under names such as
 `orders.example.com`.
 
@@ -32,7 +32,7 @@ Add the domain ──► Apply ──► Delegate at the registrar ──► Cho
 
 Open **API Manager → Custom Domains**, then **Add Domain**.
 
-1. **Enter the domain.** A full domain name — `example.com`, `api.example.com` — without
+1. **Enter the domain.** A full domain name (`example.com`, `api.example.com`) without
    scheme, path or port. A wildcard is refused: the zone is created for the domain, wildcard
    host names come later, on access points. A domain the business unit already manages is
    refused.
@@ -62,8 +62,8 @@ bar and badge as a gateway or an API instance.
 | **Rollout failed** | The provider could not apply the zone: its `Synced` condition is `False`. The reason given by the provider is shown, for example missing rights on the AWS account. |
 
 The zone is read again every 10 seconds while an apply is followed, every 30 seconds while it
-is still being created, and every two minutes otherwise. An apply started elsewhere — another
-user, a pipeline — is picked up the same way.
+is still being created, and every two minutes otherwise. An apply started elsewhere (another
+user, a pipeline) is picked up the same way.
 
 The same conditions decide the health of the component: a domain is healthy once its zone is
 `Ready` and not refused, not as soon as it is submitted.
@@ -74,7 +74,7 @@ A hosted zone answers for your domain only once the domain is **delegated** to i
 
 1. On the page of the domain, open **Nameservers**: the four name servers of the zone are
    listed, each with a copy button.
-2. At your registrar — or in the parent zone, for a subdomain — replace the `NS` records of the
+2. At your registrar (or in the parent zone, for a subdomain), replace the `NS` records of the
    domain with these four names.
 3. Use **Re-check registration**. The page compares the list with the `NS` records publicly
    registered for the domain.
@@ -105,7 +105,7 @@ choices are offered:
 
 The same field also offers, whatever your domains:
 
-- **No domain filter** — the access point accepts every host name;
+- **No domain filter**: the access point accepts every host name;
 - the **platform domain** of the cluster, in the same two forms, which needs no domain of yours;
 - the **internal** address of the gateway, `<gateway>.<namespace>`, for an access point reached
   only by workloads of the platform.
@@ -119,7 +119,7 @@ An **HTTPS** access point ends the encryption with a certificate you provide, st
 [TLS Certificate](/config-sources/templates#tls-certificate) configuration and made available
 to the environment of the gateway. It must cover the host names the access point serves:
 
-- `*.example.com` for the `{api-name}.example.com` choice — a wildcard certificate;
+- `*.example.com` for the `{api-name}.example.com` choice, a wildcard certificate;
 - `<gateway>.example.com` for the path choice.
 
 No certificate is issued for a custom domain on your behalf. On a **TLS** access point the

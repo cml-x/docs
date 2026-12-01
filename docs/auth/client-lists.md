@@ -33,7 +33,7 @@ are shown in a table you can search, filter and sort.
 | Field | What it is |
 |---|---|
 | **Name** | For the people reading the list: the ID alone says nothing of what the client is. |
-| **How it proves who it is** | A secret in the request header, a secret in the request body, or a key of its own — see below. |
+| **How it proves who it is** | A secret in the request header, a secret in the request body, or a key of its own. See below. |
 | **Client ID** | What the application presents itself as. Given when the client is made, and never changed. |
 | **Secret** or **Public keys** | The proof, according to the choice above. |
 | **Permissions it may ask for** | The scopes, separated by spaces, such as `orders.read orders.write`. At least one. A token carries those the application asked for, among these. |
@@ -49,11 +49,11 @@ A client proves its identity when it asks for a token. The method is chosen per 
 | **A secret, in the request body** | The ID and secret are sent as form fields. | For a client that cannot set a header |
 | **A key of its own** | The client signs each request with its private key. Only its public key is kept. | When no secret should be shared at all |
 
-**With a secret** — choose **Generate a secret**. The secret is shown **once**: copy it then. It
+**With a secret.** Choose **Generate a secret**. The secret is shown **once**: copy it then. It
 is kept as a fingerprint and cannot be read back; a new one replaces it, and the application must
 be given the new one.
 
-**With a key** — choose **Add a key**, then either have a pair generated and **Download the key
+**With a key**: choose **Add a key**, then either have a pair generated and **Download the key
 pair**, or give the public key you were sent. The downloaded file holds the private key and is
 offered **once**: it is kept nowhere else. A client can have several keys, which lets you replace
 one without interruption.

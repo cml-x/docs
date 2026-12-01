@@ -10,7 +10,7 @@ Set how many instances of an integration run, and the CPU and memory of each.
 Requests are what an instance is guaranteed and what the scheduler reserves; limits are the most it may use. CPU above the limit is throttled; memory above the limit kills the container. Replicas are identical instances behind the same service.
 
 :::tip[Two replicas for anything that must stay up]
-With one replica, every restart — a deployment, a node drain — is an interruption.
+With one replica, every restart (a deployment, a node drain) is an interruption.
 :::
 
 ## Prerequisites
@@ -45,5 +45,5 @@ With one replica, every restart — a deployment, a node drain — is an interru
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Keep instances up during maintenance](/runtime/settings/disruption-budget)

@@ -10,7 +10,7 @@ sidebar_position: 1
 
 An account lets a person **sign in**. It gives no access to any business unit: a new user sees
 an empty console until a role is granted to them in one. Identity and access are managed in
-two different screens on purpose — you can suspend one without touching the other.
+two different screens on purpose, so that you can suspend one without touching the other.
 
 People who sign in through your company's [identity provider](/access/identity-providers) get
 their account at first sign-in. Create accounts here only for people outside it.
@@ -60,13 +60,13 @@ Who should hold which is covered in [Access design](/access/access-design).
 
 :::tip[Deactivate before deleting]
 A deactivated account keeps its grants and its history, and can be reactivated. Delete only when
-nothing — an audit, a transfer of ownership — still refers to the account.
+nothing (an audit, a transfer of ownership) still refers to the account.
 :::
 
 ## Second factors of a user
 
-An administrator can remove a factor a user has lost — **Authenticator App**, **Email OTP**,
-**SMS OTP**, a security key — and unlink an external identity provider from the account. The user
+An administrator can remove a factor a user has lost (**Authenticator App**, **Email OTP**,
+**SMS OTP**, a security key) and unlink an external identity provider from the account. The user
 enrolls again at the next sign-in when the [MFA policy](/access/mfa-policy) requires it.
 
 ## Related Tasks

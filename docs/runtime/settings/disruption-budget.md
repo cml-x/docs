@@ -7,7 +7,7 @@ Say how many instances of an integration must stay up while nodes are being main
 
 ## How it works
 
-Maintenance of the cluster — an upgrade, a node replaced — evicts instances. A disruption budget tells the cluster how many instances of this integration must stay available while it does so, so that it never evicts them all at once.
+Maintenance of the cluster (an upgrade, a node replaced) evicts instances. A disruption budget tells the cluster how many instances of this integration must stay available while it does so, so that it never evicts them all at once.
 
 :::warning[Needs at least two replicas]
 A budget requiring one available instance on an integration with one replica blocks maintenance of its node.
@@ -16,7 +16,7 @@ A budget requiring one available instance on an integration with one replica blo
 ## Prerequisites
 
 - An [integration](/runtime/integrations), created and bound to an environment.
-- Two instances or more — see [Size an integration](/runtime/settings/compute).
+- Two instances or more. See [Size an integration](/runtime/settings/compute).
 
 ## Procedure
 
@@ -31,8 +31,8 @@ A budget requiring one available instance on an integration with one replica blo
 
 | Field | What it is | Default |
 |---|---|---|
-| **Always Available** | `minAvailable`: the share of instances that must stay up — 25%, 50%, 75% or 100%. | Not set |
-| **At Most Stopped** | `maxUnavailable`: the share of instances that may be down at once — 25%, 50% or 75%. Shown while **Always Available** is not set. | `25%` |
+| **Always Available** | `minAvailable`: the share of instances that must stay up: 25%, 50%, 75% or 100%. | Not set |
+| **At Most Stopped** | `maxUnavailable`: the share of instances that may be down at once: 25%, 50% or 75%. Shown while **Always Available** is not set. | `25%` |
 
 ## Behavior and limits
 
@@ -42,5 +42,5 @@ A budget requiring one available instance on an integration with one replica blo
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Choose where an integration runs](/runtime/settings/affinity)

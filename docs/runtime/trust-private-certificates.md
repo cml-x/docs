@@ -4,8 +4,8 @@ sidebar_position: 5
 ---
 
 An integration that calls a service over HTTPS checks the certificate that service presents. If
-the certificate was signed by a **private certificate authority** — the one of your company, of a
-partner, or a self-signed one on a test system — the call is refused, because the integration
+the certificate was signed by a **private certificate authority** (the one of your company, of a
+partner, or a self-signed one on a test system), the call is refused, because the integration
 only knows the public authorities.
 
 The **JVM** setting of an integration lets you add your own authorities to the ones it trusts.
@@ -28,7 +28,7 @@ A refused call typically shows in the logs of the integration as
 ## PEM bundle requirements
 
 One **PEM file** holding the certificate of the authority. The file may hold **several
-certificates**, one after the other — for example a root authority and an intermediate one, or the
+certificates**, one after the other, for example a root authority and an intermediate one, or the
 authorities of two partners:
 
 ```text title="company-ca.pem"
@@ -95,8 +95,7 @@ Two fields decide what the integration trusts. These are the combinations that m
 | **Only** your authority, and nothing public | Your file | Off |
 
 :::warning[Turning public authorities off]
-With **Keep Public Authorities** off, every call to a public HTTPS service — a cloud API, a SaaS
-— is refused. Use it only for an integration that must talk to your own systems and nothing else.
+With **Keep Public Authorities** off, every call to a public HTTPS service (a cloud API, a SaaS) is refused. Use it only for an integration that must talk to your own systems and nothing else.
 :::
 
 ## Truststore build sequence (init container)

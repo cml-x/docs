@@ -4,7 +4,7 @@ sidebar_position: 4
 ---
 
 **Metrics** queries the metric streams of the environment with PromQL. Every series carries
-`service_name` — the integration or the gateway — and `service_namespace` — the environment.
+`service_name`, the integration or the gateway, and `service_namespace`, the environment.
 
 Rationale: [What metrics are for](/monitoring/getting-start#what-metrics-are-for).
 

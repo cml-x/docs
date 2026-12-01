@@ -3,7 +3,7 @@ title: Search the Asset Catalog
 sidebar_position: 1
 ---
 
-Look in the catalogue for what already exists — a template, a connector, a schema, a release — before building it again.
+Look in the catalogue for what already exists (a template, a connector, a schema, a release) before building it again.
 
 ## How it works
 

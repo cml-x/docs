@@ -7,7 +7,7 @@ Require a valid access token on every request, issued by an auth gateway of the 
 
 ## How it works
 
-The caller sends a signed token; the gateway verifies its signature with the public keys of the issuer, then its issuer, expiry and — when asked — audience. No call is made to the issuer per request, so verification is fast and keeps working if the issuer is briefly unavailable.
+The caller sends a signed token; the gateway verifies its signature with the public keys of the issuer, then its issuer, expiry and (when asked) audience. No call is made to the issuer per request, so verification is fast and keeps working if the issuer is briefly unavailable.
 
 :::warning[Turn the audience check on]
 Without it, a token issued for another API by the same issuer is accepted here.
@@ -68,6 +68,6 @@ HTTP/1.1 200 OK
 
 ## See also
 
-- [Protect an API with JWT](/auth/protect-api-with-jwt) — the complete walk-through
+- [Protect an API with JWT](/auth/protect-api-with-jwt): the complete walk-through
 - [Lists of Clients](/auth/client-lists)
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance

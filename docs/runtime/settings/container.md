@@ -46,4 +46,4 @@ Give such routes an EmptyDir volume for their temporary files.
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance

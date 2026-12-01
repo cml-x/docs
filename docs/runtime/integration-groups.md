@@ -42,7 +42,7 @@ environment.
 
 ## The page of a deployment request
 
-A group — and every integration deployed on its own — is deployed through a **deployment request**.
+A group (and every integration deployed on its own) is deployed through a **deployment request**.
 Its page is reached from the list, or from a component through the revision shown in its first block.
 
 | Tab | What it shows |
@@ -73,5 +73,5 @@ the wrong reason. If one member must move independently, it does not belong in t
 
 ## Related pages
 
-- [API Groups](/api-manager/api-groups) — the same notion for API instances
+- [API Groups](/api-manager/api-groups): the same notion for API instances
 - [Build and run lifecycle](/runtime/how-integrations-run)

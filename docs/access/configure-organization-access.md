@@ -40,10 +40,10 @@ The values recommended at each step are summarized in
 
 ## 4. Restrict password login
 
-Once every user signs in through the provider, turn **Password Login** off — after checking that
+Once every user signs in through the provider, turn **Password Login** off, after checking that
 the break-glass administrators can sign in with **Passwordless Login**.
 
 ## 5. Review access
 
 In **RBAC**, review the grants: deactivate those that are no longer needed, and replace broad
-roles with roles restricted to environments — see the [RBAC model](/access/rbac-principles).
+roles with roles restricted to environments. See the [RBAC model](/access/rbac-principles).

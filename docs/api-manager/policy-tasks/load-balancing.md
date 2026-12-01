@@ -17,7 +17,7 @@ Every parameter and its default: [reference](/api-manager/reference/backend-traf
 
 ## Use cases
 
-When instances are not interchangeable — a session kept in memory — or when requests differ a lot in cost.
+When instances are not interchangeable (a session kept in memory) or when requests differ a lot in cost.
 
 ## Prerequisites
 
@@ -48,4 +48,4 @@ When instances are not interchangeable — a session kept in memory — or when 
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance

@@ -38,7 +38,7 @@ People who sign in through your company provider get their account at first sign
 ## Behavior and limits
 
 - A new user is a regular user: they see nothing until they are given access.
-- People who sign in through your company's identity provider need no invitation — see [Let people sign in with your identity provider](/access/tasks/add-an-identity-provider).
+- People who sign in through your company's identity provider need no invitation. See [Let people sign in with your identity provider](/access/tasks/add-an-identity-provider).
 
 ## See also
 

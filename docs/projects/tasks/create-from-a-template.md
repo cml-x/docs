@@ -33,7 +33,7 @@ When a template matches what you are about to build: an API over a database, a f
 ## Behavior and limits
 
 - A template is copied when the repository is created: later changes to the template do not reach your repository.
-- Any repository of yours can become a template — see [Share a repository as a template](/projects/tasks/share-as-a-template).
+- Any repository of yours can become a template. See [Share a repository as a template](/projects/tasks/share-as-a-template).
 
 ## See also
 

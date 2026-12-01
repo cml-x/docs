@@ -4,7 +4,7 @@ sidebar_position: 4
 ---
 
 A **Private Link** connects an [environment](/infra/environments) to a network that is not on
-the public internet — a datacenter, a private cloud, a VPC — so that integrations can call
+the public internet (a datacenter, a private cloud, a VPC) so that integrations can call
 applications there, and be called from there, without exposing either side.
 
 Each link belongs to one environment and is isolated from the others. An environment can have
@@ -53,9 +53,9 @@ Until step 4, the link is not in error: it shows **Waiting for the remote side**
 Open the environment, go to **Network**, then **New link**. Creation takes three steps. Every
 field is described in the [field reference](#field-reference) below.
 
-1. **Link** — name the link and choose the tunnel type.
-2. **This side** — check the tunnel address and give the remote networks.
-3. **Remote side** — what only the remote administrator can give. **Leave it empty** if you do
+1. **Link**: name the link and choose the tunnel type.
+2. **This side**: check the tunnel address and give the remote networks.
+3. **Remote side**: what only the remote administrator can give. **Leave it empty** if you do
    not have it yet: the link is created and waits.
 
 Then click **Apply** on the environment.
@@ -69,7 +69,7 @@ Both protocols give an encrypted tunnel. The choice usually follows what the equ
 | When to choose it | By default | When the remote side requires it |
 | What the two sides agree on | One public key each, one port | Identities, a shared key, proposals |
 | Port to open on the remote side | UDP 51820 (configurable) | UDP 500 and 4500 |
-| Measured throughput | Higher | About half — see [Performance and limits](#performance-and-limits) |
+| Measured throughput | Higher | About half. See [Performance and limits](#performance-and-limits) |
 
 :::warning
 The tunnel type cannot be changed once the link exists. To switch, create a new link.
@@ -79,9 +79,9 @@ The tunnel type cannot be changed once the link exists. To switch, create a new 
 
 Open the link. Its **Setup** tab shows where the link stands, and offers:
 
-- **Download the file** — a file ready to load on the remote side, named
+- **Download the file**: a file ready to load on the remote side, named
   `<environment>-<link>-wireguard.conf` or `<environment>-<link>-ipsec.conf`.
-- **Copy as text** — the same information as a plain list, for a remote side that does not use
+- **Copy as text**: the same information as a plain list, for a remote side that does not use
   WireGuard tools or strongSwan.
 
 Below, a table lists everything the remote side needs and what it is asked to give back.
@@ -121,7 +121,7 @@ tunnel address of `10.250.0.2` and an open port `8443`, the call is made to `10.
 - **No name is created.** The platform publishes no DNS record for an open service, and the
   names used inside the environment (`orders-api`) do not exist on the remote side.
 - **If the remote side wants a name**, it creates one in its own DNS (or hosts file) pointing
-  to the tunnel address — for example `orders.partner.internal → 10.250.0.2`.
+  to the tunnel address, for example `orders.partner.internal → 10.250.0.2`.
 - **For HTTPS**, traffic is passed through as is: the certificate presented is the one of the
   service in the environment. The name the remote side uses must therefore be one that
   certificate covers.
@@ -185,7 +185,7 @@ The services on the remote network that workloads of the environment may call th
 | Field | Meaning | Example | Notes |
 |---|---|---|---|
 | **Name** | The name integrations call. It becomes a service of the environment. | `sap-erp` | Must be unique in the environment. |
-| **IP address of the application, as known in the remote network** | The application's real address there — the one its neighbours already use. | `10.20.1.15` | Not a tunnel address. It must belong to one of the link's remote networks. |
+| **IP address of the application, as known in the remote network** | The application's real address there, the one its neighbours already use. | `10.20.1.15` | Not a tunnel address. It must belong to one of the link's remote networks. |
 | **Port** | The port the application answers on. Integrations call the same port. | `443` | |
 
 ### Open services
@@ -250,8 +250,8 @@ Limits that apply to the connections carried by the link.
 
 ### Availability
 
-- **A link runs as a single instance.** When it restarts — a platform maintenance, or a change
-  to its tunnel settings — open connections are cut and calls fail for a few seconds to a
+- **A link runs as a single instance.** When it restarts (a platform maintenance, or a change
+  to its tunnel settings), open connections are cut and calls fail for a few seconds to a
   minute, until the tunnel is back.
 - **Adding or removing a remote application or an open service does not restart the link.** It
   takes effect in about a minute, and the tunnel stays up.
@@ -291,7 +291,7 @@ the most common mistake when a firewall is involved.
 | Example | `10.250.0.2` | `142.93.106.75` |
 | Where it is visible | Inside the tunnel only | On the internet, around the tunnel |
 | What it carries | The calls themselves, once decrypted | The encrypted packets of the tunnel |
-| Stable | Yes — you choose it | No — it changes when a node is replaced or the link restarts elsewhere |
+| Stable | Yes, you choose it | No, it changes when a node is replaced or the link restarts elsewhere |
 
 ### What to allow, and where
 
@@ -444,8 +444,8 @@ so settle these values with the remote administrator first:
 4. **Let the remote applications answer**, as for WireGuard: route the environment's tunnel
    address through this host, or translate addresses.
 
-5. **Give back**: the public address or name of this host, its identity, and — by a secure
-   channel, never by e-mail in clear — the shared key.
+5. **Give back**: the public address or name of this host, its identity, and (by a secure
+   channel, never by e-mail in clear) the shared key.
 
 **With other equipment** (firewall appliance, cloud VPN gateway), create a site-to-site,
 policy-based IKEv2 tunnel with the values of the table above. Two points differ from a usual

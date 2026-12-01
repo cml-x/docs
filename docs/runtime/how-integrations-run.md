@@ -13,7 +13,7 @@ tuning.
 
 With plain Camel you maintain a Maven project, a Dockerfile, a pipeline and Kubernetes manifests
 for each integration. Here you provide routes only. The environment generates the project,
-resolves the dependencies from the routes, builds an image and writes the deployment — the model
+resolves the dependencies from the routes, builds an image and writes the deployment, following the model
 of Apache Camel K.
 
 What this buys is speed and uniformity: every integration is built and instrumented the same
@@ -53,12 +53,12 @@ The service also holds what every build of the environment uses:
 
 | Setting of the environment | Used at |
 |---|---|
-| **Registry** — where images are published | Step 4 |
-| **Maven** — repositories, mirrors and credentials | Step 3 |
-| **Build** — where builds run, and how much they may use | Step 3 |
-| **Runtime** — the runtime and the base image | Steps 3 and 5 |
+| **Registry**: where images are published | Step 4 |
+| **Maven**: repositories, mirrors and credentials | Step 3 |
+| **Build**: where builds run, and how much they may use | Step 3 |
+| **Runtime**: the runtime and the base image | Steps 3 and 5 |
 
-A setting of an integration overrides the one of the environment for that integration only — see
+A setting of an integration overrides the one of the environment for that integration only. See
 [Change how an integration is built](/runtime/settings/build).
 
 ## Build duration and caching
@@ -89,7 +89,7 @@ Dependencies are written with a prefix that says where they come from.
 | `camel:kafka` | The Camel component `kafka` |
 | `mvn:com.example:orders-model:1.4.0` | A Maven library, by group, artifact and version |
 
-Components used in the address of a route — `kafka:orders`, `platform-http:/orders` — are found
+Components used in the address of a route (`kafka:orders`, `platform-http:/orders`) are found
 for you. Add by hand what does not appear in an address: a data format, a driver, a library of
 your own. A library that is not in a public repository needs its repository listed in
 **Repositories**, or in the Maven settings of the environment.
@@ -123,6 +123,6 @@ Start from what the page of the integration shows, then look where the table say
 
 ## See also
 
-- [Integration settings](/runtime/settings) — one page per setting
+- [Integration settings](/runtime/settings): one page per setting
 - [Camel Integration Service](/infra/camel-integration-service)
 - [Tutorial](/tutorial/overview)

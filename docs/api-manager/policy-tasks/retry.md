@@ -51,4 +51,4 @@ For requests that are safe to repeat: reads, and writes that your service recogn
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance

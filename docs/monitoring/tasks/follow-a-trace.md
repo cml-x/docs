@@ -3,7 +3,7 @@ title: Inspect a Trace
 sidebar_position: 3
 ---
 
-See the path one request took — through the gateway, the integration and what it called — and where its time went.
+See the path one request took (through the gateway, the integration and what it called) and where its time went.
 
 ## How it works
 

@@ -37,9 +37,9 @@ from the gateway, in the next step.
 
 Open **API Manager**, go to **API Gateways**, and create `public-gateway`.
 
-- **Exposure Mode** — **Public**, to be reached from the internet. **Private** keeps it on your
+- **Exposure Mode**: **Public**, to be reached from the internet. **Private** keeps it on your
   private network, **Internal** inside the platform.
-- **Access Points** — add one:
+- **Access Points.** Add one:
 
 | Field | Value |
 |---|---|
@@ -57,7 +57,7 @@ exposure, not once per API.
 
 Go to **API Instances** and create `orders`.
 
-**Gateway & Access Point** — choose `public-gateway`, then its access point `https`. Then choose
+**Gateway & Access Point**: choose `public-gateway`, then its access point `https`. Then choose
 how the API is addressed:
 
 | Mode | Address | Choose it when |
@@ -68,7 +68,7 @@ how the API is addressed:
 With a path, the prefix is removed before the request reaches the integration, so the route keeps
 listening on `/orders`. Turn **URL rewrite** off if your route expects the prefix.
 
-**Backend Service** — choose the service of `orders-api`. Its port comes with it.
+**Backend Service**: choose the service of `orders-api`. Its port comes with it.
 
 Deploy the API instance.
 
@@ -99,7 +99,7 @@ exposure are entirely on the gateway side.
 
 ### External backend (upstream)
 
-An API instance can route to something outside the environment — a partner's service, an existing
+An API instance can route to something outside the environment, such as a partner's service, an existing
 application. Declare it as an [upstream](/api-manager/upstreams), then choose the upstream as the
 backend.
 

@@ -41,7 +41,7 @@ both wasted capacity and throttling.
 
 {/* screenshot: tutorial-keda-autoscaler */}
 
-The **KEDA Autoscaler** setting adds and removes replicas from a measure — the depth of a queue,
+The **KEDA Autoscaler** setting adds and removes replicas from a measure such as the depth of a queue,
 the lag of a Kafka consumer group, a Prometheus query. It needs KEDA on the cluster of the
 environment.
 
@@ -76,7 +76,7 @@ queues and topics.
 ## Availability during node maintenance (Disruption Budget)
 
 With two replicas or more, add **Disruption Budget** so that a node drain never takes all of them
-at once — see [Pod Disruption Budget](/runtime/settings/disruption-budget). To spread the replicas
+at once. See [Pod Disruption Budget](/runtime/settings/disruption-budget). To spread the replicas
 across nodes, see [Affinity](/runtime/settings/affinity).
 
 ## Verification

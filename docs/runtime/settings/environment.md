@@ -48,5 +48,5 @@ For a secret value, read the variable from a stored configuration instead of typ
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Give an integration properties](/runtime/settings/configuration)

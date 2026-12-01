@@ -38,7 +38,7 @@ When the API is called from JavaScript running in a browser, on a page that is n
 
 | Field | What it is | Default |
 |---|---|---|
-| **Allowed Origins** | The sites allowed to call the API. | `*` — every site |
+| **Allowed Origins** | The sites allowed to call the API. | `*`: every site |
 | **Allowed Methods** | The HTTP methods those sites may use. | `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS` |
 | **Allowed Headers** | The headers those sites may send. | `Content-Type`, `Authorization` |
 | **Exposed Headers** | The response headers the calling page may read. | — |
@@ -65,4 +65,4 @@ access-control-allow-origin: https://app.example.com
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance

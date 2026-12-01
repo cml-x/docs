@@ -7,7 +7,7 @@ Gather on one page the figures that tell whether a service is well: traffic, err
 
 ## How it works
 
-A dashboard keeps the queries you run again and again on one page. Build it around what a caller experiences — traffic, errors, latency — plus the resource that runs out first.
+A dashboard keeps the queries you run again and again on one page. Build it around what a caller experiences (traffic, errors, latency) plus the resource that runs out first.
 
 :::tip[Use variables]
 Filter panels on a `service_name` variable so that one dashboard serves every integration.
@@ -24,7 +24,7 @@ Filter panels on a `service_name` variable so that one dashboard serves every in
 
 1. In **Monitoring**, go to **Dashboards**.
 2. Create a dashboard, or start from a ready-made template.
-3. Add a panel: choose what it shows and how — a line, a number, a table.
+3. Add a panel: choose what it shows and how: a line, a number or a table.
 4. Arrange the panels and save.
 
 ## Behavior and limits

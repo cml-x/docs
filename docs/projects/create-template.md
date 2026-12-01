@@ -7,7 +7,7 @@ A **template** is a repository that new repositories can be generated from. Use 
 give every new integration the same starting point: a working route, the house conventions for
 property names and logging, a README.
 
-The platform publishes its own templates in the Camel X catalog — Camel eXchanges — each a
+The platform publishes its own templates in the Camel X (Camel eXchanges) catalog, each a
 complete integration with its error handling: the list is in the
 [Camel X template reference](/projects/template-catalog). This page explains how templates
 behave, and the design rules those templates follow, so that the templates of your organization
@@ -19,8 +19,7 @@ Creating a repository from a template **copies** the content of the template int
 repository. From then on the two are unrelated: the new repository has its own history, and
 later changes to the template do not reach it.
 
-This is the right behavior for a starting point — your project is not rewritten behind your back
-— and it has one consequence to keep in mind: improving a template only helps repositories
+This is the right behavior for a starting point (your project is not rewritten behind your back), and it has one consequence to keep in mind: improving a template only helps repositories
 created afterwards.
 
 ## Create a repository from a template
@@ -44,8 +43,8 @@ only offered as a starting point in addition.
 ## How a template reaches the template selection
 
 The template selection searches an index, not Git. When a template repository is created, the
-platform receives the event, reads the repository — description, topics, the title of its
-manifest — and indexes it,
+platform receives the event, reads the repository (description, topics, the title of its
+manifest) and indexes it,
 in the index of its organization; the Camel X templates are in the `camelx-io` index, shown with
 the **Camel X** source.
 
@@ -58,13 +57,13 @@ first, and by its topics once it is indexed again.
 A template is read by someone who did not write it. Three things decide whether they can use it:
 
 - **It runs as it is.** Every address, credential and tuning value is read from a property
-  placeholder — `{{orders.partner.url}}` — never written in the route.
+  placeholder such as `{{orders.partner.url}}`, never written in the route.
 - **It says what it expects.** A README lists the properties to set and the stored
   configurations to create.
 - **It can be found.** Topics name the systems, the protocols and the pattern: `sftp`, `kafka`,
   `content-based-router`. The search matches topics.
 - **It has a name a reader understands.** A repository name is short and lower case; the
-  catalog shows the `title` of the manifest `.camel.json` in its place — *Won CRM Deal to ERP
+  catalog shows the `title` of the manifest `.camel.json` in its place, such as *Won CRM Deal to ERP
   Invoice* rather than `deal-won-to-erp`:
 
   ```json title=".camel.json"
@@ -78,7 +77,7 @@ A template is read by someone who did not write it. Three things decide whether 
 
   A title of more than 80 characters is ignored.
 - **It sits with its family.** The template selection groups templates by the `category` of the
-  manifest — *CRM*, *XML and JSONata*, *Data warehouse*. A template without one is shown with
+  manifest, such as *CRM*, *XML and JSONata*, *Data warehouse*. A template without one is shown with
   the other templates of its source, under *Custom templates* for a business unit's own. Use the
   categories of the [Camel X Template Reference](/projects/template-catalog) when one fits; a
   category of more than 40 characters is ignored.
@@ -167,7 +166,7 @@ failure its documentation lists. The three rules above on error handling come fr
 there: retries that never ran because a sub-route handled the error, calls without retry inside
 a `doTry`, a change lost while Kafka was down.
 
-The other symptoms met — a Kafka record without a key, an S3 object cut short, an e-mail address
-refused by the schema, an expression failing at start — are in
+The other symptoms met (a Kafka record without a key, an S3 object cut short, an e-mail address
+refused by the schema, an expression failing at start) are in
 [Troubleshoot Camel YAML Routes and Components](/projects/troubleshoot-camel-routes), with their
 fix. Each template's wiki adds what it was tested against and how to run it locally.

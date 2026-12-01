@@ -50,7 +50,7 @@ one. Afterwards, each page stands on its own as a worked example of one concept.
 You need:
 
 - access to the console, in a business unit where you may create integrations and gateways;
-- an [environment](/infra/environments) whose **Camel Integration** service is activated — see
+- an [environment](/infra/environments) whose **Camel Integration** service is activated. See
   [Camel Integration Service](/infra/camel-integration-service). Without it, nothing can be built
   or run there.
 

@@ -11,7 +11,7 @@ holds their source; Runtime Manager decides what runs, where, and with which set
 ## What an integration is here
 
 An integration is the **deployable unit**: a set of Camel routes plus everything needed to run
-them — dependencies, properties, files, memory, replicas. It is not a file and not an image: the
+them: dependencies, properties, files, memory, replicas. It is not a file and not an image: the
 platform builds the image from it each time its source or dependencies change.
 
 Two properties of this model explain most of what you will do in Runtime Manager:

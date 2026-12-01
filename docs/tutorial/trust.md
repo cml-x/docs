@@ -31,7 +31,7 @@ Java only trusts the public certificate authorities it ships with. Yours is not 
 
 ### 1. PEM file in a Resources File configuration
 
-Get the certificate of the authority as a **PEM file** — `corp-ca.pem`. If the partner's
+Get the certificate of the authority as a **PEM file**, such as `corp-ca.pem`. If the partner's
 certificate was signed by an intermediate authority, put the root and the intermediate in the same
 file, one after the other.
 
@@ -67,13 +67,13 @@ One switch decides whether your authorities are added to the public ones or repl
 | Keep Public Authorities | The integration trusts |
 |---|---|
 | **On** (default) | Public services **and** your authority |
-| **Off** | Your authority **only** — every call to a public HTTPS service is refused |
+| **Off** | Your authority **only**; every call to a public HTTPS service is refused |
 
 Turn it off only for an integration that must talk to your own systems and nothing else.
 
 :::danger[Turning Keep Public Authorities off]
 With the switch off, the integration trusts **only** the authorities of your file. Every call to
-a service signed by a public authority — a SaaS API, a cloud provider — then fails. Turn it off
+a service signed by a public authority (a SaaS API, a cloud provider) then fails. Turn it off
 only for an integration that must talk to private services exclusively.
 :::
 

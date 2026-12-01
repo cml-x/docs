@@ -30,7 +30,7 @@ To open an API to your partners' addresses only, or to block an address that mis
 1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Security** policies and add the rule **allow or block addresses**.
 3. Choose the **Default Action**: **Deny** to let through only the addresses you list, **Allow** to block only those you list.
-4. Add **Rules**, in order. Each has an action — allow or deny — and one or several address ranges, such as `203.0.113.0/24`.
+4. Add **Rules**, in order. Each has an action (allow or deny) and one or several address ranges, such as `203.0.113.0/24`.
 5. Deploy.
 
 ## Parameters
@@ -57,5 +57,5 @@ HTTP/1.1 403 Forbidden
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
-- [Network](/infra/network) — the traffic rules of the environment
+- [Policies](/api-manager/policies): every rule at a glance
+- [Network](/infra/network): the traffic rules of the environment

@@ -3,8 +3,8 @@ title: 6. Attach Persistent Storage
 sidebar_position: 7
 ---
 
-The file system of an instance is lost with it. A route that keeps files — an idempotent
-repository, a staging directory, a download cache — needs a volume.
+The file system of an instance is lost with it. A route that keeps files (an idempotent
+repository, a staging directory, a download cache) needs a volume.
 
 ## Volatile versus persistent storage
 
@@ -64,7 +64,7 @@ restarts:
 
 A persistent storage is mounted read-write by one node at a time (`ReadWriteOnce`): it cannot back
 several replicas spread over nodes. With more than one replica, keep the state outside the
-integration — a database, an object store.
+integration, in a database or an object store.
 
 ## Verification
 

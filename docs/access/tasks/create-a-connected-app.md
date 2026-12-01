@@ -3,7 +3,7 @@ title: Create a Service Account
 sidebar_position: 4
 ---
 
-Create an identity for a program — a script, a pipeline, another system — that calls the platform without a person signing in.
+Create an identity for a program (a script, a pipeline, another system) that calls the platform without a person signing in.
 
 ## How it works
 

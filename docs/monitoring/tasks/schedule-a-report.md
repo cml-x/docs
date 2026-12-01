@@ -15,7 +15,7 @@ A report shows the dashboard as it was when it was sent. For the live state, sha
 
 ## Prerequisites
 
-- A dashboard — see [Build a dashboard](/monitoring/tasks/build-a-dashboard).
+- A dashboard. See [Build a dashboard](/monitoring/tasks/build-a-dashboard).
 
 ## Procedure
 

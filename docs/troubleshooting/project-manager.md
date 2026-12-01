@@ -21,12 +21,12 @@ checks the Git service.
 ### A template is shown under its repository name
 
 The template selection shows the `title` of the manifest `.camel.json` when it has one, and the
-repository name otherwise — see [Repository Template Model](/projects/create-template).
+repository name otherwise. See [Repository Template Model](/projects/create-template).
 
 ### A template is listed under *Custom templates* rather than with its family
 
 The template selection groups templates by the `category` of the manifest `.camel.json`; a
-template without one is listed with the others of its source — see
+template without one is listed with the others of its source. See
 [Repository Template Model](/projects/create-template).
 
 ### A template's new title, category or topics do not show in the template selection
@@ -37,12 +37,12 @@ team indexes it again.
 
 ### Release refused because of an invalid version format
 
-The version must be semantic: `MAJOR.MINOR.PATCH`, optionally `-prerelease` — `1.2.0`,
+The version must be semantic: `MAJOR.MINOR.PATCH`, optionally `-prerelease`, such as `1.2.0`,
 `1.2.0-rc.1`. No `v` prefix: the tag adds it.
 
 ### Release refused because the version is not greater than the latest release
 
-Versions only go up. Use the next PATCH, MINOR or MAJOR — see
+Versions only go up. Use the next PATCH, MINOR or MAJOR. See
 [Releases](/projects/create-release).
 
 ### The release does not contain the last change
@@ -66,5 +66,5 @@ gives access to the repository.
 
 ### The artifact ID of a schema cannot be changed
 
-By design. Create a new artifact and retire the old one — see
+By design. Create a new artifact and retire the old one. See
 [Schema Registry](/projects/schemas).

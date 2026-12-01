@@ -58,5 +58,5 @@ HTTP/1.1 504 Gateway Timeout
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance
 - [Retry failed requests](/api-manager/policy-tasks/retry)

@@ -30,7 +30,7 @@ Alert when the threshold is crossed for several minutes. A single slow request s
 
 ## Behavior and limits
 
-- Alert on what a user feels — errors, response time — before alerting on causes.
+- Alert on what a user feels (errors, response time) before alerting on causes.
 - Require the threshold to be crossed for some minutes: a single slow request should wake no one.
 - The history of an alert shows when it fired and when it stopped.
 

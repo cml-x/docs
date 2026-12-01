@@ -3,7 +3,7 @@ title: Environment Model and Lifecycle
 sidebar_position: 2
 ---
 
-An **environment** is a named stage — development, staging, production — bound to one
+An **environment** is a named stage (development, staging, production) bound to one
 [target](/infra/targets), that is to one namespace on one
 [runtime plane](/infra/runtime-planes). Everything that runs is deployed *in an environment*,
 never directly on a cluster.
@@ -57,7 +57,7 @@ healthy, in warning, or not configured yet.
 
 A change to a service does nothing until it is applied.
 
-- **Apply** deploys the changes — of the service that is open, or of every configured service
+- **Apply** deploys the changes of the service that is open, or of every configured service
   when used from the page of the environment.
 - **Recycle** removes from the environment what was deployed.
 
@@ -75,8 +75,8 @@ While a deployment is in progress, the page follows it and shows when it has set
 
 {/* screenshot: environment-header-selector */}
 
-The applications that work inside an environment — API Manager, Runtime Manager, Auth, Network
-and Monitoring — show the **current environment** at the left of the header, in capitals, next
+The applications that work inside an environment (API Manager, Runtime Manager, Auth, Network
+and Monitoring) show the **current environment** at the left of the header, in capitals, next
 to the menu button. Select it to open the list of environments of the business unit and choose
 another one. Applications that are not tied to an environment, such as Secret Manager or
 Environments Manager itself, show no selector.
@@ -102,7 +102,7 @@ holds resources that belong to the unit as a whole, such as
 An environment is bound to exactly one target, chosen at creation.
 
 By default, a target backs one environment. **Allow target conflict**, at creation, lets several
-environments share one target — for small setups where a namespace per environment is not
+environments share one target, for small setups where a namespace per environment is not
 justified. The environments then share that namespace: prefer one target per environment for
 production.
 

@@ -23,15 +23,15 @@ You see the list of the business unit's roles. Each row has a **⋯ menu** with 
 
 Click **Create Role**. The wizard has three steps.
 
-### Step 1 — Identify the role
+### Step 1. Identify the role
 
-- **Name** — type `Platform Editor`. The key is derived automatically (`platform-editor-access`).
+- **Name**: type `Platform Editor`. The key is derived automatically (`platform-editor-access`).
   You do not need to type "Access": it is added for you when you continue.
-- **Group** *(optional)* — a label such as `management` to organize the list.
-- **Import permissions from JSON** *(optional)* — start from a file exported from another role
+- **Group** *(optional)*: a label such as `management` to organize the list.
+- **Import permissions from JSON** *(optional)*: start from a file exported from another role
   instead of ticking everything by hand. See [Import and export](#import-and-export).
 
-### Step 2 — Choose permissions
+### Step 2. Choose permissions
 
 Each application category is a collapsible section. Click a title anywhere to expand it, then tick
 what the role should grant, for example:
@@ -42,7 +42,7 @@ what the role should grant, for example:
 The checkbox next to a category title selects or clears **all** of its permissions. The badge shows
 how many are selected. Categories you do not touch grant nothing.
 
-### Step 3 — Restrict to environments *(optional)*
+### Step 3. Restrict to environments *(optional)*
 
 {/* screenshot: access-role-restrict */}
 
@@ -56,25 +56,25 @@ A badge shows *restricted to 2 environments*. Leave a category with **no** envir
 keep it business-unit-wide. Categories are independent, so you can restrict API Manager while
 leaving Applications Manager wide open.
 
-Click **Save**. Nothing is created on the platform until this moment — closing the wizard earlier
+Click **Save**. Nothing is created on the platform until this moment; closing the wizard earlier
 discards everything.
 
 :::tip
 Viewing stays business-unit-wide even for a restricted category, so people can still see gateways
-in `prod` — they just cannot deploy there.
+in `prod`, but cannot deploy there.
 :::
 
 ## 3. Check what the role grants
 
 From the role's **⋯ menu**, choose **View permissions**.
 
-- **List** — one collapsible section per category, each permission tagged
+- **List**: one collapsible section per category, each permission tagged
   *Business-unit-wide* or with the environments it is restricted to. When a permission covers many
   environments, only the first few are shown; use **+N more** to expand and **Show less** to fold
   it back.
-- **JSON** — the same information as a document, ready to copy or download.
+- **JSON**: the same information as a document, ready to copy or download.
 
-This view reads the live permissions, so it always reflects the truth — use it to audit a role
+This view reads the live permissions, so it always reflects the truth. Use it to audit a role
 before you hand it out.
 
 ## Import and export
@@ -100,7 +100,7 @@ looks like this:
 Use it to keep a role under version control, move a role between business units, or review it in a
 pull request. To load it, open **Create Role** and click **Import permissions from JSON** on step 1:
 
-- The file pre-fills steps 2 and 3 — review them, adjust, then save. **Nothing is saved on import.**
+- The file pre-fills steps 2 and 3. Review them, adjust, then save. **Nothing is saved on import.**
 - Entries the current catalog does not recognize are ignored. If nothing in the file is
   recognized, or the file is not valid JSON, you get an error and nothing changes.
 - If the name field is empty, the file's name is suggested with "(imported)" appended.
@@ -108,7 +108,7 @@ pull request. To load it, open **Create Role** and click **Import permissions fr
 ## Clone a role
 
 To create a variation of an existing role, open its **⋯ menu** and choose **Clone**. The Create
-Role wizard opens with all the permissions of the source role already selected — including its
+Role wizard opens with all the permissions of the source role already selected, including its
 environment restrictions. Give the clone a name and save. Like import, cloning changes nothing
 until you save.
 
@@ -127,7 +127,7 @@ A role does nothing until someone holds it.
 2. Pick the user and tick **Platform Editor Access**.
 3. Confirm.
 
-Alternatively, use **RBAC** in Access Manager to manage grants across users — see
+Alternatively, use **RBAC** in Access Manager to manage grants across users. See
 [Authorizations](/access/authorizations). Grants can be deactivated or deleted at any time, which
 revokes access immediately.
 

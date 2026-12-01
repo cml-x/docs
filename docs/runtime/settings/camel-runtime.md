@@ -7,7 +7,7 @@ Add properties to the application itself, and choose its runtime.
 
 ## How it works
 
-Runtime properties are `key=value` pairs given to the Camel runtime at startup. Use them for the settings of the runtime and of components — a thread pool size, a log level — when they need not come from a stored configuration.
+Runtime properties are `key=value` pairs given to the Camel runtime at startup. Use them for the settings of the runtime and of components (a thread pool size, a log level) when they need not come from a stored configuration.
 
 :::warning[Not for secrets]
 A property typed here is stored with the integration in clear. Put credentials in a Secure Properties configuration.
@@ -48,5 +48,5 @@ camel.main.streamCachingEnabled=true
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Change how an integration is built](/runtime/settings/build)

@@ -29,7 +29,7 @@ Start from the minute of the incident and widen. A search over a day of logs is 
 
 ## Behavior and limits
 
-- Integrations log in a structured form: each entry has fields — level, logger, message — that can be filtered on.
+- Integrations log in a structured form: each entry has fields (level, logger, message) that can be filtered on.
 - An entry that belongs to a traced request carries its trace: from there you can follow the whole request.
 - To send logs to your own tools as well, see [Log Exporter](/infra/log-exporter).
 

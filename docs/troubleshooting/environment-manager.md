@@ -12,7 +12,7 @@ from the control plane and that the kubeconfig is still valid.
 ### Target refused because another environment uses it
 
 A target backs one environment by default. Create another target, or create the environment with
-**Allow target conflict** — see [Target binding](/infra/environments#target-binding).
+**Allow target conflict**. See [Target binding](/infra/environments#target-binding).
 
 ### Service stays "not configured" or in warning
 

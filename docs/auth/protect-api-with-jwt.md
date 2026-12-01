@@ -13,7 +13,7 @@ This page goes from an unprotected API to one that only the applications you reg
 You need:
 
 - an [API instance](/api-manager/api-instances) published on a gateway;
-- an [auth gateway](/auth/auth-gateway) in the same environment — or an identity provider of your
+- an [auth gateway](/auth/auth-gateway) in the same environment, or an identity provider of your
   own that issues JWT tokens.
 
 ## 1. Audience ID of the API
@@ -26,7 +26,7 @@ meant for this API.
 In a [list of clients](/auth/client-lists), add a client for the application that will call the
 API:
 
-- give it a name and generate its secret — **copy the secret now**, it is shown once;
+- give it a name and generate its secret, then **copy the secret now**, it is shown once;
 - in **Permissions it may ask for**, give at least one, such as `orders.read`;
 - in **APIs its tokens are for**, add the audience ID you copied.
 
@@ -53,7 +53,7 @@ Choose **Another identity provider** and give:
 | Field | What it is | Example |
 |---|---|---|
 | **Provider Name** | A short name for this source of tokens | `internal-sso` |
-| **Issuer** | The issuer written in the tokens — it must match exactly | `https://sso.example.com` |
+| **Issuer** | The issuer written in the tokens, which must match exactly | `https://sso.example.com` |
 | **JWKS URI** | Where the provider publishes its public keys | `https://sso.example.com/keys` |
 
 ## 4. Token request and API call
@@ -91,9 +91,9 @@ The gateway decides on each request from the token alone. This table lists what 
 **Check the audience** answers this question: *is a token issued for another API good enough to
 call this one?*
 
-- **Off** — any valid token of the auth gateway is accepted. Simple, and enough when every client
+- **Off**: any valid token of the auth gateway is accepted. Simple, and enough when every client
   may call every API.
-- **On** — only the tokens that name this API are accepted. Each client then calls the APIs
+- **On**: only the tokens that name this API are accepted. Each client then calls the APIs
   listed for it, and no other. This is the setting to prefer as soon as several APIs share an
   auth gateway.
 
@@ -102,12 +102,12 @@ each of those APIs accepts them.
 
 ## Troubleshooting refused calls
 
-- **The token has expired** — obtain a new one.
-- **The audience is missing** — check that the audience ID of the API is in **APIs its tokens are
+- **The token has expired**: obtain a new one.
+- **The audience is missing**: check that the audience ID of the API is in **APIs its tokens are
   for** on the client, and that the client's list is chosen on the auth gateway. A change in a
   list takes a couple of minutes to be picked up; a token obtained before the change does not
   carry it.
-- **The issuer does not match** — the address of the auth gateway changed, or the policy points at
+- **The issuer does not match**: the address of the auth gateway changed, or the policy points at
   another one.
 
 To see what a token carries, decode it: the `aud` field lists the APIs it names, `iss` its

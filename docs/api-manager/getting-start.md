@@ -16,7 +16,7 @@ integration would mean certificates, authentication and rate limiting written in
 
 A gateway does it once, in front. The integration keeps to business logic; the gateway carries
 the address, the certificate and the policies. The same integration can be published on several
-gateways — public for partners, internal for other teams — without changing a line of it.
+gateways (public for partners, internal for other teams) without changing a line of it.
 
 ## Object Model
 
@@ -33,10 +33,10 @@ API Manager works with a handful of objects. A request crosses them in this orde
 
 ## Publish a first API
 
-You need a service to publish — an [integration](/runtime/getting-start) that is running, for
+You need a service to publish, such as an [integration](/runtime/getting-start) that is running, for
 example.
 
-1. **Create a gateway.** Choose its exposure — public, private or internal — and add an **HTTPS**
+1. **Create a gateway.** Choose its exposure (public, private or internal) and add an **HTTPS**
    access point with a [TLS certificate](/config-sources/templates#tls-certificate).
 2. **Create an API instance.** Choose the gateway and its access point, give the host name of the
    API, and choose the service that answers.
@@ -66,7 +66,7 @@ The [tutorial](/tutorial/secure) goes through each of them on the same example.
 
 - **API Manager** publishes the API and applies its policies at the gateway.
 - An **[Auth Gateway](/auth/getting-start)**, the identity provider of the environment, issues the JWT those policies check.
-- **[Access Manager](/access/users)** decides which users may manage the API and its gateway — a
+- **[Access Manager](/access/users)** decides which users may manage the API and its gateway, a
   separate matter from who may *call* it.
 
 ## What a gateway is for
@@ -87,8 +87,8 @@ balancer and its own instances: more gateways means more to pay for and to watch
 ## What an API instance decides
 
 An API instance is the link between an address and a service. It answers three questions:
-**where** the API is reached — a gateway, an access point, a host name; **what** answers — an
-integration or an upstream; and **under which rules** — the policies attached to it.
+**where** the API is reached (a gateway, an access point, a host name), **what** answers (an
+integration or an upstream) and **under which rules** (the policies attached to it).
 
 It contains no logic. Transforming a payload or calling two systems is the work of the
 integration behind it; the API instance only routes and enforces.
@@ -100,7 +100,7 @@ two API instances on that host name with different paths.
 
 ## Why upstreams exist
 
-An API instance normally routes to a service of the environment — an integration. Sometimes the
+An API instance normally routes to a service of the environment, usually an integration. Sometimes the
 service lives elsewhere: a partner API, a legacy system, a SaaS. You still want it behind your
 gateway, to give it your host name, your authentication and your rate limits.
 

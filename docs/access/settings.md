@@ -7,7 +7,7 @@ sidebar_position: 6
 
 ## What these policies protect
 
-These settings apply to **local accounts** — those that sign in with a user name and a password
+These settings apply to **local accounts**, those that sign in with a user name and a password
 kept by the platform. Users of an external identity provider follow that provider's rules for
 passwords and lockout.
 
@@ -65,4 +65,4 @@ A locked account is unlocked from [Users](/access/users).
 
 - [Login, password and lockout policies: procedure](/access/tasks/set-sign-in-rules)
 - [MFA policy](/access/mfa-policy)
-- [Access design and reference matrix](/access/access-design) — recommended values
+- [Access design and reference matrix](/access/access-design): recommended values

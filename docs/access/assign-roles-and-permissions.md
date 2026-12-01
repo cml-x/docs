@@ -30,7 +30,7 @@ import one from JSON. The step-by-step walkthrough is in
 
 1. In Access Manager, open **RBAC** (Authorizations).
 2. Pick the user, the business unit, and one or more of its roles.
-3. Confirm — the grant is active immediately.
+3. Confirm. The grant is active immediately.
 
 Members can also be added with their roles directly from the business unit's **Members** tab.
 

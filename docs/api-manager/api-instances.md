@@ -39,9 +39,9 @@ A host name that is not a wildcard is also declared in DNS for you.
 
 Choose what answers the requests:
 
-- a **service of the platform** — an integration or another service of the environment, with its
+- a **service of the platform**: an integration or another service of the environment, with its
   port;
-- an [upstream](/api-manager/upstreams) — a service outside the environment that you declared.
+- an [upstream](/api-manager/upstreams), a service outside the environment that you declared.
 
 ## Audience ID (`aud` claim)
 
@@ -70,7 +70,7 @@ gateway accepted it.
 
 From there you can:
 
-- attach [policies](/api-manager/policies) — who may call the API, how fast, what happens when
+- attach [policies](/api-manager/policies), which decide who may call the API, how fast, what happens when
   the backend is slow;
 - rewrite the path or the host name before the request reaches the backend;
 - add, replace or remove headers on requests and responses.

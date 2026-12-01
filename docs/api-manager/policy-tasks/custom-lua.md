@@ -58,5 +58,5 @@ end
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance
 - [Templates: Lua Script](/config-sources/templates#lua-script)

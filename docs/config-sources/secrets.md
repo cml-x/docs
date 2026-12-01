@@ -9,7 +9,7 @@ keys and certificates.
 ## What makes a configuration a secret
 
 Its template. Templates such as Secure Properties, TLS Certificate, API Keys or Client
-Credentials are sensitive by nature; Properties and Resources File are not — see
+Credentials are sensitive by nature; Properties and Resources File are not. See
 [Templates](/config-sources/templates).
 
 ## Available Operations

@@ -23,7 +23,7 @@ Four ideas summarize it:
 - A **user** never holds permissions directly. They are **assigned roles** in a business unit
   (see [Role grants](/access/authorizations)).
 - A **role** is a named bundle of permissions, defined in one business unit.
-- A **permission** is one action on one kind of resource — "edit gateways".
+- A **permission** is one action on one kind of resource, such as "edit gateways".
 - A permission holds on the **whole business unit** or, for some resources, on **specific
   environments only**.
 
@@ -44,8 +44,8 @@ A role sits between people and permissions, and each side of it is a relation.
 | `organization` | Business unit | Organization | The unit belongs to the organization |
 
 A permission is named after what it allows: `can_edit_gateway`, `can_deploy_integration`,
-`can_view_secret_config`. The role editor shows them in plain language — **Create and manage
-Gateway**, **Apply changes on Integration** — but the name is what a `403` reports and what an
+`can_view_secret_config`. The role editor shows them in plain language (**Create and manage
+Gateway**, **Apply changes on Integration**), but the name is what a `403` reports and what an
 exported role contains.
 
 ### Reading the diagram
@@ -107,7 +107,7 @@ role holds on the whole unit, access can be given to:
 
 | Level | Covers |
 |---|---|
-| One **template** | Every configuration of that template, present and to come — all TLS certificates, for instance |
+| One **template** | Every configuration of that template, present and to come, all TLS certificates for instance |
 | One **configuration** | That configuration alone |
 
 This lets a team manage its own credentials without reading those of the others in the same
@@ -124,7 +124,7 @@ business unit.
 
 Roles are defined **per business unit**, on the **Roles Base Access** tab of the business unit.
 
-- A role has a **name** and a generated **key** (lowercase letters, digits and dashes — accents are
+- A role has a **name** and a generated **key** (lowercase letters, digits and dashes; accents are
   normalized, so "Créateur" becomes `createur`) and an optional **group** used only for
   organizing the list.
 - **The name always ends with "Access".** If you type `Editor`, the role is created as
@@ -134,7 +134,7 @@ Roles are defined **per business unit**, on the **Roles Base Access** tab of the
 ## Permission catalog
 
 Permissions come from a **closed catalog**, one category per application. You pick from the
-catalog — you cannot invent new permissions.
+catalog and cannot invent new permissions.
 
 | Category | Covers |
 |---|---|
@@ -157,12 +157,12 @@ For each resource the catalog offers up to five actions:
 |---|---|
 | **View** | Read-only access. |
 | **Edit** | Create and modify. Also covers binding a resource to a new environment. |
-| **Deploy** | Apply changes — deploy, roll back and recycle. Only exists for resources that are deployed. |
+| **Deploy** | Apply changes: deploy, roll back and recycle. Only exists for resources that are deployed. |
 | **Recycle** | Remove from an environment what a service deployed there. Only exists for the services of an environment. |
 | **Delete** | Remove the resource, including removing it from an environment. |
 
-In the role editor these are presented as plain-language choices — **"Create and manage Gateway"**,
-**"Apply changes on Gateway"** — rather than raw action names.
+In the role editor these are presented as plain-language choices (**"Create and manage Gateway"**,
+**"Apply changes on Gateway"**) rather than raw action names.
 
 :::info[View is never a checkbox of its own]
 **View is implied** by Edit and Delete on the same resource: if a role can edit gateways, it can
@@ -171,14 +171,14 @@ obviously see them. That is why you will not find a standalone "View" checkbox f
 
 ## Role scope over all or selected environments
 
-Three categories — **API Manager, Applications Manager and Environment Services** — hold
+Three categories (**API Manager, Applications Manager and Environment Services**) hold
 resources that live *inside* an environment (gateways, integration groups, integrations, the
 services of the environment…). For these, every permission can
 be granted in one of two scopes:
 
-- **Business-unit-wide** (default) — the permission applies in every environment, including
+- **Business-unit-wide** (default): the permission applies in every environment, including
   environments created later.
-- **Restricted to environments** — the permission applies only in the environments you tick.
+- **Restricted to environments**: the permission applies only in the environments you tick.
 
 ```
 Role "Platform Editor Access"
@@ -195,7 +195,7 @@ Rules worth knowing:
 
 1. **Restriction is per category, not per permission.** Within a category, either all its
    permissions are business-unit-wide or all are restricted to the environments you chose.
-   Categories are independent — API Manager can be restricted to `dev` while Applications
+   Categories are independent: API Manager can be restricted to `dev` while Applications
    Manager is business-unit-wide.
 2. **View stays business-unit-wide.** Even when a category is restricted, the ability to *see* its
    resources is kept business-unit-wide. Otherwise the resource would disappear from lists and
@@ -206,8 +206,8 @@ Rules worth knowing:
    restriction narrows a role to specific environments *instead of* granting it everywhere.
 5. **Cloud resources belong to the business unit.** A [custom domain](/api-manager/domains), like
    every cloud resource, lives in the environment the business unit is created with
-   (`sync-<business unit>`), not in a deployment environment. Its permissions — the
-   **Cloud Resource** entries of API Manager — are always checked on the business unit, whatever
+   (`sync-<business unit>`), not in a deployment environment. Its permissions (the
+   **Cloud Resource** entries of API Manager) are always checked on the business unit, whatever
    environments the rest of API Manager is restricted to.
 
 ### Permission checked per action
@@ -224,7 +224,7 @@ Rules worth knowing:
 
 ## Enforcement in the API and the UI
 
-Permissions are enforced **by the backend services**, not just hidden in the interface — a user
+Permissions are enforced **by the backend services**, not just hidden in the interface, so a user
 cannot bypass a missing permission by calling an API directly. When a check fails:
 
 - The API returns **403 Forbidden**.
@@ -264,6 +264,6 @@ removing one grant and adding another; their account, sign-in method and second 
 untouched.
 
 :::warning[No grant, no access]
-A user without a grant on a project does not see it at all — not even in the business unit
+A user without a grant on a project does not see it at all, not even in the business unit
 selector. "I cannot see the project" almost always means a missing or deactivated grant.
 :::

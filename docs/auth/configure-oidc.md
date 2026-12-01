@@ -4,7 +4,7 @@ sidebar_position: 5
 ---
 
 A **sign-in policy** sends the people who open an API or an application in their browser to the
-sign-in page of your identity provider — Google, Microsoft, Keycloak or any provider that speaks
+sign-in page of your identity provider: Google, Microsoft, Keycloak or any provider that speaks
 OpenID Connect. Once signed in, they are kept signed in with a session cookie. Nothing changes in
 your application.
 

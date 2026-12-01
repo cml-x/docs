@@ -21,14 +21,14 @@ A grant answers one question: *what may this person do in this project?* It ties
 |---|---|
 | User | One account |
 | Project | One project |
-| Roles | At least one role of that project — see [Create and manage roles](/access/create-and-manage-roles) |
+| Roles | At least one role of that project. See [Create and manage roles](/access/create-and-manage-roles) |
 
-What a role allows, and in which environments, is defined on the role — see the
+What a role allows, and in which environments, is defined on the role. See the
 [RBAC model](/access/rbac-principles).
 
 ## Grant States
 
-A grant can be switched off without being lost. This is the difference between suspending access — someone on leave, an audit in progress — and removing it.
+A grant can be switched off without being lost. This is the difference between suspending access (someone on leave, an audit in progress) and removing it.
 
 | Action | Effect |
 |---|---|
@@ -43,4 +43,4 @@ and keeps the other grants.
 
 - [Grant roles on a project](/access/tasks/grant-access-on-a-project)
 - [Assign roles and permissions](/access/assign-roles-and-permissions)
-- [Access design and reference matrix](/access/access-design) — who gets which role in a reference organization
+- [Access design and reference matrix](/access/access-design): who gets which role in a reference organization

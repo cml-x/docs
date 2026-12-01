@@ -7,7 +7,7 @@ Create the Git repository that holds an integration project: its routes, its his
 
 ## How it works
 
-A repository gives a project a history, reviews and releases — everything an inline integration lacks. Its type tells the platform what it contains; its name is what integrations will refer to.
+A repository gives a project a history, reviews and releases, which an inline integration lacks. Its type tells the platform what it contains; its name is what integrations will refer to.
 
 :::tip[Choose the name to last]
 Integrations and releases refer to the repository by name. Renaming later means updating them.
@@ -27,7 +27,7 @@ For anything that will be deployed beyond a first try. An integration typed inli
 
 1. In **Integration Center**, go to **Integrations**, then create a repository.
 2. Select the **type of project**: routes that connect applications and services, a reusable connector (Kamelet), or a pipeline that links Kamelets (Pipe).
-3. Choose **Start from scratch**, or **Create routes from template** and pick a template — see [Start from a template](/projects/tasks/create-from-a-template).
+3. Choose **Start from scratch**, or **Create routes from template** and pick a template. See [Start from a template](/projects/tasks/create-from-a-template).
 4. In **Repo Configuration**, give the name and an optional description, then create.
 
 ## Parameters

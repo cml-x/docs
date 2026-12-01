@@ -31,7 +31,7 @@ Policies are grouped by the side of the gateway they act on. Knowing the family 
 
 {/* screenshot: api-policies-overview */}
 
-A policy has a **target**: a whole gateway — it then covers every API on it — or one
+A policy has a **target**: a whole gateway (it then covers every API on it) or one
 [API instance](/api-manager/api-instances).
 
 | Target | Use it for |

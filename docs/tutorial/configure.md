@@ -20,7 +20,7 @@ four.
 ## Why externalize
 
 A route that contains the address of the partner, the batch size and the password works in one
-place only. Externalized, the same route — the same release — runs in development and in
+place only. Externalized, the same route (the same release) runs in development and in
 production, each with its own values, and a credential is changed without touching the code.
 
 Three mechanisms are used here, each for what it suits: **properties** for settings read by
@@ -114,7 +114,7 @@ In **Secret Manager**, create a configuration of the kind **Resources File**, na
 {/* screenshot: tutorial-resources-setting */}
 
 On `orders-api`, add the setting **Resources**. In **Files**, choose `orders-catalog`, then set
-the place it is mounted at — `/etc/orders` for example. The file is then at
+the place it is mounted at, `/etc/orders` for example. The file is then at
 `/etc/orders/catalog.json`.
 
 ### Read the mounted file from the route
@@ -183,7 +183,7 @@ system.
 ## Per-environment overrides
 
 Everything above applies to every environment the integration is bound to. To give **one**
-environment a different value — more memory in production, another property file — select that
+environment a different value (more memory in production, another property file), select that
 environment on the integration and set the value there: it overrides the common one for that
 environment only.
 
@@ -195,7 +195,7 @@ This step used four settings. The others follow the same pattern: add the capabi
 |---|---|
 | **Camel Runtime** | Runtime properties added to the application |
 | **Build** | Build-time properties, and the CPU and memory of the build |
-| **JVM** | JVM flags, debugging, trusted certificate authorities — [next step](/tutorial/trust) |
+| **JVM** | JVM flags, debugging, trusted certificate authorities ([next step](/tutorial/trust)) |
 | **Health Probes** | When the integration is considered alive and ready |
 | **Storage** | Storage that survives restarts, and temporary directories |
 | **Disruption Budget** | How many instances must stay up during maintenance |

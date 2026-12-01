@@ -65,7 +65,7 @@ Once created, an auth gateway is tuned through four settings. Only **Clients** i
 {/* screenshot: auth-gateway-clients-setting */}
 
 Choose one or several lists. A list that is not yet available in the environment is offered
-apart, with what makes it available. **New list of clients** creates one — empty — and selects
+apart, with what makes it available. **New list of clients** creates one (empty) and selects
 it.
 
 - A client may be in **one list only**.

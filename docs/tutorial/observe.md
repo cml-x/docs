@@ -26,7 +26,7 @@ Each signal carries the resource attributes set by the platform:
 
 | Attribute | Value |
 |---|---|
-| `service.name` | The name of the integration — `orders-api` |
+| `service.name` | The name of the integration, here `orders-api` |
 | `service.namespace` | The alias of the environment |
 | `deployment.environment` | The alias of the environment |
 

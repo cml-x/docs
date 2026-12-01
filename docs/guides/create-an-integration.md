@@ -23,7 +23,7 @@ An integration takes its source from one of two places. The choice is made at cr
 
 1. In **Runtime Manager**, **Integrations**, **Create Integration**.
 2. Name it, choose **None — create it on its own**, keep **Source mode** on **Inline**.
-3. Add one or several source files — YAML, Java or XML DSL.
+3. Add one or several source files in the YAML, Java or XML DSL.
 4. Leave **Expose HTTP Endpoint** on if a route consumes HTTP, then create.
 
 ### Example of an HTTP route
@@ -94,8 +94,7 @@ Detail: [tutorial, step 7](/tutorial/from-git).
 
 ## Camel Dependencies
 
-Components used in endpoint URIs are resolved for you. Declare the rest in **Dependencies** —
-see [Camel dependencies](/projects/use-a-component).
+Components used in endpoint URIs are resolved for you. Declare the rest in **Dependencies**. See [Camel dependencies](/projects/use-a-component).
 
 ## Verification
 

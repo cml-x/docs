@@ -39,8 +39,7 @@ In **Runtime Manager**, go to **Integrations**, then **Create Integration**.
 
 5. Leave **Expose HTTP Endpoint** on, then create.
 
-The `platform-http` component is resolved from the URI. Java and XML DSL are accepted as well —
-see [step 1 of the tutorial](/tutorial/first-integration).
+The `platform-http` component is resolved from the URI. Java and XML DSL are accepted as well. See [step 1 of the tutorial](/tutorial/first-integration).
 
 ## 2. Bind and deploy
 

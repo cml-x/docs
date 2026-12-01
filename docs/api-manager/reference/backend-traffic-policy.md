@@ -45,7 +45,7 @@ Procedure: [Rate limiting](/api-manager/policy-tasks/rate-limit).
 | `idleTimeout` | Gateway default | Close backend connections idle for this long, such as `1h` |
 
 **Consequences.** A request that exceeds `requestTimeout` is answered `504` and the backend call
-is abandoned — the backend may still complete it.
+is abandoned, although the backend may still complete it.
 
 :::tip[Order the timeouts]
 Client timeout above gateway `requestTimeout` above the timeout the route applies to its own
@@ -56,7 +56,7 @@ Procedure: [Request timeouts](/api-manager/policy-tasks/timeout).
 
 ## Retry Fields
 
-**Why.** Many failures are transient: a connection reset, an instance restarting. A retry hides them from the caller — at the cost of sending the request again.
+**Why.** Many failures are transient: a connection reset, an instance restarting. A retry hides them from the caller, at the cost of sending the request again.
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -73,7 +73,7 @@ for any operation; retry on `5xx` only when the operation is idempotent or dedup
 :::
 
 **Consequences.** Worst-case duration is `(numRetries + 1) × perRetryTimeout` plus the waits:
-keep it below `requestTimeout`. Retries multiply load on a backend that is already failing —
+keep it below `requestTimeout`. Retries multiply load on a backend that is already failing,
 pair them with a circuit breaker.
 
 Procedure: [Retries](/api-manager/policy-tasks/retry).

@@ -79,7 +79,7 @@ One or several **files**, dropped into the form. Each file is kept under its own
 An integration receives them as files:
 
 - with its **Resources** setting, at the place you choose;
-- with its **JVM** setting, for the certificate authorities it trusts — see
+- with its **JVM** setting, for the certificate authorities it trusts. See
   [Trust a Private Certificate Authority](/runtime/trust-private-certificates).
 
 ### Secure Resources File
@@ -206,7 +206,7 @@ A script stored once and used in any number of
 ### Auth Gateway Clients
 
 A list of the applications allowed to obtain tokens from an
-[auth gateway](/auth/auth-gateway). A list is created empty and filled in on its page — see
+[auth gateway](/auth/auth-gateway). A list is created empty and filled in on its page. See
 [Lists of Clients](/auth/client-lists).
 
 ## For log destinations

@@ -3,7 +3,7 @@ title: Route Filter Reference
 sidebar_position: 5
 ---
 
-Reference of the settings attached to one API instance — header modification and URL rewrite —
+Reference of the settings attached to one API instance (header modification and URL rewrite)
 and of the TLS settings of a gateway towards its backends.
 
 ## Request header modification
@@ -18,8 +18,8 @@ applied to the response.
 | `remove` | Header names removed before forwarding |
 
 :::tip[Strip what the backend must not trust]
-Remove from incoming requests the headers your backend treats as identity — `x-user-id`,
-`x-client-id` — then let the authentication rule set them.
+Remove from incoming requests the headers your backend treats as identity (`x-user-id`,
+`x-client-id`), then let the authentication rule set them.
 :::
 
 Procedure: [Header modification](/api-manager/policy-tasks/headers).

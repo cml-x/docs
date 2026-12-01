@@ -38,16 +38,16 @@ content lives in a secured vault and reaches only the instances that need it.**
 
 | Property | What it means |
 |---|---|
-| **Content in a vault** | The values of a configuration are written to a secured store, encrypted. The console and its database keep the name, the template and the distribution — not the content |
+| **Content in a vault** | The values of a configuration are written to a secured store, encrypted. The console and its database keep the name, the template and the distribution, never the content |
 | **References everywhere else** | An integration setting, a policy or an environment service records *which* configuration it uses, by name. Exporting or reading that definition reveals no secret |
-| **Mounted on instances only** | The content is delivered directly to the running instance — as a file or a variable — when it starts. It is not in the source repository, not in the container image, not in build logs |
+| **Mounted on instances only** | The content is delivered directly to the running instance (as a file or a variable) when it starts. It is not in the source repository, not in the container image, not in build logs |
 | **Distribution is explicit** | A configuration exists in an environment only if it was made available there. A production credential not distributed to development cannot be mounted, or leaked, there |
 | **Write-only values** | Keys of an API Keys list, passwords of Basic Auth Users and secrets of OAuth clients are kept as fingerprints: they can be replaced, never read back |
 | **Masked display** | Other sensitive values are hidden on screen until explicitly revealed, by someone whose role allows it |
 
 :::info[Vault-backed storage]
 Storage of contents in a dedicated vault is the target architecture and is being rolled out. The
-model above — references in the platform, contents mounted only on instances — is the one to
+model above (references in the platform, contents mounted only on instances) is the one to
 design for: never copy a secret value into a route, a property committed to Git, or an
 environment variable typed in clear.
 :::
@@ -65,18 +65,18 @@ configuration is one such thing; its distribution says where it can be used.
 
 | Object | What it is |
 |---|---|
-| **Template** | The kind of a configuration: its fields, its validation, whether it is sensitive — see [Templates](/config-sources/templates) |
+| **Template** | The kind of a configuration: its fields, its validation, whether it is sensitive. See [Templates](/config-sources/templates) |
 | **Configuration** | One instance of a template, with its values |
 | **Distribution** | The environments a configuration is available in |
 
 ## Configuration Lifecycle
 
-1. **Create** — choose a template; the form has three steps: **Details**, **Properties**,
+1. **Create**: choose a template; the form has three steps: **Details**, **Properties**,
    **Distribute**.
-2. **Distribute** — make it available to the environments that need it, and only those.
-3. **Reference** — choose it in the field of an integration setting, a policy or an environment
+2. **Distribute**: make it available to the environments that need it, and only those.
+3. **Reference**: choose it in the field of an integration setting, a policy or an environment
    service.
-4. **Rotate** — change its value in place; consumers follow without being edited.
+4. **Rotate**: change its value in place; consumers follow without being edited.
 
 :::tip[Created and distributed from the form that needs it]
 Every field that expects a configuration lists the ones of the right template, offers **New
@@ -111,5 +111,5 @@ effect before rotating a credential.
   distributed to its own environments.
 - **Least distribution.** Make a configuration available where it is used, nowhere else.
 - **Rotate in place.** Keep the configuration, change the value: no reference has to be edited.
-- **Restrict who can read.** Access to Secret Manager is a role like any other — see the
+- **Restrict who can read.** Access to Secret Manager is a role like any other. See the
   [RBAC model](/access/rbac-principles).

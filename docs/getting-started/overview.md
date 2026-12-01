@@ -53,9 +53,9 @@ deployed, exposed, secured, observed.
 
 ## Business unit and environment scopes
 
-Your company is an **organization**, divided into **business units** — see
+Your company is an **organization**, divided into **business units**. See
 [Organization and units](/access/organization-and-business-units). Everything you create belongs
-to a business unit: a team, a department, a product. Most of what runs additionally belongs to an **environment** — a stage such as
+to a business unit: a team, a department, a product. Most of what runs additionally belongs to an **environment**, a stage such as
 development or production, on one cluster.
 
 The console always shows which business unit and which environment are selected, and what you
@@ -63,7 +63,7 @@ see follows that selection. This is the most common cause of "my integration has
 it is in another environment.
 
 :::tip[Check the selectors first]
-Before concluding that something is missing — an integration, a gateway, a log — check the
+Before concluding that something is missing (an integration, a gateway, a log), check the
 business unit and the environment selected at the top of the console.
 :::
 
@@ -73,14 +73,14 @@ A typical integration crosses the applications in this order:
 
 ![An integration crosses six applications in order, from its source in Project Manager to its observation in Monitoring; the Quick Start covers deployment and exposure](/img/getting-started/platform-flow.drawio.png)
 
-1. **Project Manager** — the routes are committed to a repository and released.
-2. **Environment Manager** — an environment exists, with its Camel Integration Service active.
-3. **Secret Manager** — the credentials and property files it needs are stored and made
+1. **Project Manager**: the routes are committed to a repository and released.
+2. **Environment Manager**: an environment exists, with its Camel Integration Service active.
+3. **Secret Manager**: the credentials and property files it needs are stored and made
    available to that environment.
-4. **Runtime Manager** — the integration is created, bound to the environment and applied: the
+4. **Runtime Manager**: the integration is created, bound to the environment and applied: the
    environment builds and runs it.
-5. **API Manager** — a gateway and an API instance publish it; policies protect it.
-6. **Monitoring** — its logs, metrics and traces are there without any change to the routes.
+5. **API Manager**: a gateway and an API instance publish it; policies protect it.
+6. **Monitoring**: its logs, metrics and traces are there without any change to the routes.
 
 The [Quick Start](/getting-started/quick-start) does steps 4 and 5 with an inline route, and the
 [Learning Path](/getting-started/your-first-integration) adds the others one at a time.

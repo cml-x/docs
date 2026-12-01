@@ -4,7 +4,7 @@ sidebar_position: 5
 ---
 
 An **Upstream** declares a service that an [API Instance](/api-manager/api-instances) can route
-to when that service is not a plain service of the environment — typically a service outside
+to when that service is not a plain service of the environment, typically a service outside
 the platform.
 
 Rationale: [Why upstreams exist](/api-manager/getting-start#why-upstreams-exist).
@@ -42,7 +42,7 @@ chosen by name. Addresses inside the platform cannot be typed in by hand.
 When creating an API instance, choose the upstream as its **Backend Service**. The upstream comes
 with its own ports: none is asked for on the API.
 
-How the gateway negotiates TLS with upstreams — the versions allowed, and the certificate it
-presents to an upstream that requires one — is set with the **Backend TLS** setting. The
+How the gateway negotiates TLS with upstreams (the versions allowed, and the certificate it
+presents to an upstream that requires one) is set with the **Backend TLS** setting. The
 certificate is a stored configuration of the kind
 [TLS Certificate](/config-sources/templates#tls-certificate).

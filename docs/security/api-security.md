@@ -44,18 +44,18 @@ soon as it is created. Add its security policy before publishing the host name.
 ## Baseline for a production API
 
 1. HTTPS access point, TLS 1.2 minimum.
-2. JWT authentication with the audience check — or OIDC for browser users.
+2. JWT authentication with the audience check, or OIDC for browser users.
 3. Rate limit and request timeout.
 4. Identity headers removed on the way in.
 5. Ingress to the backend restricted to the gateway.
 
 :::info[Policy precedence]
-A security policy on an API instance replaces the gateway's for that API — see
+A security policy on an API instance replaces the gateway's for that API. See
 [Policies](/api-manager/policies#attaching-a-policy-to-a-gateway-or-an-api-instance).
 :::
 
 ## Secrets used by security rules
 
 Keys, user lists and client credentials are stored configurations. Several are kept as
-fingerprints only and cannot be read back — see
+fingerprints only and cannot be read back. See
 [Configuration templates](/config-sources/templates).

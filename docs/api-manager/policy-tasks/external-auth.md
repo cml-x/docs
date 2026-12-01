@@ -22,7 +22,7 @@ When the decision follows rules of your own that no other rule expresses: a cont
 ## Prerequisites
 
 - An [API instance](/api-manager/api-instances) that is deployed and answers.
-- The service that decides, deployed and reachable: a service of the platform — an integration for example — or an [upstream](/api-manager/upstreams).
+- The service that decides, deployed and reachable: a service of the platform (an integration for example) or an [upstream](/api-manager/upstreams).
 
 ## Procedure
 
@@ -61,5 +61,5 @@ HTTP/1.1 403 Forbidden
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance
 - [Upstreams](/api-manager/upstreams)

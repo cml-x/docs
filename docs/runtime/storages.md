@@ -11,7 +11,7 @@ Rationale: [Why an integration needs a storage](/runtime/getting-start#why-an-in
 ## Create and mount
 
 The **Storage** tab of an integration creates its persistent storages itself: a name, a path and a
-size are enough — see [Volumes](/runtime/settings/volumes). A storage of that name that already
+size are enough. See [Volumes](/runtime/settings/volumes). A storage of that name that already
 exists is mounted as it is.
 
 A storage belongs to the business unit and the environment it was created in, like everything
@@ -22,7 +22,7 @@ else that runs.
 :::warning[A volume is usually writable from one node at a time]
 Most storage can be mounted read-write by a single node. With several replicas spread over
 nodes, only some of them can mount it. Either keep one replica, use a storage whose access mode
-allows many writers, or keep the state outside the integration — a database, an object store.
+allows many writers, or keep the state outside the integration, in a database or an object store.
 :::
 
 ## Storage in an integration group

@@ -24,8 +24,8 @@ Four objects take part in routing a request. Each decides one thing, and each is
 | Object | Decides | You manage it in |
 |---|---|---|
 | **Gateway** | Who can reach it at all: the internet, your private network, or the platform only | [API Gateways](/api-manager/gateway) |
-| **Access point** | The port, the kind of traffic, and — for HTTPS — the certificate | The gateway |
-| **API instance** | Which requests are for this API — by host name and path — and which service answers | [API Instances](/api-manager/api-instances) |
+| **Access point** | The port, the kind of traffic, and (for HTTPS) the certificate | The gateway |
+| **API instance** | Which requests are for this API (by host name and path) and which service answers | [API Instances](/api-manager/api-instances) |
 | **Policy** | Whether a request may go on, and how the gateway treats it | [Policies](/api-manager/policies) |
 | **Service or upstream** | Where the request finally goes | The integration, or [Upstreams](/api-manager/upstreams) |
 
@@ -53,17 +53,17 @@ Where TLS ends decides who holds the certificate and what the gateway can see. O
 | **TLS** | Does not decrypt: it reads only the name asked for, then forwards | The encrypted connection, which it must decrypt itself |
 | **HTTP**, **TCP** | Forwards as it is | What the caller sent |
 
-Policies that read the request — a key, a token, a header — need the gateway to see it: they
+Policies that read the request (a key, a token, a header) need the gateway to see it: they
 apply to HTTP and HTTPS access points, not to TLS or TCP ones.
 
 ## Policy evaluation order
 
 A request passes, in this order:
 
-1. the **client traffic** policy of the gateway — connections, TLS version;
-2. the **security** rules — is the caller allowed?
+1. the **client traffic** policy of the gateway (connections, TLS version);
+2. the **security** rules, which decide whether the caller is allowed;
 3. the **custom** logic, if any;
-4. the **backend traffic** rules — rate limit, timeout, retry, load balancing;
+4. the **backend traffic** rules (rate limit, timeout, retry, load balancing);
 5. the service.
 
 A policy attached to an **API instance** takes precedence over the same kind of policy attached
@@ -94,5 +94,5 @@ What the caller receives tells you which stage refused the request. Start from t
 
 ## See also
 
-- [Policy tasks](/api-manager/policy-tasks) — one page per rule
+- [Policy tasks](/api-manager/policy-tasks): one page per rule
 - [Tutorial: expose it as an API](/tutorial/expose)

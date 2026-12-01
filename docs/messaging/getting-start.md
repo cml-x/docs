@@ -11,8 +11,8 @@ disks.
 ## Diskless Brokers
 
 A Kafka broker usually owns its data: partitions live on its disks and are replicated between
-brokers. A CMS broker holds no data. Every broker of a cluster reads and writes the same store — an
-S3 bucket or a PostgreSQL database — so the durability of the messages is the durability of that
+brokers. A CMS broker holds no data. Every broker of a cluster reads and writes the same store (an
+S3 bucket or a PostgreSQL database), so the durability of the messages is the durability of that
 store.
 
 What follows from it:

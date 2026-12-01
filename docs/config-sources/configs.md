@@ -12,8 +12,8 @@ Two templates produce non-sensitive configurations. One holds key-value properti
 
 | Template | Holds | Read by an integration as |
 |---|---|---|
-| **Properties Configuration** | Key-value properties | Property placeholders — see [Property files](/runtime/settings/configuration) |
-| **Resources File** | Any files: a catalog, a mapping, an XSLT, a PEM bundle | Files mounted at a path — see [Mounted files](/runtime/settings/resources) |
+| **Properties Configuration** | Key-value properties | Property placeholders. See [Property files](/runtime/settings/configuration) |
+| **Resources File** | Any files: a catalog, a mapping, an XSLT, a PEM bundle | Files mounted at a path. See [Mounted files](/runtime/settings/resources) |
 
 ```properties title="orders-settings"
 orders.greeting=Hello

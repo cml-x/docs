@@ -30,7 +30,7 @@ Say which system it connects, what it expects and what it produces. That is what
 
 - A repository marked as a template and a release of a repository are published for you: they need no extra step.
 - A name cannot start with a hyphen or an underscore.
-- Describe what the asset is for and what it expects — which system, which credentials — not how it is made.
+- Describe what the asset is for and what it expects (which system, which credentials), not how it is made.
 
 ## See also
 

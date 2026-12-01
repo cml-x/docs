@@ -127,7 +127,7 @@ Procedure: [CORS](/api-manager/policy-tasks/cors).
 
 ## IP allowlist and denylist
 
-**Why.** Restrict an API to known networks — your offices, a partner — or block addresses that misbehave. It is a coarse filter, best combined with authentication.
+**Why.** Restrict an API to known networks (your offices, a partner) or block addresses that misbehave. It is a coarse filter, best combined with authentication.
 
 | Parameter | Default | Meaning |
 |---|---|---|

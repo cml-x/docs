@@ -43,5 +43,5 @@ A required rule with no matching node means the instance never starts. Prefer "p
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Keep instances up during maintenance](/runtime/settings/disruption-budget)

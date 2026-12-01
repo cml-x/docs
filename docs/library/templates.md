@@ -12,15 +12,15 @@ Rationale: [What an asset template gives you](/library/asset-catalog-model#what-
 
 | Source | How it appears here |
 |---|---|
-| Your organization | A repository becomes a template through **Actions**, **Set as template** — see [Repository templates](/projects/create-template) |
-| The platform | Ready-made templates in the **CamelX** index — listed in the [Camel X template reference](/projects/template-catalog) |
+| Your organization | A repository becomes a template through **Actions**, **Set as template**. See [Repository templates](/projects/create-template) |
+| The platform | Ready-made templates in the **CamelX** index, listed in the [Camel X template reference](/projects/template-catalog) |
 
 ## Use a template
 
 1. Open the template and read its documentation: which systems it connects, which properties
    and stored configurations it expects.
 2. In **Integration Center**, create a repository with **Create routes from template** and
-   select it — see [Create from a template](/projects/tasks/create-from-a-template).
+   select it. See [Create from a template](/projects/tasks/create-from-a-template).
 3. Set the properties it expects, then deploy.
 
 :::tip[Search by topic]

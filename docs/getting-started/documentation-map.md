@@ -4,7 +4,7 @@ sidebar_position: 1.5
 ---
 
 This documentation is organized by **what you need at the moment you open it**. The same
-subject — a JWT policy, a release — appears in up to four places, each written for a different
+subject (a JWT policy, a release) appears in up to four places, each written for a different
 need.
 
 ![The four kinds of pages: tutorials, how-to guides, concepts, reference](/img/docs-map.drawio.png)
@@ -60,6 +60,6 @@ Something irreversible or that removes a protection.
 
 ## If you are new
 
-1. Read [Platform Architecture](/getting-started/overview) — five minutes.
-2. Do the [Quick Start](/getting-started/quick-start) — a route deployed and exposed.
+1. Read [Platform Architecture](/getting-started/overview), about five minutes.
+2. Do the [Quick Start](/getting-started/quick-start), which deploys and exposes a route.
 3. Follow the [Learning Path](/getting-started/your-first-integration) at your own pace.

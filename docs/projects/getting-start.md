@@ -3,7 +3,7 @@ title: Source and Release Model
 sidebar_position: 1
 ---
 
-Project Manager — **Integration Center** in the menu — is where the **source** of your
+Project Manager (**Integration Center** in the menu) is where the **source** of your
 integrations lives. Runtime Manager runs things; Project Manager keeps what they are built from:
 one Git repository per project, its history, its releases, and the contracts of your APIs and
 messages.
@@ -17,7 +17,7 @@ cannot be promoted as a fixed version.
 ## How source reaches an environment
 
 The diagram reads from left to right. You commit routes to a **repository**. An **integration**
-in Runtime Manager points at that repository — at a branch while you develop, at a release once
+in Runtime Manager points at that repository, at a branch while you develop, at a release once
 the version is settled. Each time the integration is applied in an environment, that environment
 fetches the source, builds an image and runs it.
 
@@ -62,7 +62,7 @@ rules the platform enforces.
 ## What Project Manager does not do
 
 It does not deploy, configure or monitor. Properties, secrets, memory and replicas are
-**settings of the integration** in Runtime Manager, not files in the repository — which is what
+**settings of the integration** in Runtime Manager, not files in the repository, which is what
 lets one release run with different settings in each environment.
 
 ## Where to go next

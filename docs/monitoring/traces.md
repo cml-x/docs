@@ -20,8 +20,8 @@ A trace is a tree of spans. Each span is one piece of work with a start, a durat
 
 | Span | Represents |
 |---|---|
-| Server span | The exchange started by a consumer endpoint — `platform-http`, `kafka`, `timer` |
-| Child spans | The endpoints the route sends to — `http`, `kafka`, `sql` |
+| Server span | The exchange started by a consumer endpoint such as `platform-http`, `kafka` or `timer` |
+| Child spans | The endpoints the route sends to, such as `http`, `kafka` or `sql` |
 
 The trace context is propagated on outgoing calls. An integration called by another, or behind
 the gateway, continues the trace it receives instead of starting a new one.

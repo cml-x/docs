@@ -53,4 +53,4 @@ External sign-in must also be allowed in the [login settings](/access/settings).
 ## Related pages
 
 - [Add an OIDC or SAML identity provider](/access/tasks/add-an-identity-provider)
-- [OIDC authentication on an API](/auth/configure-oidc) — sign-in to your APIs, not to the console
+- [OIDC authentication on an API](/auth/configure-oidc): sign-in to your APIs, not to the console

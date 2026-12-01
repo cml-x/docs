@@ -5,7 +5,7 @@ sidebar_position: 7
 
 The **Network** page of an [environment](/infra/environments) holds two lists:
 
-- its **network policies** — the rules on what may come in, and what may go out;
+- its **network policies**, the rules on what may come in, and what may go out;
 - its [private links](/infra/private-links) to remote networks.
 
 Each policy and each link is deployed on its own, from its own page. This page covers the
@@ -26,8 +26,8 @@ its page. A policy is removed from the list, or with **Delete** on its page: its
 lifted at once.
 
 Policies add up: traffic is allowed as soon as one policy that applies to the workload allows
-it. Use several to keep unrelated rules apart — one for the database tier, one for what partners
-may reach — so that changing one never redeploys the other.
+it. Use several to keep unrelated rules apart (one for the database tier, one for what partners
+may reach) so that changing one never redeploys the other.
 
 :::note[The policy of an older environment]
 An environment set up when it had a single policy shows it in the list like the others, with a
@@ -52,7 +52,7 @@ Rules come in two lists, each a tab of the policy's page:
 
 A rule names who is on the other side, and on which ports.
 
-**Who** — one or several of:
+**Who.** One or several of:
 
 | Choice | What it means |
 |---|---|
@@ -64,7 +64,7 @@ A rule names who is on the other side, and on which ports.
 
 Labels are written `key=value`, separated by commas.
 
-**Ports** — each with its protocol, **TCP**, **UDP** or **SCTP**. Leave the ports empty for every
+**Ports**: each with its protocol, **TCP**, **UDP** or **SCTP**. Leave the ports empty for every
 port.
 
 ### Preset rules

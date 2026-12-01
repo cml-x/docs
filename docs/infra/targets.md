@@ -17,9 +17,9 @@ Rationale: [Why targets exist](/infra/getting-start#why-targets-exist).
 
 In **Environment Manager**, go to **Targets**, then **Create target**.
 
-1. **Identity** — an alias and a description. Mention the region, the kind of workloads and the
+1. **Identity**: an alias and a description. Mention the region, the kind of workloads and the
    constraints of the target.
-2. **Cluster** — select the runtime plane. Each one is listed with its provider, its region and
+2. **Cluster**: select the runtime plane. Each one is listed with its provider, its region and
    its health; only a healthy one can be selected.
 
 ## Target Parameters
@@ -28,7 +28,7 @@ In **Environment Manager**, go to **Targets**, then **Create target**.
 |---|---|
 | **Alias** | The name of the target |
 | **Description** | Free text |
-| **Cluster** | The runtime plane that hosts the target — managed, or your own cluster |
+| **Cluster** | The runtime plane that hosts the target, managed or your own cluster |
 | **Namespace** | The namespace on that cluster. Left empty, one is created for the target |
 
 ## Target page
@@ -56,6 +56,6 @@ A business unit creates as many targets as it needs, on any mix of runtime plane
 
 - A target belongs to one runtime plane and cannot be moved: create a new target and rebind the
   environment.
-- By default a target backs one environment — see
+- By default a target backs one environment. See
   [Target binding](/infra/environments#target-binding).
 - Deleting a target is refused while an environment is bound to it.

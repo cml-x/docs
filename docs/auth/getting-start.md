@@ -9,10 +9,10 @@ Camel X covers the two usual situations:
 
 | Who calls the API | How it proves who it is | What to set up |
 |---|---|---|
-| An **application** — a backend, a partner system, a scheduled job | It obtains a token and sends it with each call | An [auth gateway](/auth/auth-gateway), a [list of clients](/auth/client-lists), and a [JWT policy](/auth/protect-api-with-jwt) on the API |
+| An **application** (a backend, a partner system, a scheduled job) | It obtains a token and sends it with each call | An [auth gateway](/auth/auth-gateway), a [list of clients](/auth/client-lists), and a [JWT policy](/auth/protect-api-with-jwt) on the API |
 | A **person**, in a browser | They sign in with your identity provider | A [sign-in policy](/auth/configure-oidc) on the API |
 
-Simpler means exist too — API keys, user name and password — described with the other
+Simpler means exist too (API keys, user name and password), described with the other
 [policies](/api-manager/policies).
 
 ## Why tokens rather than keys
@@ -68,4 +68,4 @@ The gateways in front of your APIs then verify that signature with the public ke
 gateway publishes.
 
 One auth gateway usually serves all the APIs of an environment. Create another one to keep two
-populations of clients strictly apart — internal applications and partners, for example.
+populations of clients strictly apart, internal applications and partners for example.

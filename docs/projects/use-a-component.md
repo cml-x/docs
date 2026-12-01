@@ -26,7 +26,7 @@ This covers most routes. You do not maintain a `pom.xml`.
 ## What you must declare
 
 Inspection only sees endpoint URIs. Anything a route uses **without a URI** is invisible to it
-and must be listed in **Dependencies** on the integration — otherwise the build succeeds and the
+and must be listed in **Dependencies** on the integration; otherwise the build succeeds and the
 integration fails at startup, when the class is not found.
 
 Typical cases: a data format (`json`, `csv`), an expression language, a JDBC driver, a bean
@@ -58,8 +58,8 @@ mvn:io.quarkus:quarkus-micrometer-opentelemetry
 A `mvn:` dependency is resolved from the Maven repositories known to the environment. There are
 two places to add one, depending on who needs it:
 
-- **Repositories**, on the integration — for a repository only this integration needs.
-- The Maven settings of the [Camel Integration Service](/infra/camel-integration-service) — for
+- **Repositories**, on the integration, for a repository only this integration needs.
+- The Maven settings of the [Camel Integration Service](/infra/camel-integration-service), for
   repositories, mirrors and credentials shared by every integration of the environment.
 
 :::info[A private repository needs credentials and trust]

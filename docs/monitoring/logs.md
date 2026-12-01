@@ -9,13 +9,13 @@ Rationale: [What logs are for](/monitoring/getting-start#what-logs-are-for).
 
 ## Log format
 
-Integrations write their console output as JSON. Each entry is parsed into fields — timestamp,
-level, logger name, message, thread — so that filters apply to a field rather than to a text
+Integrations write their console output as JSON. Each entry is parsed into fields (timestamp,
+level, logger name, message, thread) so that filters apply to a field rather than to a text
 match.
 
 :::warning[Output that is not JSON is not parsed]
-The log flow of the environment parses JSON. A line that is not valid JSON — a stack trace
-printed directly to standard output, a library writing its own format — is not split into
+The log flow of the environment parses JSON. A line that is not valid JSON (a stack trace
+printed directly to standard output, a library writing its own format) is not split into
 fields. Log through the Camel `log` step or a logger, not with `System.out`.
 :::
 
@@ -46,8 +46,8 @@ quarkus.log.category."org.apache.camel.component.kafka".level=DEBUG
 
 ## Retention and export
 
-Logs stay in the platform store. To send them to your own systems as well — Elasticsearch,
-OpenSearch, Loki, Splunk, Datadog, Kafka, HTTP — see [Log Exporter](/infra/log-exporter).
+Logs stay in the platform store. To send them to your own systems as well (Elasticsearch,
+OpenSearch, Loki, Splunk, Datadog, Kafka, HTTP), see [Log Exporter](/infra/log-exporter).
 
 ## Related pages
 

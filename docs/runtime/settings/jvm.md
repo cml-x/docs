@@ -49,6 +49,6 @@ Leave room for metaspace, threads and direct buffers: `-Xmx` at about two thirds
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Trust a Private Certificate Authority](/runtime/trust-private-certificates)
 - [Size an integration](/runtime/settings/compute)

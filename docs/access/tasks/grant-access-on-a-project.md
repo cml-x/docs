@@ -16,7 +16,7 @@ Grant the smallest role that covers the work, restricted to the environments the
 ## Prerequisites
 
 - The user exists.
-- The roles exist — see [Create and manage roles](/access/create-and-manage-roles).
+- The roles exist. See [Create and manage roles](/access/create-and-manage-roles).
 
 ## Procedure
 

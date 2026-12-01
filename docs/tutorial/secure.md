@@ -35,7 +35,7 @@ Security rules are added from the page of the API instance, in its security poli
 The quickest way to close an API.
 
 1. In **Secret Manager**, create an **API Keys** configuration named `orders-keys`. Add one entry
-   per client — `mobile-app`, `backoffice`. Each key is shown once: copy it.
+   per client, such as `mobile-app` and `backoffice`. Each key is shown once: copy it.
 2. On the API instance, add the rule **API keys**, choose `orders-keys`, and say where the key is
    sent: the header `x-api-key`.
 3. Deploy.
@@ -73,7 +73,7 @@ Useful options: **Forward Client ID Header** passes the name of the client to th
 which can then tell `mobile-app` from `backoffice`; **Sanitize Key** removes the key before the
 request reaches the integration.
 
-**Limits** — a key does not expire and says nothing about what the caller may do. Whoever holds
+**Limits**: a key does not expire and says nothing about what the caller may do. Whoever holds
 it can call the API until you remove it.
 
 ## B. HTTP Basic authentication
@@ -89,7 +89,7 @@ curl -u alice:<password> https://orders.example.com/orders
 A browser shows its own sign-in prompt. **Forward Username Header** passes the verified user name
 to the integration.
 
-**Limits** — the password travels with every request. Suitable for an internal tool, not for a
+**Limits**: the password travels with every request. Suitable for an internal tool, not for a
 public API.
 
 ## C. JWT authentication (OAuth 2.0 client credentials)
@@ -143,8 +143,8 @@ provider** in the rule and give its issuer and the address of its keys: no auth 
 
 ## D. External authorization
 
-When the decision depends on your own rules — a customer's contract, a time of day, a partner
-directory — the gateway can ask **a service of yours** for each request.
+When the decision depends on your own rules (a customer's contract, a time of day, a partner
+directory), the gateway can ask **a service of yours** for each request.
 
 1. Deploy the service that decides. It can be an integration: it receives the request's headers
    and answers *allowed* or *denied*.
@@ -152,10 +152,10 @@ directory — the gateway can ask **a service of yours** for each request.
    and the service.
 3. Deploy.
 
-**Fail Open** decides what happens when your service does not answer. Off — the default — the
+**Fail Open** decides what happens when your service does not answer. Off (the default), the
 request is refused: the API is unavailable but never open. On, the request goes through.
 
-**Limits** — every request now waits for your service, and depends on it. Keep it fast and run
+**Limits**: every request now waits for your service, and depends on it. Keep it fast and run
 more than one instance.
 
 :::warning[Authentication on the gateway only protects what goes through the gateway]
@@ -167,8 +167,8 @@ Restrict ingress to the integration with [network policies](/infra/network) if t
 
 A security policy can hold several rules. Two combinations are common:
 
-- **tokens + address rules** — only your partners' addresses, and each with a valid token;
-- **tokens + rate limit** — each client is identified, and none can flood the API.
+- **tokens + address rules**: only your partners' addresses, and each with a valid token;
+- **tokens + rate limit**: each client is identified, and none can flood the API.
 
 Add **CORS** when the API is called by a web page served from another site.
 

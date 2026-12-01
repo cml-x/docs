@@ -28,7 +28,7 @@ A counter only ever grows. Wrap it in `rate(...[5m])` to see requests per second
 
 ## Behavior and limits
 
-- Integrations report on their routes — exchanges completed, failed, in flight, and how long they take — and on their JVM: memory, garbage collection.
+- Integrations report on their routes (exchanges completed, failed, in flight, and how long they take) and on their JVM: memory, garbage collection.
 - Gateways report on connections and requests, by API.
 - A page of an integration also has its own **dashboard**, for a first look without leaving Runtime Manager.
 

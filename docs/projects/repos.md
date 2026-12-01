@@ -13,7 +13,7 @@ and what each action does.
 
 The page of a repository is its control panel: it shows what the repository is, lists its
 releases, and gives access to the editor and to the actions below. It does not show the files
-themselves — those are read and edited in the Web IDE.
+themselves; those are read and edited in the Web IDE.
 
 | Element | What you find there |
 |---|---|

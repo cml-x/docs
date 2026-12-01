@@ -27,13 +27,13 @@ a topic for a first client.
 
 1. Choose the environment at the top of the page, then open **Camel Messaging › Clusters** and
    click **Create cluster**.
-2. **Step 1 — storage.** Choose **S3**, **PostgreSQL** or **Local**. The storage of a cluster cannot be
+2. **Storage.** Choose **S3**, **PostgreSQL** or **Local**. The storage of a cluster cannot be
    changed afterwards. With **Local**, the next step asks whether the messages are kept across
    restarts, on a disk of the size chosen.
 
 {/* screenshot: cms-create-settings */}
 
-3. **Step 2 — settings.** Give the name of the cluster, fill the fields of the storage, then under
+3. **Settings.** Give the name of the cluster, fill the fields of the storage, then under
    **Security** turn on **Encrypt connections (TLS)** and pick the certificate, and turn on **Clients
    sign in**.
 4. Click **Create cluster**. The page of the cluster opens, and says that it was created.

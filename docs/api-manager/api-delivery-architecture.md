@@ -6,7 +6,7 @@ sidebar_position: 0.5
 A call to one of your APIs crosses the same four stages whatever the API: an entry that depends
 on the exposure of the gateway, the proxy of the gateway, a route, and the service that answers.
 
-![A caller enters through the exposure of the gateway — public, private or internal — then the gateway proxy ends TLS on an access point, matches an API instance, applies its policies and forwards to an integration or to an upstream](/img/api-manager/api-delivery.drawio.png)
+![A caller enters through the exposure of the gateway (public, private or internal), then the gateway proxy ends TLS on an access point, matches an API instance, applies its policies and forwards to an integration or to an upstream](/img/api-manager/api-delivery.drawio.png)
 
 ## Public, private or internal entry
 
@@ -31,7 +31,7 @@ Behind the entry, the proxy of the gateway does three things, in this order.
 |---|---|---|
 | **Access point** | The connection is accepted on a port and a protocol. On HTTPS, TLS ends here, with the certificate of the access point | [The gateway](/api-manager/gateway) |
 | **API instance** | The request is matched to a route by its host name and its path. No match, no answer | [The API instance](/api-manager/api-instances) |
-| **Policies** | The caller is checked — API key, token or sign-in — and traffic limits apply. A refused request never reaches the service | [Policies](/api-manager/policies) |
+| **Policies** | The caller is checked (API key, token or sign-in) and traffic limits apply. A refused request never reaches the service | [Policies](/api-manager/policies) |
 
 :::danger[A route without a security policy is open]
 The proxy checks a caller only if a security policy says so. On a public gateway, a new API
@@ -45,7 +45,7 @@ An accepted request is forwarded to the service chosen in the API instance.
 | Backend | Where it is | Link to it |
 |---|---|---|
 | **Integration** | In the same environment | Stays inside the environment |
-| **Upstream** | Outside the environment | TLS, and mutual TLS when the gateway presents a client certificate — see [Backend TLS](/api-manager/reference/route-filters#backend-tls) |
+| **Upstream** | Outside the environment | TLS, and mutual TLS when the gateway presents a client certificate. See [Backend TLS](/api-manager/reference/route-filters#backend-tls) |
 
 ## Where each protection applies
 

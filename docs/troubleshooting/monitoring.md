@@ -30,7 +30,7 @@ Other integrations report metrics; this one does not.
 ### Logs present but not split into fields
 
 The line is not JSON. Output written with `System.out`, or by a library with its own format, is
-not parsed. Log through the Camel `log` step or a logger — see [Logs Insight](/monitoring/logs).
+not parsed. Log through the Camel `log` step or a logger. See [Logs Insight](/monitoring/logs).
 
 ### A trace stops at the gateway or at one integration
 

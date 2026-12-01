@@ -12,7 +12,7 @@ Production must be reproducible: you should be able to say exactly what runs and
 
 | Question | Recommendation |
 |---|---|
-| Where is the route? | In a repository, not inline — [step 7](/tutorial/from-git) |
+| Where is the route? | In a repository, not inline ([step 7](/tutorial/from-git)) |
 | What is deployed in production? | A **release**, never a branch |
 | Is the same thing tested and released? | Yes when the same release is deployed to each environment in turn |
 
@@ -20,7 +20,7 @@ Production must be reproducible: you should be able to say exactly what runs and
 
 - Nothing sensitive in the route or in a variable written in clear: use **Secure Properties**, or
   a variable that reads a stored configuration.
-- One configuration per environment where values differ — addresses, credentials, limits — and
+- One configuration per environment where values differ (addresses, credentials, limits) and
   the same names in each.
 - Certificates and keys are stored configurations too: they are replaced without touching the
   integration.
@@ -45,7 +45,7 @@ A public API needs more than a route: decide who may call it and what happens un
 | Question | Recommendation |
 |---|---|
 | Is it served over HTTPS only? | Publish on an HTTPS access point; do not keep an HTTP one for the same API |
-| Who can call it? | Tokens, with the audience check on — [step 9](/tutorial/secure) |
+| Who can call it? | Tokens, with the audience check on ([step 9](/tutorial/secure)) |
 | What if a client goes wild? | A **rate limit** |
 | What if the integration is slow? | A **timeout**, shorter than the caller's own |
 | What if it fails briefly? | A **retry**, only for calls that can safely be repeated |
@@ -74,7 +74,7 @@ Calling the API and managing it are separate.
 | Release manager | Apply changes on integrations and APIs, in production |
 | Security | Manage policies, auth gateways and lists of clients |
 
-Permissions can be restricted to some environments — see
+Permissions can be restricted to some environments. See
 [RBAC principles](/access/rbac-principles).
 
 ## Dashboards, alerts and logs

@@ -46,5 +46,5 @@ A generous startup probe gives a slow integration time to start without weakenin
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Size an integration](/runtime/settings/compute)

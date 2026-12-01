@@ -48,5 +48,5 @@ When a service slows down under load and makes things worse by receiving more.
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance
 - [Limit the number of requests](/api-manager/policy-tasks/rate-limit)

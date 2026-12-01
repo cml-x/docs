@@ -15,7 +15,7 @@ A commit changes the repository only. The change runs once an integration built 
 
 ## Prerequisites
 
-- A repository — see [Create a repository](/projects/tasks/create-a-repository).
+- A repository. See [Create a repository](/projects/tasks/create-a-repository).
 
 ## Procedure
 

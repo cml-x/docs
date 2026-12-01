@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 
 Environment Manager decides **where** integrations and APIs run. It works across several
-Kubernetes clusters at once — operated by the platform or by you, on any provider, in any region —
+Kubernetes clusters at once (operated by the platform or by you, on any provider, in any region)
 and presents them through one model.
 
 ![Control plane, runtime planes, targets and environments](/img/infra/runtime-planes.drawio.png)
@@ -18,7 +18,7 @@ Four objects, each contained in the previous one. Read the table from top to bot
 | **Control plane** | The console, its API and the deployment engine | One for the platform |
 | [**Runtime plane**](/infra/runtime-planes) | A Kubernetes cluster where workloads run: managed by the platform, or yours (BYOC) | A provider, a region |
 | [**Target**](/infra/targets) | A namespace on a runtime plane, reserved for a business unit | One runtime plane |
-| [**Environment**](/infra/environments) | A named stage — development, production — bound to a target, with its services | One target |
+| [**Environment**](/infra/environments) | A named stage (development, production) bound to a target, with its services | One target |
 
 Integrations, gateways and configurations are attached to an **environment**. They never refer to
 a cluster: moving a stage to another region or to your own cluster changes the target of the
@@ -34,13 +34,13 @@ environment, not what is deployed in it.
 
 ## Bring Your Own Cluster
 
-A cluster you operate — in a public cloud account of yours, a private cloud or a data center — is
+A cluster you operate (in a public cloud account of yours, a private cloud or a data center) is
 connected as a runtime plane. Targets and environments are then created on it exactly as on a
 managed one. See [Runtime planes](/infra/runtime-planes#bring-your-own-cluster-byoc).
 
 ## Create a first environment
 
-1. In **Targets**, create a target on a healthy runtime plane — see [Targets](/infra/targets).
+1. In **Targets**, create a target on a healthy runtime plane. See [Targets](/infra/targets).
 2. In **Environments**, create an environment bound to that target.
 3. Activate its [Camel Integration Service](/infra/camel-integration-service): registry, Maven,
    build and runtime settings.
@@ -48,13 +48,13 @@ managed one. See [Runtime planes](/infra/runtime-planes#bring-your-own-cluster-b
 The guided setup does the three in one pass: environment basics, container registry, Maven
 configuration, then the Camel Integration Service.
 
-Next: deploy an integration in it — [Quick start](/getting-started/quick-start).
+Then deploy an integration in it with the [Quick start](/getting-started/quick-start).
 
 ## Why targets exist
 
 An environment needs a place on a cluster. A target is that place, described once: which
 runtime plane, which namespace. Separating it from the environment lets the same model cover a
-namespace shared with others on a managed cluster and a namespace on a cluster of your own —
+namespace shared with others on a managed cluster and a namespace on a cluster of your own,
 and lets you move a stage by pointing its environment at another target.
 
 :::info[A target is a namespace, not a cluster]

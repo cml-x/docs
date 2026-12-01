@@ -46,5 +46,5 @@ Unlike most settings, this one triggers a new build at the next apply.
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Camel Integration Service](/infra/camel-integration-service)

@@ -38,7 +38,7 @@ part of how it is deployed and versioned.
 
 ## The page of a deployment request
 
-A group — and every API instance, gateway or upstream deployed on its own — is deployed through a **deployment request**.
+A group (and every API instance, gateway or upstream deployed on its own) is deployed through a **deployment request**.
 Its page is reached from the list, or from a component through the revision shown in its first block.
 
 | Tab | What it shows |
@@ -55,7 +55,7 @@ environment from it, or delete it once it is deployed nowhere.
 
 ## Policies in a group
 
-Policies still target a gateway or one API instance — see
+Policies still target a gateway or one API instance. See
 [Policies](/api-manager/policies). A group changes how APIs are deployed together, not how
 their traffic is handled.
 

@@ -48,4 +48,4 @@ It suits routes that start from a timer or a scheduler. A route that listens for
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance

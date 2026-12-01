@@ -44,14 +44,14 @@ The integration starts, stops and starts again.
 
 | Cause | Check | Fix |
 |---|---|---|
-| Container killed on its memory limit | Last state of the instance: out of memory | Raise the memory limit, or lower `-Xmx` — see [Scaling](/tutorial/scale) |
+| Container killed on its memory limit | Last state of the instance: out of memory | Raise the memory limit, or lower `-Xmx`. See [Scaling](/tutorial/scale) |
 | Exception at startup | First stack trace in the logs | Depends on the exception |
-| Truststore build fails | Logs of the `build-truststore` init step | The PEM file holds no certificate, or is not PEM — see [JVM truststore](/runtime/trust-private-certificates) |
+| Truststore build fails | Logs of the `build-truststore` init step | The PEM file holds no certificate, or is not PEM. See [JVM truststore](/runtime/trust-private-certificates) |
 
 ### `PKIX path building failed` on an outgoing call
 
 The server is signed by an authority the JVM does not trust. Add the CA in the **JVM** setting,
-**Trusted CA Certificates** — see [JVM truststore](/runtime/trust-private-certificates).
+**Trusted CA Certificates**. See [JVM truststore](/runtime/trust-private-certificates).
 
 ### Outgoing call times out
 

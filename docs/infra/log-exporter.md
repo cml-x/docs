@@ -38,7 +38,7 @@ A destination is a place logs are sent to. Create as many as you need.
 
 | Destination | What you give |
 |---|---|
-| **Datadog** | Your API key and the intake host — `http-intake.logs.datadoghq.eu` for the EU region |
+| **Datadog** | Your API key and the intake host, `http-intake.logs.datadoghq.eu` for the EU region |
 | **Elasticsearch** | Host, port (9200) and protocol |
 | **OpenSearch** | Host, port (9200) and protocol |
 | **Grafana Loki** | The address of your Loki instance |
@@ -70,7 +70,7 @@ Once created, a destination can be given options. Which ones depends on the dest
 | **Headers** | Headers sent with each request | HTTP |
 | **Settings** | Transport, compression or delivery options | Datadog, HTTP, Kafka |
 
-Credentials are stored configurations — see the
+Credentials are stored configurations. See the
 [templates for log destinations](/config-sources/templates#for-log-destinations).
 
 :::warning[Credentials of a destination are stored configurations]
@@ -95,7 +95,7 @@ A flow can also change the logs on their way:
 |---|---|
 | **Parser** | Reads fields out of the message: JSON, Nginx, Apache, Syslog, or a pattern of your own. |
 | **Filter** | Keeps only the entries where a field matches a pattern, or drops those that match. |
-| **Enrich** | Adds fields to every entry — `environment=production` for example — or removes some. |
+| **Enrich** | Adds fields to every entry (`environment=production` for example) or removes some. |
 
 ## Resource Settings
 

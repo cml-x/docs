@@ -58,5 +58,5 @@ for i in $(seq 1 120); do curl -s -o /dev/null -w "%{http_code}\n" https://order
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance
 - [Limit the load on a backend](/api-manager/policy-tasks/circuit-breaker)

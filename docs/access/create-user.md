@@ -13,7 +13,7 @@ invitation is sent. Skip this step for people who sign in through an
 
 ## 2. Choose or create the role
 
-Check that a role matches the job — see
+Check that a role matches the job. See
 [Create and manage roles](/access/create-and-manage-roles). Prefer a role restricted to the
 environments the person works in.
 
@@ -33,7 +33,7 @@ Signed in as the user, or with them:
 
 - the project appears in the business unit selector;
 - the applications of the menu match the role;
-- an action outside the role — a deployment in production for a development role — is refused.
+- an action outside the role (a deployment in production for a development role) is refused.
 
 ## Offboarding a User
 

@@ -47,7 +47,7 @@ The sequence to get there without locking anyone out is in
 | Do not use an Owner account for daily work | The person who administers the platform also holds an ordinary account with roles |
 | Give **Viewer** to audit and security staff | They read every business unit and change nothing |
 | Give **User Manager** to those who create and suspend accounts | Managing accounts does not require the right to deploy |
-| Create a business unit only when isolation must be complete | Roles and environment restrictions already separate duties inside a unit — see [Organization and units](/access/organization-and-business-units) |
+| Create a business unit only when isolation must be complete | Roles and environment restrictions already separate duties inside a unit. See [Organization and units](/access/organization-and-business-units) |
 
 ### Roles
 
@@ -92,11 +92,11 @@ not the content of a business unit.
 
 | Profile | Organization role | Typical holder |
 |---|---|---|
-| Platform administrator | **Owner** — full access to all resources and settings of the organization | The two or three people who run the platform |
-| Auditor | **Viewer** — read-only access to the resources of the organization | Security officer, internal audit, architecture |
-| Account manager | **User Manager** — manages users and their access | IT service desk |
-| Access manager | **Permission Editor** — edits permissions and role assignments | Security team |
-| Business unit creator | **Project Creator** — creates business units | Platform team, on request |
+| Platform administrator | **Owner**: full access to all resources and settings of the organization | The two or three people who run the platform |
+| Auditor | **Viewer**: read-only access to the resources of the organization | Security officer, internal audit, architecture |
+| Account manager | **User Manager**: manages users and their access | IT service desk |
+| Access manager | **Permission Editor**: edits permissions and role assignments | Security team |
+| Business unit creator | **Project Creator**: creates business units | Platform team, on request |
 
 Everyone else is a plain member: they see only the business units where a role is granted to
 them.
@@ -204,7 +204,7 @@ Nothing else: they do not see `logistics`.
 ### A production incident at night
 
 The on-call engineer holds `Production Release Access`: they roll the integration back to its
-previous revision. They cannot edit it — the correction goes through development and staging
+previous revision. They cannot edit it: the correction goes through development and staging
 the next day, by a developer.
 
 ### A pipeline deploys on every merge
@@ -222,7 +222,7 @@ sign-in method and the second factor do not change.
 
 A local account, since they are not in the directory, with a second factor enrolled at first
 sign-in. One grant with `API Developer Access`. At the end of the mission, the account is
-deactivated — and deleted once nothing refers to it.
+deactivated, and deleted once nothing refers to it.
 
 ### An audit
 

@@ -30,12 +30,12 @@ versioned by itself.
 
 **Source mode.** **Inline**: you type the routes in the console. **Git**: you choose a
 repository, then a branch or a release. Inline suits prototypes; anything that reaches
-production belongs in Git, where it has a history and releases — see
+production belongs in Git, where it has a history and releases. See
 [Build from a Git repository](/tutorial/from-git).
 
 **Expose HTTP Endpoint.** On: the integration gets a service inside the environment, named after
 it, so that other workloads and the gateway can call it. Turn it off for an integration that only
-consumes — a queue listener, a timer.
+consumes, such as a queue listener or a timer.
 
 :::info[A service inside the environment is not a public address]
 With **Expose HTTP Endpoint** on, the integration is reachable from the environment only.
@@ -62,7 +62,7 @@ Several settings can give files to the same integration. What each one mounts is
 the others mount, whatever the order they were added in.
 
 :::tip[Keep values out of the routes]
-Anything that differs between environments — an address, a credential, a batch size — belongs in
+Anything that differs between environments (an address, a credential, a batch size) belongs in
 a setting, read by the route through a placeholder. The same release then runs everywhere.
 :::
 

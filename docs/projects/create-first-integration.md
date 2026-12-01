@@ -12,7 +12,7 @@ environments, and then through a first change. It shows how the pieces described
 ## Prerequisites
 
 - A business unit in which you may create repositories.
-- Two [environments](/infra/environments) — here `development` and `production` — whose
+- Two [environments](/infra/environments) (here `development` and `production`) whose
   [Camel Integration Service](/infra/camel-integration-service) is activated.
 
 ## 1. Create the repository
@@ -46,7 +46,7 @@ choose the repository `orders` and its default branch. Bind the integration to `
 and choose **Apply changes**.
 
 The environment builds the head of the branch and starts the integration. From now on, each
-time you apply it again, it builds whatever the branch contains — which is what you want while
+time you apply it again, it builds whatever the branch contains, which is what you want while
 developing.
 
 ## 4. Create a release

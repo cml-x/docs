@@ -68,7 +68,7 @@ work in. Someone who works for two teams has two grants, possibly with different
 
 An [environment](/infra/environments) belongs to exactly one business unit. It is the third
 level of the structure, and the one at which a role can be **restricted**: a role may allow
-deployments in `development` and not in `production` — see
+deployments in `development` and not in `production`. See
 [RBAC model](/access/rbac-principles).
 
 ## Designing your business units
@@ -84,7 +84,7 @@ Split according to **who must be kept apart**, which often differs from the org 
 
 :::tip[Start with few business units]
 Roles and environment restrictions already separate duties inside a unit. Create a new business
-unit only when isolation must be complete — it cannot be relaxed afterwards without moving
+unit only when isolation must be complete, since it cannot be relaxed afterwards without moving
 resources.
 :::
 
@@ -127,7 +127,7 @@ Two further rules apply:
 :::note[Empty does not mean ended]
 These four resources are what the console checks. Integrations, gateways, configurations and
 members are not part of the check, and removing them all does not end the service of the
-business unit — see below.
+business unit. See below.
 :::
 
 ### What a deletion does and does not do
@@ -143,14 +143,14 @@ it only removes the business unit **from view**:
 
 :::danger[A deleted business unit keeps running and keeps being billed]
 After a deletion from the console, everything the business unit owns **stays active** and
-continues to be invoiced according to your billing mode — see your billing policy. You simply no
+continues to be invoiced according to your billing mode. See your billing policy. You simply no
 longer see it. Do not use the Delete button to stop a service or to reduce a bill.
 :::
 
 ### To end a service
 
 Ending the service of a business unit, or of a whole organization, is a request made through
-the appropriate channels — your account contact or the support desk — and not an operation of
+the appropriate channels (your account contact or the support desk) and not an operation of
 the console.
 
 - It is handled as a contractual change, under the terms of your agreement.
@@ -166,7 +166,7 @@ what runs; it does not end the service or the contract.
 :::
 
 :::tip[Before asking for an end of service]
-Export what you must keep — repositories, schemas, configurations you are entitled to read —
+Export what you must keep (repositories, schemas, configurations you are entitled to read)
 and tell the teams that call the APIs of the unit. Once the service is ended, none of it can be
 recovered from the console.
 :::
@@ -182,7 +182,7 @@ recovered from the console.
 
 ## Related pages
 
-- [RBAC model](/access/rbac-principles) — how roles are structured and checked
+- [RBAC model](/access/rbac-principles): how roles are structured and checked
 - [Create and manage roles](/access/create-and-manage-roles)
-- [Access design and reference matrix](/access/access-design) — profiles and roles for a reference organization
-- [Runtime planes](/infra/runtime-planes) — where the environments of a unit run
+- [Access design and reference matrix](/access/access-design): profiles and roles for a reference organization
+- [Runtime planes](/infra/runtime-planes): where the environments of a unit run

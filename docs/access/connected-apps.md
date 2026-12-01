@@ -44,4 +44,4 @@ Each credential can be revoked on its own, and the whole account can be suspende
 
 - [Create a service account](/access/tasks/create-a-connected-app)
 - [RBAC model](/access/rbac-principles)
-- [Access design and reference matrix](/access/access-design) — one account per pipeline, a separate one for production
+- [Access design and reference matrix](/access/access-design): one account per pipeline, a separate one for production

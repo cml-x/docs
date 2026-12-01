@@ -16,7 +16,7 @@ artifact and version.
 
 | Level | What it is | Constraint |
 |---|---|---|
-| **Group** | A namespace — typically a business domain such as `orders` | — |
+| **Group** | A namespace, typically a business domain such as `orders` | — |
 | **Artifact** | One contract, in one format | Its **Artifact ID** can never be changed |
 | **Version** | One state of the content | Earlier versions stay readable |
 
@@ -41,7 +41,7 @@ display the content.
 
 The ID is the technical identifier consumers use; the name and description are for people
 browsing the registry. Because the ID cannot be changed, treat it like an API: lowercase, stable,
-without a version number in it — versions are a separate level.
+without a version number in it, since versions are a separate level.
 
 | Field | Rule |
 |---|---|

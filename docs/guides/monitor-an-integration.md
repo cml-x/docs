@@ -24,7 +24,7 @@ Each question about an integration has one signal that answers it. This table ma
 
 ## Minimal dashboard
 
-Four panels per integration — queries on the [Metrics](/monitoring/metrics) page:
+Four panels per integration, each a query on the [Metrics](/monitoring/metrics) page:
 
 1. exchange rate per route;
 2. mean processing time per route;

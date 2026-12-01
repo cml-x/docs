@@ -15,7 +15,7 @@ A breaking change needs a plan for each consumer; the registry only keeps both v
 
 ## Prerequisites
 
-- A schema — see [Create a schema](/projects/tasks/create-a-schema).
+- A schema. See [Create a schema](/projects/tasks/create-a-schema).
 
 ## Procedure
 

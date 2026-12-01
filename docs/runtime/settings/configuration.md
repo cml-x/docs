@@ -50,5 +50,5 @@ A changed property is picked up when the integration restarts, not while it runs
 
 ## See also
 
-- [Integrations](/runtime/integrations) — every setting at a glance
+- [Integrations](/runtime/integrations): every setting at a glance
 - [Tutorial: configure it](/tutorial/configure)

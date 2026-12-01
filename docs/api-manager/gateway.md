@@ -41,13 +41,13 @@ starts with one HTTP access point on port 80; add the ones you need.
 
 For each access point:
 
-- **Name** — lowercase letters, digits and hyphens. APIs choose an access point by this name.
-- **Domain** — only accept traffic for this domain. Leave it empty to accept every domain. Not
+- **Name**: lowercase letters, digits and hyphens. APIs choose an access point by this name.
+- **Domain**: only accept traffic for this domain. Leave it empty to accept every domain. Not
   asked for a TCP access point.
-- **Certificate** — required for HTTPS: a stored configuration of the kind
+- **Certificate.** Required for HTTPS: a stored configuration of the kind
   [TLS Certificate](/config-sources/templates#tls-certificate). Choose an existing one or create
   it from the field.
-- **Who may publish on it** — by default, only what belongs to the same environment.
+- **Who may publish on it**: by default, only what belongs to the same environment.
 
 :::tip[HTTPS is where encryption ends]
 With an HTTPS access point, the gateway holds the certificate and your services receive plain
@@ -74,7 +74,7 @@ point on it needs a certificate covering its host names: see
 
 :::warning[TLS passthrough hides the request from the gateway]
 On a **TLS** access point the gateway forwards encrypted bytes. It cannot read the path or the
-headers, so path routing and HTTP policies — authentication, rate limit, headers — do not apply.
+headers, so path routing and HTTP policies (authentication, rate limit, headers) do not apply.
 Use **HTTPS** unless the backend must terminate TLS itself.
 :::
 
@@ -93,8 +93,8 @@ Once created, a gateway is tuned through its settings.
 
 ## Routes attached to a gateway
 
-- [API Instances](/api-manager/api-instances) — your APIs, each on an access point.
-- [Auth Gateways](/auth/auth-gateway) — the identity provider of the environment (OpenID Connect, JWT), on an HTTPS access
+- [API Instances](/api-manager/api-instances): your APIs, each on an access point.
+- [Auth Gateways](/auth/auth-gateway): the identity provider of the environment (OpenID Connect, JWT), on an HTTPS access
   point.
 
 [Policies](/api-manager/policies) can be attached to the whole gateway, in which case they apply

@@ -12,8 +12,8 @@ Rationale: [Why search before building](/library/asset-catalog-model#why-search-
 
 Nothing is published by hand in the common case. Two things make something an asset:
 
-- a repository is **set as template** — see [Repository templates](/projects/create-template);
-- a **release** is created on a repository — see [Releases](/projects/create-release).
+- a repository is **set as template**. See [Repository templates](/projects/create-template);
+- a **release** is created on a repository. See [Releases](/projects/create-release).
 
 So the catalog reflects what teams actually released, not a list someone maintains.
 

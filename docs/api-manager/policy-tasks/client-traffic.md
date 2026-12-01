@@ -58,5 +58,5 @@ curl -i --tlsv1.1 --tls-max 1.1 https://orders.example.com/orders
 
 ## See also
 
-- [Policies](/api-manager/policies) — every rule at a glance
+- [Policies](/api-manager/policies): every rule at a glance
 - [API Gateways](/api-manager/gateway)

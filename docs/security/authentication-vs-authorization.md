@@ -49,5 +49,5 @@ For decisions on other claims, use external authorization, or check them in the 
 
 :::tip[Pass identity to the backend in a header]
 The API key and Basic rules can forward the identity of the caller in a header. Remove that
-header from incoming requests first — see [Route filters](/api-manager/reference/route-filters).
+header from incoming requests first. See [Route filters](/api-manager/reference/route-filters).
 :::
