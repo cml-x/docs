@@ -13,7 +13,7 @@ client. It is deployed as a `Topic` resource of `cms.camelx.io/v1alpha1`, and li
 
 | Field | What it is | Default |
 |---|---|---|
-| **Name** | The name of the topic in the cluster, as typed: lowercase letters, digits, hyphens and dots, such as `orders.events`, from 2 to 63 characters, each part between dots starting and ending with a letter or a digit. It is also the alias of the topic. The component and the `Topic` resource take it with a hyphen for each dot, `orders-events`, and the topic keeps its name in `spec.topicName`. | — |
+| **Topic name** | The only name asked for: the name of the topic in the cluster, as typed: lowercase letters, digits, hyphens and dots, such as `orders.events`, from 2 to 63 characters, each part between dots starting and ending with a letter or a digit. It is also the alias of the topic. The component and the `Topic` resource take it with a hyphen for each dot, `orders-events`, and the topic keeps its name in `spec.topicName`. | — |
 | **Partitions** | The number of partitions. Immutable: the broker cannot add partitions to a topic. | `1` |
 | **Keep messages for** | A duration in minutes, hours, days or months of 30 days, written to `retention.ms` in milliseconds: 7 days give `604800000` | The default of the cluster |
 | **Keep at most** | A size from 100 MiB to 100 GiB per partition, written to `retention.bytes` | No limit |
