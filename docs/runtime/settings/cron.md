@@ -1,6 +1,8 @@
 ---
 title: Schedule an Integration With Cron
 sidebar_position: 9
+# Not offered by the console for now: kept out of the published site until it is.
+draft: true
 ---
 
 Run an integration at set times instead of continuously: it starts, does its work and stops.

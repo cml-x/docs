@@ -197,8 +197,7 @@ This step used four settings. The others follow the same pattern: add the capabi
 | **Build** | Build-time properties, and the CPU and memory of the build |
 | **JVM** | JVM flags, debugging, trusted certificate authorities — [next step](/tutorial/trust) |
 | **Health Probes** | When the integration is considered alive and ready |
-| **Volumes** | Storage that survives restarts, and temporary directories |
-| **Cron Schedule** | Run the integration on a schedule instead of continuously |
+| **Storage** | Storage that survives restarts, and temporary directories |
 | **Disruption Budget** | How many instances must stay up during maintenance |
 
 Several settings can mount files into the same integration: what each one mounts is added to what

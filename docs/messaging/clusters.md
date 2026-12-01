@@ -52,7 +52,7 @@ It accepts any client that reaches it, in clear text. The console shows it as **
 | **Clients create topics** | Whether a client may create a topic that is not declared | Off |
 
 The image of the brokers is the platform's: it is not a property of the cluster. Their number is
-**Instances**, in [Resources](#resources). Brokers write their logs to standard output.
+**Replicas**, in [Autoscaling](#autoscaling). Brokers write their logs to standard output.
 
 The storage cannot be changed after the creation: the edit panel shows the one chosen, locked.
 
@@ -70,9 +70,16 @@ confirmation, and says how many are left.
 
 ## Resources
 
-**Instances** is the number of brokers (`spec.replicas`), `1` by default; the autoscaler sets it
-instead when the cluster has one. The CPU and memory of each broker are **Reserved CPU**, **Reserved
-Memory**, **Maximum CPU**, **Maximum Memory**; none is set by default.
+The CPU and memory of each broker:
+
+| Field | What it is | Default |
+|---|---|---|
+| **Reserved CPU** | `resources.requests.cpu` | `100m` |
+| **Reserved Memory** | `resources.requests.memory` | `128Mi` |
+| **Maximum CPU** | `resources.limits.cpu` | `500m` |
+| **Maximum Memory** | `resources.limits.memory` | `512Mi` |
+
+The defaults are those of the smallest broker.
 
 Resources, Observability and Autoscaling are tabs next to the overview of the cluster.
 
@@ -88,10 +95,14 @@ Resources, Observability and Autoscaling are tabs next to the overview of the cl
 
 ## Autoscaling
 
-A HorizontalPodAutoscaler on the brokers, created by the operator.
+The number of brokers: **Replicas** (`spec.replicas`) while **Autoscaling** is off, or a
+HorizontalPodAutoscaler created by the operator once it is on. The fields of the autoscaler show
+when it is on.
 
 | Field | What it is | Default |
 |---|---|---|
+| **Replicas** | The number of brokers, while autoscaling is off | `1` |
+| **Autoscaling** | Whether the autoscaler sets the number of brokers | Off |
 | **Fewest servers** | `minReplicas` | `2` |
 | **Most servers** | `maxReplicas` | `5` |
 | **CPU target (%)** | Average CPU utilization, as a share of the reserved CPU | `80` when no target is set |

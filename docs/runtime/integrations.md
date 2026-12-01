@@ -56,7 +56,7 @@ runs, and each has [a page of its own](/runtime/settings). The ones used most:
 | **Environment** | Environment variables | [Environment variables](/runtime/settings/environment) |
 | **Compute** | Replicas, CPU and memory | [Compute resources](/runtime/settings/compute) |
 | **JVM** | JVM flags, debugging, trusted certificate authorities | [JVM options](/runtime/settings/jvm) |
-| **Volumes** | Persistent and temporary storage | [Volumes](/runtime/settings/volumes) |
+| **Storage** | Persistent and volatile storages, created with the integration | [Volumes](/runtime/settings/volumes) |
 
 Several settings can give files to the same integration. What each one mounts is added to what
 the others mount, whatever the order they were added in.

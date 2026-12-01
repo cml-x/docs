@@ -75,7 +75,6 @@ const sidebars: SidebarsConfig = {
             "runtime/settings/camel-runtime",
             "runtime/settings/build",
             "runtime/settings/health-probes",
-            "runtime/settings/cron",
             "runtime/settings/disruption-budget",
             "runtime/settings/affinity",
             "runtime/settings/volumes",

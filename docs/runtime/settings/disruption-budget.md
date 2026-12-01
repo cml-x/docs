@@ -24,19 +24,21 @@ A budget requiring one available instance on an integration with one replica blo
 
 1. In **Runtime Manager**, go to **Integrations** and open the integration.
 2. Choose **Add Capability**, then **Disruption Budget**.
-3. Give **Min Available** or **Max Unavailable**, as a number or a percentage.
+3. Choose a share in **Always Available**, or leave it **Not set** and choose one in **At Most Stopped**.
 4. Choose **Apply changes**.
 
 ## Parameters
 
 | Field | What it is | Default |
 |---|---|---|
-| **Min Available** | The fewest instances that must stay up, such as `1` or `50%`. | — |
-| **Max Unavailable** | The most instances that may be down at once, such as `1` or `25%`. | — |
+| **Disruption Budget** | Whether the budget is set (`pdb.enabled`). | On |
+| **Always Available** | `minAvailable`: the share of instances that must stay up — 25%, 50%, 75% or 100%. | Not set |
+| **At Most Stopped** | `maxUnavailable`: the share of instances that may be down at once — 25%, 50% or 75%. Shown while **Always Available** is not set. | `25%` |
 
 ## Behavior and limits
 
-- Give one of the two, not both.
+- The budget is one of the two: **Always Available** when it is set, **At Most Stopped** otherwise.
+- A share is rounded up: `25%` of one or four instances lets one stop at a time.
 - With a single instance, requiring one to stay up blocks maintenance: run two.
 
 ## See also

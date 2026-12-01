@@ -10,9 +10,9 @@ Rationale: [Why an integration needs a storage](/runtime/getting-start#why-an-in
 
 ## Create and mount
 
-1. In **Runtime Manager**, go to **Storages** and create a storage with its size.
-2. On the integration, add the **Volumes** setting and choose the storage, with the path it is
-   mounted at — see [Volumes](/runtime/settings/volumes).
+The **Storage** tab of an integration creates its persistent storages itself: a name, a path and a
+size are enough — see [Volumes](/runtime/settings/volumes). A storage of that name that already
+exists is mounted as it is.
 
 A storage belongs to the business unit and the environment it was created in, like everything
 else that runs.

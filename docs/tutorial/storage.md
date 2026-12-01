@@ -6,29 +6,27 @@ sidebar_position: 7
 The file system of an instance is lost with it. A route that keeps files — an idempotent
 repository, a staging directory, a download cache — needs a volume.
 
-## EmptyDir versus persistent volume
+## Volatile versus persistent storage
 
-Two kinds of volume can be mounted in an integration. They differ in how long the data lives.
+Two kinds of storage can be mounted in an integration. They differ in how long the data lives.
 
-| | EmptyDir | Persistent volume |
+| | Volatile (`emptyDir`) | Persistent (PersistentVolumeClaim) |
 |---|---|---|
 | Lifetime | The instance | Independent of instances and deployments |
-| Shared between replicas | No, one per instance | Only if the access mode of the storage allows it |
+| Shared between replicas | No, one per instance | Only by instances on the same node (`ReadWriteOnce`) |
 | Use | Scratch space, temporary files | State that must survive a restart |
 
-## Create the storage
-
-In **Runtime Manager**, go to **Storages** and create one — `orders-data` — with its size. It
-belongs to the environment.
-
-## Mount it (Volumes)
+## Mount them (Storage)
 
 {/* screenshot: tutorial-volumes-setting */}
 
-On `orders-api`, choose **Add Capability**, then **Volumes**.
+On `orders-api`, choose **Add Capability**, then **Storage**, a tab of the overview.
 
-- In **Persistent Volumes**, choose `orders-data` and mount it at `/var/orders`.
-- In **EmptyDir Volumes**, add `scratch` at `/tmp/orders` for temporary files.
+In **Storages**, add:
+
+- `orders-data` at `/var/orders`, **Persistent**, `5Gi`: the claim is created with the default
+  storage class of the cluster;
+- `scratch` at `/tmp/orders`, **Volatile**, for temporary files.
 
 **Apply changes** restarts the integration without rebuilding its image.
 
@@ -64,9 +62,9 @@ restarts:
 
 ## Replicas and access modes
 
-A volume mounted read-write by one node at a time cannot back several replicas spread over
-nodes. With more than one replica, either use a storage whose access mode allows many writers, or
-keep the state outside the integration — a database, an object store.
+A persistent storage is mounted read-write by one node at a time (`ReadWriteOnce`): it cannot back
+several replicas spread over nodes. With more than one replica, keep the state outside the
+integration — a database, an object store.
 
 ## Verification
 
