@@ -43,7 +43,7 @@ environment.
 ## The page of a deployment request
 
 A group — and every integration deployed on its own — is deployed through a **deployment request**.
-Its page is reached from the list, or from a component with **Deployment request**.
+Its page is reached from the list, or from a component through the revision shown in its first block.
 
 | Tab | What it shows |
 |---|---|
