@@ -6,7 +6,8 @@ sidebar_position: 4
 A **user** is a SCRAM account of a [cluster](/messaging/clusters). It is deployed as a `User`
 resource of `cms.camelx.io/v1alpha1`, and listed on the **Users** tab of its cluster.
 
-A user is only useful on a cluster where **Clients sign in** is on.
+A user is only offered on a cluster where **Clients sign in** is on: its **Users** tab says so
+otherwise. The account is named after the user.
 
 {/* screenshot: cms-cluster-users */}
 
@@ -15,7 +16,6 @@ A user is only useful on a cluster where **Clients sign in** is on.
 | Field | What it is | Default |
 |---|---|---|
 | **Name** | The name of the `User` resource | — |
-| **Username** | The name the client signs in with. Immutable. | The name of the user |
 | **Sign-in method** | `SCRAM-SHA-512` or `SCRAM-SHA-256`; the cluster must accept it | `SCRAM-SHA-512` |
 | **Change the password every** | 1, 7 or 15 days, 1, 3, 6 or 12 months | Never |
 

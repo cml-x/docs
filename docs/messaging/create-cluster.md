@@ -9,7 +9,7 @@ a topic for a first client.
 ## Use cases
 
 - Give the integrations of an environment a Kafka cluster that survives the restart of its brokers.
-- Replace a development cluster on **Local memory** by one whose messages are kept.
+- Replace a development cluster on a local storage not kept by one whose messages are kept.
 
 ## Prerequisites
 
@@ -27,8 +27,9 @@ a topic for a first client.
 
 1. Choose the environment at the top of the page, then open **Camel Messaging › Clusters** and
    click **Create cluster**.
-2. **Step 1 — storage.** Choose **S3** or **PostgreSQL**. The storage of a cluster cannot be changed
-   afterwards.
+2. **Step 1 — storage.** Choose **S3**, **PostgreSQL** or **Local**. The storage of a cluster cannot be
+   changed afterwards. With **Local**, the next step asks whether the messages are kept across
+   restarts, on a disk of the size chosen.
 
 {/* screenshot: cms-create-settings */}
 
@@ -51,11 +52,12 @@ a topic for a first client.
 | **Address**, **Port**, **Database name** | The PostgreSQL database every broker reads and writes. |
 | **Credentials** | A [Logging Basic Auth](/config-sources/templates#logging-basic-auth) configuration: the user name and password of the database. |
 | **Encrypt connections (TLS)**, **Certificate** | TLS on the Kafka listener, with a [TLS Certificate](/config-sources/templates#tls-certificate) configuration. |
-| **Clients sign in**, **Administrator account** | SCRAM authentication. Without an administrator account, the operator creates one. |
+| **Keep messages across restarts**, **Disk size** | Local: a disk of that size, or a temporary directory limited to it. Sign-in needs the disk. |
+| **Clients sign in** | SCRAM authentication. The operator creates the administrator account. |
 | **Messages**, **Users and topics** | The [deletion policies](/messaging/clusters#deletion-policies) of the cluster. |
 
-The number of brokers, topic auto-creation and the broker image are set afterwards, with **Edit** on
-the page of the cluster.
+Topic auto-creation is set afterwards, with **Edit** on the page of the cluster, and the number of
+brokers in its **Autoscaling** tab. The broker image and the data identifier are not fields.
 
 ## Verification
 
@@ -67,7 +69,8 @@ the page of the cluster.
 ## Behavior and limits
 
 - The storage and the data identifier of a cluster are immutable.
-- A cluster on **Local memory** has one broker and loses its messages when that broker restarts.
+- A cluster on a local storage has one broker; not kept across restarts, it loses its messages when that broker restarts, and has no sign-in nor users.
+- A local storage is deleted with its cluster.
 - A cluster with SCRAM starts a temporary broker without authentication while it creates its
   administrator: a NetworkPolicy keeps it to the namespace of the operator, which needs a CNI that
   enforces NetworkPolicies.

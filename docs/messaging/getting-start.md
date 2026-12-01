@@ -22,8 +22,8 @@ What follows from it:
 - a broker that restarts loses nothing, since it kept nothing;
 - there is no replication factor to choose: the store replicates.
 
-The exception is the **Local memory** storage, meant for development: one broker, on a volume that
-lives as long as its pod.
+The exception is the **Local** storage: one broker, on a disk of its own, or for development on a
+volume that lives as long as its pod.
 
 ## Object Model
 

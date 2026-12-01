@@ -19,15 +19,17 @@ Where the brokers keep topics, messages and accounts. One of three, chosen at cr
 |---|---|---|
 | **S3** | **Bucket name**, **Region**, **Access key** ([S3 Credentials](/config-sources/templates#s3-credentials)), **Provider address** for an S3 service other than AWS | Any number |
 | **PostgreSQL** | **Address**, **Port**, **Database name**, **Credentials** ([Logging Basic Auth](/config-sources/templates#logging-basic-auth)) | Any number |
-| **Local memory** | None: a SQLite file on an `emptyDir` volume | One |
+| **Local** | **Keep messages across restarts**, and a size: a SQLite file on a disk of that size (a PersistentVolumeClaim with the default storage class), or on an `emptyDir` volume limited to that size (500Mi without one) | One |
 
-The **Cluster Id** is the id under which the store keeps the data of the cluster,
-`<namespace>-<name>` by default. A cluster created again with the same identifier on the same store
-finds its topics, messages and users.
+The **Cluster Id**, under which the store keeps the data of the cluster, is not a field: it is a hash
+of the name of the cluster and the kind of its storage (`local`, `s3` or `postgres`). A cluster
+created again with the same name and the same kind of storage, on the same store, finds its topics,
+messages and users.
 
-:::warning[Local memory is for development]
-Its messages are lost when the broker restarts, and it cannot have more than one broker nor be
-autoscaled. It cannot have SCRAM either: the operator refuses accounts that a restart would lose.
+:::warning[A local storage not kept is for development]
+Its messages are lost when the broker restarts. It cannot have SCRAM: the operator refuses accounts
+that a restart would lose, so the console offers no sign-in, and no users, on it. A local storage
+has one broker and cannot be autoscaled, kept or not.
 :::
 
 ## Security
@@ -36,10 +38,11 @@ autoscaled. It cannot have SCRAM either: the operator refuses accounts that a re
 |---|---|---|
 | **Encrypt connections (TLS)** | TLS on the Kafka listener | Off |
 | **Certificate** | A [TLS Certificate](/config-sources/templates#tls-certificate) configuration: `tls.crt`, `tls.key` and `ca.crt` | — |
-| **Automatic certificate** | A cert-manager issuer that signs and renews the certificate, instead of a configuration | — |
-| **Clients sign in** | SCRAM authentication. Not offered on **Local memory**. | Off |
-| **Administrator account** | A [Kafka SASL Credentials](/config-sources/templates#kafka-sasl-credentials) configuration. Without it, the operator creates one. | Created |
+| **Clients sign in** | SCRAM authentication. Not offered on a local storage not kept across restarts. | Off |
 | **Sign-in methods** | `SCRAM-SHA-256`, `SCRAM-SHA-512` | `SCRAM-SHA-512` |
+
+With sign-in, the operator creates the administrator account in the Secret `<cluster>-admin`. Its
+name is a hash of the application and the cluster: it is not a field.
 
 :::danger[A cluster without TLS nor SCRAM is open]
 It accepts any client that reaches it, in clear text. The console shows it as **Open**.
@@ -62,7 +65,7 @@ Set with their defaults at creation, and applied when the cluster is deleted.
 
 | Policy | Values | Default |
 |---|---|---|
-| **Messages** | `Retain` keeps the data in the store; `Delete` removes it | `Retain` |
+| **Messages** | `Retain` keeps the data in the store; `Delete` removes it. Not offered on a local storage: its data is always deleted with the cluster. | `Retain` |
 | **Users and topics** | `Block` refuses the deletion while any remains; `Cascade` deletes them; `Orphan` leaves them | `Block` |
 
 With `Block`, the console counts the users and the topics of the cluster before it asks for a
@@ -109,7 +112,7 @@ when it is on.
 | **Memory target (%)** | Average memory utilization, as a share of the reserved memory | None |
 
 A utilization target needs the matching reservation in [Resources](#resources), and a metrics
-server in the cluster. Autoscaling is refused on **Local memory**.
+server in the cluster. Autoscaling is refused on a local storage.
 
 ## Status
 
