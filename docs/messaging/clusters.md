@@ -84,17 +84,23 @@ The CPU and memory of each broker:
 
 The defaults are those of the smallest broker.
 
-Resources, Observability and Autoscaling are tabs next to the overview of the cluster.
+Resources and Autoscaling are tabs next to the overview of the cluster.
 
-## Observability
+## Metrics
 
-| Field | What it is | Default |
-|---|---|---|
-| **Metrics address** | The OTLP/HTTP endpoint of a collector. Without it, no metric is exported. | None |
-| **Headers** | Sent with every export, in clear. `organization` and `stream-name` route the metrics for the collector of the platform. | None |
-| **Service name** | The `service.name` of the metrics | The name of the broker |
-| **Labels** | Resource attributes of every export. The namespace, the pod, the cluster name and its id are always set. | None |
-| **Log detail** | `error`, `warn`, `info`, `debug` or `trace` | `warn` |
+A cluster has no setting for its metrics. As gateways do, its brokers send them to the collector of
+the platform, which stores them in [Monitoring](/monitoring/metrics), from what the cluster
+belongs to:
+
+| `spec.telemetry` | Value |
+|---|---|
+| `endpoint` | `http://otel-collector.monitoring.svc.cluster.local:4318`: OTLP over HTTP, the only protocol of the brokers |
+| `headers.organization` | The business unit of the cluster |
+| `headers.stream-name` | Its environment |
+| `serviceName` | The name of the cluster |
+| `resourceAttributes` | `service.namespace` and `deployment.environment`, the environment. The operator adds the namespace, the pod, the cluster name and its id. |
+
+The brokers log at the `warn` level.
 
 ## Autoscaling
 

@@ -13,10 +13,10 @@ client. It is deployed as a `Topic` resource of `cms.camelx.io/v1alpha1`, and li
 
 | Field | What it is | Default |
 |---|---|---|
-| **Name** | The name of the `Topic` resource, and of the topic in the cluster | — |
+| **Name** | The name of the `Topic` resource, and of the topic in the cluster. Lowercase letters, digits, hyphens and dots, such as `orders.events`, from 2 to 63 characters; each part between dots starts and ends with a letter or a digit. It is also the alias of the topic. | — |
 | **Partitions** | The number of partitions. Immutable: the broker cannot add partitions to a topic. | `1` |
-| **Retention time (ms)** | `retention.ms`: how long messages are kept | The default of the cluster |
-| **Retention size (bytes)** | `retention.bytes`: how much a partition keeps before its oldest messages go | No limit |
+| **Keep messages for** | A duration in milliseconds, seconds, minutes or hours, written to `retention.ms`: `168h` is 7 days | The default of the cluster |
+| **Keep at most** | A size from 100 MiB to 100 GiB per partition, written to `retention.bytes` | No limit |
 
 A topic is set when it is created: it has no edit panel. Deleting it deletes the topic and its
 messages from the cluster (`deletionPolicy: Delete`).
