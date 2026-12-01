@@ -21,7 +21,7 @@ Where the brokers keep topics, messages and accounts. One of three, chosen at cr
 | **PostgreSQL** | **Address**, **Port**, **Database name**, **Credentials** ([Logging Basic Auth](/config-sources/templates#logging-basic-auth)) | Any number |
 | **Local memory** | None: a SQLite file on an `emptyDir` volume | One |
 
-The **Data identifier** is the id under which the store keeps the data of the cluster,
+The **Cluster Id** is the id under which the store keeps the data of the cluster,
 `<namespace>-<name>` by default. A cluster created again with the same identifier on the same store
 finds its topics, messages and users.
 
@@ -49,16 +49,16 @@ It accepts any client that reaches it, in clear text. The console shows it as **
 
 | Field | What it is | Default |
 |---|---|---|
-| **Servers** | The number of brokers. Set by the autoscaler when the cluster has one. | `1` |
 | **Clients create topics** | Whether a client may create a topic that is not declared | Off |
-| **Server image** | The image of the brokers | The image of the chart |
-| **Registry credentials** | [Image Registry](/config-sources/templates#image-registry) configurations to pull that image | None |
 
-Brokers write their logs to standard output.
+The image of the brokers is the platform's: it is not a property of the cluster. Their number is
+**Instances**, in [Resources](#resources). Brokers write their logs to standard output.
+
+The storage cannot be changed after the creation: the edit panel shows the one chosen, locked.
 
 ## Deletion Policies
 
-Chosen at creation, and applied when the cluster is deleted.
+Set with their defaults at creation, and applied when the cluster is deleted.
 
 | Policy | Values | Default |
 |---|---|---|
@@ -70,8 +70,11 @@ confirmation, and says how many are left.
 
 ## Resources
 
-The CPU and memory of each broker: **Reserved CPU**, **Reserved Memory**, **Maximum CPU**, **Maximum
-Memory**. None is set by default.
+**Instances** is the number of brokers (`spec.replicas`), `1` by default; the autoscaler sets it
+instead when the cluster has one. The CPU and memory of each broker are **Reserved CPU**, **Reserved
+Memory**, **Maximum CPU**, **Maximum Memory**; none is set by default.
+
+Resources, Observability and Autoscaling are tabs next to the overview of the cluster.
 
 ## Observability
 

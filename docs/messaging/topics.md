@@ -13,24 +13,16 @@ client. It is deployed as a `Topic` resource of `cms.camelx.io/v1alpha1`, and li
 
 | Field | What it is | Default |
 |---|---|---|
-| **Name** | The name of the `Topic` resource | — |
-| **Topic name** | The name of the topic in the cluster. Immutable. | The name of the resource |
+| **Name** | The name of the `Topic` resource, and of the topic in the cluster | — |
 | **Partitions** | The number of partitions. Immutable: the broker cannot add partitions to a topic. | `1` |
-| **Settings** | Topic configs, as `key = value` | None |
-| **On deletion** | `Retain` keeps the topic and its messages in the cluster; `Delete` removes them | `Retain` |
+| **Retention time (ms)** | `retention.ms`: how long messages are kept | The default of the cluster |
+| **Retention size (bytes)** | `retention.bytes`: how much a partition keeps before its oldest messages go | No limit |
+
+A topic is set when it is created: it has no edit panel. Deleting it deletes the topic and its
+messages from the cluster (`deletionPolicy: Delete`).
 
 The cluster is not a field: a topic is created from the page of its cluster, and carries its name in
-the label `cms.camelx.io/cluster`.
-
-## Supported Configs
-
-| Config | What it sets |
-|---|---|
-| `cleanup.policy` | `delete` or `compact` |
-| `retention.ms` | How long messages are kept |
-| `retention.bytes` | How much of a partition is kept |
-| `max.message.bytes` | The largest message accepted |
-| `message.timestamp.type` | `CreateTime` or `LogAppendTime` |
+the label `cms.camelx.io/cluster` of its application, where the `cms-topic` definition reads it.
 
 ## Declared and Unmanaged Topics
 
