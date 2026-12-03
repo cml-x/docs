@@ -104,7 +104,7 @@ const config: Config = {
         height: 32,
       },
       items: [
-        {href: sites.app, label: 'Get started', position: 'right', className: 'navbar-cta'},
+        {href: sites.app, label: 'Get started', position: 'right', className: 'navbar-cta', target: '_self'},
       ],
     },
     prism: {
