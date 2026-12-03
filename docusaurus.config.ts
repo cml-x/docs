@@ -7,9 +7,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 const siteUrl = (value: string | undefined, fallback: string) => (value ?? fallback).replace(/\/$/, '');
 
 const sites = {
-  www: siteUrl(process.env.PUBLIC_WWW_URL, 'https://www.williams-penka.workers.dev'),
-  blog: siteUrl(process.env.PUBLIC_BLOG_URL, 'https://blog.williams-penka.workers.dev'),
-  app: siteUrl(process.env.PUBLIC_APP_URL, 'https://app.camelx.io'),
+  www: siteUrl(process.env.PUBLIC_WWW_URL, 'https://camelx.io'),
+  blog: siteUrl(process.env.PUBLIC_BLOG_URL, 'https://blog.camelx.io'),
+  app: siteUrl(process.env.PUBLIC_APP_URL, 'https://platform.camelx.io'),
 };
 
 const codeTheme = {
@@ -28,7 +28,7 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://docs.orsetra.co',
+  url: 'https://docs.camelx.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   baseUrl: '/',
 
