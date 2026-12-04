@@ -32,15 +32,15 @@ The consequence is that a Kamelet or a template published by one team appears in
 of the others, without an upgrade of anything. See
 [Camel dependencies](/projects/use-a-component) for how a component reaches a build.
 
-## Built-in or external Git provider
+## Managed or external Git provider
 
-Every organization starts on the built-in Git provider, with nothing to set up. An organization
+Every organization starts on the Managed Git Provider, with nothing to set up: the platform runs it, in the same region as the business unit. An organization
 can connect its own instead, so that the source stays where its teams and its pipelines already
 work:
 
 | Provider | Hosting |
 |---|---|
-| **Built-in** | Managed by the platform |
+| **Managed Git Provider** | Run by the platform, in the region of the business unit |
 | **GitLab** | gitlab.com or a GitLab you host |
 | **GitHub** | github.com or GitHub Enterprise Server |
 | **Gitea** | A Gitea you host |
