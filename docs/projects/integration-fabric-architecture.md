@@ -45,6 +45,11 @@ work:
 | **GitHub** | github.com or GitHub Enterprise Server |
 | **Gitea** | A Gitea you host |
 
+The provider is chosen on the **Git Source** page of Integration Fabric, in its menu or from the
+settings button of the list of projects. It holds for every project of the business unit; a
+GitLab, GitHub or Gitea is reached with an address, a group or organization and a token, checked
+before it is saved.
+
 Whatever the provider, a project is one repository, edited in the online designer or with any
 Git client. [Repository Reference](/projects/repos) describes the screens.
 
