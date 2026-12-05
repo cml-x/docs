@@ -258,6 +258,12 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `env-messaging-activate` | Service Activation | The Camel Messaging page of an environment where the service is not active yet, with its Version field and the Activate Camel messaging button | Infrastructure > Environments > an environment > Camel Messaging | to do |
 
+### `docs/infra/secret-service.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `env-secret-activate` | Service Activation | The Secrets page of an environment where the service is not active yet, with its explanation, the link to the documentation and the Activate the secret service button | Infrastructure > Environments > an environment > Secrets | to do |
+
 ### `docs/infra/environments.md`
 
 | ID | After | Screen | How to reach it | Status |
