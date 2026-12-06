@@ -20,7 +20,7 @@ const codeTheme = {
 const config: Config = {
   title: 'Camel eXchange Docs',
   tagline: 'Documentation for the Camel X integration platform',
-  favicon: 'img/favicon.svg',
+  favicon: 'favicon.svg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -42,6 +42,9 @@ const config: Config = {
   onBrokenLinks: 'throw',
 
   headTags: [
+    {tagName: 'link', attributes: {rel: 'icon', href: '/favicon.ico', sizes: '48x48'}},
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png'}},
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'}},
     {
       tagName: 'script',
       attributes: {type: 'application/ld+json'},
@@ -57,7 +60,7 @@ const config: Config = {
           '@id': 'https://camelx.io/#organization',
           name: 'Camel X',
           url: 'https://camelx.io/',
-          logo: 'https://camelx.io/images/camelx-wordmark.svg',
+          logo: 'https://camelx.io/icon-512.png',
         },
       }),
     },
