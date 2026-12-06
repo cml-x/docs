@@ -21,7 +21,7 @@ A breaking change needs a plan for each consumer; the registry only keeps both v
 
 {/* screenshot: projects-tasks-add-a-schema-version */}
 
-1. In **Integration Center**, go to **Schemas** and open the artifact.
+1. In **Integration Fabric**, go to **Schemas** and open the artifact.
 2. Add a version.
 3. Give the version, its name, and describe what changed.
 4. Give the new content, then save.

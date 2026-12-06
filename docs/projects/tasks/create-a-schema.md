@@ -21,7 +21,7 @@ It cannot be changed after creation. Choose a stable, lowercase identifier witho
 
 {/* screenshot: projects-tasks-create-a-schema */}
 
-1. In **Integration Center**, go to **Schemas**.
+1. In **Integration Fabric**, go to **Schemas**.
 2. Open a group, or create one to gather related schemas.
 3. Create an artifact and select its format.
 4. Give its ID, its name and its content.

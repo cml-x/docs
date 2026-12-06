@@ -21,7 +21,7 @@ A commit changes the repository only. The change runs once an integration built 
 
 {/* screenshot: projects-tasks-edit-in-the-web-ide */}
 
-1. In **Integration Center**, go to **Integrations** and open the repository.
+1. In **Integration Fabric**, go to **Integrations** and open the repository.
 2. Choose **Edit in Web IDE**.
 3. Change the files, then commit your changes.
 4. Back on the repository, the **changes** show the commits, with their message and author.

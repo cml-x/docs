@@ -19,7 +19,7 @@ Rationale: [What an asset template gives you](/library/asset-catalog-model#what-
 
 1. Open the template and read its documentation: which systems it connects, which properties
    and stored configurations it expects.
-2. In **Integration Center**, create a repository with **Create routes from template** and
+2. In **Integration Fabric**, create a repository with **Create routes from template** and
    select it. See [Create from a template](/projects/tasks/create-from-a-template).
 3. Set the properties it expects, then deploy.
 

@@ -25,7 +25,7 @@ For anything that will be deployed beyond a first try. An integration typed inli
 
 {/* screenshot: projects-tasks-create-a-repository */}
 
-1. In **Integration Center**, go to **Integrations**, then create a repository.
+1. In **Integration Fabric**, go to **Integrations**, then create a repository.
 2. Select the **type of project**: routes that connect applications and services, a reusable connector (Kamelet), or a pipeline that links Kamelets (Pipe).
 3. Choose **Start from scratch**, or **Create routes from template** and pick a template. See [Start from a template](/projects/tasks/create-from-a-template).
 4. In **Repo Configuration**, give the name and an optional description, then create.

@@ -17,7 +17,7 @@ environments, and then through a first change. It shows how the pieces described
 
 ## 1. Create the repository
 
-In **Integration Center**, go to **Integrations** and create a repository of type **Routes**,
+In **Integration Fabric**, go to **Integrations** and create a repository of type **Routes**,
 named `orders`, **from scratch**. When the repository is created, the Web IDE opens on it.
 
 ## 2. Commit a route

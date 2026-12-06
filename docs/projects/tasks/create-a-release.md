@@ -25,7 +25,7 @@ Each time a state of the project is ready to leave development.
 
 {/* screenshot: projects-tasks-create-a-release */}
 
-1. In **Integration Center**, go to **Integrations** and open the repository.
+1. In **Integration Fabric**, go to **Integrations** and open the repository.
 2. Go to its releases and create one.
 3. Give the version and describe what changed.
 4. Create the release.

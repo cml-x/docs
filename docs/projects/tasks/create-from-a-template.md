@@ -25,7 +25,7 @@ When a template matches what you are about to build: an API over a database, a f
 
 {/* screenshot: projects-tasks-create-from-a-template */}
 
-1. In **Integration Center**, go to **Integrations**, then create a repository and choose **Create routes from template**.
+1. In **Integration Fabric**, go to **Integrations**, then create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search and filter, then select a template. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository, then create.
 4. Open the repository and adapt the routes to your systems.

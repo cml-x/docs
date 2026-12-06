@@ -391,55 +391,55 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-repository-page` | Repository page | A repository page: details, releases with Draft and Pre markers, Edit in Web IDE, the Actions menu open | Integration Center > Integrations > a repository | to do |
+| `projects-repository-page` | Repository page | A repository page: details, releases with Draft and Pre markers, Edit in Web IDE, the Actions menu open | Integration Fabric > Integrations > a repository | to do |
 
 ### `docs/projects/tasks/add-a-schema-version.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-add-a-schema-version` | Procedure | An artifact page with its list of versions | Integration Center > Schemas > a group > an artifact | to do |
+| `projects-tasks-add-a-schema-version` | Procedure | An artifact page with its list of versions | Integration Fabric > Schemas > a group > an artifact | to do |
 
 ### `docs/projects/tasks/create-a-release.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-create-a-release` | Procedure | The releases of a repository, and the panel that creates one | Integration Center > Integrations > a repository > releases | to do |
+| `projects-tasks-create-a-release` | Procedure | The releases of a repository, and the panel that creates one | Integration Fabric > Integrations > a repository > releases | to do |
 
 ### `docs/projects/tasks/create-a-repository.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-create-a-repository` | Procedure | The repository creation wizard, on the step that selects the type of project | Integration Center > Integrations > create | to do |
+| `projects-tasks-create-a-repository` | Procedure | The repository creation wizard, on the step that selects the type of project | Integration Fabric > Integrations > create | to do |
 
 ### `docs/projects/tasks/create-a-schema.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-create-a-schema` | Procedure | The format selection when creating a schema: OpenAPI, AsyncAPI, JSON Schema, Avro | Integration Center > Schemas > a group > create | to do |
+| `projects-tasks-create-a-schema` | Procedure | The format selection when creating a schema: OpenAPI, AsyncAPI, JSON Schema, Avro | Integration Fabric > Schemas > a group > create | to do |
 
 ### `docs/projects/tasks/create-from-a-template.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-create-from-a-template` | Procedure | The template selection step, with the search field and one template selected | Integration Center > Integrations > create > Create routes from template | to do |
+| `projects-tasks-create-from-a-template` | Procedure | The template selection step, with the search field and one template selected | Integration Fabric > Integrations > create > Create routes from template | to do |
 
 ### `docs/projects/tasks/edit-in-the-web-ide.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-edit-in-the-web-ide` | Procedure | A repository page with the Edit in Web IDE action, and its list of commits | Integration Center > Integrations > a repository | to do |
+| `projects-tasks-edit-in-the-web-ide` | Procedure | A repository page with the Edit in Web IDE action, and its list of commits | Integration Fabric > Integrations > a repository | to do |
 
 ### `docs/projects/tasks/manage-a-team.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-manage-a-team` | Procedure | A team page: its members and its permission level | Integration Center > a team | to do |
+| `projects-tasks-manage-a-team` | Procedure | A team page: its members and its permission level | Integration Fabric > a team | to do |
 
 ### `docs/projects/tasks/share-as-a-template.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `projects-tasks-share-as-a-template` | Procedure | The Actions of a repository, with the choice that marks it as a template | Integration Center > Integrations > a repository > Actions | to do |
+| `projects-tasks-share-as-a-template` | Procedure | The Actions of a repository, with the choice that marks it as a template | Integration Fabric > Integrations > a repository > Actions | to do |
 
 ### `docs/runtime/how-integrations-run.md`
 

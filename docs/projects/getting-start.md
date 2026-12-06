@@ -3,7 +3,7 @@ title: Source and Release Model
 sidebar_position: 1
 ---
 
-Project Manager (**Integration Center** in the menu) is where the **source** of your
+Project Manager (**Integration Fabric** in the menu) is where the **source** of your
 integrations lives. Runtime Manager runs things; Project Manager keeps what they are built from:
 one Git repository per project, its history, its releases, and the contracts of your APIs and
 messages.

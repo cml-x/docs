@@ -25,7 +25,7 @@ When a project is a good starting point for others: a house style, a recurring p
 
 {/* screenshot: projects-tasks-share-as-a-template */}
 
-1. In **Integration Center**, go to **Integrations** and open the repository.
+1. In **Integration Fabric**, go to **Integrations** and open the repository.
 2. In its **Actions**, mark it as a template.
 3. Describe what the template is for, and add topics so that it can be found.
 

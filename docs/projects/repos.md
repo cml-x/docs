@@ -3,7 +3,7 @@ title: Repository Reference
 sidebar_position: 2
 ---
 
-**Integrations**, in the menu of Integration Center, lists the Git repositories of the business
+**Integrations**, in the menu of Integration Fabric, lists the Git repositories of the business
 unit. Each repository is one project. This page describes what the page of a repository shows
 and what each action does.
 

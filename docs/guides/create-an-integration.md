@@ -84,7 +84,7 @@ A route in Java and XML DSL, with the explanation of each step:
 
 ## Git Source
 
-1. In **Integration Center**, [create a repository](/projects/tasks/create-a-repository) of type
+1. In **Integration Fabric**, [create a repository](/projects/tasks/create-a-repository) of type
    **Routes**, or [from a template](/projects/tasks/create-from-a-template).
 2. Commit the routes, from the Web IDE or with Git.
 3. In **Runtime Manager**, create the integration with **Source mode** on **Git** and choose the
