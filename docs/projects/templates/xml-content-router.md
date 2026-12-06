@@ -9,7 +9,7 @@ XML content-based router: XPath on root namespace, XSLT conversion of a legacy f
 
 Template `xml-content-router` of the [Camel X Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 An EDI translator, a supplier portal or a mail gateway puts every XML document it
 receives on one topic. Consumers want only their own kind. The integration reads
@@ -80,7 +80,7 @@ Catalogue, and a cut document.
 
 See [How to use](#how-to-use).
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -142,7 +142,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template sorts mixed XML traffic so that each consumer receives only its
 documents, in one format.

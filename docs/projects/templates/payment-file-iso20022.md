@@ -9,7 +9,7 @@ SEPA credit transfer file in ISO 20022 pain.001.001.09: IBAN check, aggregation,
 
 Template `payment-file-iso20022` of the [Camel X Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 Payments approved in the company's systems must reach the bank as a credit
 transfer file. Banks in the SEPA area take ISO 20022 pain.001, usually by SFTP
@@ -86,7 +86,7 @@ platform before the first real file.
 See [How to use](#how-to-use). Run a single replica: two would build two files
 for the same execution date.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -165,7 +165,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template turns payments decided in the company's systems into the file a bank
 executes, checked before it leaves.

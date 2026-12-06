@@ -9,7 +9,7 @@ UBL 2.1 e-invoice intake: XSD validation, EN 16931 rule in XPath, XSLT 3.0 to JS
 
 Template `ubl-invoice-to-erp` of the [Camel X Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 A supplier invoice in UBL 2.1, as a Peppol access point or an e-invoicing
 platform delivers it, becomes a supplier invoice in the ERP. The integration
@@ -92,7 +92,7 @@ maps and arrays and writes them with `xsl:output method="json"`.
 See [How to use](#how-to-use). Publish the API on a gateway in API Manager, with
 mutual TLS or a token for the access point that calls it.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -154,7 +154,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template takes in structured supplier invoices and books them, which
 e-invoicing mandates make an everyday flow in Europe.

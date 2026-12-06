@@ -9,7 +9,7 @@ Nightly paginated CRM export to S3 as JSON Lines: cron schedule, loop, page retr
 
 Template `crm-export-to-s3` of the [Camel X Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 Analytics, the data warehouse or a backup need the CRM's contacts every day. The
 export reads them page by page on a schedule, retries a page the CRM cannot give
@@ -87,7 +87,7 @@ Create the integration from this template, keep the CRM token and the S3 keys
 in Secret Manager, and run a single replica: Quartz is not clustered here, and
 two replicas would each run the export.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -155,7 +155,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template copies the whole content of a SaaS application, page by page, into the company's own storage, as complete files only.
 

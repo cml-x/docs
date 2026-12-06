@@ -9,7 +9,7 @@ HR joiners, movers and leavers to LDAP with LDIF: accounts created, changed, and
 
 Template `hr-to-ldap-provisioning` of the [Camel X Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 The HR system knows who arrives, who changes job and who leaves; the directory
 decides who can log in and what they can reach. The integration turns each HR
@@ -83,7 +83,7 @@ then the directory paused, and the directory restarted.
 See [How to use](#how-to-use). Run a single replica, so that the events of one
 person are applied in order.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -155,7 +155,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template makes the HR system the source of who has an account, and closes the
 gap between a departure and the removal of access.

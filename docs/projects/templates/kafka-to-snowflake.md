@@ -9,7 +9,7 @@ Kafka to Snowflake by micro-batches: staging, MERGE on the last version, offsets
 
 Template `kafka-to-snowflake` of the [Camel X Template Reference](/projects/template-catalog), category **Data warehouse**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 Analysts want the orders in Snowflake within minutes, one row per order, as it is
 now. Inserting record by record is slow and costly in Snowflake; loading a batch
@@ -76,7 +76,7 @@ document in a `VARIANT` column, for the fields nobody asked for yet.
 
 See [How to use](#how-to-use).
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -152,7 +152,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template lands business events in the data warehouse, as tables analysts can
 query, without a separate ingestion product.

@@ -9,7 +9,7 @@ Won deal to ERP invoice: multi-step orchestration, idempotency key, retries and 
 
 Template `deal-won-to-erp` of the [Camel X Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 A deal won in the CRM must become an invoice in the ERP, and sales must see the
 invoice number on the deal. Three systems, three steps, each of which can fail.
@@ -79,7 +79,7 @@ Create the integration from this template, keep the ERP and CRM tokens in
 Secret Manager as `ERP_TOKEN` and `CRM_TOKEN`, and watch the parked topic: a
 deal there is a sale not invoiced yet.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -145,7 +145,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template runs a business process across several systems — here from the sale to the invoice — so that each step can be retried without doing it twice.
 

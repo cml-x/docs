@@ -9,7 +9,7 @@ Incremental customer database to CRM synchronisation: watermark, throttling, err
 
 Template `contacts-db-to-crm` of the [Camel X Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 The customer database is the reference; the CRM must follow. Each run reads the
 customers changed since the last position, upserts them in the CRM by their id
@@ -79,7 +79,7 @@ Create the integration from this template, point it at the customer database
 (password in Secret Manager as `DB_PASSWORD`), keep the CRM token as `CRM_TOKEN`,
 and run a single replica, so that two runs never read the same batch.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -148,7 +148,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template keeps a SaaS CRM in step with the database that is the reference for customers, at the pace the CRM API allows.
 

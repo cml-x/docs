@@ -9,7 +9,7 @@ Reverse ETL from Snowflake to Salesforce: scores read incrementally, Bulk API 2.
 
 Template `snowflake-to-salesforce` of the [Camel X Template Reference](/projects/template-catalog), category **Data warehouse**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 The data team computes churn risk, lifetime value and segments in Snowflake; sales
 works in Salesforce. The integration brings the scores to the accounts every
@@ -73,7 +73,7 @@ Aliases in double quotes keep the case of the Salesforce field names
 
 See [How to use](#how-to-use). Run a single replica.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -150,7 +150,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template brings what the data team computes back to the people who act on it,
 in the tool they use.

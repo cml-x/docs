@@ -9,7 +9,7 @@ SFTP to SFTP file transfer, sorted by type, with retries and a failed folder.
 
 Template `sftp-to-sftp` of the [Camel X Template Reference](/projects/template-catalog), category **Files and transfers**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 A partner drops files on an SFTP server; they must end on another SFTP server,
 sorted by type, never half-written, and never lost when the target is down. The
@@ -94,7 +94,7 @@ environment, keep the two passwords in Secret Manager (given to the integration
 as `SOURCE_SFTP_PASSWORD` and `TARGET_SFTP_PASSWORD`), and mount the known
 hosts file from a secret at `sftp.known-hosts-file`.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -164,7 +164,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template replaces the scripts and scheduled tasks that move files between servers, with retries, host key checks and a place for the files that could not be moved.
 

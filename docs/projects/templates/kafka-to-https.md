@@ -9,7 +9,7 @@ Kafka records delivered to an HTTPS service, with retries and a dead letter topi
 
 Template `kafka-to-https` of the [Camel X Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 Each record of a topic is posted to a service over HTTPS, in order. What the
 service answers decides what happens next: accepted, refused for good, or
@@ -90,7 +90,7 @@ Create the integration from this template, set the brokers, topics and target
 URL for each environment, and keep the target's credentials in Secret Manager.
 Monitor the dead letter topic: a record there is an order that was not delivered.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -151,7 +151,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template delivers events to a system that only takes HTTP calls, retrying it while it is down and setting aside what it refuses.
 

@@ -9,7 +9,7 @@ AS2 inbound EDIFACT to Kafka: decryption, signature check, signed MDN, one topic
 
 Template `as2-inbound-edi-to-kafka` of the [Camel X Template Reference](/projects/template-catalog), category **B2B and EDI**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 Retailers, carriers and suppliers exchange EDI over AS2: each message is signed
 and encrypted, and the receiver proves it received it with a signed receipt, the
@@ -80,7 +80,7 @@ must receive the new certificate before it is used.
 
 See [How to use](#how-to-use).
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -156,7 +156,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template is the AS2 front door of the company: what partners send over AS2
 arrives on Kafka, for every system that needs it.

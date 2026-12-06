@@ -9,7 +9,7 @@ Contract-first order API with idempotency keys and a transactional outbox.
 
 Template `order-intake-api` of the [Camel X Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 An order API that a client can call again safely, whose events can neither be
 lost nor sent for an order that was not stored. The contract is an OpenAPI file;
@@ -76,7 +76,7 @@ Create the integration from this template, give it a PostgreSQL database
 (password in Secret Manager as `DB_PASSWORD`), set the brokers, and publish the
 API on a gateway in API Manager with the contract in `api/orders-api.yaml`.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -143,7 +143,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template takes in requests that must be recorded exactly once, even when the client sends them again, and announces each to the rest of the company without ever announcing one that was not stored.
 

@@ -9,7 +9,7 @@ PostgreSQL change data capture to Kafka with Debezium, without losing a change.
 
 Template `cdc-postgres-to-kafka` of the [Camel X Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
-## How it works {#how-it-works}
+## How it works
 
 The changes of a database, as they are committed, become events other systems
 can consume, without touching the application that writes to the database.
@@ -85,7 +85,7 @@ directory of `cdc.offset-file` (Storages in Runtime Manager), keep the database
 password in Secret Manager as `CDC_DB_PASSWORD`, and run a single replica: two
 engines on the same slot would compete for it.
 
-## How to use {#how-to-use}
+## How to use
 
 Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
@@ -162,7 +162,7 @@ Kept as they are; listed so that their role is known.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
 - **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
 
-## Enterprise use cases {#enterprise-use-cases}
+## Enterprise use cases
 
 The template makes a database announce its changes, without touching the application that writes to it — often an application that cannot be changed.
 
