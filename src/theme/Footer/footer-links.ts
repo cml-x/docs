@@ -15,7 +15,7 @@ export interface FooterSites {
   app: string;
 }
 
-export const FOOTER_TAGLINE = 'Camel eXchanges. The open control plane for integration.';
+export const FOOTER_TAGLINE = 'Camel eXchange. The open control plane for integration.';
 
 export const FOOTER_NOTICE =
   'Built on Apache Camel. Apache Camel is a trademark of the Apache Software Foundation. Other marks belong to their owners.';

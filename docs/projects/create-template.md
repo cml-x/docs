@@ -7,7 +7,7 @@ A **template** is a repository that new repositories can be generated from. Use 
 give every new integration the same starting point: a working route, the house conventions for
 property names and logging, a README.
 
-The platform publishes its own templates in the Camel X (Camel eXchanges) catalog, each a
+The platform publishes its own templates in the Camel X (Camel eXchange) catalog, each a
 complete integration with its error handling: the list is in the
 [Camel X template reference](/projects/template-catalog). This page explains how templates
 behave, and the design rules those templates follow, so that the templates of your organization

@@ -18,7 +18,7 @@ const codeTheme = {
 };
 
 const config: Config = {
-  title: 'Camel X Docs',
+  title: 'Camel eXchange Docs',
   tagline: 'Documentation for the Camel X integration platform',
   favicon: 'img/favicon.svg',
 
@@ -48,7 +48,8 @@ const config: Config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Camel X Docs',
+        name: 'Camel eXchange Docs',
+        alternateName: 'Camel X Docs',
         url: 'https://docs.camelx.io/',
         inLanguage: 'en',
         publisher: {
