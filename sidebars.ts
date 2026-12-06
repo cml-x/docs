@@ -375,7 +375,105 @@ const sidebars: SidebarsConfig = {
             "projects/repos",
             "projects/create-release",
             "projects/schemas",
-            "projects/template-catalog"
+            {
+              "type": "category",
+              "label": "Camel X Template Reference",
+              "collapsed": true,
+              "link": { "type": "doc", "id": "projects/template-catalog" },
+              "items": [
+                {
+                  "type": "category",
+                  "label": "APIs",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/rest-to-https",
+                    "projects/templates/order-intake-api",
+                    "projects/templates/price-aggregator-api",
+                    "projects/templates/soap-to-rest-facade"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Events and messaging",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/timer-http-to-kafka",
+                    "projects/templates/kafka-to-https",
+                    "projects/templates/cdc-postgres-to-kafka"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Files and transfers",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/csv-to-database",
+                    "projects/templates/sftp-to-sftp",
+                    "projects/templates/partner-files-s3"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "CRM",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/lead-capture-api",
+                    "projects/templates/contacts-db-to-crm",
+                    "projects/templates/crm-webhook-to-kafka",
+                    "projects/templates/deal-won-to-erp",
+                    "projects/templates/crm-export-to-s3"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "XML and JSONata",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/ubl-invoice-to-erp",
+                    "projects/templates/large-xml-feed-to-kafka",
+                    "projects/templates/payment-file-iso20022",
+                    "projects/templates/xml-content-router",
+                    "projects/templates/canonical-order-hub"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Salesforce",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/salesforce-cdc-to-kafka",
+                    "projects/templates/erp-to-salesforce-bulk-upsert"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "B2B and EDI",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/as2-inbound-edi-to-kafka",
+                    "projects/templates/kafka-to-as2-outbound"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Identity and directory",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/directory-lookup-api",
+                    "projects/templates/hr-to-ldap-provisioning"
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Data warehouse",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/kafka-to-snowflake",
+                    "projects/templates/snowflake-to-salesforce"
+                  ]
+                }
+              ]
+            }
           ]
         },
         {
