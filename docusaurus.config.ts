@@ -31,6 +31,8 @@ const config: Config = {
   url: 'https://docs.camelx.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   baseUrl: '/',
+  // The host serves every page as a folder: /page redirects to /page/.
+  trailingSlash: true,
 
   // Repo the site is generated from — used for "edit this page" links and,
   // if we ever switch off Vercel, GitHub Pages deployment.
@@ -38,6 +40,27 @@ const config: Config = {
   projectName: 'docs',
 
   onBrokenLinks: 'throw',
+
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Camel X Docs',
+        url: 'https://docs.camelx.io/',
+        inLanguage: 'en',
+        publisher: {
+          '@type': 'Organization',
+          '@id': 'https://camelx.io/#organization',
+          name: 'Camel X',
+          url: 'https://camelx.io/',
+          logo: 'https://camelx.io/images/camelx-wordmark.svg',
+        },
+      }),
+    },
+  ],
 
   customFields: {
     sites,
@@ -65,6 +88,11 @@ const config: Config = {
           editUrl: 'https://github.com/cml-x/docs/tree/main/',
         },
         blog: false,
+        sitemap: {
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ['/search/**'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -89,8 +117,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/social-card.png',
     colorMode: {
       respectPrefersColorScheme: true,
     },
