@@ -104,6 +104,9 @@ const config: Config = {
     ],
   ],
 
+  // /llms.txt, the table of contents for AI agents, written at build time.
+  plugins: ['./src/plugins/llms-txt.ts'],
+
   // Client-side search index — no external service (Algolia) needed.
   themes: [
     [
