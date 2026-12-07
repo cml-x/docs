@@ -28,6 +28,10 @@ A secret is managed from its page. Each operation takes effect for every consume
 
 Values are masked until revealed. Values kept as fingerprints are never shown again.
 
+A configuration whose template is sensitive is never read back: its page says so in a notice and
+shows no value. Its content can still be changed with **Replace**, which writes new values over
+the stored ones; its name and description stay as they were.
+
 :::danger[Deleting a configuration that is in use]
 Deleting a configuration, or withdrawing its distribution, breaks what references it at the
 next restart or reload: an integration no longer starts, a policy refuses every caller. Remove
