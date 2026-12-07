@@ -23,6 +23,7 @@ Every configuration is created from a template. The table lists them by who cons
 | [Image Registry](#image-registry) | Access to a container registry | Camel Integration Service |
 | [Maven Settings](#maven-settings) | Maven `settings.xml` | Camel Integration Service |
 | [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging clusters, the Kafka log destination |
+| [Issued Certificate](#issued-certificate) | A request for a certificate, issued by the platform's Vault in each environment | What reads a `kubernetes.io/tls` Secret by its name |
 | [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
 | [Username and Password](#username-and-password) | A user name and its password | Log destinations, PostgreSQL storage of messaging clusters |
 | [API Keys](#api-keys) | Keys, one per client | API key policy |
@@ -133,6 +134,15 @@ generated on its page.
 
 ## For gateways and APIs
 
+The two certificate templates are not listed with the others under **Secrets**. They have their
+own menu, **Certificates**, which opens on two cards: **PKI Automatic Certificate** lists the
+configurations of [Issued Certificate](#issued-certificate) and **Custom Certificate** those of
+[TLS Certificate](#tls-certificate). Each list, and the page of each certificate, works as for any
+other template: search, creation, access by role, content, environments and deletion.
+
+A field that takes a certificate, such as the HTTPS access point of a gateway, offers the
+configurations of both templates.
+
 ### TLS Certificate
 
 A certificate, its private key and the certificate of the authority that signed it, in PEM format,
@@ -148,13 +158,39 @@ pasted or loaded from a file. It is stored as a `kubernetes.io/tls` Secret with 
 `ca.crt` is the authority, never a copy of the certificate: the platform does not use self-signed
 certificates.
 
-Used for:
+Used for, as is an [Issued Certificate](#issued-certificate):
 
 - the **HTTPS access points** of a [gateway](/api-manager/gateway);
 - the certificate a gateway presents to a backend that requires one;
 - the certificate authority of the registry of an environment;
 - the certificate of the brokers of a [messaging cluster](/messaging/clusters#security);
 - the authority and the client certificate of a Kafka [log destination](/infra/log-exporter#log-destinations).
+
+### Issued Certificate
+
+A request for a certificate, not a certificate. The configuration holds a name and durations;
+nothing in it is secret. In each environment it is made available in, the Vault Secrets Operator
+asks the PKI engine of the platform's Vault for a certificate of its own and writes it as a
+`kubernetes.io/tls` Secret with the keys `tls.crt`, `tls.key` and `ca.crt`.
+
+| Field | What it is |
+|---|---|
+| **Name** | The common name the certificate is issued for |
+| **Other names** | Subject alternative names, separated by commas |
+| **IP addresses** | IP subject alternative names, separated by commas |
+| **Valid for** | The duration of each certificate (`720h`, `90d`). Empty: 90 days, the duration of the Vault role. One year at most |
+| **Renew before the end** | How long before its end a certificate is replaced (`240h`). Empty: at its end |
+
+What differs from [TLS Certificate](#tls-certificate):
+
+- The private key is generated in the environment and never leaves it: neither Vault nor the
+  console holds it, and the page of the configuration shows the request only.
+- Each environment has a different certificate and key for the same request, with its own end
+  date.
+- Renewal needs no action. Changing the request (**Change request**) has a new certificate
+  issued in every environment the configuration is available in.
+- `ca.crt` is the authority of the Vault PKI engine. A client that must trust these certificates
+  imports that authority.
 
 ## For messaging
 

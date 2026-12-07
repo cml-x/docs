@@ -12,6 +12,10 @@ Its template. Templates such as Secure Properties, TLS Certificate, API Keys or 
 Credentials are sensitive by nature; Properties and Resources File are not. See
 [Templates](/config-sources/templates).
 
+Certificates are the exception: their two templates are listed under the **Certificates** menu,
+not among the templates of **Secrets**. See
+[the certificate templates](/config-sources/templates#for-gateways-and-apis).
+
 ## Available Operations
 
 A secret is managed from its page. Each operation takes effect for every consumer that references the secret.
