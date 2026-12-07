@@ -178,8 +178,8 @@ asks the PKI engine of the platform's Vault for a certificate of its own and wri
 | **Name** | The common name the certificate is issued for |
 | **Other names** | Subject alternative names, separated by commas |
 | **IP addresses** | IP subject alternative names, separated by commas |
-| **Valid for** | The duration of each certificate (`720h`, `90d`). Empty: 90 days, the duration of the Vault role. One year at most |
-| **Renew before the end** | How long before its end a certificate is replaced (`240h`). Empty: at its end |
+| **Valid for** | Required. The duration of each certificate, in days or hours: one year by default, one year at most |
+| **Renew before the end** | How long before its end a certificate is replaced. 30 days by default, or half of **Valid for** when it is shorter than 60 days; it follows **Valid for** until you change it, and must stay shorter than it |
 
 What differs from [TLS Certificate](#tls-certificate):
 
