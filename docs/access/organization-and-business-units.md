@@ -180,6 +180,19 @@ recovered from the console.
 | Business unit administrator | One business unit | Everything in that unit, including its roles and members |
 | Member with roles | One business unit | What the roles allow |
 
+### What the console shows by organization role
+
+The console reads the roles a user holds as a member of the organization and leaves out what
+they do not open. The identity provider refuses the same actions on its own.
+
+| Organization role | Opens |
+|---|---|
+| `ORG_USER_MANAGER` | The Access Manager, in the main menu and by its address |
+| `ORG_PROJECT_CREATOR` | Creating a business unit, and the members and roles pages of each one |
+
+Without `ORG_PROJECT_CREATOR`, the business units of the organization stay listed and cannot be
+opened. A role given or withdrawn applies at the next page load.
+
 ## Related pages
 
 - [RBAC model](/access/rbac-principles): how roles are structured and checked
