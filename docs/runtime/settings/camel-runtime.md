@@ -3,7 +3,7 @@ title: Set Camel Runtime Properties
 sidebar_position: 6
 ---
 
-Add properties to the application itself, and choose its runtime.
+Add properties to the application itself. Its runtime is the one of the environment, set when its Camel Integration Service is activated.
 
 ## How it works
 
@@ -31,8 +31,6 @@ A property typed here is stored with the integration in clear. Put credentials i
 | Field | What it is | Default |
 |---|---|---|
 | **Runtime Properties** | Properties added to the application, written `key=value`. The ones the platform sets cannot be removed. | — |
-| **Runtime Version Override** | Another version of the runtime, when a route needs one. | — |
-| **Runtime Provider** | The runtime the integration runs on. | Quarkus |
 
 ## Verification
 
@@ -44,7 +42,7 @@ camel.main.streamCachingEnabled=true
 ## Behavior and limits
 
 - For your own application settings, prefer a [properties configuration](/runtime/settings/configuration): it is stored once and can differ by environment.
-- Changing the runtime version rebuilds the image.
+- An integration cannot choose another runtime or another runtime version than the one of its environment. A choice stored before these fields were removed is ignored.
 
 ## See also
 
