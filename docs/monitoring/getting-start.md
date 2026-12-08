@@ -38,7 +38,7 @@ Every view shows the data of one business unit and one environment. You do not c
 | OpenObserve notion | Mapped to |
 |---|---|
 | Organization | The business unit selected in the console |
-| Stream | The alias of the environment selected |
+| Stream | The alias of the environment selected, in lower case |
 
 When a URL carries its own organization or stream, the URL wins: a link shared by a colleague
 opens on what they were looking at, not on your current selection.

@@ -34,9 +34,12 @@ An integration is bound to each environment it must run in, and is built and dep
 in each. Multi-region is therefore explicit: one binding per region.
 
 :::tip[Name environments after their stage, not their cluster]
-`production` stays true when the environment moves to another region or to your own cluster;
-`aws-eu-west-1` does not.
+`production` says what the environment is for; `aws-eu-west-1` only says where it runs. The alias
+is written in lower case, and it names the stream of the logs of the environment.
 :::
+
+An environment is not edited once created: its alias, type and target stay as they were chosen.
+To change them, create another environment and bind the integrations to it.
 
 ## Environment services
 
