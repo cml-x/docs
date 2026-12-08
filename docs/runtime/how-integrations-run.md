@@ -103,7 +103,7 @@ An integration can receive configuration in four ways. They differ in what they 
 | Property files | [Configuration](/runtime/settings/configuration) | `{{name}}` |
 | Environment variables | [Environment](/runtime/settings/environment) | `${env:NAME}` |
 | Files | [Resources](/runtime/settings/resources) | A path, such as `/etc/orders/catalog.json` |
-| Runtime properties | [Camel Runtime](/runtime/settings/camel-runtime) | Read by the runtime itself |
+| Runtime properties | [Configuration](/runtime/settings/configuration) | Read by the runtime itself |
 
 :::tip[Read the build log first]
 When a deployment fails, the page of the integration shows the build with its log. Most failures

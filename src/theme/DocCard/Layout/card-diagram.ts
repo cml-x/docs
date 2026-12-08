@@ -70,7 +70,6 @@ export const DIAGRAM_BY_PAGE: Readonly<Record<string, CardDiagram>> = {
   'runtime/trust-private-certificates': 'lock',
   'runtime/settings/affinity': 'placement',
   'runtime/settings/build': 'build',
-  'runtime/settings/camel-runtime': 'gearFlow',
   'runtime/settings/compute': 'gauges',
   'runtime/settings/configuration': 'fileToBox',
   'runtime/settings/container': 'nested',

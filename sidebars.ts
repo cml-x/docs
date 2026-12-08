@@ -72,7 +72,6 @@ const sidebars: SidebarsConfig = {
             "runtime/settings/environment",
             "runtime/settings/compute",
             "runtime/settings/jvm",
-            "runtime/settings/camel-runtime",
             "runtime/settings/build",
             "runtime/settings/health-probes",
             "runtime/settings/disruption-budget",

@@ -193,7 +193,6 @@ This step used four settings. The others follow the same pattern: add the capabi
 
 | Setting | What it does |
 |---|---|
-| **Camel Runtime** | Runtime properties added to the application |
 | **Build** | Build-time properties, and the CPU and memory of the build |
 | **JVM** | JVM flags, debugging, trusted certificate authorities ([next step](/tutorial/trust)) |
 | **Health Probes** | When the integration is considered alive and ready |

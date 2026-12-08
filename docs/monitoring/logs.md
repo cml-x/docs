@@ -52,4 +52,4 @@ OpenSearch, Loki, Splunk, Datadog, Kafka, HTTP), see [Log Exporter](/infra/log-e
 ## Related pages
 
 - [Query logs](/monitoring/tasks/search-logs)
-- [Camel runtime properties](/runtime/settings/camel-runtime)
+- [Runtime properties](/runtime/settings/configuration)

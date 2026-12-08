@@ -465,12 +465,6 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `runtime-settings-build` | Procedure | The Build setting | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
 
-### `docs/runtime/settings/camel-runtime.md`
-
-| ID | After | Screen | How to reach it | Status |
-|---|---|---|---|---|
-| `runtime-settings-camel-runtime` | Procedure | The Camel Runtime setting, with a property | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
-
 ### `docs/runtime/settings/compute.md`
 
 | ID | After | Screen | How to reach it | Status |
@@ -481,7 +475,7 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `runtime-settings-configuration` | Procedure | The Configuration setting, with a properties configuration chosen | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
+| `runtime-settings-configuration` | Procedure | The Configuration setting, with a properties configuration chosen and a runtime property | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
 
 ### `docs/runtime/settings/container.md`
 
