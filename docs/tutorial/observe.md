@@ -22,13 +22,15 @@ mvn:io.quarkus:quarkus-micrometer-opentelemetry
 | Metrics | Micrometer: Camel, JVM and process meters | OTLP |
 | Traces | OpenTelemetry spans of the Camel exchanges | OTLP |
 
-Each signal carries the resource attributes set by the platform:
+Metrics and traces carry the resource attributes set by the platform:
 
 | Attribute | Value |
 |---|---|
 | `service.name` | The name of the integration, here `orders-api` |
 | `service.namespace` | The alias of the environment |
-| `deployment.environment` | The alias of the environment |
+| `deployment.environment.name` | The alias of the environment, in lower case |
+
+A log entry names the integration in `service_name`, and its stage (`build`, `deploy`, `run`) in `stage`.
 
 In **Monitoring**, the organization is the business unit and the stream is the environment. Both
 are taken from what is selected in the console.

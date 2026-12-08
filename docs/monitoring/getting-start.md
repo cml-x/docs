@@ -54,13 +54,15 @@ Every integration is instrumented at build time. See
 | Metrics | Micrometer meters: `camel_*`, `jvm_*`, `process_*` | OTLP |
 | Traces | OpenTelemetry spans of the Camel exchanges | OTLP |
 
-Resource attributes on every signal:
+Resource attributes on metrics and traces:
 
 ```properties
 service.name=<integration name>
 service.namespace=<environment alias>
-deployment.environment=<environment alias>
+deployment.environment.name=<environment alias, in lower case>
 ```
+
+Log entries carry their own fields, `service_name` first: see [Fields of a log entry](/monitoring/logs#fields-of-a-log-entry).
 
 ## What gateways emit
 

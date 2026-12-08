@@ -12,7 +12,7 @@ Rationale: [What traces are for](/monitoring/getting-start#what-traces-are-for).
 
 Tracing comes from `camel:opentelemetry2`, part of every integration. Spans are exported over
 OTLP with the resource attributes `service.name`, `service.namespace` and
-`deployment.environment`. Nothing is declared in the routes.
+`deployment.environment.name`. Nothing is declared in the routes.
 
 ## What a trace contains
 

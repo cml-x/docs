@@ -7,27 +7,46 @@ sidebar_position: 3
 
 Rationale: [What logs are for](/monitoring/getting-start#what-logs-are-for).
 
-## Log format
+## Fields of a log entry
 
-Integrations write their console output as JSON. Each entry is parsed into fields (timestamp,
-level, logger name, message, thread) so that filters apply to a field rather than to a text
-match.
+Integrations write their console output as JSON. The log flow of the environment reads each line
+and keeps the fields that describe the integration, under the same names whatever wrote the line:
+the integration while it runs, its build, or the operator that deploys it. Nothing about the
+cluster under it is kept (pods, nodes, namespaces, labels, images).
 
-:::warning[Output that is not JSON is not parsed]
-The log flow of the environment parses JSON. A line that is not valid JSON (a stack trace
-printed directly to standard output, a library writing its own format) is not split into
-fields. Log through the Camel `log` step or a logger, not with `System.out`.
-:::
+| Field | Value | Present on |
+|---|---|---|
+| `_timestamp` | Time the line was written, in microseconds | Every entry |
+| `service_name` | Name of the integration | Every entry |
+| `service_namespace` | Name of the integration group | `run` |
+| `environment` | Alias of the environment, in lower case | Every entry |
+| `stage` | `build`, `deploy` or `run` | Every entry of an integration |
+| `level` | `DEBUG`, `INFO`, `WARN` or `ERROR` | Lines that give a level |
+| `message` | Text of the line | Every entry |
+| `logger` | Logger that wrote the line: the `logName` of a `log` step, a component, Maven | Lines that give one |
+| `build` | Build that produced the running image, or the build being run | `build`, `run`, end of a build |
+| `step` | Task of the build: `builder` (Maven), `package`, `jib` (image) | `build` |
+| `instance` | Last part of the instance name, to tell replicas apart | `run` |
+| `thread` | Camel thread, such as `Camel (camel-1) thread #1 - timer://orders` | `run` |
+| `trace_id`, `span_id` | Trace and span of the exchange | Lines written during a traced exchange |
+| `exception` | Stack trace, as text | Errors that carry one |
+| `from`, `to` | Phase before and after a change of the integration's state | `deploy` |
+| `build_result`, `build_duration` | Outcome and duration of a build, in seconds | `deploy` |
 
-## Fields added by the platform
+`stage = 'deploy'` lines come from the operator: changes of state, the end of a build, errors such
+as a Maven dependency that cannot be resolved. They name the integration they are about in
+`service_name`.
 
-On top of what the integration logs, each entry carries the fields that tell you where it comes from.
+A line that is not JSON (a stack trace printed to standard output, a library with its own format)
+is kept, its colour codes removed, with the text in `message` and no `level`. Log through the
+Camel `log` step or a logger, not with `System.out`, to get the level and the logger. Lines with
+nothing to read, such as Maven's separators, are dropped.
 
-| Field | Value |
-|---|---|
-| `service.name` | Name of the integration |
-| `service.namespace` | Alias of the environment |
-| Trace and span identifiers | Present on entries written during a traced exchange |
+The other services of the environment, such as the Camel Messaging Service, keep the same fields
+without `stage`, their name in `service_name`.
+
+Logs reach the store through the log flow only. Metrics and traces go through OpenTelemetry, and
+`trace_id` links an entry to its trace.
 
 ## Logging from a route
 

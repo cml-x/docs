@@ -16,7 +16,7 @@ Each question about an integration has one signal that answers it. This table ma
 |---|---|---|
 | Is it deployed and ready? | Phase, instances, revision | Page of the integration, Runtime Manager |
 | Did the build succeed? | Build log | Page of the integration |
-| What did the routes do? | Logs, JSON, per `service.name` | Monitoring, **Logs Insight** |
+| What did the routes do? | Logs, per `service_name` and `stage` | Monitoring, **Logs Insight** |
 | Throughput, failures, latency per route | `camel_exchanges_total`, `camel_route_policy_*` | Monitoring, **Metrics** |
 | Memory, GC, threads | `jvm_*`, `process_cpu_usage` | Monitoring, **Metrics** |
 | Where one request spent its time | Trace | Monitoring, **Distributed Traces** |
