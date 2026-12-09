@@ -109,9 +109,8 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `domain-add` | Add a domain: hosted zone creation and apply | The Add a domain step with `example.com` entered and the names it will be created under | API Manager > Custom Domains > Add Domain | to do |
-| `domain-overview` | Provisioning status: `Ready` and `Synced` conditions of the hosted zone | The page of a deployed domain: the Component block, the DNS Hosted Zone block with zone ID and record sets, Nameservers opened and verified | API Manager > Custom Domains > a domain | to do |
-| `domain-access-point` | Attach a domain to a gateway access point (listener) | The Domain field of an access point opened, showing the platform domain, the internal address and the two choices of `example.com` | API Manager > API Gateways > a gateway > Access points | to do |
+| `domain-add` | Add a domain | The Add a domain form with `example.com` and an alias entered, and the filters it will offer | API Manager > Custom Domains > Add Domain | to do |
+| `domain-access-point` | Domain filters of a gateway access point (listener) | The Domain filter field of an access point opened, showing the platform domain, the internal address and the three choices of `example.com` | API Manager > API Gateways > a gateway > Access points | to do |
 
 ### `docs/api-manager/gateway.md`
 

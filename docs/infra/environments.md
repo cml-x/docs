@@ -99,8 +99,7 @@ Changing the environment keeps you on the page you are on. A list shows what the
 holds; the page of a resource that is not bound to it offers to bind it.
 
 The environment a business unit is created with, `sync-<business unit>`, is never offered: it
-holds resources that belong to the unit as a whole, such as
-[custom domains](/api-manager/domains), whose pages do not depend on the selector.
+holds resources that belong to the unit as a whole, whose pages do not depend on the selector.
 
 ## Target binding
 

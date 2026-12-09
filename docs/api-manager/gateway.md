@@ -57,20 +57,22 @@ HTTP. Use TLS instead when the service must hold the certificate itself.
 ## Listener domains
 
 The domain of an access point is chosen among the [custom domains](/api-manager/domains) of the
-business unit and the platform domain of the cluster. Each is offered in two forms:
+business unit and the platform domain of the cluster. Each custom domain is offered in three
+forms:
 
 | Choice shown | Host name of the listener | Addresses of the APIs |
 |---|---|---|
 | `{api-name}.example.com` | `*.example.com` | One host name per API: `orders.example.com` |
-| `<gateway>.example.com/{path}` | `<gateway>.example.com` | One address, one path per API: `<gateway>.example.com/orders` |
+| `example.com` | `example.com` | The domain itself |
+| `example.com/{path}` | `example.com` | One address, one path per API: `example.com/orders` |
 
 One more choice is always offered, marked **internal**: the address of the gateway inside the
 platform, `<gateway>.<namespace>`. It is what to choose for an access point reached only from
 inside the platform.
 
-A custom domain must be applied and delegated before its names resolve, and an HTTPS access
-point on it needs a certificate covering its host names: see
-[Attach a domain to a gateway access point](/api-manager/domains#attach-a-domain-to-a-gateway-access-point-listener).
+The names of a custom domain resolve once declared in the DNS that hosts the domain, and an
+HTTPS access point on it needs a certificate covering its host names: see
+[Domain filters of a gateway access point](/api-manager/domains#domain-filters-of-a-gateway-access-point-listener).
 
 :::warning[TLS passthrough hides the request from the gateway]
 On a **TLS** access point the gateway forwards encrypted bytes. It cannot read the path or the

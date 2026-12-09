@@ -138,7 +138,7 @@ catalog and cannot invent new permissions.
 
 | Category | Covers |
 |---|---|
-| API Manager | Gateways, API instances, auth gateways, upstreams, policies, cloud resources such as custom domains |
+| API Manager | Gateways, API instances, auth gateways, upstreams, policies, cloud resources |
 | Applications Manager | Integrations, integration groups, storage, policies |
 | Environments Manager | Environments, targets, environment configs |
 | Environment Services | The Camel Integration, Logging and Network services of an environment |
@@ -204,11 +204,10 @@ Rules worth knowing:
    Monitoring Manager and Project Manager permissions are always business-unit-wide.
 4. **Inheritance.** An environment automatically inherits the business unit's permissions. A
    restriction narrows a role to specific environments *instead of* granting it everywhere.
-5. **Cloud resources belong to the business unit.** A [custom domain](/api-manager/domains), like
-   every cloud resource, lives in the environment the business unit is created with
-   (`sync-<business unit>`), not in a deployment environment. Its permissions (the
-   **Cloud Resource** entries of API Manager) are always checked on the business unit, whatever
-   environments the rest of API Manager is restricted to.
+5. **Cloud resources belong to the business unit.** A cloud resource lives in the environment
+   the business unit is created with (`sync-<business unit>`), not in a deployment environment.
+   Its permissions (the **Cloud Resource** entries of API Manager) are always checked on the
+   business unit, whatever environments the rest of API Manager is restricted to.
 
 ### Permission checked per action
 
