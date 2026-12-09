@@ -84,9 +84,23 @@ averaged, in two groups:
 The series carry the name of the cluster in `service_name`. The Kafka request is in the label
 `api_key`: `0` for produce, `1` for fetch.
 
+The request rates count requests, not messages. A producer batches its records, so a single
+produce request may carry any number of them across several topics, and a consumer keeps sending
+fetch requests while there is nothing to read. The cluster reports no count of messages; the bytes
+received per second come closest to the volume written.
+
+## Chart controls on a dashboard
+
+Every chart of a **Dashboard** tab, and of the metrics panel, has two buttons beside its title.
+**i** explains what the chart shows. The table button lists, under the chart, the samples it is
+drawn from: one row per time, newest first, one column per series.
+
 ## An empty chart
 
-A chart stays empty when the stream of its first metric does not exist yet: the integration or the
+A chart with nothing to show keeps its size and reads **No data**, with a button that asks again
+for that chart alone, over the same period as the others.
+
+It stays empty when the stream of its first metric does not exist yet: the integration or the
 cluster has not emitted that meter. `camel_route_policy_*` appears after the first exchange,
 `jvm_gc_pause_*` after the first collection.
 
