@@ -11,8 +11,10 @@ Rationale: [What logs are for](/monitoring/getting-start#what-logs-are-for).
 
 Integrations write their console output as JSON. The log flow of the environment reads each line
 and keeps the fields that describe the integration, under the same names whatever wrote the line:
-the integration while it runs, its build, or the operator that deploys it. Nothing about the
-cluster under it is kept (pods, nodes, namespaces, labels, images).
+the integration while it runs, its build, or the operator that deploys it. Of the cluster under
+it, the line keeps where it was written (namespace, pod, container, node, image) under the names
+the metrics and the traces carry, so that one filter reads the three; labels and annotations are
+left out.
 
 | Field | Value | Present on |
 |---|---|---|
@@ -32,6 +34,9 @@ cluster under it is kept (pods, nodes, namespaces, labels, images).
 | `exception` | Stack trace, as text | Errors that carry one |
 | `from`, `to` | Phase before and after a change of the integration's state | `deploy` |
 | `build_result`, `build_duration` | Outcome and duration of a build, in seconds | `deploy` |
+| `k8s_namespace_name`, `k8s_pod_name`, `k8s_container_name` | Namespace, pod and container that wrote the line | Every entry |
+| `k8s_node_name` | Node the pod runs on | Every entry |
+| `container_image_name` | Image of the container, without its tag or digest | Every entry |
 
 `stage = 'deploy'` lines come from the operator: changes of state, the end of a build, errors such
 as a Maven dependency that cannot be resolved. They name the integration they are about in
