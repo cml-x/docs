@@ -19,13 +19,18 @@ Open the environment, go to **Camel Integration**, then **Activate Camel integra
 
 | Field | What it is | Default |
 |---|---|---|
-| **Version** | The version of Camel K that builds and runs the integrations of this environment. | `2.11.0` |
+| **Version** | The version of Camel K that builds and runs the integrations of this environment. Its chart and its operator image are published together under the same version. | `2.11` |
+| **Runtime** | The runtime integrations are built for: Quarkus, or the legacy Quarkus runtime. | Quarkus |
+| **Runtime Version** | Only for the legacy runtime. | — |
+| **Base Image** | The image integrations are built on, chosen from the images the platform offers. | OpenJDK 17 (Microsoft, distroless) |
+
+These fields can be changed later from the **Properties** tab of the service.
 
 Then click **Apply** on the environment. The page shows whether the service is healthy.
 
 ## Service Settings
 
-Six settings adjust the service. Each has its own page under **Camel Integration**.
+Four settings adjust the service. Each has its own page under **Camel Integration**.
 
 ### Registry
 
@@ -69,29 +74,14 @@ internet, and gives you one place to control which artifacts may be used.
 
 ### Build
 
-How the integrations of this environment are built.
+How the integrations of this environment are built. Each build runs in a pod of its own.
 
 | Field | What it is | Default |
 |---|---|---|
-| **Build Strategy** | Where builds run: in a pod of their own, or inside the operator. | In a pod of its own |
 | **Build Order** | In which order waiting builds run: one after the other, by dependencies, or first in first out. | One after the other |
 | **CPU Request**, **Memory Request** | What a build asks for. | 200m, 512Mi |
 | **CPU Limit**, **Memory Limit** | The most a build may use. | 1000m, 1Gi |
 | **Build Timeout** | The longest a build may take, such as `10m`. | — |
-
-### Runtime
-
-What the integrations of this environment run on.
-
-| Field | What it is | Default |
-|---|---|---|
-| **Runtime** | The runtime integrations are built for: Quarkus, or the legacy Quarkus runtime. | Quarkus |
-| **Runtime Version** | Only for the legacy runtime. | — |
-| **Base Image** | The image integrations are built on. | `mcr.microsoft.com/openjdk/jdk:17-distroless` |
-
-### Operator Version
-
-The version of the operator that builds and runs the integrations of this environment.
 
 ### Operator Resources
 
