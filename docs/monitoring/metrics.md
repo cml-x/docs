@@ -4,7 +4,8 @@ sidebar_position: 4
 ---
 
 **Metrics** queries the metric streams of the environment with PromQL. Every series carries
-`service_name`, the integration or the gateway, and `service_namespace`, the environment.
+`service_name`, the integration, the gateway or the messaging cluster, and `service_namespace`,
+the environment.
 
 Rationale: [What metrics are for](/monitoring/getting-start#what-metrics-are-for).
 
@@ -63,10 +64,30 @@ sum(rate(listener_http_downstream_rq_xx{envoy_response_code_class="5"}[5m]))
  / sum(rate(listener_http_downstream_rq_xx[5m]))
 ```
 
+## Messaging cluster metrics
+
+A cluster of the Camel Messaging Service reports what its servers receive and answer, and how long
+its storage takes. The **Dashboard** tab of the cluster charts eight of them, every five minutes
+averaged, in two groups:
+
+| Group | Chart | What it shows |
+|---|---|---|
+| Traffic | Write Requests Rate | Kafka produce requests per second |
+| Traffic | Read Requests Rate | Kafka fetch requests per second |
+| Traffic | Data Received per Second | Bytes clients send to the cluster |
+| Traffic | Data Sent per Second | Bytes the cluster sends to clients |
+| Performance | Request Duration (avg) | Time to answer a request, in milliseconds; a fetch waits up to its own wait time when there is nothing to read |
+| Performance | Request Size (avg) | Size of a request, in bytes |
+| Performance | Storage Write Duration (avg) | Time to store the messages of a produce request, in milliseconds |
+| Performance | Storage Query Duration (avg) | Time of a query to the storage of the cluster, in milliseconds |
+
+The series carry the name of the cluster in `service_name`. The Kafka request is in the label
+`api_key`: `0` for produce, `1` for fetch.
+
 ## An empty chart
 
-A chart stays empty when the stream of its first metric does not exist yet: the integration has
-not emitted that meter. `camel_route_policy_*` appears after the first exchange,
+A chart stays empty when the stream of its first metric does not exist yet: the integration or the
+cluster has not emitted that meter. `camel_route_policy_*` appears after the first exchange,
 `jvm_gc_pause_*` after the first collection.
 
 ## Related pages

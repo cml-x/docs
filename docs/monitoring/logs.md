@@ -47,8 +47,9 @@ is kept, its colour codes removed, with the text in `message` and no `level`. Lo
 Camel `log` step or a logger, not with `System.out`, to get the level and the logger. Lines with
 nothing to read, such as Maven's separators, are dropped.
 
-The other services of the environment, such as the Camel Messaging Service, keep the same fields
-without `stage`, their name in `service_name`.
+The other services of the environment keep the same fields without `stage`, their name in
+`service_name`. The servers of a messaging cluster carry the name of their cluster, the one its
+metrics carry: **View Logs** on the cluster's page filters on it.
 
 Logs reach the store through the log flow only. Metrics and traces go through OpenTelemetry, and
 `trace_id` links an entry to its trace.
