@@ -109,8 +109,8 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `domain-add` | Add a domain | The Add a domain form with `example.com` and an alias entered, and the filters it will offer | API Manager > Custom Domains > Add Domain | to do |
-| `domain-access-point` | Domain filters of a gateway access point (listener) | The Domain filter field of an access point opened, showing the platform domain, the internal address and the three choices of `example.com` | API Manager > API Gateways > a gateway > Access points | to do |
+| `domain-add` | Register the domains of a public gateway | The Domains tab of a public gateway with `api.example.com` and `*.example.com` listed | API Manager > Custom Domains > Add Domain | to do |
+| `domain-access-point` | Domain filters of a gateway access point (listener) | The Domain filter field of an access point opened, showing the internal host of the gateway and its two domains | API Manager > API Gateways > a gateway > Access points | to do |
 
 ### `docs/api-manager/gateway.md`
 
