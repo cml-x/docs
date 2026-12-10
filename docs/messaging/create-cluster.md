@@ -37,12 +37,14 @@ a topic for a first client.
 
 {/* screenshot: cms-create-settings */}
 
-3. **Settings.** Give the name of the cluster, fill the fields of the storage, then under
+3. **Settings.** Give the name of the cluster. The **Configuration** tab holds the required fields
+   of the storage. In the **Advanced** tab, the optional fields of the storage, then under
    **Security** turn on **Encrypt connections (TLS)** and pick the certificate, and turn on **Clients
    sign in**.
    To reach the cluster from outside the platform, turn on **Reachable from outside the platform**
-   under **Access from outside the platform**, choose the gateway and its TLS access point (and
-   type the host name if the access point has no domain), then the certificate. The panel shows the address clients connect to.
+   under **Access from outside the platform** in the **Advanced** tab, choose the gateway and its
+   TLS access point (and type the host name if the access point has no domain), then the
+   certificate. The panel shows the address clients connect to.
 4. Click **Create cluster**. The page of the cluster opens, and says that it was created.
 5. Click **Apply changes** to deploy it in the environment.
 6. On the **Users** tab, **Create user**, then **Apply changes** on the page of the user.
