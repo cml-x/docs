@@ -32,6 +32,23 @@ that a restart would lose, so the console offers no sign-in, and no users, on it
 has one broker and cannot be autoscaled, kept or not.
 :::
 
+## Choosing a Storage
+
+The storage cannot be changed once the cluster exists, so it is the first decision. It follows from
+how many brokers the cluster will need and from where its messages should live.
+
+| Situation | Storage |
+|---|---|
+| A cluster for development or a test, whose messages can be lost | **Local**, not kept across restarts |
+| A small cluster that one broker serves, without a bucket or a database at hand | **Local**, kept on a disk |
+| A cluster that must grow and shrink with its load, or survive the loss of a node | **S3** |
+| A team that already runs and backs up a PostgreSQL database | **PostgreSQL** |
+
+With S3 or PostgreSQL, every write of a message waits for the store: the **Storage Write Duration**
+chart of the [metrics](#metrics) shows how long. A bucket in the same region as the cluster keeps
+that time low. A local storage on a disk stays on one broker: it cannot be autoscaled, and it is
+deleted with its cluster.
+
 ## Access
 
 Every cluster is reached through a TLS access point of a [gateway](/api-manager/gateway) of the
@@ -65,6 +82,18 @@ name is a hash of the application and the cluster: it is not a field.
 :::danger[A cluster without sign-in accepts every client that reaches it]
 On a public gateway, that is anyone on the Internet who knows its address.
 :::
+
+## Recommended Settings
+
+For a cluster that applications depend on:
+
+- Turn on **Clients sign in** on every cluster behind a public gateway. Without it, anyone who
+  knows the address can read and write its topics.
+- Take its certificate from an [Issued Certificate](/config-sources/templates#issued-certificate)
+  configuration, so that it is renewed before it expires.
+- Keep the default deletion policies: messages kept, deletion refused while users or topics remain.
+- Declare its topics in the console rather than letting clients create them: a declared topic keeps
+  the partitions and the retention chosen for it.
 
 ## Brokers
 
