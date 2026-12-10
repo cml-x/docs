@@ -52,6 +52,8 @@ open no port of their own:
   `/<business unit>/<environment>/<name>`; Traefik ends TLS there.
 
 Such a gateway refuses the access points Traefik cannot reach: TCP, and TLS without a domain.
+[Gateway Exposure on Managed and k3s Clusters](/api-manager/gateway-exposure) explains both
+paths, and what to put in front of several servers.
 
 ### Access points (listeners)
 

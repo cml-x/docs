@@ -283,6 +283,7 @@ const sidebars: SidebarsConfig = {
           "collapsed": true,
           "items": [
             "api-manager/api-delivery-architecture",
+            "api-manager/gateway-exposure",
             "api-manager/getting-start",
             "api-manager/how-requests-are-routed",
             "api-manager/policies",

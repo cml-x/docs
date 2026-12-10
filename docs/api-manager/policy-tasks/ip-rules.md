@@ -54,6 +54,7 @@ HTTP/1.1 403 Forbidden
 
 - Rules are read in order: put the most specific first.
 - The address seen is the one the gateway receives the connection from. Behind a proxy of your own, it is the address of that proxy.
+- On a k3s cluster, a public gateway is reached through Traefik and sees the address of Traefik: see [Gateway Exposure on Managed and k3s Clusters](/api-manager/gateway-exposure#traefik-as-the-only-entry-on-k3s).
 
 ## See also
 
