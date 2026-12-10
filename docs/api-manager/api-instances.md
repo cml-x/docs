@@ -52,8 +52,9 @@ address.
 
 Choose what answers the requests:
 
-- a **service of the platform**: an integration or another service of the environment, with its
-  port;
+- a **service of the platform**: an integration, a messaging cluster or another service of the
+  environment, with its port. A messaging cluster offers its brokers: with external brokers, the
+  service `<cluster>-external` is the one to publish to clients outside the platform;
 - an [upstream](/api-manager/upstreams), a service outside the environment that you declared.
 
 ## Audience ID (`aud` claim)
