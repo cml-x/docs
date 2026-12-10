@@ -404,6 +404,12 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `projects-tasks-create-a-release` | Procedure | The releases of a repository, and the panel that creates one | Integration Fabric > Integrations > a repository > releases | to do |
 
+### `docs/projects/tasks/connect-a-git-provider.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `projects-tasks-connect-a-git-provider` | Procedure | The choice of the Git provider, the one in use marked by a blue border and a check | Integration Fabric > Integrations > Git Source > Change source | to do |
+
 ### `docs/projects/tasks/create-a-repository.md`
 
 | ID | After | Screen | How to reach it | Status |

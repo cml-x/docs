@@ -124,6 +124,7 @@ const sidebars: SidebarsConfig = {
           "label": "Repositories and Schemas",
           "collapsed": true,
           "items": [
+            "projects/tasks/connect-a-git-provider",
             "projects/tasks/create-a-repository",
             "projects/tasks/create-from-a-template",
             "projects/tasks/edit-in-the-web-ide",
