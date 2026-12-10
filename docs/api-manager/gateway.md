@@ -22,32 +22,36 @@ The exposure mode decides from where the gateway can be reached. It determines t
 | Mode | Who can reach the gateway |
 |---|---|
 | **Public** | Anyone on the internet. This is the default. |
-| **Private** | Your private network only. |
 | **Internal** | Only what runs inside the platform. |
 
 ### Cloud provider
 
-A public or private gateway also asks for the cloud provider of the clusters of the environment:
+A public gateway also asks for the cloud provider of the clusters of the environment:
 DigitalOcean (the default), Microsoft Azure (AKS), Amazon Web Services (EKS), Google Cloud (GKE)
-or Oracle Cloud (OKE). Each provider builds the load balancer from its own settings, and a
-private gateway only stays off the internet when its provider is the right one.
+or Oracle Cloud (OKE). Each provider builds the load balancer from its own settings.
 
-| Provider | Public | Private | Health check of the proxies |
-|---|---|---|---|
-| DigitalOcean | regional network load balancer | `do-loadbalancer-network: INTERNAL` | HTTP on 8080, `/ping` |
-| Azure (AKS) | the provider's default | `azure-load-balancer-internal: "true"` | the provider's default (TCP) |
-| AWS (EKS) | `aws-load-balancer-scheme: internet-facing` | `aws-load-balancer-scheme: internal` | HTTP on 8080, `/ping`, the proxies as targets |
-| Google Cloud (GKE) | the provider's default | `networking.gke.io/load-balancer-type: Internal` | set by GKE, not configurable |
-| Oracle Cloud (OKE) | network load balancer | `oci-network-load-balancer.oraclecloud.com/internal: "true"` | the provider's default |
+| Provider | Load balancer | Health check of the proxies |
+|---|---|---|
+| DigitalOcean | regional network load balancer | HTTP on 8080, `/ping` |
+| Azure (AKS) | the provider's default | the provider's default (TCP) |
+| AWS (EKS) | `aws-load-balancer-scheme: internet-facing` | HTTP on 8080, `/ping`, the proxies as targets |
+| Google Cloud (GKE) | the provider's default | set by GKE, not configurable |
+| Oracle Cloud (OKE) | network load balancer | the provider's default |
 
 On AWS, the load balancers come from the AWS Load Balancer Controller, which has to be installed
 on the cluster.
 
-A cluster without load balancers, such as k3s, ignores the provider. A public or private gateway
-is opened there on a port of every server (from 30000 to 32767), and the gateway counts as ready
-once its proxies are. Spreading the calls over the servers is then left to what sits in front of
-them: several DNS records, a shared address or a load balancer of your own. Calls that reach the
-proxies through another server lose the address of their caller.
+A cluster without load balancers, such as k3s, ignores the provider. Traefik, the entry point of
+the cluster on ports 80 and 443, publishes a public gateway there, and the proxies of the gateway
+open no port of their own:
+
+- an HTTPS or TLS access point with a domain is reached on port 443, by the name the caller asks
+  for; Traefik passes the encrypted traffic through, and the gateway ends TLS with its own
+  certificate;
+- an API on an HTTP access point without domain is reached on port 443 at its path,
+  `/<business unit>/<environment>/<name>`; Traefik ends TLS there.
+
+Such a gateway refuses the access points Traefik cannot reach: TCP, and TLS without a domain.
 
 ### Access points (listeners)
 

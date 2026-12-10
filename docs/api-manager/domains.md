@@ -76,7 +76,7 @@ name of the API instance and its environment; nothing is typed:
 
 ## Limits and Constraints
 
-- Domains are registered on public gateways. A private or internal gateway offers no domain but
+- Domains are registered on public gateways. An internal gateway offers no domain but
   its internal host.
 - A domain is offered only to the access points of the gateway it is registered on. To serve the
   same domain on two gateways, register it on both.

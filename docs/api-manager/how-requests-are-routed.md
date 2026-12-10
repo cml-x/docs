@@ -23,7 +23,7 @@ Four objects take part in routing a request. Each decides one thing, and each is
 
 | Object | Decides | You manage it in |
 |---|---|---|
-| **Gateway** | Who can reach it at all: the internet, your private network, or the platform only | [API Gateways](/api-manager/gateway) |
+| **Gateway** | Who can reach it at all: the internet, or the platform only | [API Gateways](/api-manager/gateway) |
 | **Access point** | The port, the kind of traffic, and (for HTTPS) the certificate | The gateway |
 | **API instance** | Which requests are for this API (by host name and path) and which service answers | [API Instances](/api-manager/api-instances) |
 | **Policy** | Whether a request may go on, and how the gateway treats it | [Policies](/api-manager/policies) |

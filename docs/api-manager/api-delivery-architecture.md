@@ -6,17 +6,16 @@ sidebar_position: 0.5
 A call to one of your APIs crosses the same four stages whatever the API: an entry that depends
 on the exposure of the gateway, the proxy of the gateway, a route, and the service that answers.
 
-![A caller enters through the exposure of the gateway (public, private or internal), then the gateway proxy ends TLS on an access point, matches an API instance, applies its policies and forwards to an integration or to an upstream](/img/api-manager/api-delivery.drawio.png)
+![A caller enters through the exposure of the gateway (public or internal), then the gateway proxy ends TLS on an access point, matches an API instance, applies its policies and forwards to an integration or to an upstream](/img/api-manager/api-delivery.drawio.png)
 
-## Public, private or internal entry
+## Public or internal entry
 
 A gateway has one exposure, chosen when it is created. It decides from where the gateway can be
 reached at all, before any route or policy is looked at.
 
 | Exposure | Who can reach it | How |
 |---|---|---|
-| **Public** | Anyone on the internet | A public load balancer |
-| **Private** | Your private network only | A private load balancer |
+| **Public** | Anyone on the internet | A public load balancer, or the entry point of a platform without load balancers |
 | **Internal** | Only what runs inside the platform | An address inside the platform, no load balancer facing outside |
 
 To publish the same service to partners and to other teams, use two gateways with two

@@ -38,8 +38,8 @@ from the gateway, in the next step.
 
 Open **API Manager**, go to **API Gateways**, and create `public-gateway`.
 
-- **Exposure Mode**: **Public**, to be reached from the internet. **Private** keeps it on your
-  private network, **Internal** inside the platform.
+- **Exposure Mode**: **Public**, to be reached from the internet. **Internal** keeps it inside the
+  platform.
 - **Access Points.** Add one:
 
 | Field | Value |

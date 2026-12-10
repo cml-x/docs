@@ -36,10 +36,10 @@ API Manager works with a handful of objects. A request crosses them in this orde
 You need a service to publish, such as an [integration](/runtime/getting-start) that is running, for
 example.
 
-1. **Create a gateway.** Choose its exposure (public, private or internal) and add an **HTTPS**
+1. **Create a gateway.** Choose its exposure (public or internal) and add an **HTTPS**
    access point with a [TLS certificate](/config-sources/templates#tls-certificate).
-2. **Create an API instance.** Choose the gateway and its access point, give the host name of the
-   API, and choose the service that answers.
+2. **Create an API instance.** Choose the gateway and its access point, whose domain gives the
+   address of the API, then the service that answers.
 3. **Deploy**, then call the address.
 
 The API is then open to everyone: protect it before giving the address out.
