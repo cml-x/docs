@@ -54,7 +54,7 @@ For APIs called by applications. A token expires and names the API it is for, wh
 TOKEN=$(curl -s -u "<client-id>:<secret>" https://auth.example.com/api/oidc/token \
   -d grant_type=client_credentials -d scope="orders.read" | jq -r .access_token)
 
-curl -i -H "Authorization: Bearer $TOKEN" https://orders.example.com/orders
+curl -i -H "Authorization: Bearer $TOKEN" https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"

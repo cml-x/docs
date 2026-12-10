@@ -44,7 +44,7 @@ Always, on an API in production: without a timeout, a slow service holds connect
 ## Verification
 
 ```bash title="A request that takes too long"
-curl -i https://orders.example.com/orders/slow
+curl -i https://orders-dev.example.com/orders/slow
 ```
 
 ```http title="Answer"

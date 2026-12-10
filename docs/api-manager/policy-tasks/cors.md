@@ -48,7 +48,7 @@ When the API is called from JavaScript running in a browser, on a page that is n
 ## Verification
 
 ```bash title="What a browser asks before calling"
-curl -i -X OPTIONS https://orders.example.com/orders \
+curl -i -X OPTIONS https://orders-dev.example.com/orders \
   -H "Origin: https://app.example.com" \
   -H "Access-Control-Request-Method: GET"
 ```

@@ -43,7 +43,7 @@ To pass a fixed value to a service, to hide a header that reveals too much, or t
 ## Verification
 
 ```bash title="See the headers of a response"
-curl -sI https://orders.example.com/orders
+curl -sI https://orders-dev.example.com/orders
 ```
 
 ## Behavior and limits

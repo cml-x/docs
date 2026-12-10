@@ -43,7 +43,7 @@ To open an API to your partners' addresses only, or to block an address that mis
 ## Verification
 
 ```bash title="From an address that is not allowed"
-curl -i https://orders.example.com/orders
+curl -i https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"

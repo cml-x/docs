@@ -39,8 +39,8 @@ Four objects take part in routing a request. Each decides one thing, and each is
 
 | Request | API instances published | Goes to |
 |---|---|---|
-| `orders.example.com/orders/12` | `orders.example.com` | That API |
-| `api.example.com/orders/12` | `api.example.com` + `/orders`, `api.example.com` + `/` | The one on `/orders` |
+| `orders-dev.example.com/orders/12` | `orders-dev.example.com` | That API |
+| `api.example.com/dev/orders/12` | `api.example.com` + `/dev/orders`, `api.example.com` + `/dev/billing` | The one on `/dev/orders` |
 | `other.example.com/` | None for that name | `404` |
 
 ## TLS termination and passthrough

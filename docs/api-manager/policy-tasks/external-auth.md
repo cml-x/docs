@@ -46,7 +46,7 @@ When the decision follows rules of your own that no other rule expresses: a cont
 ## Verification
 
 ```bash title="A request your service refuses"
-curl -i https://orders.example.com/orders
+curl -i https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"

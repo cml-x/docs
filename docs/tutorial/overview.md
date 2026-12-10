@@ -20,7 +20,7 @@ An **orders** service:
 - it reads a greeting from a **property file**, a region from an **environment variable**, and a
   catalog from a **file**;
 - it calls a partner over HTTPS, signed by a **private certificate authority**;
-- it is published as `https://orders.example.com`, then protected.
+- it is published as `https://orders-dev.example.com`, then protected.
 
 ## Tutorial steps
 

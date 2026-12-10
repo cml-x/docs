@@ -49,7 +49,7 @@ For a small number of known applications, when a key in a header is enough. For 
 ## Verification
 
 ```bash title="Without a key"
-curl -i https://orders.example.com/orders
+curl -i https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"
@@ -57,7 +57,7 @@ HTTP/1.1 401 Unauthorized
 ```
 
 ```bash title="With a key"
-curl -i -H "x-api-key: <key>" https://orders.example.com/orders
+curl -i -H "x-api-key: <key>" https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"

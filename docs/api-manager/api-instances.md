@@ -14,7 +14,7 @@ Rationale: [What an API instance decides](/api-manager/getting-start#what-an-api
 
 Open **API Manager**, go to **API Instances**, then create one. Two things are asked for.
 
-### Gateway, listener and host name
+### Gateway and access point
 
 {/* screenshot: api-instance-gateway-select */}
 
@@ -22,18 +22,31 @@ Choose the gateway, then one of its access points. The kind of the access point 
 of route: an HTTP or HTTPS access point gives an HTTP API, a TLS access point a TLS route, a TCP
 access point a TCP route.
 
-Then choose how the API is addressed:
+Nothing else is asked: the address of the API follows from the domain filter of the access point,
+from the name of the API instance and from the environment it is deployed to. For `orders`
+deployed to the environment `dev`:
 
-| Mode | Address of the API | When to use it |
-|---|---|---|
-| **Its own host name** | `orders.example.com` | The API has a name of its own |
-| **A path on the gateway's address** | `gateway.example.com/orders` | Several APIs share one address |
+| Domain filter of the access point | Address of the API |
+|---|---|
+| A wildcard, `*.example.com` | `orders-dev.example.com`, a host name of its own |
+| A fixed name, `api.example.com` | `api.example.com/dev/orders` |
+| None | `/<business unit>/dev/orders`, on any address that reaches the gateway |
 
-With a path, **URL rewrite** is on by default: the path prefix is removed before the request
-reaches your service, so that `/orders/123` arrives as `/123`. Turn it off when your service
-expects the prefix.
+The environment is written in lower case, its spaces turned into hyphens. A host name longer than
+63 characters keeps its first 54 and ends with a short hash of the whole name.
 
-A host name that is not a wildcard is also declared in DNS for you.
+With a path, the prefix is removed before the request reaches your service: `/dev/orders/123`
+arrives as `/123`. Your service answers at its root.
+
+Without a domain filter, only an **HTTP** access point is offered: an HTTPS one needs a domain
+for its certificate. The path names the business unit, so two business units never share one.
+
+The address is shown under the access point while you choose it, and in the **Route** block of
+the API instance once it is deployed. Promoted to another environment, the API instance takes the
+address of that environment.
+
+Two API instances of the same name cannot exist in the same environment: they would share an
+address.
 
 ### Backend reference
 

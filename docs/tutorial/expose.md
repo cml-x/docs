@@ -12,7 +12,7 @@ on a gateway**. The integration itself does not change, and is never reachable d
 
 | | What happens | Where it is set |
 |---|---|---|
-| **1** | The caller resolves `orders.example.com`. The name is declared in DNS for you. | The host name of the API instance |
+| **1** | The caller resolves `orders-dev.example.com`. The name is declared in DNS for you. | The API instance and the domain of its access point |
 | **2** | The request reaches the load balancer of the gateway. | The exposure mode of the gateway |
 | **3** | It enters by an **access point**. On HTTPS, encryption ends here, with your certificate. | The access points of the gateway |
 | **4** | The gateway finds the **API instance** whose host name and path match. | The API instance |
@@ -27,8 +27,9 @@ Two things follow from this picture:
 
 ## 1. TLS certificate
 
-HTTPS needs a certificate for `orders.example.com`. In **Secret Manager**, create a configuration
-of the kind **TLS Certificate** with the certificate and its private key. You can also create it
+HTTPS needs a certificate for the domain of the access point, here the wildcard `*.example.com`. In
+**Secret Manager**, create a configuration of the kind **TLS Certificate** with the certificate and
+its private key. You can also create it
 from the gateway, in the next step.
 
 ## 2. Gateway with an HTTPS listener
@@ -46,6 +47,7 @@ Open **API Manager**, go to **API Gateways**, and create `public-gateway`.
 | Kind | **HTTPS** |
 | Port | `443` |
 | Name | `https` |
+| Domain filter | `*.example.com`, registered in the **Domains** tab of the gateway |
 | Certificate | The TLS Certificate you stored |
 
 Deploy the gateway. One gateway serves many APIs: you create it once per environment and
@@ -57,16 +59,14 @@ exposure, not once per API.
 
 Go to **API Instances** and create `orders`.
 
-**Gateway & Access Point**: choose `public-gateway`, then its access point `https`. Then choose
-how the API is addressed:
+**Gateway & Access Point**: choose `public-gateway`, then its access point `https`. The address of
+the API follows from it and is shown below: `https://orders-dev.example.com`, the name of the API
+instance and its environment under the domain. The route of the integration is reached at
+`https://orders-dev.example.com/orders`.
 
-| Mode | Address | Choose it when |
-|---|---|---|
-| **Its own host name** | `https://orders.example.com/orders` | The API has a name of its own |
-| **A path on the gateway** | `https://api.example.com/orders-api/orders` | Several APIs share one address |
-
-With a path, the prefix is removed before the request reaches the integration, so the route keeps
-listening on `/orders`. Turn **URL rewrite** off if your route expects the prefix.
+On an access point with a fixed name such as `api.example.com`, the API would be reached at
+`api.example.com/dev/orders`, the prefix removed before the request reaches the integration:
+[the rules](/api-manager/api-instances#gateway-and-access-point).
 
 **Backend Service**: choose the service of `orders-api`. Its port comes with it.
 
@@ -80,7 +80,7 @@ security policy of [step 9](/tutorial/secure) before publishing the name.
 ## 4. Test with curl
 
 ```bash title="From anywhere"
-curl https://orders.example.com/orders
+curl https://orders-dev.example.com/orders
 ```
 
 ```json title="Answer"

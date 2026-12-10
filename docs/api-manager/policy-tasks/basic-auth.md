@@ -44,7 +44,7 @@ For an internal tool or a test environment. The password travels with every requ
 ## Verification
 
 ```bash title="With a user name and a password"
-curl -i -u alice:<password> https://orders.example.com/orders
+curl -i -u alice:<password> https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"

@@ -25,6 +25,30 @@ The exposure mode decides from where the gateway can be reached. It determines t
 | **Private** | Your private network only. |
 | **Internal** | Only what runs inside the platform. |
 
+### Cloud provider
+
+A public or private gateway also asks for the cloud provider of the clusters of the environment:
+DigitalOcean (the default), Microsoft Azure (AKS), Amazon Web Services (EKS), Google Cloud (GKE)
+or Oracle Cloud (OKE). Each provider builds the load balancer from its own settings, and a
+private gateway only stays off the internet when its provider is the right one.
+
+| Provider | Public | Private | Health check of the proxies |
+|---|---|---|---|
+| DigitalOcean | regional network load balancer | `do-loadbalancer-network: INTERNAL` | HTTP on 8080, `/ping` |
+| Azure (AKS) | the provider's default | `azure-load-balancer-internal: "true"` | the provider's default (TCP) |
+| AWS (EKS) | `aws-load-balancer-scheme: internet-facing` | `aws-load-balancer-scheme: internal` | HTTP on 8080, `/ping`, the proxies as targets |
+| Google Cloud (GKE) | the provider's default | `networking.gke.io/load-balancer-type: Internal` | set by GKE, not configurable |
+| Oracle Cloud (OKE) | network load balancer | `oci-network-load-balancer.oraclecloud.com/internal: "true"` | the provider's default |
+
+On AWS, the load balancers come from the AWS Load Balancer Controller, which has to be installed
+on the cluster.
+
+A cluster without load balancers, such as k3s, ignores the provider. A public or private gateway
+is opened there on a port of every server (from 30000 to 32767), and the gateway counts as ready
+once its proxies are. Spreading the calls over the servers is then left to what sits in front of
+them: several DNS records, a shared address or a load balancer of your own. Calls that reach the
+proxies through another server lose the address of their caller.
+
 ### Access points (listeners)
 
 {/* screenshot: gateway-access-points */}
@@ -62,8 +86,8 @@ was registered, a full name or a wildcard:
 
 | Choice shown | Addresses of the APIs |
 |---|---|
-| `*.example.com` | One host name per API: `orders.example.com` |
-| `api.example.com` | One address, one path per API: `api.example.com/orders` |
+| `*.example.com` | One host name per API and environment: `orders-dev.example.com` |
+| `api.example.com` | One address, one path per API and environment: `api.example.com/dev/orders` |
 
 One more choice is always offered, marked **internal**: the address of the gateway inside the
 platform, `<gateway>.<namespace>`. It is what to choose for an access point reached only from

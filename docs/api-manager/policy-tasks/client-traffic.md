@@ -48,7 +48,7 @@ To protect a gateway from too many connections, or to require a minimum TLS vers
 ## Verification
 
 ```bash title="Check the TLS version a client is refused"
-curl -i --tlsv1.1 --tls-max 1.1 https://orders.example.com/orders
+curl -i --tlsv1.1 --tls-max 1.1 https://orders-dev.example.com/orders
 ```
 
 ## Behavior and limits

@@ -43,7 +43,7 @@ To protect a service from overload, from a client that loops, or from an unexpec
 ## Verification
 
 ```bash title="Beyond the limit"
-for i in $(seq 1 120); do curl -s -o /dev/null -w "%{http_code}\n" https://orders.example.com/orders; done | sort | uniq -c
+for i in $(seq 1 120); do curl -s -o /dev/null -w "%{http_code}\n" https://orders-dev.example.com/orders; done | sort | uniq -c
 ```
 
 ```text title="Result, with 100 requests per minute"

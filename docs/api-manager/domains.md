@@ -47,8 +47,8 @@ points**, and choose the filter among:
 
 | Filter chosen | Addresses of the APIs |
 |---|---|
-| `*.example.com` | One host name per API: `orders.example.com` |
-| `api.example.com` | One address, one path per API: `api.example.com/orders` |
+| `*.example.com` | One host name per API and environment: `orders-dev.example.com` |
+| `api.example.com` | One address, one path per API and environment: `api.example.com/dev/orders` |
 
 An access point serves one domain. To serve two domains, add one access point per domain. Apply
 the gateway for the change to take effect.
@@ -66,15 +66,13 @@ gateway forwards the encrypted traffic and the backend holds the certificate.
 ## Publish an API under the domain
 
 When you create an [API instance](/api-manager/api-instances), choose the gateway and the
-access point that carries the domain. The access point decides how the API is addressed:
+access point that carries the domain. The access point decides how the API is addressed, from the
+name of the API instance and its environment; nothing is typed:
 
-| Access point domain | Address of the API | What you enter |
-|---|---|---|
-| `*.example.com` | `orders.example.com` | The host name of the API, under the domain |
-| `api.example.com` | `api.example.com/orders` | The base path of the API |
-
-A route is accepted by the gateway only if its host name matches the domain of the access
-point: `orders.example.org` is refused on an access point for `*.example.com`.
+| Access point domain | Address of `orders` in `dev` |
+|---|---|
+| `*.example.com` | `orders-dev.example.com` |
+| `api.example.com` | `api.example.com/dev/orders` |
 
 ## Limits and Constraints
 

@@ -44,7 +44,7 @@ The quickest way to close an API.
 <TabItem value="without" label="Without a key" default>
 
 ```bash
-curl -i https://orders.example.com/orders
+curl -i https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"
@@ -56,7 +56,7 @@ HTTP/1.1 401 Unauthorized
 
 ```bash
 # highlight-next-line
-curl -i -H "x-api-key: <key>" https://orders.example.com/orders
+curl -i -H "x-api-key: <key>" https://orders-dev.example.com/orders
 ```
 
 ```http title="Answer"
@@ -83,7 +83,7 @@ it can call the API until you remove it.
 3. Deploy.
 
 ```bash title="With a user name and a password"
-curl -u alice:<password> https://orders.example.com/orders
+curl -u alice:<password> https://orders-dev.example.com/orders
 ```
 
 A browser shows its own sign-in prompt. **Forward Username Header** passes the verified user name
@@ -124,7 +124,7 @@ curl -u "<client-id>:<secret>" https://auth.example.com/api/oidc/token \
 ```
 
 ```bash title="2. Call the API with the token"
-curl -H "Authorization: Bearer eyJhbGciOi..." https://orders.example.com/orders
+curl -H "Authorization: Bearer eyJhbGciOi..." https://orders-dev.example.com/orders
 ```
 
 Why it is better than a key:
