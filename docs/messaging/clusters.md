@@ -32,37 +32,39 @@ that a restart would lose, so the console offers no sign-in, and no users, on it
 has one broker and cannot be autoscaled, kept or not.
 :::
 
-## Security
+## Access
+
+Every cluster is reached through a TLS access point of a [gateway](/api-manager/gateway) of the
+environment, at one address that its brokers announce to every client, those of the platform
+included. The gateway decides whether the cluster is public or internal: a public gateway makes it
+reachable from outside the platform, an internal one keeps it inside.
 
 | Field | What it does | Default |
 |---|---|---|
-| **Encrypt connections (TLS)** | TLS on the Kafka listener | Off |
-| **Certificate** | A [TLS Certificate](/config-sources/templates#tls-certificate) configuration: `tls.crt`, `tls.key` and `ca.crt` | — |
+| **Gateway and access point** | A TLS access point of a gateway of the environment, and the host name when it has no domain | — |
+| **Certificate** | The [TLS Certificate](/config-sources/templates#tls-certificate) or Issued Certificate configuration the brokers present: it covers the name of the cluster | — |
+
+The name of the cluster is the domain of the access point, `<cluster>-<environment>.<domain>` under
+a wildcard domain, or the host name typed for an access point without domain. The port is 443 on a
+gateway published by Traefik, the port of the access point otherwise. A `TLSRoute` on the access
+point passes the connections to the Service of the cluster by SNI, and the brokers terminate TLS.
+The status gives the address in `bootstrapServers`.
+
+## Security
+
+Connections always use TLS, with the certificate of the access.
+
+| Field | What it does | Default |
+|---|---|---|
 | **Clients sign in** | SCRAM authentication. Not offered on a local storage not kept across restarts. | Off |
 | **Sign-in methods** | `SCRAM-SHA-256`, `SCRAM-SHA-512` | `SCRAM-SHA-512` |
 
 With sign-in, the operator creates the administrator account in the Secret `<cluster>-admin`. Its
 name is a hash of the application and the cluster: it is not a field.
 
-:::danger[A cluster without TLS nor SCRAM is open]
-It accepts any client that reaches it, in clear text. The console shows it as **Open**.
+:::danger[A cluster without sign-in accepts every client that reaches it]
+On a public gateway, that is anyone on the Internet who knows its address.
 :::
-
-## Access from Outside the Platform
-
-| Field | What it does | Default |
-|---|---|---|
-| **Reachable from outside the platform** | Adds brokers for clients outside the platform | Off |
-| **Gateway and access point** | A TLS access point of a gateway of the environment, and the host name when it has no domain | — |
-| **Certificate** | The [TLS Certificate](/config-sources/templates#tls-certificate) configuration every broker presents | — |
-
-The public name is the domain of the access point, `<cluster>-<environment>.<domain>` under a
-wildcard domain, or the host name typed for an access point without domain. The port is 443 on a gateway published by Traefik, the port of the access point
-otherwise. The cluster gets brokers of its own, Service `<cluster>-external`, that announce this
-address, and a `TLSRoute` on the access point that passes connections to them by SNI. The brokers
-terminate TLS: the certificate covers the public name and `<cluster>.<namespace>.svc`.
-
-Not on a local storage. The status gives the address in `externalBootstrapServers`.
 
 ## Brokers
 
