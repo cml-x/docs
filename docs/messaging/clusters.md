@@ -48,6 +48,22 @@ name is a hash of the application and the cluster: it is not a field.
 It accepts any client that reaches it, in clear text. The console shows it as **Open**.
 :::
 
+## Access from Outside the Platform
+
+| Field | What it does | Default |
+|---|---|---|
+| **Reachable from outside the platform** | Adds brokers for clients outside the platform | Off |
+| **Gateway and access point** | A TLS access point of a gateway of the environment, and the host name when it has no domain | — |
+| **Certificate** | The [TLS Certificate](/config-sources/templates#tls-certificate) configuration every broker presents | — |
+
+The public name is the domain of the access point, `<cluster>-<environment>.<domain>` under a
+wildcard domain, or the host name typed for an access point without domain. The port is 443 on a gateway published by Traefik, the port of the access point
+otherwise. The cluster gets brokers of its own, Service `<cluster>-external`, that announce this
+address, and a `TLSRoute` on the access point that passes connections to them by SNI. The brokers
+terminate TLS: the certificate covers the public name and `<cluster>.<namespace>.svc`.
+
+Not on a local storage. The status gives the address in `externalBootstrapServers`.
+
 ## Brokers
 
 | Field | What it is | Default |
