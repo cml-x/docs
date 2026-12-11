@@ -337,7 +337,8 @@ const sidebars: SidebarsConfig = {
           "label": "Kafka Messaging",
           "collapsed": true,
           "items": [
-            "messaging/getting-start"
+            "messaging/getting-start",
+            "messaging/throughput"
           ],
           "link": {
             "type": "generated-index",

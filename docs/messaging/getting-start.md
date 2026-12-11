@@ -67,4 +67,5 @@ authentication: add [TLS and SCRAM](/messaging/clusters#security) before anythin
 ## See also
 
 - [Create a Kafka Cluster](/messaging/create-cluster)
+- [Throughput, Partitions and Brokers of a CMS Cluster](/messaging/throughput)
 - [CMS Cluster Reference](/messaging/clusters)

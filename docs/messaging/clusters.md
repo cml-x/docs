@@ -104,6 +104,11 @@ For a cluster that applications depend on:
 The image of the brokers is the platform's: it is not a property of the cluster. Their number is
 **Replicas**, in [Autoscaling](#autoscaling). Brokers write their logs to standard output.
 
+Clients see one broker whatever their number: every broker answers with the same id and the address
+of the access. More brokers serve more clients at once; the rate of one client depends on its batches
+and on the partitions of the topic. See
+[Throughput, Partitions and Brokers](/messaging/throughput).
+
 The storage cannot be changed after the creation: the edit panel shows the one chosen, locked.
 
 ## Deletion Policies
@@ -178,5 +183,6 @@ server in the cluster. Autoscaling is refused on a local storage.
 ## See also
 
 - [Kafka Messaging Model](/messaging/getting-start)
+- [Throughput, Partitions and Brokers of a CMS Cluster](/messaging/throughput)
 - [CMS User Reference](/messaging/users)
 - [CMS Topic Reference](/messaging/topics)

@@ -18,6 +18,19 @@ Every view shows nothing at all: the scope or the period is wrong more often tha
 The stream of its metric does not exist yet. `camel_route_policy_*` appears after the first
 exchange, `jvm_gc_pause_*` after the first collection.
 
+### Messaging cluster charts show too few messages
+
+Clients wrote or read messages, and the **Messages** charts of the cluster show little or nothing.
+
+| Cause | Check | Fix |
+|---|---|---|
+| The charts show a rate over five minutes | A burst of a few seconds shows as a short, low peak | Widen the range, or read the message counters of the cluster as they are, per broker, in [Metrics](/monitoring/metrics) |
+| The topic was created and used within one minute | The first point of the topic's series already holds its first messages | Nothing to fix: the next writes count |
+| Monitoring stores nothing | The collector logs `No online ingester nodes` or `tcp connect error` | Report it to the platform team: the storage of Monitoring is down |
+
+The counters are kept by each broker from its start: a broker that restarts starts them again at
+zero. See [Message Metrics](/messaging/throughput#message-metrics).
+
 ### No metric for one integration
 
 Other integrations report metrics; this one does not.
