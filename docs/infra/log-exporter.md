@@ -36,26 +36,30 @@ Saving opens **Apply**, as the **Apply** button of the environment does: choose 
 
 A destination is a place logs are sent to. Create as many as you need.
 
-| Destination | What you give |
-|---|---|
-| **Datadog** | Your API key and the intake host, `http-intake.logs.datadoghq.eu` for the EU region |
-| **Elasticsearch** | Host, port (9200) and protocol |
-| **OpenSearch** | Host, port (9200) and protocol |
-| **Grafana Loki** | The address of your Loki instance |
-| **Splunk** | Host and port (8088) of the HTTP Event Collector, and its token |
-| **Kafka** | The brokers, the topic and the message format |
-| **OpenObserve** | The ingest address of your instance |
-| **HTTP endpoint** | Any address that receives logs over HTTP |
+| Destination | What you give | Reference |
+|---|---|---|
+| **Datadog** | Your API key and the intake host, `http-intake.logs.datadoghq.eu` for the EU region | [Datadog](/infra/log-destinations/datadog) |
+| **Elasticsearch** | Host, port (9200) and protocol | [Elasticsearch](/infra/log-destinations/elasticsearch) |
+| **OpenSearch** | Host, port (9200) and protocol | [OpenSearch](/infra/log-destinations/opensearch) |
+| **Grafana Loki** | The address of your Loki instance | [Grafana Loki](/infra/log-destinations/loki) |
+| **Splunk** | Host and port (8088) of the HTTP Event Collector, and its token | [Splunk](/infra/log-destinations/splunk-hec) |
+| **Kafka** | The brokers, the topic and the message format | [Kafka](/infra/log-destinations/kafka) |
+| **OpenObserve** | The ingest address of your instance | [OpenObserve](/infra/log-destinations/openobserve) |
+| **HTTP endpoint** | Any address that receives logs over HTTP | [HTTP](/infra/log-destinations/http) |
 
-Every destination also has a **Flush Interval** — how often waiting logs are sent, 2 minutes by
-default. A lower value shows logs sooner and makes more calls.
+Every destination also has a **Flush Interval**: how often waiting logs are sent, 2 minutes in the
+form. How logs are grouped, sent and sent again is in
+[How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent).
 
 The environment also has a **default destination**: the log store of the platform itself, with
 nothing to configure.
 
 ### Destination options
 
-Once created, a destination can be given options. Which ones depends on the destination.
+Once created, a destination can be given options. Which ones depends on the destination. Those
+shared by several destinations are described once, in
+[Options Shared by Log Destinations](/infra/log-destinations/options); the page of each destination
+gives its own.
 
 | Option | What it sets | For |
 |---|---|---|

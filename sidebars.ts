@@ -542,7 +542,23 @@ const sidebars: SidebarsConfig = {
             "infra/targets",
             "infra/camel-integration-service",
             "infra/camel-messaging-service",
-            "infra/log-exporter",
+            {
+              "type": "category",
+              "label": "Log Exporter",
+              "collapsed": true,
+              "link": { "type": "doc", "id": "infra/log-exporter" },
+              "items": [
+                "infra/log-destinations/options",
+                "infra/log-destinations/kafka",
+                "infra/log-destinations/elasticsearch",
+                "infra/log-destinations/opensearch",
+                "infra/log-destinations/loki",
+                "infra/log-destinations/splunk-hec",
+                "infra/log-destinations/datadog",
+                "infra/log-destinations/http",
+                "infra/log-destinations/openobserve"
+              ]
+            },
             "infra/network",
             "infra/private-links"
           ]

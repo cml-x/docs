@@ -56,16 +56,14 @@ topic, enlarge its batches.
 
 ## Configure a Topic
 
-| Goal | `max.message.bytes` | Partitions |
+| Goal | **Largest batch of messages** (`max.message.bytes`) | Partitions |
 |---|---|---|
 | Messages that must go out fast, at a low rate | Default (1 MiB) | As many as the consumers that read in parallel |
-| A high rate, a delay of a few seconds accepted | 4 to 8 MiB (`4194316` to `8388620`) | As many as the producer connections and the consumers that read in parallel |
+| A high rate, a delay of a few seconds accepted | 4 to 8 MB (`4194316` to `8388620`) | As many as the producer connections and the consumers that read in parallel |
 | Order of all messages kept | Default, or larger for a high rate | 1, or one per key when the order is per key |
 
-The console sets the partitions of a topic when it is created, and they cannot be changed. It does
-not offer `max.message.bytes`: set it with Kafka's tools, for example
-`kafka-configs.sh --alter --entity-type topics --entity-name <topic> --add-config max.message.bytes=8388620`.
-The operator only manages the configs that its `Topic` declares, and leaves this one as set.
+The partitions of a topic are set when it is created and cannot be changed. Its largest batch is a
+field of its creation panel, and of its **Edit** panel afterwards ([CMS Topic Reference](/messaging/topics)).
 
 ## Configure Producers
 
