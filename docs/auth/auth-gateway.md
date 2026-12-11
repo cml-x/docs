@@ -55,10 +55,10 @@ Once created, an auth gateway is tuned through four settings. Only **Clients** i
 
 | Setting | What it sets | Defaults |
 |---|---|---|
-| **Clients** | The [lists of clients](/auth/client-lists) the service reads. Several lists can be chosen: their clients are gathered. | None |
-| **Sessions** | How long a session lasts and how long it survives unused, and whether the service keeps what it remembers across restarts. | 1 h, 5 min idle, nothing kept |
-| **Resources** | The CPU and memory the service is given. | 50m / 64Mi requested, 1 CPU / 256Mi at most |
-| **Logging** | How much it logs: info, debug or trace. | Info |
+| [**Clients**](/auth/settings/clients) | The [lists of clients](/auth/client-lists) the service reads. Several lists can be chosen: their clients are gathered. | None |
+| [**Sessions**](/auth/settings/sessions) | How long a session lasts and how long it survives unused, and whether the service keeps what it remembers across restarts. | 1 h, 5 min idle, nothing kept |
+| [**Resources**](/auth/settings/resources) | The CPU and memory the service is given. | 50m / 64Mi requested, 1 CPU / 256Mi at most |
+| [**Logging**](/auth/settings/logging) | How much it logs: info, debug or trace. | Info |
 
 ### Clients
 

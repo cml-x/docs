@@ -117,8 +117,8 @@ Once created, a gateway is tuned through its settings.
 | Setting | What it does | Defaults |
 |---|---|---|
 | **Access points** | Add, change or remove access points. | One HTTP access point, port 80 |
-| **Resources** | Number of instances, and the CPU and memory of each. | 2 instances, 100m / 128Mi requested, 500m / 256Mi at most |
-| **Autoscaling** | Add instances when CPU use rises above a target, and remove them when it falls. | 2 to 10 instances, at 80% CPU |
+| [**Resources**](/api-manager/gateway-settings/resources) | Number of instances, and the CPU and memory of each. | 2 instances, 100m / 128Mi requested, 500m / 256Mi at most |
+| [**Autoscaling**](/api-manager/gateway-settings/autoscaling) | Add instances when CPU use rises above a target, and remove them when it falls. | 2 to 10 instances, at 80% CPU |
 | **Shutdown** | How long an instance waits for the connections in progress before stopping. | — |
 
 ## Routes attached to a gateway

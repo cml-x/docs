@@ -36,7 +36,7 @@ While capturing, compare what the page says with what the screen shows — names
 of fields — and correct the page where they differ: the pages were written from the code and the
 forms of the platform, not from the screens.
 
-## The captures (110)
+## The captures (116)
 
 ### `docs/access/connected-apps.md`
 
@@ -111,6 +111,18 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `domain-add` | Register the domains of a public gateway | The Domains tab of a public gateway with `api.example.com` and `*.example.com` listed | API Manager > Custom Domains > Add Domain | to do |
 | `domain-access-point` | Domain filters of a gateway access point (listener) | The Domain filter field of an access point opened, showing the internal host of the gateway and its two domains | API Manager > API Gateways > a gateway > Access points | to do |
+
+### `docs/api-manager/gateway-settings/autoscaling.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `gateway-settings-autoscaling` | Procedure | The Autoscaling tab of a gateway, with its defaults | API Manager > API Gateways > a gateway > Overview > Autoscaling | to do |
+
+### `docs/api-manager/gateway-settings/resources.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `gateway-settings-resources` | Procedure | The Resources tab of a gateway, with its defaults | API Manager > API Gateways > a gateway > Overview > Resources | to do |
 
 ### `docs/api-manager/gateway.md`
 
@@ -235,6 +247,30 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `client-list-create` | Create a client list | The creation panel for a list of clients: name filled, the note that the list is created empty, the Create button | API Manager > Auth Gateways > an auth gateway > Clients > New list of clients | to do |
 | `client-list-add-client` | Register a client | The Add a client panel: name, proof method, client ID, a freshly generated secret, permissions, APIs | Secret Manager > a list of clients > Add a client | to do |
+
+### `docs/auth/settings/clients.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `auth-gateway-settings-clients` | Procedure | The Clients tab of an auth gateway, one list chosen | API Manager > Auth Gateways > an auth gateway > Overview > Clients | to do |
+
+### `docs/auth/settings/logging.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `auth-gateway-settings-logging` | Procedure | The Logging tab of an auth gateway, the level list opened | API Manager > Auth Gateways > an auth gateway > Overview > Logging | to do |
+
+### `docs/auth/settings/resources.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `auth-gateway-settings-resources` | Procedure | The Resources tab of an auth gateway, with its defaults | API Manager > Auth Gateways > an auth gateway > Overview > Resources | to do |
+
+### `docs/auth/settings/sessions.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `auth-gateway-settings-sessions` | Procedure | The Sessions tab of an auth gateway, Keep data across restarts on | API Manager > Auth Gateways > an auth gateway > Overview > Sessions | to do |
 
 ### `docs/config-sources/templates.md`
 
