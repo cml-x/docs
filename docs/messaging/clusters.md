@@ -105,8 +105,8 @@ The image of the brokers is the platform's: it is not a property of the cluster.
 **Replicas**, in [Autoscaling](#autoscaling). Brokers write their logs to standard output.
 
 Clients see one broker whatever their number: every broker answers with the same id and the address
-of the access. More brokers serve more clients at once; the rate of one client depends on its batches
-and on the partitions of the topic. See
+of the access. More brokers serve more clients at once; the rate of one client depends on the size of its
+batches, which the topic's `max.message.bytes` bounds. See
 [Throughput, Partitions and Brokers](/messaging/throughput).
 
 The storage cannot be changed after the creation: the edit panel shows the one chosen, locked.
