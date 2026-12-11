@@ -15,7 +15,7 @@ destinations are in [Options Shared by Log Destinations](/infra/log-destinations
 | **Brokers** | The bootstrap addresses of the cluster, separated by commas, such as `kafka-1:9092,kafka-2:9092` | — |
 | **Topic** | The topic the logs are published to | — |
 | **Message Format** | How a log entry is written in a message: JSON, Plain text, LTSV, CSV, MessagePack, Hash or Single value | JSON |
-| **Flush Interval** | How often waiting logs are sent ([How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent)) | 2 minutes in the form |
+| **Flush Interval** | How often waiting logs are sent ([How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent)) | 10 seconds |
 
 Messages carry no key: the client spreads them over the partitions of the topic.
 
@@ -25,7 +25,7 @@ Messages carry no key: the client spreads them over the partitions of the topic.
 |---|---|---|
 | **TLS** | **Certificate authority**, **CA Key**, **Client certificate**, **Use System CAs** | [TLS](/infra/log-destinations/options#tls) |
 | **Authentication** | **Credentials Secret**, **Username Key**, **Password Key**, **SASL over TLS**, **SCRAM Mechanism** | Below |
-| **Buffer** | **Flush Every**, **Batch Size** | [How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent) |
+| **Buffer** | **Batch Size** | [How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent) |
 | **Settings** | **Compression**, **Required Acknowledgements** | Below |
 
 | Field | What it is | Default |
@@ -69,7 +69,7 @@ lowering **Batch Size**, lets them through; the logs held meanwhile are sent the
 
 ## Recommended Settings by Goal
 
-| Goal | Flush Interval and Flush Every | Batch Size | Largest batch of messages of the topic |
+| Goal | Flush Interval | Batch Size | Largest batch of messages of the topic |
 |---|---|---|---|
 | Logs readable within seconds | `10s` | 1 MB | Default, 1 MB |
 | An environment that writes many logs | `30s` to `1m` | 8 MB | 8 MB |
@@ -85,7 +85,6 @@ batches carry more logs per second. The measurements are in
 |---|---|---|
 | `Could not connect to any of the seed brokers`, `ETIMEDOUT` | No **TLS** option on a cluster that accepts TLS only, or an address the environment does not reach | Add the **TLS** option; check **Brokers** |
 | `MessageSizeTooLarge` | A batch larger than the topic accepts | Raise **Largest batch of messages** of the topic, or lower **Batch Size** |
-| `conflicting values` at deployment | **Flush Every** differs from **Flush Interval** | Give them the same value |
 
 The logs of the aggregator say which destination fails: each line names it after `output:`.
 

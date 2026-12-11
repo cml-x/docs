@@ -12,7 +12,7 @@ its labels. The options it shares with other destinations are in
 | Field | What it is | Default |
 |---|---|---|
 | **Loki URL** | The address of the Loki instance, such as `http://loki.monitoring:3100` | `https://logs-us-west1.grafana.net` |
-| **Flush Interval** | How often waiting logs are sent | 2 minutes in the form |
+| **Flush Interval** | How often waiting logs are sent | 10 seconds |
 
 Change **Loki URL**: its default is one region of Grafana Cloud, which may not be yours.
 

@@ -21,16 +21,10 @@ log behind it. Keep **Batch Size** under the largest request the destination acc
 
 | Field | Where | What it sets | Default |
 |---|---|---|---|
-| **Flush Interval** | Every destination | How often waiting logs are sent | 2 minutes in the form |
-| **Flush Every** | **Buffer** option | The same interval, set from the option | 10 seconds |
+| **Flush Interval** | Every destination | How often waiting logs are sent | 10 seconds |
 | **Batch Size** | **Buffer** option | The most logs sent in one request, from 10 KB to 100 MB | 8 MB |
 
 The **Buffer** option is offered on Datadog, Elasticsearch, OpenSearch, Loki, Splunk, HTTP and Kafka.
-
-:::warning[Flush Every and Flush Interval hold the same value]
-Both set the same interval. When they differ, the deployment of the destination is refused with
-`conflicting values`. Give **Flush Every** the value of **Flush Interval**.
-:::
 
 | Goal | Flush Interval | Batch Size |
 |---|---|---|

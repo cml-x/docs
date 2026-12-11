@@ -47,8 +47,8 @@ A destination is a place logs are sent to. Create as many as you need.
 | **OpenObserve** | The ingest address of your instance | [OpenObserve](/infra/log-destinations/openobserve) |
 | **HTTP endpoint** | Any address that receives logs over HTTP | [HTTP](/infra/log-destinations/http) |
 
-Every destination also has a **Flush Interval**: how often waiting logs are sent, 2 minutes in the
-form. How logs are grouped, sent and sent again is in
+Every destination also has a **Flush Interval**: how often waiting logs are sent, 10 seconds
+by default. How logs are grouped, sent and sent again is in
 [How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent).
 
 The environment also has a **default destination**: the log store of the platform itself, with

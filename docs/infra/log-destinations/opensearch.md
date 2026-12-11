@@ -14,7 +14,7 @@ are in [Options Shared by Log Destinations](/infra/log-destinations/options).
 | **Host** | The host name or address of the cluster | — |
 | **Port** | Its HTTP port | `9200` |
 | **Protocol** | HTTP or HTTPS | HTTP |
-| **Flush Interval** | How often waiting logs are sent | 2 minutes in the form |
+| **Flush Interval** | How often waiting logs are sent | 10 seconds |
 
 ## Options
 

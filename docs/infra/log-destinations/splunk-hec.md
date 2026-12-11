@@ -16,7 +16,7 @@ A **Splunk** destination sends the logs of the environment as events to an HTTP 
 | **Protocol** | HTTPS or HTTP | HTTPS |
 | **HEC Token Secret** | The [Logging Splunk HEC Token](/config-sources/templates#logging-splunk-hec-token) configuration | — |
 | **HEC Token Field** | The key of that configuration which holds the token | `hec_token` |
-| **Flush Interval** | How often waiting logs are sent | 2 minutes in the form |
+| **Flush Interval** | How often waiting logs are sent | 10 seconds |
 
 ## Options
 

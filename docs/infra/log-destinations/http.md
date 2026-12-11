@@ -12,7 +12,7 @@ receives them. The options it shares with other destinations are in
 | Field | What it is | Default |
 |---|---|---|
 | **Endpoint** | The full address that receives the requests, such as `https://ingest.example.com/logs` | — |
-| **Flush Interval** | How often waiting logs are sent | 2 minutes in the form |
+| **Flush Interval** | How often waiting logs are sent | 10 seconds |
 
 ## Options
 

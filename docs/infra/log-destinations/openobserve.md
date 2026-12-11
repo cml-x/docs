@@ -12,7 +12,7 @@ instance, through its JSON ingest API. The way it sends logs is described in
 | Field | What it is | Default |
 |---|---|---|
 | **Endpoint** | The ingest address of the stream, `https://<host>/api/<organization>/<stream>/_json` | — |
-| **Flush Interval** | How often waiting logs are sent | 2 minutes in the form |
+| **Flush Interval** | How often waiting logs are sent | 10 seconds |
 | **Compression** | None or gzip for the request body | None |
 | **Content Type** | The `Content-Type` header | That of the format |
 | **Open Timeout** | Seconds to wait for the connection | — |
