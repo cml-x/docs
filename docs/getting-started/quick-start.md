@@ -44,7 +44,7 @@ The `platform-http` component is resolved from the URI. Java and XML DSL are acc
 ## 2. Bind and deploy
 
 1. Open `orders-api`, choose **Bind to environment** and pick the environment.
-2. Choose **Apply changes**.
+2. Choose **Apply changes**, then **All**.
 
 The first deployment builds an image: Maven resolves the dependencies, the image is pushed to the
 registry of the environment, then the integration starts. Later changes that do not touch the

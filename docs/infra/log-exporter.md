@@ -28,7 +28,7 @@ Open the environment, go to **Logging**, and configure the service.
 | **Parse JSON Logs** | Read logs written as JSON into separate fields, which makes them easier to search. | On |
 | **Keep Original Message** | Also keep the message as it was written, beside the fields. Useful when working out a parsing problem. | Off |
 
-Then click **Apply** on the environment.
+Saving opens **Apply**, as the **Apply** button of the environment does: choose **All** to apply every service of the environment, or this service alone.
 
 ## Log Destinations
 

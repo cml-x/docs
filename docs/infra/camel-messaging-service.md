@@ -20,7 +20,7 @@ Open the environment, go to **Camel Messaging**, then **Activate Camel messaging
 |---|---|---|
 | **Version** | The version of the operator chart, which is also the version of its operator. | `0.2.0` |
 
-Then click **Apply** on the environment. The page shows whether the service is healthy.
+Saving opens **Apply**, as the **Apply** button of the environment does: choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
 
 ## Operator Scope
 

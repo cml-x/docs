@@ -17,8 +17,8 @@ its applications.
 {/* screenshot: env-secret-activate */}
 
 Open the environment, go to **Secrets**, then **Activate the secret service**. The service has
-no setting. Then click **Apply** on the environment. The page shows whether the service is
-healthy.
+no setting. Then click **Apply** on the environment and choose **All**, or the secret service
+alone. The page shows whether the service is healthy.
 
 ## Service Status
 

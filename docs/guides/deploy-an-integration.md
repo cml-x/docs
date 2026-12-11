@@ -21,7 +21,8 @@ verified version to the next environment.
 3. Add the settings the environment needs: [property files](/runtime/settings/configuration),
    [environment variables](/runtime/settings/environment),
    [compute resources](/runtime/settings/compute).
-4. Choose **Apply changes**.
+4. Choose **Apply changes**, then **All** to apply every component, or one component alone.
+   Saving a setting opens the same choice.
 
 ## What happens
 

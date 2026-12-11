@@ -26,7 +26,7 @@ Open the environment, go to **Camel Integration**, then **Activate Camel integra
 
 These fields can be changed later from the **Properties** tab of the service.
 
-Then click **Apply** on the environment. The page shows whether the service is healthy.
+Saving opens **Apply**, as the **Apply** button of the environment does: choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
 
 ## Service Settings
 

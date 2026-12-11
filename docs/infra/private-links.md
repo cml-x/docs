@@ -58,7 +58,7 @@ field is described in the [field reference](#field-reference) below.
 3. **Remote side**: what only the remote administrator can give. **Leave it empty** if you do
    not have it yet: the link is created and waits.
 
-Then click **Apply** on the environment.
+Then click **Apply** on the environment: on the page of a link, it applies that link alone.
 
 ### WireGuard or IPsec
 
@@ -98,7 +98,7 @@ link creates its own key when it starts.
 ## Remote-side parameters
 
 In the link's **Properties** tab, enter the values the remote administrator gave back (see the
-**Remote side** fields in the [field reference](#field-reference)), then click **Apply**. The
+**Remote side** fields in the [field reference](#field-reference)), then save: **Apply** opens on the link. The
 link connects by itself and shows **Connected**.
 
 ## Declare remote applications
