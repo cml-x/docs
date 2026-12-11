@@ -41,15 +41,15 @@ point with TLS and SCRAM, then a user and a topic for a first client.
 
 {/* screenshot: cms-create-access */}
 
-5. **Access.** Choose the gateway and its TLS access point (and type the host name if the access
-   point has no domain), then the certificate. The page shows the address every client connects to.
-6. **Security.** Turn on **Clients sign in**. This step is skipped on a local storage not kept
-   across restarts.
-7. **Deletion.** What deleting the cluster does to its messages, its users and its topics.
-8. Click **Create cluster**. The page of the cluster opens, and says that it was created.
-9. Click **Apply changes** to deploy it in the environment.
-10. On the **Users** tab, **Create user**, then **Apply changes** on the page of the user.
-11. On the **Topics** tab, **Create topic**, then **Apply changes** on the page of the topic.
+5. **Access and security.** Choose the gateway and its TLS access point (and type the host name if
+   the access point has no domain), then the certificate. The page shows the address every client
+   connects to. Below, turn on **Clients sign in**; a local storage not kept across restarts has no
+   sign-in, and the step then asks the access only.
+6. **Deletion.** What deleting the cluster does to its messages, its users and its topics.
+7. Click **Create cluster**. The page of the cluster opens, and says that it was created.
+8. Click **Apply changes** to deploy it in the environment.
+9. On the **Users** tab, **Create user**, then **Apply changes** on the page of the user.
+10. On the **Topics** tab, **Create topic**, then **Apply changes** on the page of the topic.
 
 ## Parameters
 
