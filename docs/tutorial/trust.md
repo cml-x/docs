@@ -54,6 +54,13 @@ in it. Make it available to the environment.
 On `orders-api`, add the setting **JVM**. In **Trusted CA Certificates**, choose the configuration
 `corp-ca`, then the file `corp-ca.pem`. Leave **Keep Public Authorities** on.
 
+:::tip[Authority of a certificate already stored]
+When the service presents a certificate stored in **Secret Manager**, a **TLS Certificate** or an
+**Issued Certificate** such as the one of a messaging cluster, choose that configuration instead of
+a PEM file. Its file `ca.crt`, the authority that signed it, is filled in for you, and the
+integration follows the configuration with no copy of the file to keep up to date.
+:::
+
 ### 3. Deploy
 
 **Apply changes**. Before the integration starts, a step builds its truststore: the public
