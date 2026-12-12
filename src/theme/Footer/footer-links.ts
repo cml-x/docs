@@ -38,7 +38,7 @@ export function footerColumns({www, model, app}: FooterSites): FooterColumn[] {
       title: 'RMIA Platform',
       links: [
         {label: 'Platform', href: site('/platform')},
-        {label: 'Reference model', href: model},
+        {label: 'RMIA reference model', href: model},
         {label: 'Get started', href: app},
       ],
     },
