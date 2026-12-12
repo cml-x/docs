@@ -39,8 +39,11 @@ the vault and shows them, ready to edit. After 30 seconds without a key pressed,
 mouse move, the block is covered again and the page forgets the values.
 
 When the template of a sensitive configuration does not keep its values in the vault, they cannot
-be shown. The content can still be changed with **Replace**, which writes new values over the stored ones; its
-name and description stay as they were.
+be shown. The content can still be changed with the pencil of the **Content** block, which writes
+new values over the stored ones; its name and description stay as they were.
+
+The **Actions** menu, next to **Access**, holds **Edit** for the name and the description, and
+**Delete**, which asks to type the name of the configuration before removing it.
 
 :::danger[Deleting a configuration that is in use]
 Deleting a configuration, or withdrawing its distribution, breaks what references it at the
