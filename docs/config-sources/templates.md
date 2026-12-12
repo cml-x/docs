@@ -9,9 +9,23 @@ then appears.
 
 This page describes every template, what to put in it, and where it is used.
 
+## Where the console lists the templates
+
+Templates have no menu entry of their own. **Secrets**, in the menu of Secret Manager, opens the
+configurations of the business unit, sorted by template.
+
+| Screen width | What **Secrets** opens | Choosing a template |
+|---|---|---|
+| Medium or large | Every configuration, with the templates listed on the left under **All configurations** | Shows its configurations on the right; the list of templates stays in place |
+| Small | The templates alone, on the whole page, with a search field | Opens its configurations on the whole page; the trail at the top leads back to the templates |
+
+The list of a template carries a search field and **New configuration**, which creates a
+configuration of that template. **Access** opens the whole template to a role; it is shown to
+those who decide access.
+
 ## Template summary
 
-Every configuration is created from a template. The table lists them by who consumes the configuration; the sections below describe each one.
+The table lists the templates by who consumes the configuration; the sections below describe each one.
 
 | Template | Holds | Used by |
 |---|---|---|
