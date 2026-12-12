@@ -1,9 +1,9 @@
 ---
-title: Camel X Template Reference
-sidebar_label: Camel X Template Reference
+title: RMIA Template Reference
+sidebar_label: RMIA Template Reference
 ---
 
-The templates the platform publishes, offered with the **Camel X** source in the template
+The templates the platform publishes, offered with the **RMIA** source in the template
 selection. Each is a complete integration in Camel YAML DSL (Camel 4.22, Camel Quarkus 3.39),
 with its error handling, and was run against its systems, on its nominal path and on each failure
 listed, before it was published. Its README lists the properties to set. The wiki of its
@@ -164,7 +164,7 @@ the `description` of its routes.
 
 ## Topics
 
-The template selection matches topics. The Camel X templates use the system (`kafka`,
+The template selection matches topics. The RMIA templates use the system (`kafka`,
 `postgresql`, `s3`, `sftp`, `soap`, `crm`, `erp`), the protocol or style (`api`, `openapi`,
 `webhook`, `https`, `xml`, `ubl`, `iso20022`, `salesforce`), and the pattern (`dead-letter-channel`,
 `idempotent-consumer`, `outbox`, `cdc`, `scatter-gather`, `aggregator`, `throttle`, `orchestration`,

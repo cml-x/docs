@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "api", "ope
 
 Contract-first order API with idempotency keys and a transactional outbox.
 
-Template `order-intake-api` of the [Camel X Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `order-intake-api` of the [RMIA Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -70,7 +70,7 @@ use the `orderId` key to recognise it.
   producer then gets `UNKNOWN_PRODUCER_ID` until it is restarted; a persistent
   broker does not have that problem.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, give it a PostgreSQL database
 (password in Secret Manager as `DB_PASSWORD`), set the brokers, and publish the
@@ -78,12 +78,12 @@ API on a gateway in API Manager with the contract in `api/orders-api.yaml`.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *Order Intake API with Transactional Outbox*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *Order Intake API with Transactional Outbox*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `b2b-orders-api`, not `order-intake-api` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

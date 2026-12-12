@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "kafka", "h
 
 Kafka records delivered to an HTTPS service, with retries and a dead letter topic.
 
-Template `kafka-to-https` of the [Camel X Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `kafka-to-https` of the [RMIA Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -84,7 +84,7 @@ order. Keep `max-redeliveries × delay` well below the consumer's
 - **`Accept-Encoding: gzip` is set on purpose**: otherwise the HTTP client
   offers Brotli, which needs a native decoder the runtime may not have.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, set the brokers, topics and target
 URL for each environment, and keep the target's credentials in Secret Manager.
@@ -92,12 +92,12 @@ Monitor the dead letter topic: a record there is an order that was not delivered
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *Kafka Records to an HTTPS Service*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *Kafka Records to an HTTPS Service*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `orders-to-wms`, not `kafka-to-https` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

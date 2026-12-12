@@ -66,9 +66,9 @@ sum(rate(listener_http_downstream_rq_xx{envoy_response_code_class="5"}[5m]))
 
 ## Messaging cluster metrics
 
-A cluster of the Camel Messaging Service reports what its servers receive and answer, and how long
-its storage takes. The **Dashboard** tab of the cluster charts eight of them, every five minutes
-averaged, in two groups:
+A cluster of the Camel Messaging Service reports what its servers receive and answer, the messages
+of each topic, and how long its storage takes. The **Dashboard** tab of the cluster charts twelve of
+them, every five minutes averaged, in three groups:
 
 | Group | Chart | What it shows |
 |---|---|---|
@@ -76,6 +76,10 @@ averaged, in two groups:
 | Traffic | Read Requests Rate | Kafka fetch requests per second |
 | Traffic | Data Received per Second | Bytes clients send to the cluster |
 | Traffic | Data Sent per Second | Bytes the cluster sends to clients |
+| Messages | Messages Written per Second | Messages stored per second, one series per topic |
+| Messages | Messages Read per Second | Messages sent to consumers per second, one series per topic |
+| Messages | Data Written per Second | Bytes of the record batches stored, per topic |
+| Messages | Data Read per Second | Bytes of the record batches sent to consumers, per topic |
 | Performance | Request Duration (avg) | Time to answer a request, in milliseconds; a fetch waits up to its own wait time when there is nothing to read |
 | Performance | Request Size (avg) | Size of a request, in bytes |
 | Performance | Storage Write Duration (avg) | Time to store the messages of a produce request, in milliseconds |
@@ -86,8 +90,16 @@ The series carry the name of the cluster in `service_name`. The Kafka request is
 
 The request rates count requests, not messages. A producer batches its records, so a single
 produce request may carry any number of them across several topics, and a consumer keeps sending
-fetch requests while there is nothing to read. The cluster reports no count of messages; the bytes
-received per second come closest to the volume written.
+fetch requests while there is nothing to read.
+
+The **Messages** group counts the records themselves, with the topic in the label `topic`. A
+record counts as written once the storage accepts its batch, and as read once a fetch answer sends
+it. The bytes are those of the record batches: compressed when the producer compresses. A record
+read by two consumer groups counts twice in the reads, and since a fetch sends whole batches, a
+batch that starts before the offset asked for counts its earlier records too.
+
+The **Overview** tab of a topic charts the same four metrics for that topic alone, in its
+**Metrics** block, with its own time range.
 
 ## Chart controls on a dashboard
 

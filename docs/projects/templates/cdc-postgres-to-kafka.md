@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "cdc", "deb
 
 PostgreSQL change data capture to Kafka with Debezium, without losing a change.
 
-Template `cdc-postgres-to-kafka` of the [Camel X Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `cdc-postgres-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -78,7 +78,7 @@ or a DBA creates it beforehand.
 - Delete the slot (`pg_drop_replication_slot`) when the integration is removed.
 - The offset file must survive a restart, or the next start takes a new snapshot.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, mount a persistent volume at the
 directory of `cdc.offset-file` (Storages in Runtime Manager), keep the database
@@ -87,12 +87,12 @@ engines on the same slot would compete for it.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *PostgreSQL Change Data Capture to Kafka*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *PostgreSQL Change Data Capture to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `erp-orders-cdc`, not `cdc-postgres-to-kafka` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

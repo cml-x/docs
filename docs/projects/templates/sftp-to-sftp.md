@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "sftp", "fi
 
 SFTP to SFTP file transfer, sorted by type, with retries and a failed folder.
 
-Template `sftp-to-sftp` of the [Camel X Template Reference](/projects/template-catalog), category **Files and transfers**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `sftp-to-sftp` of the [RMIA Template Reference](/projects/template-catalog), category **Files and transfers**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -51,7 +51,7 @@ Build the file with `ssh-keyscan`:
 ssh-keyscan -p 22 sftp.partner.example sftp.archive.example > known_hosts
 ```
 
-and mount it at `/deployments/ssh/known_hosts` (from a secret on Camel X).
+and mount it at `/deployments/ssh/known_hosts` (from a secret on RMIA Platform).
 `useUserKnownHostsFile` is `false`, so the user's own `~/.ssh/known_hosts` is
 neither read nor written.
 
@@ -87,7 +87,7 @@ or `&` reach the server unchanged.
 - **The upload route has no error handler of its own**, so that the consuming
   route sees the failure, retries it and moves the file to `.failed`.
 
-### Deploying on Camel X
+### Deploying on RMIA
 
 Create the integration from this template, set both servers for each
 environment, keep the two passwords in Secret Manager (given to the integration
@@ -96,12 +96,12 @@ hosts file from a secret at `sftp.known-hosts-file`.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *SFTP to SFTP File Transfer*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *SFTP to SFTP File Transfer*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `bank-statements-transfer`, not `sftp-to-sftp` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

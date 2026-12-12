@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "xml", "ubl
 
 UBL 2.1 e-invoice intake: XSD validation, EN 16931 rule in XPath, XSLT 3.0 to JSON, idempotent ERP booking.
 
-Template `ubl-invoice-to-erp` of the [Camel X Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `ubl-invoice-to-erp` of the [RMIA Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -87,19 +87,19 @@ maps and arrays and writes them with `xsl:output method="json"`.
 - Invoices often carry the PDF as an embedded attachment, base64 in the XML:
   `quarkus.http.limits.max-body-size` is raised to 20 MB for that.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 See [How to use](#how-to-use). Publish the API on a gateway in API Manager, with
 mutual TLS or a token for the access point that calls it.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *UBL E-Invoices to the ERP*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *UBL E-Invoices to the ERP*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `supplier-einvoices`, not `ubl-invoice-to-erp` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

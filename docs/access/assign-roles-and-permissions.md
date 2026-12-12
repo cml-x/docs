@@ -3,7 +3,7 @@ title: Assign Roles and Permissions
 sidebar_position: 8
 ---
 
-Camel X separates two kinds of role in Access Manager: **organization-level admin roles**
+RMIA Platform separates two kinds of role in Access Manager: **organization-level admin roles**
 (assigned when [creating a user](/access/create-user)) and **business-unit roles**, which you
 define yourself and grant through **Authorizations** (shown as **RBAC** in the menu).
 

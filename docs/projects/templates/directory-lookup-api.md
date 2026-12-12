@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "ldap", "di
 
 REST API over an LDAP directory: person, manager and groups, filter injection refused, 503 when the directory is down.
 
-Template `directory-lookup-api` of the [Camel X Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `directory-lookup-api` of the [RMIA Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -68,19 +68,19 @@ password.
   The test is written `matcher != null && matcher.find()`.
 - The JNDI connection pool is on (`com.sun.jndi.ldap.connect.pool`).
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 See [How to use](#how-to-use). Publish the API on a gateway in API Manager, behind
 an authentication policy: the directory holds personal data.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *LDAP Directory Lookup API*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *LDAP Directory Lookup API*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `people-directory-api`, not `directory-lookup-api` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

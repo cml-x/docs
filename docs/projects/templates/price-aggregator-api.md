@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "api", "sca
 
 Supplier price aggregation API: parallel scatter-gather with a timeout and partial answers.
 
-Template `price-aggregator-api` of the [Camel X Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `price-aggregator-api` of the [RMIA Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -81,7 +81,7 @@ example, does not hold the answer back.
 - A property placeholder `{{…}}` in a text that also ends with `}}` confuses the
   placeholder parser; the supplier names are read into a property first.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, set the supplier URLs for each
 environment, keep their credentials in Secret Manager, and publish the API on a
@@ -89,12 +89,12 @@ gateway in API Manager.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *Supplier Price Aggregator API*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *Supplier Price Aggregator API*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `parts-pricing-api`, not `price-aggregator-api` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

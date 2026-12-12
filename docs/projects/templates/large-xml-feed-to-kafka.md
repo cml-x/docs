@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "xml", "bme
 
 Streaming a large BMEcat XML catalogue to Kafka: StAX tokenizer, Jackson XML, JSONata, constant memory.
 
-Template `large-xml-feed-to-kafka` of the [Camel X Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `large-xml-feed-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -74,19 +74,19 @@ batch: 10,000 products took 180 s with it, 43 s without.
   has attributes (`<INTERNATIONAL_PID type="gtin">`) is under the empty key,
   read with `$lookup($gtin, "")`.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 See [How to use](#how-to-use). Mount a volume for the input directory, shared
 with the SFTP or the upload that receives the catalogues.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *Large XML Product Feed to Kafka*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *Large XML Product Feed to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `supplier-catalogues`, not `large-xml-feed-to-kafka` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

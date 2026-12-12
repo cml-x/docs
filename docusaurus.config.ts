@@ -7,8 +7,10 @@ import type * as Preset from '@docusaurus/preset-classic';
 const siteUrl = (value: string | undefined, fallback: string) => (value ?? fallback).replace(/\/$/, '');
 
 const sites = {
-  www: siteUrl(process.env.PUBLIC_WWW_URL, 'https://camelx.io'),
-  blog: siteUrl(process.env.PUBLIC_BLOG_URL, 'https://blog.camelx.io'),
+  www: siteUrl(process.env.PUBLIC_WWW_URL, 'https://www.rmia.io'),
+  blog: siteUrl(process.env.PUBLIC_BLOG_URL, 'https://blog.rmia.io'),
+  legal: siteUrl(process.env.PUBLIC_LEGAL_URL, 'https://legal.rmia.io'),
+  model: siteUrl(process.env.PUBLIC_MODEL_URL, 'https://model.rmia.io'),
   app: siteUrl(process.env.PUBLIC_APP_URL, 'https://platform.camelx.io'),
 };
 
@@ -18,8 +20,8 @@ const codeTheme = {
 };
 
 const config: Config = {
-  title: 'Camel eXchange Docs',
-  tagline: 'Documentation for the Camel X integration platform',
+  title: 'RMIA Platform Docs',
+  tagline: 'Documentation for RMIA Platform, the integration platform',
   favicon: 'favicon.svg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -28,7 +30,7 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://docs.camelx.io',
+  url: 'https://docs.rmia.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   baseUrl: '/',
   // The host serves every page as a folder: /page redirects to /page/.
@@ -51,16 +53,16 @@ const config: Config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Camel eXchange Docs',
-        alternateName: 'Camel X Docs',
-        url: 'https://docs.camelx.io/',
+        name: 'RMIA Platform Docs',
+        alternateName: 'RMIA Docs',
+        url: 'https://docs.rmia.io/',
         inLanguage: 'en',
         publisher: {
           '@type': 'Organization',
-          '@id': 'https://camelx.io/#organization',
-          name: 'Camel X',
-          url: 'https://camelx.io/',
-          logo: 'https://camelx.io/icon-512.png',
+          '@id': 'https://www.rmia.io/#organization',
+          name: 'Camel eXchange LLC',
+          url: 'https://www.rmia.io/',
+          logo: 'https://www.rmia.io/icon-512.png',
         },
       }),
     },
@@ -131,10 +133,10 @@ const config: Config = {
     navbar: {
       title: 'Docs',
       logo: {
-        alt: 'Camel X',
+        alt: 'RMIA',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
-        width: 124,
+        width: 90,
         height: 32,
       },
       items: [

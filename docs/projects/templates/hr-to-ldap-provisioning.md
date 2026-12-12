@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "ldap", "ld
 
 HR joiners, movers and leavers to LDAP with LDIF: accounts created, changed, and moved out of groups on departure.
 
-Template `hr-to-ldap-provisioning` of the [Camel X Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `hr-to-ldap-provisioning` of the [RMIA Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -78,19 +78,19 @@ then the directory paused, and the directory restarted.
 - The uid is the local part of the e-mail address; a company that builds uids
   otherwise changes it in `hr-event.jsonata`.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 See [How to use](#how-to-use). Run a single replica, so that the events of one
 person are applied in order.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *HR Joiners, Movers and Leavers to LDAP*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *HR Joiners, Movers and Leavers to LDAP*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `hr-account-provisioning`, not `hr-to-ldap-provisioning` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

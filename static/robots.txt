@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /search/
 
-Sitemap: https://docs.camelx.io/sitemap.xml
+Sitemap: https://docs.rmia.io/sitemap.xml

@@ -12,7 +12,7 @@ type QuickStartItem = {
 const QuickStartList: QuickStartItem[] = [
   {
     title: 'Deploy your first integration',
-    description: 'New to Camel X? Start by deploying your first capsule.',
+    description: 'New to RMIA Platform? Start by deploying your first capsule.',
     href: '/runtime/getting-start',
   },
   {

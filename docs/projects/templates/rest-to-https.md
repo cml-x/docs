@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "rest", "ap
 
 REST API over an HTTPS backend, with a circuit breaker.
 
-Template `rest-to-https` of the [Camel X Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `rest-to-https` of the [RMIA Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -97,7 +97,7 @@ and flattens the nested ones:
 - The circuit breaker extension in the Quarkus platform is MicroProfile Fault
   Tolerance (`faultToleranceConfiguration`); Resilience4j is not available there.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, set `customers.api.url` for each
 environment, and expose it on a gateway in API Manager. If the backend needs
@@ -106,12 +106,12 @@ rather than writing them in `application.properties`.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *REST API over an HTTPS Backend*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *REST API over an HTTPS Backend*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `customer-profile-api`, not `rest-to-https` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

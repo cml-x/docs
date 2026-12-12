@@ -22,14 +22,14 @@ function FooterAnchor({link}: {link: FooterLink}): React.JSX.Element {
 export default function Footer(): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
   const sites = siteConfig.customFields?.sites as FooterSites;
-  const wordmark = useBaseUrl('/img/camelx-wordmark-white.svg');
+  const wordmark = useBaseUrl('/img/rmia-wordmark-white.svg');
 
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.grid}>
           <div>
-            <img className={styles.wordmark} src={wordmark} alt="Camel X" />
+            <img className={styles.wordmark} src={wordmark} alt="RMIA" />
             <p>{FOOTER_TAGLINE}</p>
           </div>
           {footerColumns(sites).map(column => (
@@ -43,7 +43,7 @@ export default function Footer(): React.JSX.Element {
         </div>
         <div className={styles.base}>
           <span>
-            &copy; {new Date().getFullYear()} Camel X. {FOOTER_NOTICE}
+            &copy; {new Date().getFullYear()} Camel eXchange LLC. {FOOTER_NOTICE}
           </span>
           <span className={styles.legal}>
             {footerLegalLinks(sites).map(link => (

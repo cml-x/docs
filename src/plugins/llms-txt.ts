@@ -61,15 +61,16 @@ export default function llmsTxt(context: LoadContext): Plugin {
       const text = [
         `# ${context.siteConfig.title}`,
         '',
-        `> ${context.siteConfig.tagline}. Camel X deploys, governs and observes standard Apache Camel integrations, Kafka-compatible messaging and APIs, on clusters it operates or on the customer's own Kubernetes clusters.`,
+        `> ${context.siteConfig.tagline}. RMIA Platform deploys, governs and observes standard Apache Camel integrations, Kafka-compatible messaging and APIs, on clusters it operates or on the customer's own Kubernetes clusters.`,
         '',
         ...linesOf(loose),
         '',
         ...sections,
         '## Optional',
         '',
-        '- [Camel X website](https://camelx.io/llms.txt): products, solutions and platform pages.',
-        '- [Blog](https://blog.camelx.io/): articles on integration architecture, Kafka and Apache Camel.',
+        '- [RMIA Platform website](https://www.rmia.io/llms.txt): products, solutions and platform pages.',
+        '- [RMIA, the Reference Model for Integration Architecture](https://model.rmia.io/llms.txt): the model the platform implements.',
+        '- [Blog](https://blog.rmia.io/): articles on integration architecture, Kafka and Apache Camel.',
         '',
       ].join('\n');
       await writeFile(join(outDir, 'llms.txt'), text, 'utf8');

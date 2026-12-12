@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "xml", "iso
 
 SEPA credit transfer file in ISO 20022 pain.001.001.09: IBAN check, aggregation, xj and XSLT, XSD before SFTP.
 
-Template `payment-file-iso20022` of the [Camel X Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `payment-file-iso20022` of the [RMIA Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -81,19 +81,19 @@ platform before the first real file.
 - A signed file (XAdES, or EBICS) is not done here; the `xmlsecurity` component
   signs XML.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 See [How to use](#how-to-use). Run a single replica: two would build two files
 for the same execution date.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *SEPA Payment File (ISO 20022 pain.001)*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *SEPA Payment File (ISO 20022 pain.001)*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `supplier-payment-files`, not `payment-file-iso20022` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

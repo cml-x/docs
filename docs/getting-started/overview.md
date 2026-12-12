@@ -3,10 +3,11 @@ title: Platform Architecture
 sidebar_position: 1
 ---
 
-Camel X is a platform for building, running and exposing Apache Camel integrations on
-Kubernetes, without writing Kubernetes manifests or maintaining build pipelines. You write
-routes; the platform builds images, deploys them, routes traffic to them and collects their
-telemetry.
+RMIA Platform builds, runs and exposes Apache Camel integrations on Kubernetes, without
+Kubernetes manifests to write or build pipelines to maintain. You write routes; the platform
+builds images, deploys them, routes traffic to them and collects their telemetry. It implements
+[RMIA, the Reference Model for Integration Architecture](https://model.rmia.io/): entries,
+business flows and connectors are the components the model describes.
 
 It is a set of applications in one console rather than a single tool. Each application owns one
 part of the life of an integration, and they share the same objects: an integration created in

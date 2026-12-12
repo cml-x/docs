@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 
 **Assets Explorer** is a search engine over what already exists: the repositories, templates and
-releases of your organization, and the public catalogs of Apache Camel and Camel X.
+releases of your organization, and the public catalogs of Apache Camel and RMIA Platform.
 
 Rationale: [Why search before building](/library/asset-catalog-model#why-search-before-building).
 
@@ -25,7 +25,7 @@ An index is a collection the search runs over. The selector chooses one or sever
 |---|---|---|
 | **My Org** | Repositories, templates and releases of the business unit | What your colleagues built |
 | **Apache Camel** | The Apache Camel catalog | A component or a Kamelet of the project |
-| **CamelX** | The catalog published by the platform | Ready-made templates |
+| **RMIA** | The catalog published by the platform | Ready-made templates |
 
 ## Search Facets
 

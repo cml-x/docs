@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "crm", "web
 
 CRM webhooks to Kafka: shared token, schema, duplicate events and routing by event family.
 
-Template `crm-webhook-to-kafka` of the [Camel X Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `crm-webhook-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -72,7 +72,7 @@ function, which needs a small processor.
 | `kafka.topic.contacts` / `kafka.topic.deals` / `kafka.topic.other` | `crm.contacts` / `crm.deals` / `crm.events.other` | topics |
 | `kafka.max-block-ms`, `request-timeout-ms`, `delivery-timeout-ms` | `5000`, `5000`, `10000` | kept short, so that the CRM gets its answer before it times out |
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, keep the token in Secret Manager as
 `CRM_WEBHOOK_TOKEN`, publish `/webhooks/crm` on a gateway in API Manager, and
@@ -80,12 +80,12 @@ give the CRM that address and token.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *CRM Webhooks to Kafka*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *CRM Webhooks to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `crm-events-ingest`, not `crm-webhook-to-kafka` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

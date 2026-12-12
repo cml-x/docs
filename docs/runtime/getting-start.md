@@ -52,7 +52,7 @@ The environment must have its
          uri: platform-http:/hello
          steps:
            - setBody:
-               constant: "Hello from Camel X"
+               constant: "Hello from RMIA Platform"
    ```
 
 3. **Bind** the integration to an [environment](/infra/environments).

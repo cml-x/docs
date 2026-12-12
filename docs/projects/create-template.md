@@ -7,9 +7,9 @@ A **template** is a repository that new repositories can be generated from. Use 
 give every new integration the same starting point: a working route, the house conventions for
 property names and logging, a README.
 
-The platform publishes its own templates in the Camel X (Camel eXchange) catalog, each a
+The platform publishes its own templates in the RMIA catalog, each a
 complete integration with its error handling: the list is in the
-[Camel X template reference](/projects/template-catalog). This page explains how templates
+[RMIA template reference](/projects/template-catalog). This page explains how templates
 behave, and the design rules those templates follow, so that the templates of your organization
 can follow them too.
 
@@ -45,8 +45,8 @@ only offered as a starting point in addition.
 The template selection searches an index, not Git. When a template repository is created, the
 platform receives the event, reads the repository (description, topics, the title of its
 manifest) and indexes it,
-in the index of its organization; the Camel X templates are in the `camelx-io` index, shown with
-the **Camel X** source.
+in the index of its organization; the RMIA templates are in the `camelx-io` index, shown with
+the **RMIA** source.
 
 Topics added after the creation of the repository reach the index at its next update: a
 template whose topics were set a minute after it was created is found by its description at
@@ -79,7 +79,7 @@ A template is read by someone who did not write it. Three things decide whether 
 - **It sits with its family.** The template selection groups templates by the `category` of the
   manifest, such as *CRM*, *XML and JSONata*, *Data warehouse*. A template without one is shown with
   the other templates of its source, under *Custom templates* for a business unit's own. Use the
-  categories of the [Camel X Template Reference](/projects/template-catalog) when one fits; a
+  categories of the [RMIA Template Reference](/projects/template-catalog) when one fits; a
   category of more than 40 characters is ignored.
 
   Like the topics, the title and the category are read when the template is indexed: set them
@@ -89,7 +89,7 @@ A template is read by someone who did not write it. Three things decide whether 
 
 A Camel project loads every file that matches
 `camel.main.routes-include-pattern = classpath:routes/*.camel.yaml`, so a project does not need
-to hold its routes in one file. The Camel X templates keep one top-level element per file:
+to hold its routes in one file. The RMIA templates keep one top-level element per file:
 
 | File | Holds |
 |---|---|
@@ -104,7 +104,7 @@ files makes the application fail at start.
 
 ## Error handling, decided per failure
 
-The Camel X templates do not have one error handler for everything. Each answer of an external
+The RMIA templates do not have one error handler for everything. Each answer of an external
 system is turned into one of two exceptions, and the route configuration decides what each
 means:
 
@@ -160,7 +160,7 @@ created.
 
 ## Testing before publication
 
-Each Camel X template was run before it was published, against a Kafka-compatible broker,
+Each RMIA template was run before it was published, against a Kafka-compatible broker,
 PostgreSQL, an S3 store and simulated HTTP and SOAP services, on its nominal path and on each
 failure its documentation lists. The three rules above on error handling come from failures seen
 there: retries that never ran because a sub-route handled the error, calls without retry inside

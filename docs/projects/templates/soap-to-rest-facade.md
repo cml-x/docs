@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "api", "soa
 
 REST facade over a legacy SOAP service: envelope, XSLT 3.0 to JSON, SOAP faults to HTTP statuses.
 
-Template `soap-to-rest-facade` of the [Camel X Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `soap-to-rest-facade` of the [RMIA Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -68,7 +68,7 @@ happens there, with no Java code.
 - The fault text is written as a JSON string through Jackson, so that quotes in a
   legacy message cannot break the answer.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, set `soap.url` for each environment
 (an endpoint inside the network is reached through a private link), and publish
@@ -76,12 +76,12 @@ the API on a gateway in API Manager.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *REST Facade over a Legacy SOAP Service*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *REST Facade over a Legacy SOAP Service*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `policy-holder-api`, not `soap-to-rest-facade` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

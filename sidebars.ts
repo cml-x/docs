@@ -379,7 +379,7 @@ const sidebars: SidebarsConfig = {
             "projects/schemas",
             {
               "type": "category",
-              "label": "Camel X Template Reference",
+              "label": "RMIA Template Reference",
               "collapsed": true,
               "link": { "type": "doc", "id": "projects/template-catalog" },
               "items": [

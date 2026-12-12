@@ -4,7 +4,7 @@ sidebar_label: Troubleshoot Camel Routes
 ---
 
 Symptoms met when writing or adapting Camel routes in YAML DSL (those of the
-[Camel X templates](/projects/template-catalog) in particular), with their cause and the fix.
+[RMIA templates](/projects/template-catalog) in particular), with their cause and the fix.
 Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the way they do is in
 [Repository Template Model](/projects/create-template).
 

@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "csv", "dat
 
 CSV files loaded into PostgreSQL, line by line, with rejects set aside.
 
-Template `csv-to-database` of the [Camel X Template Reference](/projects/template-catalog), category **Files and transfers**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `csv-to-database` of the [RMIA Template Reference](/projects/template-catalog), category **Files and transfers**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -85,7 +85,7 @@ reads: the `file:` endpoint reads the filesystem, so copy it into
   expressions are trimmed by default, and the lines would run together.
 - **`readLock: changed`** waits until a file stops growing before reading it.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, mount a volume at `csv.input.dir`
 (Storages in Runtime Manager), set the database URL for each environment, and
@@ -93,12 +93,12 @@ keep the password in Secret Manager, given to the integration as `DB_PASSWORD`.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *CSV Files to PostgreSQL*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *CSV Files to PostgreSQL*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `price-list-loader`, not `csv-to-database` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "as2", "edi
 
 Documents to trading partners over AS2: signed and encrypted, MDN disposition checked, refusals parked.
 
-Template `kafka-to-as2-outbound` of the [Camel X Template Reference](/projects/template-catalog), category **B2B and EDI**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `kafka-to-as2-outbound` of the [RMIA Template Reference](/projects/template-catalog), category **B2B and EDI**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -64,18 +64,18 @@ MDN as the partner wrote it, in a few lines of Groovy, and only `processed` or
   `receiptDeliveryOption` and an MDN receiver.
 - A parked interchange is replayed by putting it back on the outbound topic.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 See [How to use](#how-to-use).
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *Documents to Partners over AS2*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *Documents to Partners over AS2*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `edi-to-partnera`, not `kafka-to-as2-outbound` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

@@ -7,7 +7,7 @@ keywords: ["apache camel", "camel yaml dsl", "integration template", "kafka", "s
 
 Scheduled HTTPS poll published to Kafka, with a dead letter channel.
 
-Template `timer-http-to-kafka` of the [Camel X Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
+Template `timer-http-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **Events and messaging**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
@@ -86,19 +86,19 @@ To adapt it to your source, change `source.api.url`, the `$[*]` split, the
   broker was back. With an error topic on another broker that stays up, they
   would be dead-lettered instead, and would have to be replayed from there.
 
-### Deploying on Camel X
+### Deploying on RMIA Platform
 
 Create the integration from this template, set `kafka.brokers` and the topic
 names for each environment, and keep broker credentials in Secret Manager.
 
 ## How to use
 
-Every Camel X template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
-2. In **Template Selection**, search for *Scheduled HTTPS Poll to Kafka*, or filter on the **Camel X** source, and select it. **What's included** lists what it brings.
+2. In **Template Selection**, search for *Scheduled HTTPS Poll to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `ticket-status-poller`, not `timer-http-to-kafka` — then create. The Web IDE opens on it.
 4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
 

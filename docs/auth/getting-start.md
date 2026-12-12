@@ -5,7 +5,7 @@ sidebar_position: 1
 
 Authentication answers one question for your APIs: **who is calling?**
 
-Camel X covers the two usual situations:
+RMIA Platform covers the two usual situations:
 
 | Who calls the API | How it proves who it is | What to set up |
 |---|---|---|
