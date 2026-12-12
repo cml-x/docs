@@ -32,9 +32,15 @@ A secret is managed from its page. Each operation takes effect for every consume
 
 Values are masked until revealed. Values kept as fingerprints are never shown again.
 
-A configuration whose template is sensitive is never read back: its page says so in a notice and
-shows no value. Its content can still be changed with **Replace**, which writes new values over
-the stored ones; its name and description stay as they were.
+The content of a configuration whose template is sensitive is never loaded with its page. The
+**Content** block stays covered, with the list of the values it holds. **Show content** checks
+again that your role has the **View** permission on the configuration, then reads the values from
+the vault and shows them, ready to edit. After 30 seconds without a key pressed, a click or a
+mouse move, the block is covered again and the page forgets the values.
+
+When the template of a sensitive configuration does not keep its values in the vault, they cannot
+be shown. The content can still be changed with **Replace**, which writes new values over the stored ones; its
+name and description stay as they were.
 
 :::danger[Deleting a configuration that is in use]
 Deleting a configuration, or withdrawing its distribution, breaks what references it at the
