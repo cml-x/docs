@@ -45,7 +45,7 @@ straight to step 5.
 ## Camel K operator per environment
 
 Each environment has an **operator of its own**, installed by its
-[Camel Integration Service](/infra/camel-integration-service). The operator builds the
+[RMIA Integration Engine](/infra/integration-engine). The operator builds the
 integrations of that environment and keeps them running; nothing is shared with another
 environment.
 
@@ -124,5 +124,5 @@ Start from what the page of the integration shows, then look where the table say
 ## See also
 
 - [Integration settings](/runtime/settings): one page per setting
-- [Camel Integration Service](/infra/camel-integration-service)
+- [RMIA Integration Engine](/infra/integration-engine)
 - [Tutorial](/tutorial/overview)

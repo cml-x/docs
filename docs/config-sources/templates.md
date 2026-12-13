@@ -34,8 +34,8 @@ The table lists the templates by who consumes the configuration; the sections be
 | [Resources File](#resources-file) | One or several files | Integrations |
 | [Secure Resources File](#secure-resources-file) | One or several sensitive files | Integrations, the registry of an environment |
 | [Git Repository Credentials](#git-repository-credentials) | Access to a private Git repository | Integrations built from a private repository |
-| [Image Registry](#image-registry) | Access to a container registry | Camel Integration Service |
-| [Maven Settings](#maven-settings) | Maven `settings.xml` | Camel Integration Service |
+| [Image Registry](#image-registry) | Access to a container registry | RMIA Integration Engine |
+| [Maven Settings](#maven-settings) | Maven `settings.xml` | RMIA Integration Engine |
 | [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging clusters, the Kafka log destination |
 | [Issued Certificate](#issued-certificate) | A request for a certificate, issued by the platform's Vault in each environment | What reads a `kubernetes.io/tls` Secret by its name |
 | [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
@@ -100,7 +100,7 @@ An integration receives them as files:
 
 The same as a Resources File, for sensitive files such as keystores, whose content is hidden on
 the page until you ask to see it. Also accepted for the certificate authority of the
-[registry of an environment](/infra/camel-integration-service#registry).
+[registry of an environment](/infra/integration-engine#registry).
 
 ### Git Repository Credentials
 
@@ -127,7 +127,7 @@ Access to the container registry the integrations of an environment are publishe
 | **Use HTTP** | Reach the registry without encryption | Off |
 
 Chosen as the **Pull Secret** of the
-[registry of an environment](/infra/camel-integration-service#registry).
+[registry of an environment](/infra/integration-engine#registry).
 
 ### Maven Settings
 
@@ -138,7 +138,7 @@ The Maven configuration used when integrations are built.
 | **Maven Settings** | The content of `settings.xml`. Required. |
 | **Maven Security Settings** | The content of `settings-security.xml`, when passwords in the settings are encrypted. |
 
-Chosen in the [Maven setting of an environment](/infra/camel-integration-service#maven).
+Chosen in the [Maven setting of an environment](/infra/integration-engine#maven).
 
 ### Private Link Shared Key
 

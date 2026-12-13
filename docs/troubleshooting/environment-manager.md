@@ -24,10 +24,10 @@ A service of the environment does not reach the healthy state.
 | A referenced configuration is not available in the environment | The secret selectors of the service | **Make available** on the configuration |
 | The deployment did not settle | The state shown while it is followed | Open the service, read its status |
 
-### Builds fail for every integration of the Camel Integration Service
+### Builds fail for every integration of RMIA Integration Engine
 
 The cause is in the environment, not in the integrations. It is the Registry or Maven setting of the
-[Camel Integration Service](/infra/camel-integration-service). Check the registry address, the
+[RMIA Integration Engine](/infra/integration-engine). Check the registry address, the
 pull secret and the CA secret, then **Apply**.
 
 ### Logs do not reach a destination

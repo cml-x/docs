@@ -52,4 +52,4 @@ operator is what releases them when they are deleted.
 ## See also
 
 - [Kafka Messaging Model](/messaging/getting-start)
-- [Camel Integration Service Reference](/infra/camel-integration-service)
+- [RMIA Integration Engine Reference](/infra/integration-engine)

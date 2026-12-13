@@ -68,7 +68,7 @@ on it. Nothing is installed in a namespace until an environment bound to it acti
 - A kubeconfig whose identity may create namespaces and the resources of the environment
   services.
 - Outbound access from the cluster to the container registry and the Maven repositories the
-  [Camel Integration Service](/infra/camel-integration-service) is configured with.
+  [RMIA Integration Engine](/infra/integration-engine) is configured with.
 - For gateways exposed in **Public** or **Private** mode, a load balancer implementation on the
   cluster.
 - A default storage class, for [persistent volumes](/runtime/storages) and persistent log

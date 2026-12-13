@@ -40,7 +40,7 @@ without the others would break something.
 ## Create and deploy an integration
 
 The environment must have its
-[Camel Integration Service](/infra/camel-integration-service) activated.
+[RMIA Integration Engine](/infra/integration-engine) activated.
 
 1. Open **Integrations**, then **Create Integration**. Name it and choose **None — create it on
    its own**.

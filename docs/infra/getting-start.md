@@ -42,11 +42,11 @@ managed one. See [Runtime planes](/infra/runtime-planes#bring-your-own-cluster-b
 
 1. In **Targets**, create a target on a healthy runtime plane. See [Targets](/infra/targets).
 2. In **Environments**, create an environment bound to that target.
-3. Activate its [Camel Integration Service](/infra/camel-integration-service) with its registry, Maven,
+3. Activate [RMIA Integration Engine](/infra/integration-engine) with its registry, Maven,
    build and runtime settings.
 
 The guided setup does the three in one pass, going through environment basics, container registry, Maven
-configuration, then the Camel Integration Service.
+configuration, then RMIA Integration Engine.
 
 Then deploy an integration in it with the [Quick start](/getting-started/quick-start).
 

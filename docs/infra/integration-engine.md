@@ -1,9 +1,9 @@
 ---
-title: Camel Integration Service Reference
+title: RMIA Integration Engine Reference
 sidebar_position: 5
 ---
 
-The **Camel Integration Service** sets an [environment](/infra/environments) up for Apache Camel
+**RMIA Integration Engine** sets an [environment](/infra/environments) up for Apache Camel
 integrations. It gives the environment an operator of its own, which builds the integrations and
 runs them, and tells that operator where images go and how builds run.
 
@@ -15,7 +15,7 @@ Rationale: [Why Camel integration is a service of the environment](/infra/gettin
 
 {/* screenshot: env-camel-activate */}
 
-Open the environment, go to **Camel Integration**, then **Activate Camel integrations**.
+Open the environment, go to **Integration Engine**, then **Activate Integration Engine**.
 
 | Field | What it is | Default |
 |---|---|---|
@@ -30,7 +30,7 @@ Saving opens **Apply**, as the **Apply** button of the environment does. Choose 
 
 ## Service Settings
 
-Four settings adjust the service. Each has its own page under **Camel Integration**.
+Four settings adjust the service. Each has its own page under **Integration Engine**.
 
 ### Registry
 

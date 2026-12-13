@@ -57,7 +57,7 @@ write unless the integration recognises a request it has already handled.
 
 ## Environment services
 
-- The [Camel Integration Service](/infra/camel-integration-service) of the production environment
+- [RMIA Integration Engine](/infra/integration-engine) in the production environment
   points at a registry and Maven settings of its own.
 - Its [Log Exporter](/infra/log-exporter) uses **persistent** buffer storage, so that no log is
   lost when it restarts, and sends logs to where your teams read them.

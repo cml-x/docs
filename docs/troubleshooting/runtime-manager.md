@@ -9,7 +9,7 @@ Maven cannot download an artifact. The build log names it.
 
 | Cause | Check | Fix |
 |---|---|---|
-| The artifact is not in any configured repository | The build log names the missing coordinates | Add the repository in **Repositories** on the integration, or in the Maven settings of the [Camel Integration Service](/infra/camel-integration-service) |
+| The artifact is not in any configured repository | The build log names the missing coordinates | Add the repository in **Repositories** on the integration, or in the Maven settings of [RMIA Integration Engine](/infra/integration-engine) |
 | Wrong notation | `camel:<name>` or `mvn:group:artifact:version` | Correct the entry in **Dependencies** |
 | The repository needs credentials or a private CA | `401` or a TLS error in the build log | Maven Settings configuration; CA secret of the Maven setting |
 

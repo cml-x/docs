@@ -31,4 +31,4 @@ alone. The page shows whether the service is healthy.
 ## See also
 
 - [Secret and Configuration Model](/config-sources/getting-start)
-- [Camel Integration Service Reference](/infra/camel-integration-service)
+- [RMIA Integration Engine Reference](/infra/integration-engine)

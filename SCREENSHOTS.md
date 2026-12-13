@@ -279,13 +279,13 @@ forms of the platform, not from the screens.
 | `secret-create-configuration` | Lifecycle of a configuration | The creation panel of a configuration: template chosen, the three steps Details, Properties, Distribute | Secret Manager > New configuration | to do |
 | `secret-resources-file` | Resources File | A Resources File configuration with two files dropped in | Secret Manager > a Resources File configuration | to do |
 
-### `docs/infra/camel-integration-service.md`
+### `docs/infra/integration-engine.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `env-camel-activate` | Activation | The Camel Integration page of an environment not yet activated, with the Activate button | Infrastructure > Environments > an environment > Camel Integration | to do |
-| `env-camel-registry` | Registry | The Registry setting: address, organization, pull secret, CA secret | Infrastructure > Environments > an environment > Camel Integration > Registry | to do |
-| `env-camel-maven` | Maven | The Maven setting, with Advanced parameters turned on | Infrastructure > Environments > an environment > Camel Integration > Maven | to do |
+| `env-camel-activate` | Activation | The Integration Engine page of an environment not yet activated, with the Activate button | Infrastructure > Environments > an environment > Integration Engine | to do |
+| `env-camel-registry` | Registry | The Registry setting: address, organization, pull secret, CA secret | Infrastructure > Environments > an environment > Integration Engine > Registry | to do |
+| `env-camel-maven` | Maven | The Maven setting, with Advanced parameters turned on | Infrastructure > Environments > an environment > Integration Engine > Maven | to do |
 
 ### `docs/infra/event-streams.md`
 

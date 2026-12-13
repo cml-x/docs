@@ -42,9 +42,9 @@ Unlike most settings, this one triggers a new build at the next apply.
 
 - This setting rebuilds the image.
 - A build that fails for lack of memory needs a higher **Builder Memory Limit**.
-- What applies to every integration of an environment is set once, on its [Camel Integration Service](/infra/camel-integration-service).
+- What applies to every integration of an environment is set once, in the [RMIA Integration Engine](/infra/integration-engine) settings of that environment.
 
 ## See also
 
 - [Integrations](/runtime/integrations): every setting at a glance
-- [Camel Integration Service](/infra/camel-integration-service)
+- [RMIA Integration Engine](/infra/integration-engine)

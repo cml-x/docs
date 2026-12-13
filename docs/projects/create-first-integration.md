@@ -13,7 +13,7 @@ environments, and then through a first change. It shows how the pieces described
 
 - A business unit in which you may create repositories.
 - Two [environments](/infra/environments) (here `development` and `production`) whose
-  [Camel Integration Service](/infra/camel-integration-service) is activated.
+  [RMIA Integration Engine](/infra/integration-engine) is activated.
 
 ## 1. Create the repository
 

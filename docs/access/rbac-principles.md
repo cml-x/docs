@@ -141,7 +141,7 @@ catalog and cannot invent new permissions.
 | API Manager | Gateways, API instances, auth gateways, upstreams, policies, cloud resources |
 | Applications Manager | Integrations, integration groups, storage, policies |
 | Environments Manager | Environments, targets, environment configs |
-| Environment Services | The Camel Integration, Logging and Network services of an environment |
+| Environment Services | The Integration Engine, Logging and Network services of an environment |
 | Access Manager | Who has access to which resources |
 | Secrets Manager | Configs, distributions, config templates |
 | Monitoring Manager | Dashboards, exporters, log outputs and log flows |

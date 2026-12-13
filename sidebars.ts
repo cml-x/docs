@@ -540,7 +540,7 @@ const sidebars: SidebarsConfig = {
           "collapsed": true,
           "items": [
             "infra/targets",
-            "infra/camel-integration-service",
+            "infra/integration-engine",
             "infra/event-streams",
             {
               "type": "category",

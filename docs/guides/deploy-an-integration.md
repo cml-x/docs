@@ -12,7 +12,7 @@ verified version to the next environment.
 
 - An integration. See [Create an integration](/guides/create-an-integration).
 - An [environment](/infra/environments) with its
-  [Camel Integration Service](/infra/camel-integration-service) activated and healthy.
+  [RMIA Integration Engine](/infra/integration-engine) activated and healthy.
 
 ## Procedure
 

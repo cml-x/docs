@@ -9,7 +9,7 @@ expose it over HTTPS through a gateway. No repository, no Maven project and no i
 ## Prerequisites
 
 - A business unit, and an [environment](/infra/environments) whose
-  [Camel Integration Service](/infra/camel-integration-service) is activated.
+  [RMIA Integration Engine](/infra/integration-engine) is activated.
 - For the exposure part, a domain attached to the environment and a TLS certificate for the host
   name.
 

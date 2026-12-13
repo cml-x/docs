@@ -59,7 +59,7 @@ A `mvn:` dependency is resolved from the Maven repositories known to the environ
 two places to add one, depending on who needs it:
 
 - **Repositories**, on the integration, for a repository only this integration needs.
-- The Maven settings of the [Camel Integration Service](/infra/camel-integration-service), for
+- The Maven settings of [RMIA Integration Engine](/infra/integration-engine), for
   repositories, mirrors and credentials shared by every integration of the environment.
 
 :::info[A private repository needs credentials and trust]
