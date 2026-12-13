@@ -139,7 +139,7 @@ Kept as they are; listed so that their role is known.
 | `quarkus.datasource.devservices.enabled` | `false` | Stops Quarkus from starting a database container of its own in dev mode. | The integration always uses the database it is given. |
 | `quarkus.flyway.baseline-on-migrate` | `true` | Accepts a database that already has tables. | The customer tables exist before the integration, so Flyway starts its history next to them instead of refusing the schema. |
 | `quarkus.flyway.baseline-version` | `0` | Version given to the existing schema. | `0`, so that the migration `V1` of the template still runs. |
-| `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | Monitoring reads the route and JVM metrics from there. |
+| `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | RMIA Observe reads the route and JVM metrics from there. |
 
 ### Changing more than a value
 

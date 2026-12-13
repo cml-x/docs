@@ -32,14 +32,14 @@ Metrics and traces carry the resource attributes set by the platform:
 
 A log entry names the integration in `service_name`, and its stage (`build`, `deploy`, `run`) in `stage`.
 
-In **Monitoring**, the organization is the business unit and the stream is the environment. Both
+In **Observe**, the organization is the business unit and the stream is the environment. Both
 are taken from what is selected in the console.
 
 ## Query the Logs
 
 {/* screenshot: tutorial-logs-insight */}
 
-Open **Monitoring**, then **Logs Insight**. Logs are JSON, so level, logger and message are separate
+Open **Observe**, then **Logs Insight**. Logs are JSON, so level, logger and message are separate
 fields. Log from a route with the `log` step:
 
 ```yaml title="orders.camel.yaml"

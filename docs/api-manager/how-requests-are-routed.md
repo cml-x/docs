@@ -75,7 +75,7 @@ to its **gateway**. The gateway's applies to the APIs that have none of their ow
 - With a path on a shared address, the **prefix is removed** before the request reaches your
   service.
 - Every request is **logged, measured and traced**, visible in
-  [Monitoring](/monitoring/getting-start).
+  [RMIA Observe](/monitoring/getting-start).
 
 ## Troubleshooting by response code
 

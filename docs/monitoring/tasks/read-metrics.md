@@ -22,7 +22,7 @@ A counter only ever grows. Wrap it in `rate(...[5m])` to see requests per second
 
 {/* screenshot: monitoring-tasks-read-metrics */}
 
-1. In **Monitoring**, go to **Metrics**.
+1. In **Observe**, go to **Metrics**.
 2. Choose the period.
 3. Choose what to look at, for example the requests of a gateway, the exchanges of an integration or its memory.
 
@@ -34,6 +34,6 @@ A counter only ever grows. Wrap it in `rate(...[5m])` to see requests per second
 
 ## See also
 
-- [Getting started with Monitoring](/monitoring/getting-start)
+- [Getting started with RMIA Observe](/monitoring/getting-start)
 - [Build a dashboard](/monitoring/tasks/build-a-dashboard)
 - [Metrics](/monitoring/metrics)

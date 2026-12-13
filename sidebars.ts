@@ -587,7 +587,7 @@ const sidebars: SidebarsConfig = {
             "type": "generated-index",
             "slug": "/monitoring",
             "title": "Telemetry Views",
-            "description": "The views of Monitoring and the series they read."
+            "description": "The views of RMIA Observe and the series they read."
           }
         },
         {

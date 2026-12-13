@@ -155,7 +155,7 @@ Kept as they are; listed so that their role is known.
 |---|---|---|---|
 | `camel.main.routes-include-pattern` | `classpath:routes/*.camel.yaml` | Files Camel loads as routes. | Every `routes/*.camel.yaml` file is loaded; a route written elsewhere is ignored. |
 | `sftp.strict-host-key-checking` | `yes` | Refuses a server whose key is not in `known_hosts`. | Keep `yes` outside a test, because `no` accepts any server answering at the address. |
-| `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | Monitoring reads the route and JVM metrics from there. |
+| `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | RMIA Observe reads the route and JVM metrics from there. |
 
 ### Changing more than a value
 

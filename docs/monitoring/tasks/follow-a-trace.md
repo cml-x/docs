@@ -26,7 +26,7 @@ When a request is slow or fails and the logs of one service are not enough to sa
 
 {/* screenshot: monitoring-tasks-follow-a-trace */}
 
-1. In **Monitoring**, go to **Distributed Traces**.
+1. In **Observe**, go to **Distributed Traces**.
 2. Choose the period and find the request by service, by duration or by error.
 3. Open the trace. Each line is a step; its length is the time it took.
 4. Open a step to read its details and the logs written during it.
@@ -38,6 +38,6 @@ When a request is slow or fails and the logs of one service are not enough to sa
 
 ## See also
 
-- [Getting started with Monitoring](/monitoring/getting-start)
+- [Getting started with RMIA Observe](/monitoring/getting-start)
 - [Search the logs](/monitoring/tasks/search-logs)
 - [Traces](/monitoring/traces)

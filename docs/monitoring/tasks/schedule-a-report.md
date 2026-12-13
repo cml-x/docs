@@ -21,7 +21,7 @@ A report shows the dashboard as it was when it was sent. For the live state, sha
 
 {/* screenshot: monitoring-tasks-schedule-a-report */}
 
-1. In **Monitoring**, go to **Reports**.
+1. In **Observe**, go to **Reports**.
 2. Create a report and choose the dashboard.
 3. Choose when it is sent and to whom.
 
@@ -31,4 +31,4 @@ A report shows the dashboard as it was when it was sent. For the live state, sha
 
 ## See also
 
-- [Getting started with Monitoring](/monitoring/getting-start)
+- [Getting started with RMIA Observe](/monitoring/getting-start)

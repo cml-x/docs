@@ -81,7 +81,7 @@ While a deployment is in progress, the page follows it and shows when it has set
 {/* screenshot: environment-header-selector */}
 
 The applications that work inside an environment (API Manager, Runtime Manager, Auth, Network
-and Monitoring) show the **current environment** at the left of the header, in capitals, next
+and Observe) show the **current environment** at the left of the header, in capitals, next
 to the menu button. Select it to open the list of environments of the business unit and choose
 another one. Applications that are not tied to an environment, such as Secret Manager or
 Environments Manager itself, show no selector.

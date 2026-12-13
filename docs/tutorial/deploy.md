@@ -71,7 +71,7 @@ curl http://orders-api/orders
 ## Logs and instance state
 
 The page of the integration gives its instances and their state. For the rest, open
-**Monitoring**:
+**Observe**:
 
 | You want | Look at |
 |---|---|

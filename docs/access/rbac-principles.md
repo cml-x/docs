@@ -144,7 +144,7 @@ catalog and cannot invent new permissions.
 | Environment Services | The Integration Engine, Logging and Network services of an environment |
 | Access Manager | Who has access to which resources |
 | Secrets Manager | Configs, distributions, config templates |
-| Monitoring Manager | Dashboards, exporters, log outputs and log flows |
+| RMIA Observe | Dashboards, exporters, log outputs and log flows |
 | Project Manager | Repos, releases, tags, artifacts, builds, teams |
 | Support Manager | Support cases |
 
@@ -201,7 +201,7 @@ Rules worth knowing:
    resources is kept business-unit-wide. Otherwise the resource would disappear from lists and
    detail pages, which are not tied to a single environment.
 3. **Other categories are never environment-scoped.** Environments Manager, Secrets Manager,
-   Monitoring Manager and Project Manager permissions are always business-unit-wide.
+   RMIA Observe and Project Manager permissions are always business-unit-wide.
 4. **Inheritance.** An environment automatically inherits the business unit's permissions. A
    restriction narrows a role to specific environments *instead of* granting it everywhere.
 5. **Cloud resources belong to the business unit.** A cloud resource lives in the environment

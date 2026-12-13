@@ -49,7 +49,7 @@ deployed, exposed, secured, observed.
 | [Secret Manager](/config-sources/getting-start) | Where do credentials and settings come from? | Configurations, distributed to environments |
 | [API Manager](/api-manager/getting-start) | How is it reached from outside? | Gateways, API instances, policies, auth gateways |
 | [Access Manager](/access/users) | Who may manage all this? | Users, roles, service accounts |
-| [Monitoring](/monitoring/getting-start) | What is it doing? | Logs, metrics, traces, dashboards, alerts |
+| [RMIA Observe](/monitoring/getting-start) | What is it doing? | Logs, metrics, traces, dashboards, alerts |
 | [Assets Explorer](/library/assets) | Does it already exist? | Templates and releases, searchable |
 
 ## Business unit and environment scopes
@@ -72,7 +72,7 @@ business unit and the environment selected at the top of the console.
 
 A typical integration crosses the applications in this order:
 
-![An integration crosses six applications in order, from its source in Project Manager to its observation in Monitoring; the Quick Start covers deployment and exposure](/img/getting-started/platform-flow.drawio.png)
+![An integration crosses six applications in order, from its source in Project Manager to its observation in RMIA Observe; the Quick Start covers deployment and exposure](/img/getting-started/platform-flow.drawio.png)
 
 1. **Project Manager**: the routes are committed to a repository and released.
 2. **Environment Manager**: an environment exists, with RMIA Integration Engine active.
@@ -81,7 +81,7 @@ A typical integration crosses the applications in this order:
 4. **Runtime Manager**: the integration is created, bound to the environment and applied, and the
    environment builds and runs it.
 5. **API Manager**: a gateway and an API instance publish it; policies protect it.
-6. **Monitoring**: its logs, metrics and traces are there without any change to the routes.
+6. **Observe**: its logs, metrics and traces are there without any change to the routes.
 
 The [Quick Start](/getting-started/quick-start) does steps 4 and 5 with an inline route, and the
 [Learning Path](/getting-started/your-first-integration) adds the others one at a time.
@@ -96,4 +96,4 @@ The [Quick Start](/getting-started/quick-start) does steps 4 and 5 with an inlin
 | Store a credential, a certificate, a property file | Secret Manager |
 | Create an environment, connect a cluster, open network access | Environment Manager |
 | Add a teammate, grant a role, enforce MFA | Access Manager |
-| Read logs, chart a metric, follow a trace | Monitoring |
+| Read logs, chart a metric, follow a trace | RMIA Observe |

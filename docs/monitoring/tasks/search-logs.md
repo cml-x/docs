@@ -22,7 +22,7 @@ Start from the minute of the incident and widen. A search over a day of logs is 
 
 {/* screenshot: monitoring-tasks-search-logs */}
 
-1. In **Monitoring**, go to **Logs Insight**.
+1. In **Observe**, go to **Logs Insight**.
 2. Choose the period.
 3. Narrow down by the integration, the level, or a word of the message.
 4. Open an entry to read all its fields.
@@ -35,6 +35,6 @@ Start from the minute of the incident and widen. A search over a day of logs is 
 
 ## See also
 
-- [Getting started with Monitoring](/monitoring/getting-start)
+- [Getting started with RMIA Observe](/monitoring/getting-start)
 - [Follow a request across services](/monitoring/tasks/follow-a-trace)
 - [Logs](/monitoring/logs)

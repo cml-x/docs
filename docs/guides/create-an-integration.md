@@ -77,7 +77,7 @@ Endpoint** off for it.
             message: "${body}"
 ```
 
-Its lines appear in **Monitoring**, **Logs Insight**, once it runs.
+Its lines appear in **Observe**, **Logs Insight**, once it runs.
 
 A route in Java and XML DSL, with the explanation of each step, is in
 [tutorial, step 1](/tutorial/first-integration).

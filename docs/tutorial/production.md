@@ -83,7 +83,7 @@ Permissions can be restricted to some environments. See
 - An alert when errors or response time rise.
 - Traces kept long enough to investigate an incident.
 
-See [Monitoring](/monitoring/getting-start).
+See [RMIA Observe](/monitoring/getting-start).
 
 :::warning[Test the rollback before you need it]
 Deploy a new release to a non-production environment, then roll back, at least once. Until a

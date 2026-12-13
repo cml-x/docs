@@ -141,7 +141,7 @@ Resources and Autoscaling are tabs next to the overview of the cluster.
 ## Metrics
 
 A cluster has no setting for its metrics. As gateways do, its brokers send them to the collector of
-the platform, which stores them in [Monitoring](/monitoring/metrics), from what the cluster
+the platform, which stores them in [RMIA Observe](/monitoring/metrics), from what the cluster
 belongs to:
 
 | `spec.telemetry` | Value |

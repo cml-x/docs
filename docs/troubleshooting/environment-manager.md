@@ -32,7 +32,7 @@ pull secret and the CA secret, then **Apply**.
 
 ### Logs do not reach a destination
 
-Logs are visible in Monitoring but do not arrive in your own system.
+Logs are visible in RMIA Observe but do not arrive in your own system.
 
 | Cause | Check | Fix |
 |---|---|---|

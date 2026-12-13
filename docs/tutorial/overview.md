@@ -66,6 +66,6 @@ The tutorial moves between applications of the console. This table says which on
 | Store properties, files, credentials, certificates | **Secret Manager** |
 | Create a gateway, publish and protect an API | **API Manager** |
 | Prepare an environment | **Infrastructure** |
-| Read logs, metrics and traces | **Monitoring** |
+| Read logs, metrics and traces | **Observe** |
 
 Start with [step 1](/tutorial/first-integration).

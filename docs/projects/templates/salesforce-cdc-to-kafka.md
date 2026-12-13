@@ -161,7 +161,7 @@ Kept as they are; listed so that their role is known.
 | property | value | definition | explanation |
 |---|---|---|---|
 | `camel.main.routes-include-pattern` | `classpath:routes/*.camel.yaml` | Files Camel loads as routes. | Every `routes/*.camel.yaml` file is loaded; a route written elsewhere is ignored. |
-| `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | Monitoring reads the route and JVM metrics from there. |
+| `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | RMIA Observe reads the route and JVM metrics from there. |
 | `quarkus.kafka.devservices.enabled` | `false` | Stops Quarkus from starting a Kafka container of its own in dev mode. | The integration always uses the brokers it is given. |
 | `camel.component.properties.location` | `file:/deployments/data/salesforce/replay.properties` | Extra property file Camel reads at start-up. | The file where the integration writes its replay position; keep it on the same volume as `salesforce.position-dir`. |
 | `camel.component.properties.ignore-missing-location` | `true` | Starts even when that file does not exist yet. | At the first start there is no position, so the subscription starts from the latest event. |

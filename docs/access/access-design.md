@@ -135,7 +135,7 @@ business unit.
 | `Environment Operator Access` | Environments Manager | E | — |
 | | Environment Services | D, R | all |
 | `Secrets Custodian Access` | Secrets Manager | E, X | — |
-| `Observability Access` | Monitoring Manager | E | — |
+| `Observability Access` | RMIA Observe | E | — |
 | `Support Access` | Support Manager | E | — |
 | `Cleanup Access` | Applications Manager, API Manager | X | all |
 

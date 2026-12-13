@@ -131,4 +131,4 @@ Once created, a gateway is tuned through its settings.
 to everything published on it, or to one API only.
 
 Every gateway also produces access logs, traces and metrics, visible in
-[Monitoring](/monitoring/getting-start).
+[RMIA Observe](/monitoring/getting-start).

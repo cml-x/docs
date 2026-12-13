@@ -77,7 +77,7 @@ curl https://orders.example.com/orders
 
 ## 5. Read its telemetry
 
-In **Monitoring**, open **Logs Insight**, **Metrics** and **Distributed Traces**. The integration
+In **Observe**, open **Logs Insight**, **Metrics** and **Distributed Traces**. The integration
 is instrumented at build time, with `service.name` set to `orders-api`.
 
 ## Next steps

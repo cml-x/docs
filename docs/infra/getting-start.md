@@ -74,11 +74,11 @@ integration builds in any environment with that environment's registry and Maven
 
 ## Why export logs
 
-The logs of an environment are already searchable in Monitoring. Export them when they must
+The logs of an environment are already searchable in RMIA Observe. Export them when they must
 **also** be somewhere else, such as the SIEM of your security team, the log platform your on-call
 engineers already use, or an archive with its own retention.
 
-Exporting does not move logs out of Monitoring. A flow copies the logs it selects to the
+Exporting does not move logs out of RMIA Observe. A flow copies the logs it selects to the
 destinations it names; what no flow selects stays where it was.
 
 :::info[Three objects, in this order]

@@ -23,7 +23,7 @@ Alert when the threshold is crossed for several minutes. A single slow request s
 
 {/* screenshot: monitoring-tasks-create-an-alert */}
 
-1. In **Monitoring**, go to **Alerts**.
+1. In **Observe**, go to **Alerts**.
 2. Create a **destination**: where alerts are sent.
 3. Create a **rule**: what is watched, the threshold, for how long it must be crossed.
 4. Choose the destination of the rule and save.
@@ -36,5 +36,5 @@ Alert when the threshold is crossed for several minutes. A single slow request s
 
 ## See also
 
-- [Getting started with Monitoring](/monitoring/getting-start)
+- [Getting started with RMIA Observe](/monitoring/getting-start)
 - [Build a dashboard](/monitoring/tasks/build-a-dashboard)

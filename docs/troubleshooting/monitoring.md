@@ -26,7 +26,7 @@ Clients wrote or read messages, and the **Messages** charts of the cluster show 
 |---|---|---|
 | The charts show a rate over five minutes | A burst of a few seconds shows as a short, low peak | Widen the range, or read the message counters of the cluster as they are, per broker, in [Metrics](/monitoring/metrics) |
 | The topic was created and used within one minute | The first point of the topic's series already holds its first messages | Nothing to fix, since the next writes count |
-| Monitoring stores nothing | The collector logs `No online ingester nodes` or `tcp connect error` | Report it to the platform team, because the storage of Monitoring is down |
+| RMIA Observe stores nothing | The collector logs `No online ingester nodes` or `tcp connect error` | Report it to the platform team, because the storage of RMIA Observe is down |
 
 The counters are kept by each broker from its start, so a broker that restarts starts them again at
 zero. See [Message Metrics](/messaging/throughput#message-metrics).

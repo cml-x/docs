@@ -384,43 +384,43 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-embedded-scope` | Scope of the views | A Monitoring view inside the console with the business unit and environment selectors visible | Monitoring > Logs Insight | to do |
+| `monitoring-embedded-scope` | Scope of the views | An RMIA Observe view inside the console with the business unit and environment selectors visible | Observe > Logs Insight | to do |
 
 ### `docs/monitoring/tasks/build-a-dashboard.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-tasks-build-a-dashboard` | Procedure | A dashboard with panels for requests, errors and response time | Monitoring > Dashboards | to do |
+| `monitoring-tasks-build-a-dashboard` | Procedure | A dashboard with panels for requests, errors and response time | Observe > Dashboards | to do |
 
 ### `docs/monitoring/tasks/create-an-alert.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-tasks-create-an-alert` | Procedure | An alert rule being created: what is watched, the threshold, the destination | Monitoring > Alerts | to do |
+| `monitoring-tasks-create-an-alert` | Procedure | An alert rule being created: what is watched, the threshold, the destination | Observe > Alerts | to do |
 
 ### `docs/monitoring/tasks/follow-a-trace.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-tasks-follow-a-trace` | Procedure | A trace opened: the gateway step, then the integration, then an outgoing call | Monitoring > Distributed Traces > a trace | to do |
+| `monitoring-tasks-follow-a-trace` | Procedure | A trace opened: the gateway step, then the integration, then an outgoing call | Observe > Distributed Traces > a trace | to do |
 
 ### `docs/monitoring/tasks/read-metrics.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-tasks-read-metrics` | Procedure | The Metrics view on the requests of an API over the last hour | Monitoring > Metrics | to do |
+| `monitoring-tasks-read-metrics` | Procedure | The Metrics view on the requests of an API over the last hour | Observe > Metrics | to do |
 
 ### `docs/monitoring/tasks/schedule-a-report.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-tasks-schedule-a-report` | Procedure | A report being created: the dashboard, the schedule, the recipients | Monitoring > Reports | to do |
+| `monitoring-tasks-schedule-a-report` | Procedure | A report being created: the dashboard, the schedule, the recipients | Observe > Reports | to do |
 
 ### `docs/monitoring/tasks/search-logs.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `monitoring-tasks-search-logs` | Procedure | Logs Insight filtered on one integration, with one entry expanded | Monitoring > Logs Insight | to do |
+| `monitoring-tasks-search-logs` | Procedure | Logs Insight filtered on one integration, with one entry expanded | Observe > Logs Insight | to do |
 
 ### `docs/projects/repos.md`
 
@@ -612,7 +612,7 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `tutorial-logs-insight` | Logs | Logs Insight filtered on service.name orders-api, one JSON entry expanded with its trace ID | Monitoring > Logs Insight | to do |
+| `tutorial-logs-insight` | Logs | Logs Insight filtered on service.name orders-api, one JSON entry expanded with its trace ID | Observe > Logs Insight | to do |
 
 ### `docs/tutorial/scale.md`
 
