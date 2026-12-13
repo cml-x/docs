@@ -19,7 +19,7 @@ Open the environment, go to **Integration Engine**, then **Activate Integration 
 
 | Field | What it is | Default |
 |---|---|---|
-| **Version** | The version of Camel K that builds and runs the integrations of this environment. Its chart and its operator image are published together under the same version. | `2.11` |
+| **Version** | The line of Camel K versions that builds and runs the integrations of this environment, written `x.y.*`. One line is offered today, and every environment runs it. | `2.11.*` |
 | **Runtime** | The runtime integrations are built for, either Quarkus or the legacy Quarkus runtime. | Quarkus |
 | **Runtime Version** | Only for the legacy runtime. | — |
 | **Base Image** | The image integrations are built on, chosen from the images the platform offers. | OpenJDK 17 (Microsoft, distroless) |
