@@ -1,9 +1,9 @@
 ---
-title: Camel Messaging Service Reference
+title: RMIA Event Streams Reference
 sidebar_position: 6
 ---
 
-The **Camel Messaging Service** sets an [environment](/infra/environments) up for Kafka messaging.
+**RMIA Event Streams** sets an [environment](/infra/environments) up for Kafka messaging.
 It gives the environment an operator of its own, which runs the
 [clusters](/messaging/clusters), [users](/messaging/users) and [topics](/messaging/topics) deployed
 there.
@@ -14,7 +14,7 @@ An environment cannot run a cluster until this service is activated.
 
 {/* screenshot: env-messaging-activate */}
 
-Open the environment, go to **Camel Messaging**, then **Activate Camel messaging**.
+Open the environment, go to **Event Streams**, then **Activate Event Streams**.
 
 | Field | What it is | Default |
 |---|---|---|

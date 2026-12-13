@@ -3,7 +3,7 @@ title: Kafka Messaging Model
 sidebar_position: 1
 ---
 
-The **Camel Messaging Service (CMS)** gives the applications of an [environment](/infra/environments)
+**RMIA Event Streams** gives the applications of an [environment](/infra/environments)
 Kafka clusters to publish and read messages. It is a diskless streaming service, API compatible
 with Apache Kafka®. Any Kafka client connects to it, and the brokers keep nothing on their own
 disks.
@@ -11,7 +11,7 @@ disks.
 ## Diskless Brokers
 
 A Kafka broker usually owns its data, with partitions that live on its disks and are replicated between
-brokers. A CMS broker holds no data. Every broker of a cluster reads and writes the same store (an
+brokers. An Event Streams broker holds no data. Every broker of a cluster reads and writes the same store (an
 S3 bucket or a PostgreSQL database), so the durability of the messages is the durability of that
 store.
 
@@ -29,7 +29,7 @@ volume that lives as long as its pod.
 
 | | What it is | Kubernetes resource |
 |---|---|---|
-| [Camel Messaging Service](/infra/camel-messaging-service) | The service of an environment that runs its clusters. Activated once per environment. | the `cms-operator` release of the namespace |
+| [RMIA Event Streams](/infra/event-streams) | The service of an environment that runs its clusters. Activated once per environment. | the `cms-operator` release of the namespace |
 | [Cluster](/messaging/clusters) | A set of brokers behind one bootstrap address, with its storage and its security | `Cluster` (`cms.camelx.io/v1alpha1`) |
 | [User](/messaging/users) | A SCRAM account of a cluster, with the Secret a client connects with | `User` |
 | [Topic](/messaging/topics) | A topic of a cluster, with its partitions and its configs | `Topic` |
@@ -47,15 +47,15 @@ is deployed in, and never by another one.
 The console lists the clusters of the environment chosen at the top of the page.
 
 :::info[Messaging must be active in the environment]
-Until the [Camel Messaging Service](/infra/camel-messaging-service) is activated in an environment,
+Until [RMIA Event Streams](/infra/event-streams) is activated in an environment,
 the console offers to activate it instead of creating a cluster there.
 :::
 
 ## Create a development cluster
 
-1. **Activate the service.** Open the environment, go to **Camel Messaging**, then **Activate Camel
-   messaging**, and **Apply**.
-2. **Create a cluster.** In **Camel Messaging › Clusters**, click **Create cluster**, choose **Local
+1. **Activate the service.** Open the environment, go to **Event Streams**, then **Activate Event
+   Streams**, and **Apply**.
+2. **Create a cluster.** In **Event Streams › Clusters**, click **Create cluster**, choose **Local
    memory**, give it a name, and create it.
 3. **Apply changes** on the page of the cluster. Its **Service** block shows the bootstrap address
    once the broker runs.
@@ -67,5 +67,5 @@ authentication. Add [TLS and SCRAM](/messaging/clusters#security) before anythin
 ## See also
 
 - [Create a Kafka Cluster](/messaging/create-cluster)
-- [Throughput, Partitions and Brokers of a CMS Cluster](/messaging/throughput)
-- [CMS Cluster Reference](/messaging/clusters)
+- [Throughput, Partitions and Brokers of an Event Streams Cluster](/messaging/throughput)
+- [Event Streams Cluster Reference](/messaging/clusters)

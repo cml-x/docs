@@ -1,5 +1,5 @@
 ---
-title: CMS User Reference
+title: Event Streams User Reference
 sidebar_position: 4
 ---
 
@@ -50,5 +50,5 @@ A user is removed from its cluster by the operator of the environment. That oper
 
 ## See also
 
-- [CMS Cluster Reference](/messaging/clusters)
+- [Event Streams Cluster Reference](/messaging/clusters)
 - [Create a Kafka Cluster](/messaging/create-cluster)

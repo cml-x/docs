@@ -3,7 +3,7 @@ title: Create a Kafka Cluster
 sidebar_position: 2
 ---
 
-Create a [CMS cluster](/messaging/clusters) on S3 or PostgreSQL, reached through a gateway access
+Create an [Event Streams cluster](/messaging/clusters) on S3 or PostgreSQL, reached through a gateway access
 point with TLS and SCRAM, then a user and a topic for a first client.
 
 ## Use cases
@@ -14,7 +14,7 @@ point with TLS and SCRAM, then a user and a topic for a first client.
 
 ## Prerequisites
 
-- The [Camel Messaging Service](/infra/camel-messaging-service) is active in the environment.
+- [RMIA Event Streams](/infra/event-streams) is active in the environment.
 - For S3, a bucket, its region, and an [S3 Credentials](/config-sources/templates#s3-credentials)
   configuration made available to the environment.
 - For PostgreSQL, a database, and a [Username and Password](/config-sources/templates#username-and-password)
@@ -29,7 +29,7 @@ point with TLS and SCRAM, then a user and a topic for a first client.
 
 {/* screenshot: cms-create-storage */}
 
-1. Choose the environment at the top of the page, then open **Camel Messaging › Clusters** and
+1. Choose the environment at the top of the page, then open **Event Streams › Clusters** and
    click **Create cluster**. The creation page goes step by step; **Back** returns to the previous
    step without losing what was typed.
 2. **Cluster type.** Choose **S3**, **PostgreSQL** or **Local**, then **Continue**. The storage of a
@@ -95,6 +95,6 @@ The number of brokers is set afterwards, in the **Autoscaling** tab of the clust
 
 ## See also
 
-- [CMS Cluster Reference](/messaging/clusters)
-- [CMS User Reference](/messaging/users)
-- [CMS Topic Reference](/messaging/topics)
+- [Event Streams Cluster Reference](/messaging/clusters)
+- [Event Streams User Reference](/messaging/users)
+- [Event Streams Topic Reference](/messaging/topics)

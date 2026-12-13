@@ -287,11 +287,11 @@ forms of the platform, not from the screens.
 | `env-camel-registry` | Registry | The Registry setting: address, organization, pull secret, CA secret | Infrastructure > Environments > an environment > Camel Integration > Registry | to do |
 | `env-camel-maven` | Maven | The Maven setting, with Advanced parameters turned on | Infrastructure > Environments > an environment > Camel Integration > Maven | to do |
 
-### `docs/infra/camel-messaging-service.md`
+### `docs/infra/event-streams.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `env-messaging-activate` | Service Activation | The Camel Messaging page of an environment where the service is not active yet, with its Version field and the Activate Camel messaging button | Infrastructure > Environments > an environment > Camel Messaging | to do |
+| `env-messaging-activate` | Service Activation | The Event Streams page of an environment where the service is not active yet, with its Version field and the Activate Event Streams button | Infrastructure > Environments > an environment > Event Streams | to do |
 
 ### `docs/infra/secret-service.md`
 
@@ -359,26 +359,26 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `cms-cluster-overview` | introduction | The overview of a cluster that runs: the Component block with its Deployment request link, the Properties block and the Service block with its connection address | Camel Messaging > Clusters > a cluster | to do |
+| `cms-cluster-overview` | introduction | The overview of a cluster that runs: the Component block with its Deployment request link, the Properties block and the Service block with its connection address | Event Streams > Clusters > a cluster | to do |
 
 ### `docs/messaging/create-cluster.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `cms-create-storage` | Procedure, step 1 | The Create cluster panel on its first step: the three storages, S3 selected | Camel Messaging > Clusters > Create cluster | to do |
-| `cms-create-settings` | Procedure, step 2 | The second step for S3: name, bucket, region and access key filled, TLS and Clients sign in turned on | Camel Messaging > Clusters > Create cluster > Next | to do |
+| `cms-create-storage` | Procedure, step 1 | The Create cluster panel on its first step: the three storages, S3 selected | Event Streams > Clusters > Create cluster | to do |
+| `cms-create-settings` | Procedure, step 2 | The second step for S3: name, bucket, region and access key filled, TLS and Clients sign in turned on | Event Streams > Clusters > Create cluster > Next | to do |
 
 ### `docs/messaging/topics.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `cms-cluster-topics` | introduction | The Topics tab of a cluster with two topics, their partitions and their status | Camel Messaging > Clusters > a cluster > Topics | to do |
+| `cms-cluster-topics` | introduction | The Topics tab of a cluster with two topics, their partitions and their status | Event Streams > Clusters > a cluster > Topics | to do |
 
 ### `docs/messaging/users.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `cms-cluster-users` | introduction | The Users tab of a cluster with two users, their username and their status | Camel Messaging > Clusters > a cluster > Users | to do |
+| `cms-cluster-users` | introduction | The Users tab of a cluster with two users, their username and their status | Event Streams > Clusters > a cluster > Users | to do |
 
 ### `docs/monitoring/getting-start.md`
 

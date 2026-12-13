@@ -5,7 +5,7 @@ sidebar_position: 2
 
 A **Kafka** destination publishes the logs of the environment to a topic, one message per log entry.
 Any Kafka cluster that the environment reaches can receive them; this page also gives the settings of
-a [CMS cluster](/messaging/clusters) and of its receiving topic. The options it shares with other
+an [Event Streams cluster](/messaging/clusters) and of its receiving topic. The options it shares with other
 destinations are in [Options Shared by Log Destinations](/infra/log-destinations/options).
 
 ## Destination Fields
@@ -38,9 +38,9 @@ Messages carry no key, so the client spreads them over the partitions of the top
 Keep **Required Acknowledgements** at `-1`. With `0`, a message the cluster refuses is lost without a
 retry.
 
-## Send Logs to a CMS Cluster
+## Send Logs to an Event Streams Cluster
 
-A CMS cluster accepts TLS only, at the address of its [access](/messaging/clusters#access).
+An Event Streams cluster accepts TLS only, at the address of its [access](/messaging/clusters#access).
 
 | Destination setting | Value |
 |---|---|
@@ -75,7 +75,7 @@ lowering **Batch Size**, lets them through; the logs held meanwhile are sent the
 | An environment that writes many logs | `30s` to `1m` | 8 MB | 8 MB |
 | Logs consumed by several readers at once | As above | As above | As above, with one partition per reader |
 
-On a CMS cluster, every batch costs about a quarter of a second, whatever its size, so fewer, larger
+On an Event Streams cluster, every batch costs about a quarter of a second, whatever its size, so fewer, larger
 batches carry more logs per second. The measurements are in
 [Throughput, Partitions and Brokers](/messaging/throughput).
 
@@ -91,6 +91,6 @@ The logs of the aggregator say which destination fails. Each line names it after
 ## See also
 
 - [Options Shared by Log Destinations](/infra/log-destinations/options)
-- [CMS Topic Reference](/messaging/topics)
-- [CMS User Reference](/messaging/users)
-- [Throughput, Partitions and Brokers of a CMS Cluster](/messaging/throughput)
+- [Event Streams Topic Reference](/messaging/topics)
+- [Event Streams User Reference](/messaging/users)
+- [Throughput, Partitions and Brokers of an Event Streams Cluster](/messaging/throughput)

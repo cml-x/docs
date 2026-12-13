@@ -66,7 +66,7 @@ sum(rate(listener_http_downstream_rq_xx{envoy_response_code_class="5"}[5m]))
 
 ## Messaging cluster metrics
 
-A cluster of the Camel Messaging Service reports what its servers receive and answer, the messages
+A cluster of RMIA Event Streams reports what its servers receive and answer, the messages
 of each topic, and how long its storage takes. The **Dashboard** tab of the cluster charts twelve of
 them, every five minutes averaged, in three groups:
 

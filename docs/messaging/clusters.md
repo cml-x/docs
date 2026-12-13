@@ -1,11 +1,11 @@
 ---
-title: CMS Cluster Reference
+title: Event Streams Cluster Reference
 sidebar_position: 3
 ---
 
-A **cluster** is a set of CMS brokers behind one Kafka bootstrap address, in one
+A **cluster** is a set of Event Streams brokers behind one Kafka bootstrap address, in one
 [environment](/infra/environments). It is deployed as a `Cluster` resource of `cms.camelx.io/v1alpha1`,
-run by the [operator of the environment](/infra/camel-messaging-service).
+run by the [operator of the environment](/infra/event-streams).
 
 Procedure: [Create a Kafka Cluster](/messaging/create-cluster).
 
@@ -183,6 +183,6 @@ server in the cluster. Autoscaling is refused on a local storage.
 ## See also
 
 - [Kafka Messaging Model](/messaging/getting-start)
-- [Throughput, Partitions and Brokers of a CMS Cluster](/messaging/throughput)
-- [CMS User Reference](/messaging/users)
-- [CMS Topic Reference](/messaging/topics)
+- [Throughput, Partitions and Brokers of an Event Streams Cluster](/messaging/throughput)
+- [Event Streams User Reference](/messaging/users)
+- [Event Streams Topic Reference](/messaging/topics)

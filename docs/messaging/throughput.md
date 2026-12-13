@@ -1,9 +1,9 @@
 ---
-title: Throughput, Partitions and Brokers of a CMS Cluster
+title: Throughput, Partitions and Brokers of an Event Streams Cluster
 sidebar_position: 2
 ---
 
-What sets the write and read rates of a [CMS cluster](/messaging/clusters) on S3, how to size a
+What sets the write and read rates of an [Event Streams cluster](/messaging/clusters) on S3, how to size a
 cluster and configure its topics, producers and consumers for a goal, and the measurements these
 recommendations come from. The measurements are given with their inputs, so that a test of another
 cluster can be compared with them.
@@ -63,7 +63,7 @@ topic, enlarge its batches.
 | Order of all messages kept | Default, or larger for a high rate | 1, or one per key when the order is per key |
 
 The partitions of a topic are set when it is created and cannot be changed. Its largest batch is a
-field of its creation panel, and of its **Edit** panel afterwards ([CMS Topic Reference](/messaging/topics)).
+field of its creation panel, and of its **Edit** panel afterwards ([Event Streams Topic Reference](/messaging/topics)).
 
 ## Configure Producers
 
@@ -189,6 +189,6 @@ may still miss its first batch in the charts.
 ## See also
 
 - [Kafka Messaging Model](/messaging/getting-start)
-- [CMS Cluster Reference](/messaging/clusters)
-- [CMS Topic Reference](/messaging/topics)
+- [Event Streams Cluster Reference](/messaging/clusters)
+- [Event Streams Topic Reference](/messaging/topics)
 - [Troubleshoot Telemetry](/troubleshooting/monitoring)

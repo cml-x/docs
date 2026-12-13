@@ -1,5 +1,5 @@
 ---
-title: CMS Topic Reference
+title: Event Streams Topic Reference
 sidebar_position: 5
 ---
 
@@ -38,5 +38,5 @@ conditions that say whether the topic exists in the cluster.
 
 ## See also
 
-- [CMS Cluster Reference](/messaging/clusters)
+- [Event Streams Cluster Reference](/messaging/clusters)
 - [Kafka Messaging Model](/messaging/getting-start)

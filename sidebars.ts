@@ -541,7 +541,7 @@ const sidebars: SidebarsConfig = {
           "items": [
             "infra/targets",
             "infra/camel-integration-service",
-            "infra/camel-messaging-service",
+            "infra/event-streams",
             {
               "type": "category",
               "label": "Log Exporter",
