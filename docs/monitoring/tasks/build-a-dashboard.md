@@ -15,8 +15,8 @@ Filter panels on a `service_name` variable so that one dashboard serves every in
 
 ## Prerequisites
 
-- Something running in the environment: an integration, a gateway.
-- The business unit and the environment selected in the console: the views open on them.
+- Something running in the environment, such as an integration or a gateway.
+- The business unit and the environment selected in the console, because the views open on them.
 
 ## Procedure
 
@@ -24,13 +24,13 @@ Filter panels on a `service_name` variable so that one dashboard serves every in
 
 1. In **Monitoring**, go to **Dashboards**.
 2. Create a dashboard, or start from a ready-made template.
-3. Add a panel: choose what it shows and how: a line, a number or a table.
+3. Add a panel and choose what it shows and how, as a line, a number or a table.
 4. Arrange the panels and save.
 
 ## Behavior and limits
 
-- Start with four panels per service: requests, errors, response time, and what it uses of its memory.
-- A dashboard can be shared by its address: the period and the filters travel with it.
+- Start with four panels per service, for requests, errors, response time, and what it uses of its memory.
+- A dashboard can be shared by its address, and the period and the filters travel with it.
 
 ## See also
 

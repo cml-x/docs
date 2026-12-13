@@ -13,7 +13,7 @@ When the service has several instances, the gateway chooses one per request. Rou
 With consistent hashing, adding or removing an instance sends part of the callers to a different instance. Do not keep session state only in memory.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/backend-traffic-policy#load-balancing).
+Every parameter and its default are in the [reference](/api-manager/reference/backend-traffic-policy#load-balancing).
 
 ## Use cases
 
@@ -44,7 +44,7 @@ When instances are not interchangeable (a session kept in memory) or when reques
 ## Behavior and limits
 
 - **Least Request** suits requests of very different durations.
-- Keeping a client on one instance is a workaround: a service that keeps nothing in memory scales and restarts better.
+- Keeping a client on one instance is a workaround. A service that keeps nothing in memory scales and restarts better.
 
 ## See also
 

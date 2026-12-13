@@ -26,7 +26,7 @@ A service of the environment does not reach the healthy state.
 
 ### Builds fail for every integration of the Camel Integration Service
 
-The cause is in the environment, not in the integrations: the Registry or Maven setting of the
+The cause is in the environment, not in the integrations. It is the Registry or Maven setting of the
 [Camel Integration Service](/infra/camel-integration-service). Check the registry address, the
 pull secret and the CA secret, then **Apply**.
 

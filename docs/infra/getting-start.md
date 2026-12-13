@@ -11,23 +11,23 @@ and presents them through one model.
 
 ## Resource model
 
-Four objects, each contained in the previous one. Read the table from top to bottom: it goes from the platform as a whole down to where one integration runs.
+Four objects, each contained in the previous one. Read the table from top to bottom. It goes from the platform as a whole down to where one integration runs.
 
 | Object | What it is | Scope |
 |---|---|---|
 | **Control plane** | The console, its API and the deployment engine | One for the platform |
-| [**Runtime plane**](/infra/runtime-planes) | A Kubernetes cluster where workloads run: managed by the platform, or yours (BYOC) | A provider, a region |
+| [**Runtime plane**](/infra/runtime-planes) | A Kubernetes cluster where workloads run, either managed by the platform or yours (BYOC) | A provider, a region |
 | [**Target**](/infra/targets) | A namespace on a runtime plane, reserved for a business unit | One runtime plane |
 | [**Environment**](/infra/environments) | A named stage (development, production) bound to a target, with its services | One target |
 
 Integrations, gateways and configurations are attached to an **environment**. They never refer to
-a cluster: moving a stage to another region or to your own cluster changes the target of the
+a cluster, so moving a stage to another region or to your own cluster changes the target of the
 environment, not what is deployed in it.
 
 ## Multi-cluster and multi-region
 
 - A business unit can hold targets on several runtime planes at once.
-- Each environment runs on the runtime plane of its target: production in Europe, production in
+- Each environment runs on the runtime plane of its target. Production in Europe, production in
   North America and a staging environment in your data center are three environments of the same
   business unit.
 - An integration bound to several environments is built and deployed separately in each.
@@ -42,18 +42,18 @@ managed one. See [Runtime planes](/infra/runtime-planes#bring-your-own-cluster-b
 
 1. In **Targets**, create a target on a healthy runtime plane. See [Targets](/infra/targets).
 2. In **Environments**, create an environment bound to that target.
-3. Activate its [Camel Integration Service](/infra/camel-integration-service): registry, Maven,
+3. Activate its [Camel Integration Service](/infra/camel-integration-service) with its registry, Maven,
    build and runtime settings.
 
-The guided setup does the three in one pass: environment basics, container registry, Maven
+The guided setup does the three in one pass, going through environment basics, container registry, Maven
 configuration, then the Camel Integration Service.
 
 Then deploy an integration in it with the [Quick start](/getting-started/quick-start).
 
 ## Why targets exist
 
-An environment needs a place on a cluster. A target is that place, described once: which
-runtime plane, which namespace. Separating it from the environment lets the same model cover a
+An environment needs a place on a cluster. A target is that place, described once by its
+runtime plane and its namespace. Separating it from the environment lets the same model cover a
 namespace shared with others on a managed cluster and a namespace on a cluster of your own,
 and lets you move a stage by pointing its environment at another target.
 
@@ -65,18 +65,18 @@ does not create or reserve a cluster.
 ## Why Camel integration is a service of the environment
 
 Building and running integrations needs an operator, a container registry to push images to, and
-Maven settings to resolve dependencies. These differ between environments: production pushes to
-another registry than development, a regulated environment resolves from an internal mirror
+Maven settings to resolve dependencies. These differ between environments. Production pushes to
+another registry than development, and a regulated environment resolves from an internal mirror
 only.
 
-So each environment gets its own, configured once. Integrations then carry none of it: the same
+So each environment gets its own, configured once. Integrations then carry none of it, and the same
 integration builds in any environment with that environment's registry and Maven settings.
 
 ## Why export logs
 
 The logs of an environment are already searchable in Monitoring. Export them when they must
-**also** be somewhere else: the SIEM of your security team, the log platform your on-call
-engineers already use, an archive with its own retention.
+**also** be somewhere else, such as the SIEM of your security team, the log platform your on-call
+engineers already use, or an archive with its own retention.
 
 Exporting does not move logs out of Monitoring. A flow copies the logs it selects to the
 destinations it names; what no flow selects stays where it was.

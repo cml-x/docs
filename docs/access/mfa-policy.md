@@ -17,7 +17,7 @@ Two switches decide who is asked for a second factor. The second one exists beca
 | Setting | Effect |
 |---|---|
 | **Require MFA** | Every user must set up a second factor at the next sign-in |
-| **Local MFA Only** | Users who sign in through an external identity provider are not asked: their provider is trusted for it |
+| **Local MFA Only** | Users who sign in through an external identity provider are not asked, because their provider is trusted for it |
 
 ## Reminder for an account without a second factor
 
@@ -29,12 +29,12 @@ orange band at the top of the home page, with a link to the **Security** tab of 
 |---|---|
 | What triggers it | **Require MFA** or **Local MFA Only** is on, and the user has neither a second factor nor a passkey set up |
 | With **Local MFA Only** | Shown only to a user who signed in with a password |
-| What it blocks | Nothing: it is a reminder, the user keeps working |
+| What it blocks | Nothing. It is a reminder, and the user keeps working |
 | When it goes | On the next visit of the home page once a second factor is set up |
 
 ## Second-Factor Methods
 
-You choose which methods users may enroll. They are not equivalent: a code typed by the user can be captured by a fake sign-in page, a security key cannot.
+You choose which methods users may enroll. They are not equivalent, since a code typed by the user can be captured by a fake sign-in page and a security key cannot.
 
 | Method | Kind | Resists phishing |
 |---|---|---|
@@ -47,13 +47,13 @@ A second factor (2FA) proves possession. A multi-factor method (MFA) with user v
 security key with a PIN or a biometric check) proves possession and presence in one step.
 
 :::tip[Prefer security keys for administrators]
-A security key or a device's biometric check verifies the site it talks to: it cannot be
+A security key or a device's biometric check verifies the site it talks to, so it cannot be
 replayed on a fake page. Codes sent by SMS or email can.
 :::
 
 ## Before enforcing
 
-- Announce it: users enroll at their next sign-in and cannot skip it.
+- Announce it. Users enroll at their next sign-in and cannot skip it.
 - Keep at least two administrators enrolled with a security key.
 - A user who loses a factor is helped from their page in [Users](/access/users).
 

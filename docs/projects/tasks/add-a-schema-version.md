@@ -36,8 +36,8 @@ A breaking change needs a plan for each consumer; the registry only keeps both v
 
 ## Behavior and limits
 
-- Adding a field that is optional keeps existing consumers working. Removing or renaming a field breaks them: publish it as a new major version.
-- Earlier versions stay readable: a consumer moves to the new one when it is ready.
+- Adding a field that is optional keeps existing consumers working. Removing or renaming a field breaks them, so publish it as a new major version.
+- Earlier versions stay readable, and a consumer moves to the new one when it is ready.
 
 ## See also
 

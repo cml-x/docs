@@ -30,7 +30,7 @@ The console shows, for each provider, the value to register on the provider side
 | OIDC, OAuth 2.0 | **Redirect URI / Callback URL** | Allowed redirect URIs of the application |
 | SAML 2.0 | **ACS URL** (Assertion Consumer Service) | Service provider settings |
 
-The value must be registered exactly as shown: scheme, host, path, no trailing slash added.
+The value must be registered exactly as shown, with the same scheme, host and path and no trailing slash added.
 
 :::warning[Test with a second session]
 Before requiring the provider for everyone, sign in through it in a private window while keeping
@@ -53,4 +53,4 @@ External sign-in must also be allowed in the [login settings](/access/settings).
 ## Related pages
 
 - [Add an OIDC or SAML identity provider](/access/tasks/add-an-identity-provider)
-- [OIDC authentication on an API](/auth/configure-oidc): sign-in to your APIs, not to the console
+- [OIDC authentication on an API](/auth/configure-oidc) covers sign-in to your APIs rather than to the console

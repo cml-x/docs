@@ -36,7 +36,7 @@ Users cannot skip enrollment. Tell them before turning it on, and make sure admi
 
 ## Behavior and limits
 
-- Users set their second factor up at their next sign-in: warn them before turning this on.
+- Users set their second factor up at their next sign-in, so warn them before turning this on.
 - A security key or the fingerprint reader of a device resists phishing; a code by SMS does not.
 - A user who lost their factor is helped from their page. See [Lock or remove a user](/access/tasks/lock-or-remove-a-user).
 

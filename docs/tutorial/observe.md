@@ -3,7 +3,7 @@ title: 10. Observe Logs, Metrics and Traces
 sidebar_position: 11
 ---
 
-Every integration is instrumented when it is built: nothing is added to the routes. This step
+Every integration is instrumented when it is built, and nothing is added to the routes. This step
 shows what is emitted, how it is labelled, and where to read it.
 
 ## Telemetry pipeline
@@ -19,7 +19,7 @@ mvn:io.quarkus:quarkus-micrometer-opentelemetry
 | Signal | Produced by | Transport |
 |---|---|---|
 | Logs | The console of the runtime, written as JSON | Collected by the log flow of the environment |
-| Metrics | Micrometer: Camel, JVM and process meters | OTLP |
+| Metrics | Micrometer (Camel, JVM and process meters) | OTLP |
 | Traces | OpenTelemetry spans of the Camel exchanges | OTLP |
 
 Metrics and traces carry the resource attributes set by the platform:
@@ -39,7 +39,7 @@ are taken from what is selected in the console.
 
 {/* screenshot: tutorial-logs-insight */}
 
-Open **Monitoring**, then **Logs Insight**. Logs are JSON: level, logger and message are separate
+Open **Monitoring**, then **Logs Insight**. Logs are JSON, so level, logger and message are separate
 fields. Log from a route with the `log` step:
 
 ```yaml title="orders.camel.yaml"
@@ -48,8 +48,8 @@ fields. Log from a route with the `log` step:
     message: "Order ${header.orderId} accepted"
 ```
 
-A log entry written during a traced exchange carries the trace ID: from the entry, open the
-trace.
+A log entry written during a traced exchange carries the trace ID, so you can open the
+trace from the entry.
 
 To ship logs to your own Elasticsearch, Splunk, Loki or Kafka as well, see
 [Log Exporter](/infra/log-exporter).
@@ -91,7 +91,7 @@ the identifier tells you which order it was.
 
 ## Gateway metrics
 
-The gateway reports the same request from the outside: request rate, response code classes,
+The gateway reports the same request from the outside, as request rate, response code classes,
 request duration, active connections, TLS handshakes. Compare the request duration at the gateway
 with the processing time of the route to tell network and policy time from route time.
 
@@ -101,4 +101,4 @@ with the processing time of the route to tell network and policy time from route
 - [Create an alert rule](/monitoring/tasks/create-an-alert) on the error rate and on the
   processing time.
 
-Next: [production readiness](/tutorial/production).
+Next comes [production readiness](/tutorial/production).

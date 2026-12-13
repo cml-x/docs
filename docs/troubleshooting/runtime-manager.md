@@ -29,11 +29,11 @@ under `from`.
 
 ### Integration running but never ready
 
-The process started, but its routes did not: the readiness check keeps failing.
+The process started, but its routes did not, so the readiness check keeps failing.
 
 | Cause | Check | Fix |
 |---|---|---|
-| Missing property | `Property with key [...] not found` in the logs | [Property files](/runtime/settings/configuration) setting, or a default: `{{key:default}}` |
+| Missing property | `Property with key [...] not found` in the logs | [Property files](/runtime/settings/configuration) setting, or a default such as `{{key:default}}` |
 | A mounted file is absent | `FileNotFoundException` in the logs | [Mounted files](/runtime/settings/resources) setting; make the configuration available to the environment |
 | A system called at startup is unreachable | Connection errors in the logs | [Network policies](/infra/network) of the environment; the address |
 | Probe too strict for the startup time | Restarts before the routes are up | [Health probes](/runtime/settings/health-probes) |

@@ -39,12 +39,12 @@ Each time a state of the project is ready to leave development.
 
 ## Behavior and limits
 
-- A release never changes: deploying it again gives exactly the same source.
-- Number releases so that the kind of change is readable: a fix, a new capability, a breaking change.
+- A release never changes, so deploying it again gives exactly the same source.
+- Number releases so that the kind of change is readable, whether a fix, a new capability or a breaking change.
 - A release can be deleted as long as nothing deployed depends on it.
 
 ## See also
 
-- [Project Manager: getting started](/projects/getting-start)
+- [Getting started with Project Manager](/projects/getting-start)
 - [Move the source to Git](/tutorial/from-git)
 - [Deploy an integration](/guides/deploy-an-integration)

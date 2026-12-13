@@ -4,16 +4,16 @@ sidebar_label: Access Design and Reference Matrix
 sidebar_position: 3.5
 ---
 
-This page gives a recommended way to set up access to an organization: how people sign in, which
+This page gives a recommended way to set up access to an organization. It covers how people sign in, which
 profiles to distinguish, which roles to build for them, and a complete access matrix for a
 reference organization. It applies the [RBAC model](/access/rbac-principles); read that page
 first for the mechanics.
 
-![A reference organization: a few owners, user managers and viewers at organization level, everyone else signing in through the identity provider; in a business unit, one role edits and deploys in development and staging, another only deploys in production, each with its own service account](/img/access/reference-organization.drawio.png)
+![A reference organization with a few owners, user managers and viewers at organization level, everyone else signing in through the identity provider; in a business unit, one role edits and deploys in development and staging, another only deploys in production, each with its own service account](/img/access/reference-organization.drawio.png)
 
 ## Decisions, in order
 
-Access is decided at three levels. Settle them from the outside in: a role is of no use while
+Access is decided at three levels. Settle them from the outside in, because a role is of no use while
 anyone can still sign in with a weak password.
 
 | Order | Level | Decision | Screen |
@@ -54,11 +54,11 @@ The sequence to get there without locking anyone out is in
 | Recommendation | Reason |
 |---|---|
 | One role per duty, not per person | A person with two duties holds two roles; permissions add up, they never subtract |
-| Keep roles small and combine them | A role restricts a whole category to the same environments: *edit in development* and *deploy in production* cannot live in one role |
+| Keep roles small and combine them | A role restricts a whole category to the same environments, so *edit in development* and *deploy in production* cannot live in one role |
 | Separate who edits from who deploys to production | A change reaches production through a second person or through the pipeline |
 | Restrict API Manager, Applications Manager and Environment Services to environments | These are the three categories whose permissions can be narrowed |
 | Keep **Delete** out of everyday roles | Deleting a resource is rare and not reversible |
-| Name a role after the duty: `Integration Developer Access` | The name is what appears in member lists and in reviews; it always ends with "Access" |
+| Name a role after the duty, such as `Integration Developer Access` | The name is what appears in member lists and in reviews; it always ends with "Access" |
 | Export each role as JSON and keep it under version control | A role can then be reviewed, compared and recreated in another business unit |
 
 ### Programs
@@ -98,14 +98,14 @@ not the content of a business unit.
 | Access manager | **Permission Editor**: edits permissions and role assignments | Security team |
 | Business unit creator | **Project Creator**: creates business units | Platform team, on request |
 
-Everyone else is a plain member: they see only the business units where a role is granted to
+Everyone else is a plain member and sees only the business units where a role is granted to
 them.
 
 ### In a business unit
 
 | Profile | Does | Does not |
 |---|---|---|
-| Business unit administrator | Everything in the unit: roles, members, resources | Act in another unit |
+| Business unit administrator | Everything in the unit (roles, members, resources) | Act in another unit |
 | Integration developer | Writes, builds and deploys integrations up to staging | Deploy to production |
 | API developer | Designs gateways, API instances, policies and auth gateways up to staging | Deploy to production |
 | Release manager | Deploys and rolls back in production | Edit what is deployed |
@@ -174,7 +174,7 @@ the organization role and the roles granted in each business unit.
 | `ci-logistics-deployer` | Deployment pipeline | Service account | — | Integration Developer |
 | `ci-logistics-release` | Release pipeline | Service account | — | Production Release |
 
-Role names are shortened: each ends with "Access".
+Role names are shortened. Each one ends with "Access".
 
 ### What each profile may do, per environment
 
@@ -199,12 +199,12 @@ above produces.
 
 They sign in through the identity provider; the account is created at that first sign-in. In
 **RBAC**, one grant on `payments` with `Integration Developer Access` and `Observability Access`.
-Nothing else: they do not see `logistics`.
+Nothing else is granted, so they do not see `logistics`.
 
 ### A production incident at night
 
-The on-call engineer holds `Production Release Access`: they roll the integration back to its
-previous revision. They cannot edit it: the correction goes through development and staging
+The on-call engineer holds `Production Release Access` and rolls the integration back to its
+previous revision. They cannot edit it, so the correction goes through development and staging
 the next day, by a developer.
 
 ### A pipeline deploys on every merge

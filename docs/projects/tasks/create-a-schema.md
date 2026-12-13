@@ -37,11 +37,11 @@ It cannot be changed after creation. Choose a stable, lowercase identifier witho
 
 ## Behavior and limits
 
-- Schemas are versioned on their own: a contract can stay stable while the code behind it changes.
+- Schemas are versioned on their own, so a contract can stay stable while the code behind it changes.
 - Group schemas by domain (orders, billing) rather than by team.
 
 ## See also
 
-- [Project Manager: getting started](/projects/getting-start)
+- [Getting started with Project Manager](/projects/getting-start)
 - [Add a version to a schema](/projects/tasks/add-a-schema-version)
 - [Schemas](/projects/schemas)

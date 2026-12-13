@@ -42,7 +42,7 @@ Mount each environment's file at the same path so that the route does not change
 ## Behavior and limits
 
 - Applying this setting restarts the integration; it does not rebuild its image.
-- Give each configuration its own place: two configurations cannot be mounted at the same one.
+- Give each configuration its own place, since two configurations cannot be mounted at the same one.
 - The files of a configuration are read-only inside the integration.
 - What this setting mounts is added to what the other settings mount, whatever the order they were added in.
 

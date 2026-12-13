@@ -7,7 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 The orders API answers anyone. This step closes it, in four ways, from the simplest to the most
-complete. They are alternatives: choose the one that fits who calls the API.
+complete. They are alternatives, so choose the one that fits who calls the API.
 
 ![Where each protection is checked](/img/tutorial/security.drawio.png)
 
@@ -24,7 +24,7 @@ There is no single best protection. Start from who calls the API.
 | People or scripts, on an internal tool | **User name and password** | A user name and a password | A list of users |
 | Applications, at scale and per API | **Token (JWT)** | A token obtained beforehand | Clients, and what each may call |
 | Anything, by rules of your own | **External authentication** | Whatever your service expects | A service that answers yes or no |
-| People in a browser | **Sign-in** | Nothing: they are sent to sign in | An identity provider |
+| People in a browser | **Sign-in** | Nothing, since they are sent to sign in | An identity provider |
 
 Security rules are added from the page of the API instance, in its security policy.
 
@@ -35,9 +35,9 @@ Security rules are added from the page of the API instance, in its security poli
 The quickest way to close an API.
 
 1. In **Secret Manager**, create an **API Keys** configuration named `orders-keys`. Add one entry
-   per client, such as `mobile-app` and `backoffice`. Each key is shown once: copy it.
+   per client, such as `mobile-app` and `backoffice`. Each key is shown once, so copy it.
 2. On the API instance, add the rule **API keys**, choose `orders-keys`, and say where the key is
-   sent: the header `x-api-key`.
+   sent, here the header `x-api-key`.
 3. Deploy.
 
 <Tabs>
@@ -69,8 +69,8 @@ content-type: application/json
 </TabItem>
 </Tabs>
 
-Useful options: **Forward Client ID Header** passes the name of the client to the integration,
-which can then tell `mobile-app` from `backoffice`; **Sanitize Key** removes the key before the
+Among the useful options, **Forward Client ID Header** passes the name of the client to the integration,
+which can then tell `mobile-app` from `backoffice`, and **Sanitize Key** removes the key before the
 request reaches the integration.
 
 **Limits**: a key does not expire and says nothing about what the caller may do. Whoever holds
@@ -103,9 +103,9 @@ signature of the token, that it has not expired, and that it was issued **for th
 1. **Create the Auth Gateway.** In **API Manager**, **Auth Gateways**, create one on the HTTPS
    access point of your gateway, at `auth.example.com`.
 2. **Register the caller.** Copy the **audience ID** shown on the orders API. In a list of
-   clients, add a client: a name, a generated secret, the permission `orders.read`, and the
+   clients, add a client with a name, a generated secret, the permission `orders.read`, and the
    audience ID. Choose the list on the auth gateway.
-3. **Protect the API.** On the API instance, add **token verification (JWT)**: tokens issued by
+3. **Protect the API.** On the API instance, add **token verification (JWT)** for tokens issued by
    **an auth gateway**, yours, with **Check the audience** on.
 4. Deploy.
 
@@ -129,8 +129,8 @@ curl -H "Authorization: Bearer eyJhbGciOi..." https://orders-dev.example.com/ord
 
 Why it is better than a key:
 
-- a token **expires**: a stolen one is useless shortly after;
-- a token says **which API** it is for: a client registered for the orders API cannot call the
+- a token **expires**, so a stolen one is useless shortly after;
+- a token says **which API** it is for, which means a client registered for the orders API cannot call the
   billing API with it;
 - the secret of the client is sent to the auth gateway only, never to the API.
 
@@ -139,21 +139,21 @@ Each step is detailed in [Auth Gateways](/auth/auth-gateway),
 [Protect an API with JWT](/auth/protect-api-with-jwt).
 
 If your company already has an identity provider that issues tokens, choose **Another identity
-provider** in the rule and give its issuer and the address of its keys: no auth gateway is needed.
+provider** in the rule and give its issuer and the address of its keys. No auth gateway is needed.
 
 ## D. External authorization
 
 When the decision depends on your own rules (a customer's contract, a time of day, a partner
 directory), the gateway can ask **a service of yours** for each request.
 
-1. Deploy the service that decides. It can be an integration: it receives the request's headers
+1. Deploy the service that decides. It can be an integration. It receives the request's headers
    and answers *allowed* or *denied*.
-2. On the API instance, add the rule **external authentication**: choose **HTTP** or **gRPC**,
+2. On the API instance, add the rule **external authentication**, then choose **HTTP** or **gRPC**,
    and the service.
 3. Deploy.
 
 **Fail Open** decides what happens when your service does not answer. Off (the default), the
-request is refused: the API is unavailable but never open. On, the request goes through.
+request is refused, which leaves the API unavailable but never open. On, the request goes through.
 
 **Limits**: every request now waits for your service, and depends on it. Keep it fast and run
 more than one instance.
@@ -187,4 +187,4 @@ Run these calls after each change of policy. Each row checks one behavior.
 | Call with the credentials of another API | Refused, with tokens and the audience check on |
 | Look at the logs of the integration | Only the accepted calls appear |
 
-Next: [observe the integration](/tutorial/observe).
+Next, [observe the integration](/tutorial/observe).

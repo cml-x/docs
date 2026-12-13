@@ -48,7 +48,7 @@ secret that reached a log or a commit must be regenerated.
 
 ## Who may manage the API
 
-Calling an API and managing it are separate: the first is decided by tokens, the second by
+Calling an API and managing it are separate. The first is decided by tokens, the second by
 [roles](/access/rbac-principles) in Access Manager.
 
-Refused calls: [Tokens and sign-in](/troubleshooting/tokens-and-sign-in).
+For refused calls, see [Tokens and sign-in](/troubleshooting/tokens-and-sign-in).

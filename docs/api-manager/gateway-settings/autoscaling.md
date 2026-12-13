@@ -45,9 +45,9 @@ average. Raising **CPU Request** in Resources makes the gateway grow later.
 ## Behavior and limits
 
 - With autoscaling set, the number of instances in [Resources](/api-manager/gateway-settings/resources)
-  is no longer used: the gateway runs between **Min Replicas** and **Max Replicas**.
+  is no longer used, and the gateway runs between **Min Replicas** and **Max Replicas**.
 - With both targets set, instances are added as soon as one of the two is exceeded.
-- **Max Replicas** is a ceiling on cost as well: each instance takes its reserved CPU and memory.
+- **Max Replicas** is a ceiling on cost as well, since each instance takes its reserved CPU and memory.
 - A short waiting time on bursty traffic makes the gateway add and remove instances over and over;
   keep a few minutes.
 

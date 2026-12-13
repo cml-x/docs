@@ -7,7 +7,7 @@ The shortest path from a route to an integration that exists in the platform. Tw
 points lead to the same object.
 
 Use this guide when you have a route in mind and want it to exist in the platform. It stops
-before deployment: at the end, the integration is defined but nothing runs.
+before deployment, so at the end the integration is defined but nothing runs.
 
 ## Choose the source mode
 
@@ -60,7 +60,7 @@ curl https://<address-of-the-integration>/orders/42
 
 ### Example of a scheduled route
 
-This one consumes no HTTP: it writes a line to the log every ten seconds. Turn **Expose HTTP
+This one consumes no HTTP. It writes a line to the log every ten seconds. Turn **Expose HTTP
 Endpoint** off for it.
 
 ```yaml title="heartbeat.camel.yaml"
@@ -79,7 +79,7 @@ Endpoint** off for it.
 
 Its lines appear in **Monitoring**, **Logs Insight**, once it runs.
 
-A route in Java and XML DSL, with the explanation of each step:
+A route in Java and XML DSL, with the explanation of each step, is in
 [tutorial, step 1](/tutorial/first-integration).
 
 ## Git Source
@@ -90,7 +90,7 @@ A route in Java and XML DSL, with the explanation of each step:
 3. In **Runtime Manager**, create the integration with **Source mode** on **Git** and choose the
    repository, then a branch or a release.
 
-Detail: [tutorial, step 7](/tutorial/from-git).
+The detail is in [tutorial, step 7](/tutorial/from-git).
 
 ## Camel Dependencies
 
@@ -98,5 +98,5 @@ Components used in endpoint URIs are resolved for you. Declare the rest in **Dep
 
 ## Verification
 
-The integration is listed in **Runtime Manager**, not yet deployed. Next:
+The integration is listed in **Runtime Manager**, not yet deployed. Next, read
 [Deploy an integration](/guides/deploy-an-integration).

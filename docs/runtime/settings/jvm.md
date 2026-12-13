@@ -7,10 +7,10 @@ Pass flags to the JVM of an integration, attach a debugger or an agent, extend i
 
 ## How it works
 
-This setting passes options to the JVM that runs the routes: heap size, garbage collector, system properties, a debug port, an agent. It also selects the certificate authorities the integration trusts for outgoing TLS.
+This setting passes options to the JVM that runs the routes, such as heap size, garbage collector, system properties, a debug port or an agent. It also selects the certificate authorities the integration trusts for outgoing TLS.
 
 :::tip[Heap below the memory limit]
-Leave room for metaspace, threads and direct buffers: `-Xmx` at about two thirds of the memory limit is a sound start.
+Leave room for metaspace, threads and direct buffers. An `-Xmx` at about two thirds of the memory limit is a sound start.
 :::
 
 ## Prerequisites
@@ -23,7 +23,7 @@ Leave room for metaspace, threads and direct buffers: `-Xmx` at about two thirds
 
 1. In **Runtime Manager**, go to **Integrations** and open the integration.
 2. Choose **Add Capability**, then **JVM**.
-3. Fill what you need: **JVM Options**, **Remote Debugging**, **Trusted CA Certificates**.
+3. Fill what you need among **JVM Options**, **Remote Debugging** and **Trusted CA Certificates**.
 4. Choose **Apply changes**.
 
 ## Parameters
@@ -45,7 +45,7 @@ Leave room for metaspace, threads and direct buffers: `-Xmx` at about two thirds
 
 - Applying this setting restarts the integration; it does not rebuild its image.
 - Set the heap with `-Xmx` below the memory limit of the integration, leaving room for the rest of the JVM.
-- Remote debugging is for development environments: it lets whoever reaches the port control the JVM.
+- Remote debugging is for development environments, because it lets whoever reaches the port control the JVM.
 
 ## See also
 

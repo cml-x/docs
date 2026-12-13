@@ -3,11 +3,11 @@ title: Harden the Container Security Context
 sidebar_position: 13
 ---
 
-Set how the container of an integration runs: as which user, with which privileges.
+Set which user the container of an integration runs as, and with which privileges.
 
 ## How it works
 
-The security context restricts what the container may do: run as a non-root user, forbid privilege escalation, make the root file system read-only, drop Linux capabilities. Hardening it limits what an attacker gains from a compromised integration.
+The security context restricts what the container may do. It can make it run as a non-root user, forbid privilege escalation, make the root file system read-only and drop Linux capabilities. Hardening it limits what an attacker gains from a compromised integration.
 
 :::warning[A read-only file system breaks routes that write locally]
 Give such routes an EmptyDir volume for their temporary files.
@@ -33,7 +33,7 @@ Give such routes an EmptyDir volume for their temporary files.
 | **Run As Non Root** | Refuse to start as the root user. | — |
 | **Run As User** | The user ID the container runs as. | — |
 | **Allow Privilege Escalation** | Let the process gain more privileges than it started with. | — |
-| **Seccomp Profile** | The system calls the container may make: the default profile of the runtime, or unconfined. | — |
+| **Seccomp Profile** | The system calls the container may make, either the default profile of the runtime or unconfined. | — |
 | **Capabilities Drop** | The capabilities taken away from the container. | All |
 | **Capabilities Add** | The capabilities given back to it. | — |
 | **Image** | Another image than the one built by the platform. | — |
@@ -42,7 +42,7 @@ Give such routes an EmptyDir volume for their temporary files.
 ## Behavior and limits
 
 - Applying this setting restarts the integration; it does not rebuild its image.
-- An integration needs no capability: give one back only when a library requires it.
+- An integration needs no capability, so give one back only when a library requires it.
 
 ## See also
 

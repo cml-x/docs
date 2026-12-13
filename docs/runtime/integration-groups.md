@@ -32,7 +32,7 @@ A group holds two kinds of members.
 | Member | Page |
 |---|---|
 | Integrations, each with its own source and settings | [Integrations](/runtime/integrations) |
-| Storage: persistent volumes mounted by the integrations | [Storages](/runtime/storages) |
+| Storage, the persistent volumes mounted by the integrations | [Storages](/runtime/storages) |
 
 ## Environment binding
 
@@ -54,7 +54,7 @@ Its page is reached from the list, or from a component through the revision show
 | **Policies** | The policies applied to it, each open to editing |
 
 **Apply changes** deploys it to the selected environment. **Actions** holds what changes its
-place: bind it to another environment, undeploy it from the selected one, remove that
+place. There you bind it to another environment, undeploy it from the selected one, remove that
 environment from it, or delete it once it is deployed nowhere.
 
 ## Revisions and rollback

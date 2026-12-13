@@ -3,8 +3,8 @@ title: Schema Registry Reference
 sidebar_position: 3
 ---
 
-**Schemas** is a registry for the **contracts** of your APIs and messages: the OpenAPI document
-of a REST API, the Avro schema of the records on a Kafka topic, the JSON Schema of a payload.
+**Schemas** is a registry for the **contracts** of your APIs and messages, such as the OpenAPI document
+of a REST API, the Avro schema of the records on a Kafka topic or the JSON Schema of a payload.
 
 Rationale: [Why contracts are kept apart from repositories](/projects/getting-start#why-contracts-are-kept-apart-from-repositories).
 
@@ -32,15 +32,15 @@ display the content.
 
 | Format | Describes | Typical use |
 |---|---|---|
-| **OpenAPI 3.0** | A REST API: paths, operations, payloads | The contract of an API exposed through a gateway |
-| **AsyncAPI 2.x** | An event-driven API: channels, messages, bindings | Topics and queues shared between integrations |
+| **OpenAPI 3.0** | The paths, operations and payloads of a REST API | The contract of an API exposed through a gateway |
+| **AsyncAPI 2.x** | The channels, messages and bindings of an event-driven API | Topics and queues shared between integrations |
 | **JSON Schema** | The structure of a JSON document | Validating a payload in a route |
 | **Avro** | A record, for compact binary serialization | Kafka records with schema evolution |
 
 ## Artifact metadata
 
 The ID is the technical identifier consumers use; the name and description are for people
-browsing the registry. Because the ID cannot be changed, treat it like an API: lowercase, stable,
+browsing the registry. Because the ID cannot be changed, treat it like an API and keep it lowercase, stable,
 without a version number in it, since versions are a separate level.
 
 | Field | Rule |
@@ -54,7 +54,7 @@ without a version number in it, since versions are a separate level.
 The registry stores every version you publish; it does not stop you from publishing a breaking
 one. Compatibility is a discipline of whoever owns the contract:
 
-- **Adding an optional field** is safe: consumers that do not know it ignore it.
+- **Adding an optional field** is safe, because consumers that do not know it ignore it.
 - **Removing or renaming a field, or changing a type** breaks consumers. Publish it as a new
   major version and keep the previous one in service until every consumer has moved.
 

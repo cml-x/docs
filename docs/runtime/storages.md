@@ -3,14 +3,14 @@ title: Storage Reference
 sidebar_position: 4
 ---
 
-A **storage** is a persistent volume of an environment: disk space that keeps its content when
+A **storage** is a persistent volume of an environment. It is disk space that keeps its content when
 an integration restarts, is redeployed or is rescheduled on another node.
 
 Rationale: [Why an integration needs a storage](/runtime/getting-start#why-an-integration-needs-a-storage).
 
 ## Create and mount
 
-The **Storage** tab of an integration creates its persistent storages itself: a name, a path and a
+The **Storage** tab of an integration creates its persistent storages itself, and a name, a path and a
 size are enough. See [Volumes](/runtime/settings/volumes). A storage of that name that already
 exists is mounted as it is.
 
@@ -40,7 +40,7 @@ save what must be kept first.
 | Need | Prefer |
 |---|---|
 | Scratch space that may be lost | An **EmptyDir** volume, in the Volumes setting |
-| Read-only files: a mapping, a catalog, a certificate | A **Resources File** configuration, mounted with the Resources setting |
+| Read-only files such as a mapping, a catalog or a certificate | A **Resources File** configuration, mounted with the Resources setting |
 | State shared by several integrations or replicas | An external database or object store |
 
 ## Related pages

@@ -7,22 +7,22 @@ Ask a service of yours, for each request, whether it may pass. The service answe
 
 ## How it works
 
-The gateway asks a service of yours, for each request, whether to let it through. Your service receives the request details and answers yes or no. Use it when the decision needs data only you have: a contract, a quota, a risk score.
+The gateway asks a service of yours, for each request, whether to let it through. Your service receives the request details and answers yes or no. Use it when the decision needs data only you have, such as a contract, a quota or a risk score.
 
 :::danger[Your service is now in the path of every call]
 Its latency is added to every request and its outage is an outage of the API. Make it fast, replicated, and decide deliberately on `failOpen`.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/security-policy#external-authorization).
+Every parameter and its default are in the [reference](/api-manager/reference/security-policy#external-authorization).
 
 ## Use cases
 
-When the decision follows rules of your own that no other rule expresses: a contract, a directory, a time of day.
+When the decision follows rules of your own that no other rule expresses, for example a contract, a directory or a time of day.
 
 ## Prerequisites
 
 - An [API instance](/api-manager/api-instances) that is deployed and answers.
-- The service that decides, deployed and reachable: a service of the platform (an integration for example) or an [upstream](/api-manager/upstreams).
+- The service that decides, deployed and reachable. It is a service of the platform (an integration for example) or an [upstream](/api-manager/upstreams).
 
 ## Procedure
 
@@ -39,8 +39,8 @@ When the decision follows rules of your own that no other rule expresses: a cont
 
 | Field | What it is | Default |
 |---|---|---|
-| **Protocol** | How your service is called: HTTP or gRPC. | HTTP |
-| **Authentication Service** | The service that decides: a service of the platform, or an upstream. | — |
+| **Protocol** | How your service is called, over HTTP or gRPC. | HTTP |
+| **Authentication Service** | The service that decides, either a service of the platform or an upstream. | — |
 | **Fail Open** | Let requests through when your service does not answer. | Off |
 
 ## Verification
@@ -56,7 +56,7 @@ HTTP/1.1 403 Forbidden
 ## Behavior and limits
 
 - Every request now waits for your service. Keep it fast, and run more than one instance.
-- With **Fail Open** off, the API is unavailable while your service is: unavailable, but never open.
+- With **Fail Open** off, the API is unavailable while your service is. It is unavailable, but never open.
 - An HTTP service allows a request by answering with a success status, and denies it with any other.
 
 ## See also

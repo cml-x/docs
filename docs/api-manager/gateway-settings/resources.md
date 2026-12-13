@@ -8,7 +8,7 @@ Set how many instances of a gateway run, and the CPU and memory each one is give
 ## How it works
 
 The instances of a gateway share its requests among them. Each instance is given two amounts of CPU and memory. The reserved amount is set aside for it whatever the
-load. The maximum is the most it may use: above its CPU maximum it slows down, above its memory
+load. The maximum is the most it may use. Above its CPU maximum it slows down, above its memory
 maximum it is stopped and started again, and the requests it was carrying are lost.
 
 :::tip[Two instances for an API that must stay up]
@@ -47,7 +47,7 @@ every API it carries until the instance is back.
 - When [autoscaling](/api-manager/gateway-settings/autoscaling) is set on the gateway, it decides
   the number of instances and **Replicas** is no longer used. CPU and memory still apply to each
   instance.
-- An instance that keeps restarting under load has too little memory: raise **Memory Limit**.
+- An instance that keeps restarting under load has too little memory, so raise **Memory Limit**.
 
 ## See also
 

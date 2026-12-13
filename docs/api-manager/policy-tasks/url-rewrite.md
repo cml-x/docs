@@ -7,13 +7,13 @@ Change the path or the host name of a request before it is forwarded, so that th
 
 ## How it works
 
-The gateway changes the path or the host name of the request before forwarding it. The address you publish and the address the service expects can then differ: `/v1/orders` outside, `/orders` inside.
+The gateway changes the path or the host name of the request before forwarding it. The address you publish and the address the service expects can then differ, with `/v1/orders` outside and `/orders` inside.
 
 :::info[The service sees the rewritten request]
 Links or redirects the service builds from its own path will not include the public prefix.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/route-filters#url-rewrite).
+Every parameter and its default are in the [reference](/api-manager/reference/route-filters#url-rewrite).
 
 ## Use cases
 
@@ -43,7 +43,7 @@ When an API is published under a path the service does not know, or when the ser
 
 ## Behavior and limits
 
-- An API published on a path of the gateway already has its prefix removed by default: this setting is for anything beyond that.
+- An API published on a path of the gateway already has its prefix removed by default. This setting is for anything beyond that.
 
 ## See also
 

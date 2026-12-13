@@ -18,13 +18,13 @@ instance, through its JSON ingest API. The way it sends logs is described in
 | **Open Timeout** | Seconds to wait for the connection | — |
 | **Read Timeout** | Seconds to wait for the answer | — |
 
-The destination has no options: no **Buffer** option, so its batches keep the default size, 8 MB.
+The destination has no options. Without a **Buffer** option, its batches keep the default size, 8 MB.
 
 ## Recommended Settings
 
-- **Endpoint** in HTTPS, with the organization and the stream the logs belong to: OpenObserve creates
+- **Endpoint** in HTTPS, with the organization and the stream the logs belong to. OpenObserve creates
   a stream on its first write.
-- **Compression** gzip: logs compress well, and the instance reads gzip bodies.
+- **Compression** gzip, since logs compress well and the instance reads gzip bodies.
 
 ## See also
 

@@ -7,7 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 An **integration** is an Apache Camel route that the platform builds and runs for you. In
-**inline** mode you type the route in the console: there is no repository, no build file and no
+**inline** mode you type the route in the console. There is no repository, no build file and no
 image to prepare.
 
 ## Integration creation form
@@ -27,7 +27,7 @@ Open **Runtime Manager**, go to **Integrations**, then **Create Integration**.
 {/* screenshot: tutorial-inline-source */}
 
 In **Sources**, choose the language of the file and type the route. The three versions below
-do exactly the same thing: use the one you are most at ease with. The rest of the tutorial uses
+do exactly the same thing, so use the one you are most at ease with. The rest of the tutorial uses
 YAML.
 
 <Tabs groupId="camel-dsl">
@@ -98,7 +98,7 @@ One integration can hold several source files, each in its own language.
 
 :::tip[One route per concern]
 Several short routes with clear `id`s are easier to read in traces and metrics than one long
-route: every series and every span is labelled with the route ID.
+route, because every series and every span is labelled with the route ID.
 :::
 
 ## Camel and Maven dependencies
@@ -107,10 +107,10 @@ route: every series and every span is labelled with the route ID.
 
 - The components your route uses in its addresses (here `platform-http`) are found and added for
   you.
-- Three monitoring dependencies are already there and cannot be removed: they are what makes
+- Three monitoring dependencies are already there and cannot be removed, since they are what makes
   logs, metrics and traces work.
 - Add one yourself when a route needs something that does not appear in an address, such as a
-  data format: `camel:jackson` for a Camel component, `mvn:group:artifact:version` for a Maven
+  data format, in the form `camel:jackson` for a Camel component and `mvn:group:artifact:version` for a Maven
   library.
 
 **Repositories** takes the addresses of extra Maven repositories, when a library is not in the
@@ -127,7 +127,7 @@ At this stage the integration has no address on the internet. Publishing it is
 [step 8](/tutorial/expose).
 :::
 
-Create the integration. It now exists, but nothing runs yet:
+Create the integration. It now exists, but nothing runs until you
 [deploy it](/tutorial/deploy).
 
 ## Resulting resources

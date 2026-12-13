@@ -7,7 +7,7 @@ Start from what the caller receives.
 
 ### Host name does not resolve
 
-The caller cannot find an address for the host name: the request never leaves it.
+The caller cannot find an address for the host name, so the request never leaves it.
 
 | Cause | Check | Fix |
 |---|---|---|
@@ -66,4 +66,4 @@ Compare the request duration at the gateway with the processing time of the rout
 ### CORS preflight refused
 
 The origin, the method or a header is not allowed by the [CORS](/api-manager/policy-tasks/cors)
-rule. An `OPTIONS` preflight carries no credentials: it must pass before authentication.
+rule. Since an `OPTIONS` preflight carries no credentials, it must pass before authentication.

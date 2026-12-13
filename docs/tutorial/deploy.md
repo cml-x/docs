@@ -3,8 +3,8 @@ title: 2. Deploy the Integration
 sidebar_position: 3
 ---
 
-An integration runs in an [environment](/infra/environments). Deploying means: build an image
-from your route, then start it there.
+An integration runs in an [environment](/infra/environments). Deploying means building an image
+from your route, then starting it there.
 
 ## Environment binding
 
@@ -23,12 +23,12 @@ With the environment selected, choose **Apply changes**.
 
 Two things then happen, the first time:
 
-1. **Build**: the platform turns your route into a container image: it resolves the
+1. **Build**: the platform turns your route into a container image. It resolves the
    dependencies with Maven, compiles, and publishes the image to the registry of the environment.
    This takes a few minutes the first time.
 2. **Run**: the image is started. The integration is ready when its route has started.
 
-The overview of the integration follows both. The build has a log of its own: when a build fails,
+The overview of the integration follows both. The build has a log of its own. When a build fails,
 that is where the reason is, most often a dependency that cannot be found, or a route that does
 not parse.
 
@@ -41,13 +41,13 @@ does not rebuild the image. The integration only restarts.
 
 {/* screenshot: tutorial-integration-running */}
 
-The page of the integration shows where the deployment stands. "Running" and "ready" are two different things: the process can be up while its routes have not started.
+The page of the integration shows where the deployment stands. "Running" and "ready" are two different things, because the process can be up while its routes have not started.
 
 | What you see | What it means |
 |---|---|
 | Build in progress | The image is being made |
 | Running, ready | The route started and answers |
-| Running, not ready | The process started but the route did not: read the logs |
+| Running, not ready | The process started but the route did not, so read the logs |
 | Error | The build failed, or the integration stops as soon as it starts |
 
 :::info[Why "ready" matters]
@@ -79,13 +79,13 @@ The page of the integration gives its instances and their state. For the rest, o
 | How many requests, how fast, how many failed | **Metrics** |
 | Where the time of one request went | **Distributed Traces** |
 
-Nothing has to be added to the route for this: it comes from the monitoring dependencies that
+Nothing has to be added to the route for this. It comes from the monitoring dependencies that
 every integration carries.
 
 ## Redeploy after a source change
 
 Edit the source of the integration, then **Apply changes** again. Each deployment is kept as a
-**revision**: you can see what was deployed and when, and go back to an earlier one.
+**revision**, so you can see what was deployed and when, and go back to an earlier one.
 
 :::warning[A rollback restores source and settings together]
 A revision records the whole integration. Rolling back also returns the settings to what they
@@ -97,4 +97,4 @@ were, including a property you had corrected since.
 **Undeploy** removes the integration from the selected environment and keeps its definition.
 **Delete** removes the integration itself.
 
-Next: [externalize the configuration](/tutorial/configure).
+Next, [externalize the configuration](/tutorial/configure).

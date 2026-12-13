@@ -12,20 +12,20 @@ repository has three pages:
 | Wiki page | What it gives |
 |---|---|
 | **Home** | the flow, the files, the error handling, how to run it locally |
-| **How to use** | the steps to create a project from it and deploy it, and every property: definition, explanation, how to change it |
+| **How to use** | the steps to create a project from it and deploy it, and every property with its definition, its explanation and how to change it |
 | **Enterprise use cases** | concrete cases it covers (systems, SaaS, on-premise or legacy hosting, protocols), what to adapt for each, and when another template fits better |
 
-Each template has a page of its own, reached from its title in the tables below: how it works, how
+Each template has a page of its own, reached from its title in the tables below. The page covers how it works, how
 to use it, and the enterprise use cases it covers.
 
-To start from one: [Create from a template](/projects/tasks/create-from-a-template). Why they are
-built the way they are: [Repository Template Model](/projects/create-template).
+To start from one, see [Create from a template](/projects/tasks/create-from-a-template). Why they are
+built the way they are is explained in [Repository Template Model](/projects/create-template).
 
 ## Template categories
 
 The template selection groups the templates by the `category` of their manifest `.camel.json`,
 the sections below follow the same categories, and each template is shown under its title with
-the repository name below it. `blank` stands apart, as **Start from scratch**: an empty
+the repository name below it. `blank` stands apart, as **Start from scratch**, an empty
 integration, no route and no component, everything written from scratch.
 
 ## APIs
@@ -81,7 +81,7 @@ integration, no route and no component, everything written from scratch.
 | [ERP Accounts to Salesforce, Bulk API 2.0](/projects/templates/erp-to-salesforce-bulk-upsert)<br/>`erp-to-salesforce-bulk-upsert` | Keeps Salesforce accounts in step with the ERP, thousands at a time | incremental read on `(updated_at, id)`, Bulk API 2.0 upsert by external id, job followed to its end, refused rows kept | PostgreSQL, Salesforce | [Use cases](/projects/templates/erp-to-salesforce-bulk-upsert#enterprise-use-cases) |
 
 The two Salesforce templates were tested against WireMock and the local broker, not against a
-Salesforce org: the OAuth login, the Bulk API 2.0 calls and the processing of change events
+Salesforce org. The OAuth login, the Bulk API 2.0 calls and the processing of change events
 were, the gRPC subscription of the Pub/Sub API was not. Each wiki says what was tested; test
 against a Developer Edition org before production.
 
@@ -89,7 +89,7 @@ against a Developer Edition org before production.
 
 | Template | What it does | Patterns | Systems | In practice |
 |---|---|---|---|---|
-| [AS2 Inbound EDI Messages to Kafka](/projects/templates/as2-inbound-edi-to-kafka)<br/>`as2-inbound-edi-to-kafka` | AS2 server for trading partners: EDIFACT interchanges published to one topic per message type | decryption, signature check, signed MDN sent once on Kafka, idempotent consumer on the control reference | AS2, Kafka | [Use cases](/projects/templates/as2-inbound-edi-to-kafka#enterprise-use-cases) |
+| [AS2 Inbound EDI Messages to Kafka](/projects/templates/as2-inbound-edi-to-kafka)<br/>`as2-inbound-edi-to-kafka` | AS2 server for trading partners that publishes EDIFACT interchanges to one topic per message type | decryption, signature check, signed MDN sent once on Kafka, idempotent consumer on the control reference | AS2, Kafka | [Use cases](/projects/templates/as2-inbound-edi-to-kafka#enterprise-use-cases) |
 | [Documents to Partners over AS2](/projects/templates/kafka-to-as2-outbound)<br/>`kafka-to-as2-outbound` | Sends interchanges to a trading partner over AS2 | signed and encrypted, signed MDN asked, disposition read from the MDN, refusals parked, retries | Kafka, AS2 | [Use cases](/projects/templates/kafka-to-as2-outbound#enterprise-use-cases) |
 
 Tested against OpenAS2 4.5.0 as the partner.
@@ -98,7 +98,7 @@ Tested against OpenAS2 4.5.0 as the partner.
 
 | Template | What it does | Patterns | Systems | In practice |
 |---|---|---|---|---|
-| [LDAP Directory Lookup API](/projects/templates/directory-lookup-api)<br/>`directory-lookup-api` | REST API over the company directory: a person with manager and groups | LDAP filter injection refused, results to JSON, 503 when the directory is down | LDAP | [Use cases](/projects/templates/directory-lookup-api#enterprise-use-cases) |
+| [LDAP Directory Lookup API](/projects/templates/directory-lookup-api)<br/>`directory-lookup-api` | REST API over the company directory, returning a person with manager and groups | LDAP filter injection refused, results to JSON, 503 when the directory is down | LDAP | [Use cases](/projects/templates/directory-lookup-api#enterprise-use-cases) |
 | [HR Joiners, Movers and Leavers to LDAP](/projects/templates/hr-to-ldap-provisioning)<br/>`hr-to-ldap-provisioning` | Applies joiners, movers and leavers of the HR system to the directory | LDIF changes checked one by one, leavers out of every group then moved, connection reopened | Kafka, LDAP | [Use cases](/projects/templates/hr-to-ldap-provisioning#enterprise-use-cases) |
 
 Tested against OpenLDAP.
@@ -130,7 +130,7 @@ Snowflake SQL dialect on DuckDB, not against a Snowflake account.
 | `payment-file-iso20022` | `BANK_SFTP_PASSWORD` | the `known_hosts` file of the bank server | one |
 | `salesforce-cdc-to-kafka` | `SF_CLIENT_ID`, `SF_CLIENT_SECRET` | a persistent volume for the replay position | one |
 | `erp-to-salesforce-bulk-upsert` | `DB_PASSWORD`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` | — | one |
-| `as2-inbound-edi-to-kafka`, `kafka-to-as2-outbound` | `AS2_KEYSTORE_PASSWORD` | the AS2 keystore: our key, the partner certificate | one inbound; outbound up to the partitions |
+| `as2-inbound-edi-to-kafka`, `kafka-to-as2-outbound` | `AS2_KEYSTORE_PASSWORD` | the AS2 keystore, with our key and the partner certificate | one inbound; outbound up to the partitions |
 | `directory-lookup-api` | `LDAP_BIND_PASSWORD` | — | two or more |
 | `hr-to-ldap-provisioning` | `LDAP_BIND_PASSWORD` | — | one |
 | `kafka-to-snowflake` | the Snowflake private key, as a mounted file | — | up to the partitions |
@@ -148,7 +148,7 @@ Every template has the same layout under `src/main/resources`:
 |---|---|
 | `routes/<api-id>.camel.yaml` | the REST contract, or a reference to `api/*.yaml` |
 | `routes/route-<id>.camel.yaml` | one route |
-| `routes/configuration-<id>.camel.yaml` | one route configuration: the error handling of the routes that name it |
+| `routes/configuration-<id>.camel.yaml` | one route configuration, the error handling of the routes that name it |
 | `routes/beans.camel.yaml` | beans declared in YAML |
 | `api/` | OpenAPI contracts |
 | `schema/` | JSON Schemas the input is validated against |
@@ -158,7 +158,7 @@ Every template has the same layout under `src/main/resources`:
 | `db/migration/` | Flyway migrations, run at start-up |
 | `application.properties` | every value, overridable per environment |
 
-At the root, `.camel.json` is the manifest of the project: its Camel dependencies, and the
+At the root, `.camel.json` is the manifest of the project, with its Camel dependencies and the
 `title` the catalog shows. The README lists the files above with the role of each, taken from
 the `description` of its routes.
 

@@ -3,8 +3,8 @@ title: Camel Dependencies
 sidebar_position: 7
 ---
 
-A Camel route talks to systems through **components**: `kafka:`, `https:`, `sql:`,
-`platform-http:`. Each component is a library that must be part of the built integration. This
+A Camel route talks to systems through **components** such as `kafka:`, `https:`, `sql:`
+and `platform-http:`. Each component is a library that must be part of the built integration. This
 page explains how the platform decides which libraries to include, and what you must declare
 yourself.
 
@@ -29,7 +29,7 @@ Inspection only sees endpoint URIs. Anything a route uses **without a URI** is i
 and must be listed in **Dependencies** on the integration; otherwise the build succeeds and the
 integration fails at startup, when the class is not found.
 
-Typical cases: a data format (`json`, `csv`), an expression language, a JDBC driver, a bean
+Typical cases are a data format (`json`, `csv`), an expression language, a JDBC driver and a bean
 from a library of yours.
 
 | Notation | Adds | Example |
@@ -70,7 +70,7 @@ Maven settings of the environment, not on each integration.
 ## Using Kamelets
 
 A Kamelet is used like a component, with the `kamelet:` scheme. Unlike a component, it is not a
-library fetched at build time: it is an object that must exist in the environment the
+library fetched at build time. It is an object that must exist in the environment the
 integration runs in. Apply it there from the page of its repository before deploying a route
 that uses it.
 

@@ -3,7 +3,7 @@ title: Client Traffic Policy Reference
 sidebar_position: 3
 ---
 
-Reference of the client traffic policy: how clients connect to a gateway. It is deployed as an
+Reference of the client traffic policy, which governs how clients connect to a gateway. It is deployed as an
 Envoy Gateway `ClientTrafficPolicy`.
 
 ## Policy Target

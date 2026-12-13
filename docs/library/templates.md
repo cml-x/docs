@@ -3,7 +3,7 @@ title: Asset Template Reference
 sidebar_position: 2
 ---
 
-**Templates** is the asset search restricted to the type `template`: repositories that can be
+**Templates** is the asset search restricted to the type `template`, meaning repositories that can be
 used as the starting point of a new one.
 
 Rationale: [What an asset template gives you](/library/asset-catalog-model#what-an-asset-template-gives-you).
@@ -17,7 +17,7 @@ Rationale: [What an asset template gives you](/library/asset-catalog-model#what-
 
 ## Use a template
 
-1. Open the template and read its documentation: which systems it connects, which properties
+1. Open the template and read its documentation to learn which systems it connects, which properties
    and stored configurations it expects.
 2. In **Integration Fabric**, create a repository with **Create routes from template** and
    select it. See [Create from a template](/projects/tasks/create-from-a-template).

@@ -20,7 +20,7 @@ cluster. The options it shares with other destinations are in
 
 | Option | See |
 |---|---|
-| **Authentication** | A user and its password ([Authentication](/infra/log-destinations/options#authentication)), or an API key: **API Key Secret**, a [Logging API Key](/config-sources/templates#logging-api-key) configuration, and **API Key Field**, its key, `api_key` by default |
+| **Authentication** | A user and its password ([Authentication](/infra/log-destinations/options#authentication)), or an API key, set with **API Key Secret**, a [Logging API Key](/config-sources/templates#logging-api-key) configuration, and **API Key Field**, its key, `api_key` by default |
 | **TLS** | [TLS](/infra/log-destinations/options#tls) |
 | **Index** | [Index](/infra/log-destinations/options#index) |
 | **Buffer** | [How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent) |

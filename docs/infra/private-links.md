@@ -46,7 +46,7 @@ built around that:
 3. **The remote administrator** loads the file and gives you back two or three values.
 4. **You** enter those values and apply again. The tunnel opens.
 
-Until step 4, the link is not in error: it shows **Waiting for the remote side**.
+Until step 4, the link is not in error. It shows **Waiting for the remote side**.
 
 ## Create a link
 
@@ -56,9 +56,9 @@ field is described in the [field reference](#field-reference) below.
 1. **Link**: name the link and choose the tunnel type.
 2. **This side**: check the tunnel address and give the remote networks.
 3. **Remote side**: what only the remote administrator can give. **Leave it empty** if you do
-   not have it yet: the link is created and waits.
+   not have it yet. The link is created and waits.
 
-Then click **Apply** on the environment: on the page of a link, it applies that link alone.
+Then click **Apply** on the environment. On the page of a link, it applies that link alone.
 
 ### WireGuard or IPsec
 
@@ -87,18 +87,18 @@ Open the link. Its **Setup** tab shows where the link stands, and offers:
 Below, a table lists everything the remote side needs and what it is asked to give back.
 
 The file is rebuilt from what is saved each time, so you can come back and download it again
-at any moment. It never contains a secret: the remote side's private key, and the IPsec shared
+at any moment. It never contains a secret, since the remote side's private key, and the IPsec shared
 key, are left for the remote administrator to fill in.
 
 :::note
-For a WireGuard link, the file is available once the link has been applied a first time: the
+For a WireGuard link, the file is available once the link has been applied a first time, because the
 link creates its own key when it starts.
 :::
 
 ## Remote-side parameters
 
 In the link's **Properties** tab, enter the values the remote administrator gave back (see the
-**Remote side** fields in the [field reference](#field-reference)), then save: **Apply** opens on the link. The
+**Remote side** fields in the [field reference](#field-reference)), then save. **Apply** opens on the link. The
 link connects by itself and shows **Connected**.
 
 ## Declare remote applications
@@ -122,7 +122,7 @@ tunnel address of `10.250.0.2` and an open port `8443`, the call is made to `10.
   names used inside the environment (`orders-api`) do not exist on the remote side.
 - **If the remote side wants a name**, it creates one in its own DNS (or hosts file) pointing
   to the tunnel address, for example `orders.partner.internal → 10.250.0.2`.
-- **For HTTPS**, traffic is passed through as is: the certificate presented is the one of the
+- **For HTTPS**, traffic is passed through as is, so the certificate presented is the one of the
   service in the environment. The name the remote side uses must therefore be one that
   certificate covers.
 - **Routing.** The host carrying the tunnel reaches `10.250.0.2` directly. Other machines of
@@ -174,7 +174,7 @@ What describes the other end of the tunnel. These values come from the remote ad
 |---|---|---|---|
 | **Identity of this environment** | The name the environment presents to the remote side. | `<link>@<environment>` | The remote side must be configured with the same value. |
 | **Identity of the remote side** | The name the remote side presents. | — | Given by the remote administrator. |
-| **Shared key** | The secret both sides use to authenticate each other. | — | Stored as a configuration. Use **New secret** above the field to create it, then **Make available** for this environment. Exchange it with the remote administrator by a secure channel: it never appears in the configuration file. |
+| **Shared key** | The secret both sides use to authenticate each other. | — | Stored as a configuration. Use **New secret** above the field to create it, then **Make available** for this environment. Exchange it with the remote administrator by a secure channel, because it never appears in the configuration file. |
 | **Proposals to open the tunnel** | The algorithms offered to establish the tunnel (IKE). | `aes256-sha256-ecp256, aes256-sha256-modp2048` | Change only to match what the remote equipment accepts. |
 | **Proposals to protect the traffic** | The algorithms offered to encrypt what the tunnel carries (ESP). | `aes256gcm16-ecp256, aes256-sha256-modp2048` | Same remark. |
 
@@ -216,7 +216,7 @@ The state refreshes by itself, including on a page opened in the middle of a dep
 
 ## Performance and limits
 
-A private link is an encrypted tunnel through a single gateway: its capacity is bounded. Check these figures against the traffic you plan to send through it.
+A private link is an encrypted tunnel through a single gateway, so its capacity is bounded. Check these figures against the traffic you plan to send through it.
 
 ### Throughput
 
@@ -232,7 +232,7 @@ two points of the same cluster, on 2-vCPU nodes, with a single connection and no
 in between. The WireGuard figure equals what the same transfer reached without any tunnel, so
 the link was not the limiting factor in that test.
 
-In practice the bandwidth of a link is the lowest of: the internet path between the two sides,
+In practice the bandwidth of a link is the lowest of the internet path between the two sides,
 the capacity of the remote equipment, and the figures above.
 
 ### Connections and timeouts
@@ -269,7 +269,7 @@ Limits that apply to the connections carried by the link.
 
 ### Recommendations
 
-- **Prefer WireGuard** when the remote side accepts it: it is simpler to agree on and about
+- **Prefer WireGuard** when the remote side accepts it, since it is simpler to agree on and about
   twice as fast.
 - **One link per remote network.** Each link has its own capacity; two heavy flows to two
   networks do not slow each other down.
@@ -277,7 +277,7 @@ Limits that apply to the connections carried by the link.
   the environment.
 - **Keep address ranges apart.** The tunnel addresses and the remote networks must not overlap
   ranges already used on either side.
-- **Make integrations tolerant to a short interruption**: retry a failed call, and do not rely
+- **Make integrations tolerant to a short interruption.** Retry a failed call, and do not rely
   on a connection that stays open and idle for more than an hour.
 - **If large transfers stall while small requests work**, lower **Largest packet**.
 
@@ -306,10 +306,10 @@ Both sides have firewalls to open. This table lists what each side must allow fo
   from the environment arrives from it.
 - **Do not allowlist the node's public address at the tunnel entry.** It is not fixed. The
   link is recognised by its key (WireGuard) or its identity (IPsec), which is what actually
-  protects the entry: a packet from an unknown key is ignored.
+  protects the entry. A packet from an unknown key is ignored.
 - **All integrations share the same source.** The remote side cannot tell two integrations of
   the environment apart by their address. To apply different rules, rely on what the call
-  carries (a token, a client certificate), or create a second link: it has its own tunnel
+  carries (a token, a client certificate), or create a second link, which has its own tunnel
   address.
 
 :::note
@@ -362,7 +362,7 @@ The file is a standard WireGuard configuration. On a Linux host with WireGuard t
    iptables -t nat -A POSTROUTING -s 10.250.0.2/32 -o <network interface> -j MASQUERADE
    ```
 
-5. **Give back** to the environment's owner: the public address or name of this host, and the
+5. **Give back** to the environment's owner the public address or name of this host, and the
    content of `remote.pub`.
 
 What the file sets, and why:
@@ -372,12 +372,12 @@ What the file sets, and why:
 | `ListenPort` | The UDP port the environment connects to. |
 | `Address` | The remote side's own address in the tunnel, next to the environment's. It can be changed freely. |
 | `[Peer] PublicKey` | The key of the link. Only packets signed with it are accepted. |
-| `[Peer] AllowedIPs` | The environment's tunnel address: the only source accepted from this peer, and what is routed back to it. |
-| No `Endpoint` | Intended: the environment opens the tunnel and keeps it open, wherever it comes from. |
+| `[Peer] AllowedIPs` | The environment's tunnel address. It is the only source accepted from this peer, and what is routed back to it. |
+| No `Endpoint` | Intended, because the environment opens the tunnel and keeps it open, wherever it comes from. |
 
 ### Back on the console
 
-1. Tab **Properties**: enter the **Remote entry point** and the **Public key of the remote
+1. In tab **Properties**, enter the **Remote entry point** and the **Public key of the remote
    side**. **Apply**.
 2. The state becomes **Connected** within a minute.
 3. Add the applications to reach in **Remote Applications**, and **Apply**.
@@ -391,8 +391,8 @@ answer.
 | Symptom | Likely cause |
 |---|---|
 | The link stays **Waiting for the remote side** | The UDP port is not open on the internet-facing firewall, the entry point is wrong, or the public key entered on either side is not the right one. |
-| `wg show` shows no handshake | The packets do not reach this host: check the firewall and any port forwarding in front of it. |
-| The link is **Connected** but calls time out | The remote application cannot answer: missing route or translation (step 4), or its firewall does not allow the tunnel address. |
+| `wg show` shows no handshake | The packets do not reach this host. Check the firewall and any port forwarding in front of it. |
+| The link is **Connected** but calls time out | The remote application cannot answer, because of a missing route or translation (step 4), or because its firewall does not allow the tunnel address. |
 | Small requests work, large transfers stall | Lower **Largest packet** on the link. |
 
 ## Set up an IPsec link
@@ -419,7 +419,7 @@ so settle these values with the remote administrator first:
 2. **This side.** Keep the proposed tunnel address; enter the remote networks.
 3. **Remote side.** Check the **Identity of this environment**; leave the rest empty if you do
    not have it. **Create the link**, then **Apply**.
-4. Tab **Setup**: **Download the file**, or **Copy as text** for equipment that is not
+4. In tab **Setup**, **Download the file**, or **Copy as text** for equipment that is not
    strongSwan, and send it to the remote administrator.
 
 ### On the remote side
@@ -441,8 +441,8 @@ so settle these values with the remote administrator first:
 
 3. **Open UDP 500 and 4500** on the internet-facing firewall, from any source.
 
-4. **Let the remote applications answer**, as for WireGuard: route the environment's tunnel
-   address through this host, or translate addresses.
+4. **Let the remote applications answer**, as for WireGuard, by routing the environment's tunnel
+   address through this host, or by translating addresses.
 
 5. **Give back**: the public address or name of this host, its identity, and (by a secure
    channel, never by e-mail in clear) the shared key.
@@ -453,11 +453,11 @@ site-to-site setup:
 
 - The peer has **no fixed public address**. Configure it as a dynamic or "any address" peer,
   identified by its identity. Equipment that requires a fixed peer address cannot be used.
-- The peer is behind address translation: enable **NAT traversal**.
+- The peer is behind address translation, so enable **NAT traversal**.
 
 ### Back on the console
 
-1. Tab **Properties**: enter the **Remote entry point** and the **Identity of the remote
+1. In tab **Properties**, enter the **Remote entry point** and the **Identity of the remote
    side**.
 2. **Shared key**: click **New secret**, create it with the agreed key, then **Make
    available** for this environment and select it.
@@ -472,7 +472,7 @@ On strongSwan, `swanctl --list-sas` shows the connection `ESTABLISHED` and its c
 |---|---|
 | The link stays **Waiting for the remote side** | UDP 500 or 4500 is filtered, the entry point is wrong, or the remote side expects a fixed peer address. |
 | The remote side logs an authentication failure | The shared key or one of the two identities differs between the sides. |
-| The remote side logs "no proposal chosen" | The proposals do not overlap: align them on the link's **Properties**. |
+| The remote side logs "no proposal chosen" | The proposals do not overlap. Align them on the link's **Properties**. |
 | The tunnel is up but no traffic passes | The networks carried do not match on both sides, or the remote application cannot answer (route, translation or firewall). |
 
 ## Notes for the remote administrator
@@ -481,7 +481,7 @@ Whatever the tunnel type and the equipment:
 
 - **The environment opens the tunnel.** Nothing has to be opened towards the environment.
 - **The environment's public address is not fixed.** Recognise it by its key or its identity.
-- **Every call arrives from one address**: the environment's tunnel address. This is the
+- **Every call arrives from one address**, the environment's tunnel address. This is the
   address to allowlist on the applications.
 - **Route the replies** to that address through the host carrying the tunnel, or translate.
 - **To call an open service**, use the environment's tunnel address and the port listed in the
@@ -490,5 +490,5 @@ Whatever the tunnel type and the equipment:
 ## Network rules
 
 A link does not change the environment's [network policy](/infra/environments). If the policy
-restricts outgoing traffic, allow the link to reach the remote entry point: the WireGuard UDP
-port, or UDP 500 and 4500 for IPsec.
+restricts outgoing traffic, allow the link to reach the remote entry point, on the WireGuard UDP
+port, or on UDP 500 and 4500 for IPsec.

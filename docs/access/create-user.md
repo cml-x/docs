@@ -7,9 +7,9 @@ The full sequence to give a newcomer working access.
 
 ## 1. Create the account
 
-In **Access Manager**, **Users**, **Create User**: email, user name, first and last name. An
+In **Access Manager**, **Users**, **Create User**, give the email, user name, first and last name. An
 invitation is sent. Skip this step for people who sign in through an
-[identity provider](/access/identity-providers): their account is created at first sign-in.
+[identity provider](/access/identity-providers), because their account is created at first sign-in.
 
 ## 2. Choose or create the role
 
@@ -19,7 +19,7 @@ environments the person works in.
 
 ## 3. Grant the role on the project
 
-In **RBAC**, **New Authorization**: the user, the project, the role. See
+In **RBAC**, **New Authorization**, choose the user, the project and the role. See
 [Grant roles on a project](/access/tasks/grant-access-on-a-project).
 
 ## 4. First sign-in
@@ -37,5 +37,5 @@ Signed in as the user, or with them:
 
 ## Offboarding a User
 
-Deactivate the account first: access stops, grants are kept for audit. Delete once nothing refers
-to the account.
+Deactivate the account first, so that access stops while grants are kept for audit. Delete once
+nothing refers to the account.

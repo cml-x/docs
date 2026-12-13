@@ -18,7 +18,7 @@ You need:
 
 ## 1. Audience ID of the API
 
-Open the API instance. Its page shows its **audience ID**. Copy it: it is how tokens say they are
+Open the API instance. Its page shows its **audience ID**. Copy it, since it is how tokens say they are
 meant for this API.
 
 ## 2. Client registration
@@ -88,8 +88,8 @@ The gateway decides on each request from the token alone. This table lists what 
 
 ## Audience validation
 
-**Check the audience** answers this question: *is a token issued for another API good enough to
-call this one?*
+**Check the audience** decides whether a token issued for another API is good enough to
+call this one.
 
 - **Off**: any valid token of the auth gateway is accepted. Simple, and enough when every client
   may call every API.
@@ -97,7 +97,7 @@ call this one?*
   listed for it, and no other. This is the setting to prefer as soon as several APIs share an
   auth gateway.
 
-A client that calls several APIs lists the audience ID of each: its tokens name them all, and
+A client that calls several APIs lists the audience ID of each, so its tokens name them all, and
 each of those APIs accepts them.
 
 ## Troubleshooting refused calls
@@ -110,5 +110,5 @@ each of those APIs accepts them.
 - **The issuer does not match**: the address of the auth gateway changed, or the policy points at
   another one.
 
-To see what a token carries, decode it: the `aud` field lists the APIs it names, `iss` its
+To see what a token carries, decode it. The `aud` field lists the APIs it names, `iss` its
 issuer, `exp` when it expires.

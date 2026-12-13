@@ -43,9 +43,9 @@ Three alerts cover most incidents. Each one corresponds to something a caller wo
 
 ## Diagnosis order
 
-1. Phase and instances of the integration: not ready, restarting?
+1. Phase and instances of the integration, to see whether it is not ready or restarting.
 2. Logs of the last minutes, filtered on `ERROR` and `WARN`.
 3. A trace of a slow or failed request.
 4. Gateway metrics, to tell a route problem from a routing or policy problem.
 
-Detail: [tutorial, step 10](/tutorial/observe).
+The detail is in [tutorial, step 10](/tutorial/observe).

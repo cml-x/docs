@@ -3,7 +3,7 @@ title: Assign Roles and Permissions
 sidebar_position: 8
 ---
 
-RMIA Platform separates two kinds of role in Access Manager: **organization-level admin roles**
+RMIA Platform separates two kinds of role in Access Manager. They are **organization-level admin roles**
 (assigned when [creating a user](/access/create-user)) and **business-unit roles**, which you
 define yourself and grant through **Authorizations** (shown as **RBAC** in the menu).
 
@@ -21,7 +21,7 @@ environments. Read [RBAC Principles](/access/rbac-principles) for the full model
 
 ## Role definition
 
-Business-unit roles are created and edited on the business unit's **Roles Base Access** tab: pick
+Business-unit roles are created and edited on the business unit's **Roles Base Access** tab. Pick
 the permissions, optionally restrict them to environments, and save. You can also clone a role or
 import one from JSON. The step-by-step walkthrough is in
 [Create and Manage Roles](/access/create-and-manage-roles).

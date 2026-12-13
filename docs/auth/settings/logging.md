@@ -16,7 +16,7 @@ The auth gateway writes one of three levels of detail.
 | **Trace** | Everything, in very large volumes. |
 
 :::warning[Trace is for one investigation]
-Turn **Trace** on to work out why one request is refused, then back to **Info**: left on, it
+Turn **Trace** on to work out why one request is refused, then back to **Info**, because left on, it
 fills the log storage.
 :::
 

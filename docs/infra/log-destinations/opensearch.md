@@ -21,7 +21,7 @@ are in [Options Shared by Log Destinations](/infra/log-destinations/options).
 | Option | See |
 |---|---|
 | **Authentication** | **Username**, **Password Secret** and **Password Key** ([Authentication](/infra/log-destinations/options#authentication)) |
-| **AWS** | For Amazon OpenSearch Service, in place of **Authentication**: below |
+| **AWS** | For Amazon OpenSearch Service, in place of **Authentication** (see below) |
 | **TLS** | [TLS](/infra/log-destinations/options#tls) |
 | **Index** | [Index](/infra/log-destinations/options#index) |
 | **Buffer** | [How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent) |
@@ -42,7 +42,7 @@ The **AWS** option signs every request with AWS credentials:
 - On Amazon OpenSearch Service, a role to take on rather than access keys, which do not expire.
 - **Date-Based Index Names** on, with an Index State Management policy that deletes the oldest
   indices.
-- **Batch Size** at most the largest request the domain accepts: on Amazon OpenSearch Service, it
+- **Batch Size** at most the largest request the domain accepts. On Amazon OpenSearch Service, it
   depends on the instance type, 10 MB on the smallest.
 
 ## See also

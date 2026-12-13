@@ -23,7 +23,7 @@ Keep an administrator session open, and a local administrator account, until sig
 
 1. In **Access Manager**, go to **Identity Providers** and choose **Add Provider**.
 2. Choose your provider among the popular ones, or **Generic Provider** for any provider that speaks OpenID Connect or SAML.
-3. Follow the **Setup Guide** shown: it gives the **callback URL** to register at the provider.
+3. Follow the **Setup Guide** shown, which gives the **callback URL** to register at the provider.
 4. Fill what the provider gave you, then add.
 5. Turn the provider on for sign-in.
 
@@ -33,8 +33,8 @@ Keep an administrator session open, and a local administrator account, until sig
 |---|---|---|
 | **Display Name** | What users see on the sign-in page. | — |
 | **Client ID, Client Secret** | Given by the provider when the console is registered there. | — |
-| **Issuer URL** | For OpenID Connect: the address of the provider. | — |
-| **Metadata URL or XML** | For SAML: the description of the provider. | — |
+| **Issuer URL** | For OpenID Connect, the address of the provider. | — |
+| **Metadata URL or XML** | For SAML, the description of the provider. | — |
 | **Scopes** | What is asked of the provider about the user. | — |
 
 ## Behavior and limits

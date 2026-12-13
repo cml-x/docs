@@ -27,7 +27,7 @@ For automation that manages the platform itself. For applications that call **yo
 
 1. In **Access Manager**, go to **Service Accounts** and choose **Create Service Account**.
 2. Give a **Display Name** and a description.
-3. Create, then create its client secret and **copy it**: it is shown once.
+3. Create, then create its client secret and **copy it**, because it is shown once.
 4. Give the app access, as for a user.
 
 ## Parameters
@@ -41,7 +41,7 @@ For automation that manages the platform itself. For applications that call **yo
 
 - A service account has no access until it is given some.
 - Removing its client secret, or deactivating the app, stops it at once.
-- One app per program: when a secret leaks, only that program has to be given a new one.
+- Use one app per program, so that when a secret leaks, only that program has to be given a new one.
 
 ## See also
 

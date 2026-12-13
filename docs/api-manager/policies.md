@@ -31,23 +31,23 @@ Policies are grouped by the side of the gateway they act on. Knowing the family 
 
 {/* screenshot: api-policies-overview */}
 
-A policy has a **target**: a whole gateway (it then covers every API on it) or one
+A policy has a **target**, either a whole gateway (it then covers every API on it) or one
 [API instance](/api-manager/api-instances).
 
 | Target | Use it for |
 |---|---|
-| Gateway | A baseline every API must meet: TLS versions, a global connection limit, an IP allowlist |
-| API instance | What is specific to one API: its authentication, its rate limit, its timeouts |
+| Gateway | A baseline every API must meet, such as TLS versions, a global connection limit, an IP allowlist |
+| API instance | What is specific to one API, for example its authentication, its rate limit, its timeouts |
 
 ### Where a policy lives
 
-A policy is not a separate object to manage: it is deployed **with** the gateway or the API
+A policy is not a separate object to manage. It is deployed **with** the gateway or the API
 instance it protects.
 
 - It is added to the same application as its target, as one more component. In an API group,
   each API instance carries its own policies beside it.
 - It is named after its target and its family, for example `orders-api-security-policy`.
-- It depends on its target: the target is deployed first, and the policy is applied once the
+- It depends on its target, so the target is deployed first, and the policy is applied once the
   target is ready.
 - Applying the gateway or the API group applies its policies; deleting it removes them.
 
@@ -63,14 +63,14 @@ anything first.
 
 | Policy | Number per gateway or API | Can be removed |
 |---|---|---|
-| Security | One, created with its target | No: remove its rules instead |
-| Backend traffic | One, created with its target | No: remove its rules instead |
+| Security | One, created with its target | No, remove its rules instead |
+| Backend traffic | One, created with its target | No, remove its rules instead |
 | Client traffic (gateways only) | One, created with the gateway | Yes |
 | Custom | One, none by default | Yes |
 
 A gateway or an API carries **at most one custom policy**, named after its target, for example
 `orders-api-custom-policy`. Once it is activated, its tab shows where the script comes from and
-how long it is, not the script itself: **Open the script** shows it in an editor. Once it is
+how long it is, not the script itself. **Open the script** shows it in an editor. Once it is
 changed there, a banner on the page says so and offers **Save changes**, which updates the policy
 itself, for every environment, and takes effect at the next **Apply**.
 
@@ -80,7 +80,7 @@ target, and takes effect at the next **Apply**.
 :::warning[A policy on an API replaces the gateway's, it does not add to it]
 When a policy of the same family targets both a gateway and one of its API instances, the API
 instance uses **its own policy only**. A JWT rule set on the gateway is no longer enforced on an
-API that has its own security policy without that rule: repeat in the API's policy what must
+API that has its own security policy without that rule. Repeat in the API's policy what must
 still hold.
 :::
 
@@ -95,7 +95,7 @@ One policy holds several rules. How they combine differs per family.
 | Client traffic policy | One set of connection and TLS settings per target |
 
 :::tip[Start with three rules]
-For an API open to applications: **JWT authentication** with the audience check, a **rate limit**,
+For an API open to applications, use **JWT authentication** with the audience check, a **rate limit**,
 and a **request timeout** below the timeout of your callers. Add retries only for idempotent
 operations.
 :::
@@ -106,7 +106,7 @@ Every rule changes what some callers receive. Decide on these effects before tur
 
 | Rule | Effect on callers | Watch |
 |---|---|---|
-| Authentication | `401` without valid credentials | Preflight `OPTIONS` requests carry none: add CORS |
+| Authentication | `401` without valid credentials | Preflight `OPTIONS` requests carry none, so add CORS |
 | Rate limit | `429` beyond the limit | The limit is counted per gateway instance |
 | Timeout | `504` when the backend is slower | Long-running calls, streaming, uploads |
 | Retries | The backend may receive the same request several times | Non-idempotent operations |
@@ -131,4 +131,4 @@ the policy forms offer to do it in place.
 
 ## Related Procedures
 
-One page per rule, with its procedure and verification: [Policy tasks](/api-manager/policy-tasks).
+[Policy tasks](/api-manager/policy-tasks) has one page per rule, with its procedure and verification.

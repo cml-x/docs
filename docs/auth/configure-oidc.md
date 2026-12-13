@@ -4,7 +4,7 @@ sidebar_position: 5
 ---
 
 A **sign-in policy** sends the people who open an API or an application in their browser to the
-sign-in page of your identity provider: Google, Microsoft, Keycloak or any provider that speaks
+sign-in page of your identity provider, such as Google, Microsoft, Keycloak or any provider that speaks
 OpenID Connect. Once signed in, they are kept signed in with a session cookie. Nothing changes in
 your application.
 
@@ -18,7 +18,7 @@ Register your application with the identity provider. It gives you:
 - a **client ID** and a **client secret**;
 - the address of the provider, such as `https://accounts.google.com`.
 
-It also asks for a **redirect URL**: the address users are sent back to after signing in. It is
+It also asks for a **redirect URL**, the address users are sent back to after signing in. It is
 an address of your API, in HTTPS.
 
 ## 1. Client credentials configuration
@@ -36,7 +36,7 @@ with an identity provider (OIDC)**.
 |---|---|---|
 | **OIDC Issuer** | The address of the identity provider. | — |
 | **Credentials** | The stored client ID and secret of your application. | — |
-| **Client ID** | Leave empty: it is read from the credentials. Fill it only for a provider whose ID is not stored with its secret. | Empty |
+| **Client ID** | Leave empty, as it is read from the credentials. Fill it only for a provider whose ID is not stored with its secret. | Empty |
 | **Redirect URL** | The address users are sent back to after signing in. It must be the one registered with the provider. | — |
 | **Scopes** | What is asked of the provider about the user. | `openid`, `email`, `profile` |
 | **Cookie Suffix** | Added to the name of the session cookie, to tell policies apart when several are in use. | Empty |

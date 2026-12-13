@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## Accounts, and what they do not give
 
-An account lets a person **sign in**. It gives no access to any business unit: a new user sees
+An account lets a person **sign in**. It gives no access to any business unit, so a new user sees
 an empty console until a role is granted to them in one. Identity and access are managed in
 two different screens on purpose, so that you can suspend one without touching the other.
 
@@ -40,7 +40,7 @@ Three actions stop someone from signing in, and they differ in what they keep. C
 | **Resend verification email** | Sends the verification link again | — |
 | **Manage Roles** | Organization-level roles of the user | — |
 
-Access to business units is not set here: see [Role grants](/access/authorizations).
+Access to business units is not set here. See [Role grants](/access/authorizations).
 
 ## Organization-level roles
 

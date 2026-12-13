@@ -11,13 +11,13 @@ controls.
 
 | Part | What it holds | Changing it |
 |---|---|---|
-| **Source** | The routes: inline files, or a Git repository with a branch or release | Rebuilds the image |
+| **Source** | The routes, as inline files or as a Git repository with a branch or release | Rebuilds the image |
 | **Dependencies** | Camel components and Maven artifacts beyond those detected in the routes | Rebuilds the image |
-| **Settings** | How it runs: properties, files, variables, compute, JVM, probes… | Restarts without rebuilding |
+| **Settings** | How it runs, with properties, files, variables, compute, JVM, probes… | Restarts without rebuilding |
 | **Bindings** | The environments it is deployed in | Deploys or undeploys |
 
-The distinction between the first two rows and the third is the one to remember: a rebuild takes
-minutes, a restart seconds.
+The distinction between the first two rows and the third is the one to remember, because a rebuild takes
+minutes and a restart seconds.
 
 ## Create an integration
 
@@ -33,7 +33,7 @@ repository, then a branch or a release. Inline suits prototypes; anything that r
 production belongs in Git, where it has a history and releases. See
 [Build from a Git repository](/tutorial/from-git).
 
-**Expose HTTP Endpoint.** On: the integration gets a service inside the environment, named after
+**Expose HTTP Endpoint.** When it is on, the integration gets a service inside the environment, named after
 it, so that other workloads and the gateway can call it. Turn it off for an integration that only
 consumes, such as a queue listener or a timer.
 

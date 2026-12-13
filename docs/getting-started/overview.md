@@ -6,16 +6,16 @@ sidebar_position: 1
 RMIA Platform builds, runs and exposes Apache Camel integrations on Kubernetes, without
 Kubernetes manifests to write or build pipelines to maintain. You write routes; the platform
 builds images, deploys them, routes traffic to them and collects their telemetry. It implements
-[RMIA, the Reference Model for Integration Architecture](https://model.rmia.io/): entries,
+[RMIA, the Reference Model for Integration Architecture](https://model.rmia.io/). Entries,
 business flows and connectors are the components the model describes.
 
 It is a set of applications in one console rather than a single tool. Each application owns one
-part of the life of an integration, and they share the same objects: an integration created in
+part of the life of an integration, and they share the same objects, so an integration created in
 one is what another one exposes or observes.
 
 ![The console applies what you declare to a runtime plane, where Envoy Gateway receives the callers and Camel K runs the integrations; status and telemetry come back](/img/getting-started/architecture.drawio.png)
 
-The console holds what you declare. A runtime plane, a Kubernetes cluster, executes it: Envoy
+The console holds what you declare. A runtime plane, a Kubernetes cluster, executes it. Envoy
 Gateway receives the callers, Camel K builds and runs the integrations, and their status, logs,
 metrics and traces come back to the console.
 
@@ -38,7 +38,7 @@ fine print of a behavior, the upstream project's documentation applies.
 
 ## Applications and responsibilities
 
-Each application answers one question. The table is ordered as an integration lives: written,
+Each application answers one question. The table is ordered as an integration lives, that is written,
 deployed, exposed, secured, observed.
 
 | Application | The question it answers | Its objects |
@@ -56,12 +56,12 @@ deployed, exposed, secured, observed.
 
 Your company is an **organization**, divided into **business units**. See
 [Organization and units](/access/organization-and-business-units). Everything you create belongs
-to a business unit: a team, a department, a product. Most of what runs additionally belongs to an **environment**, a stage such as
+to a business unit, such as a team, a department or a product. Most of what runs additionally belongs to an **environment**, a stage such as
 development or production, on one cluster.
 
 The console always shows which business unit and which environment are selected, and what you
-see follows that selection. This is the most common cause of "my integration has disappeared":
-it is in another environment.
+see follows that selection. This is the most common cause of "my integration has disappeared",
+when it is in fact in another environment.
 
 :::tip[Check the selectors first]
 Before concluding that something is missing (an integration, a gateway, a log), check the
@@ -78,7 +78,7 @@ A typical integration crosses the applications in this order:
 2. **Environment Manager**: an environment exists, with its Camel Integration Service active.
 3. **Secret Manager**: the credentials and property files it needs are stored and made
    available to that environment.
-4. **Runtime Manager**: the integration is created, bound to the environment and applied: the
+4. **Runtime Manager**: the integration is created, bound to the environment and applied, and the
    environment builds and runs it.
 5. **API Manager**: a gateway and an API instance publish it; policies protect it.
 6. **Monitoring**: its logs, metrics and traces are there without any change to the routes.

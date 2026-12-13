@@ -31,14 +31,14 @@ A budget requiring one available instance on an integration with one replica blo
 
 | Field | What it is | Default |
 |---|---|---|
-| **Always Available** | `minAvailable`: the share of instances that must stay up: 25%, 50%, 75% or 100%. | Not set |
-| **At Most Stopped** | `maxUnavailable`: the share of instances that may be down at once: 25%, 50% or 75%. Shown while **Always Available** is not set. | `25%` |
+| **Always Available** | `minAvailable`: the share of instances that must stay up, one of 25%, 50%, 75% or 100%. | Not set |
+| **At Most Stopped** | `maxUnavailable`: the share of instances that may be down at once, one of 25%, 50% or 75%. Shown while **Always Available** is not set. | `25%` |
 
 ## Behavior and limits
 
-- The budget is one of the two: **Always Available** when it is set, **At Most Stopped** otherwise.
-- A share is rounded up: `25%` of one or four instances lets one stop at a time.
-- With a single instance, requiring one to stay up blocks maintenance: run two.
+- The budget is one of the two, **Always Available** when it is set and **At Most Stopped** otherwise.
+- A share is rounded up, so `25%` of one or four instances lets one stop at a time.
+- With a single instance, requiring one to stay up blocks maintenance. Run two.
 
 ## See also
 

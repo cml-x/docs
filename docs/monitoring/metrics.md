@@ -11,14 +11,14 @@ Rationale: [What metrics are for](/monitoring/getting-start#what-metrics-are-for
 
 ## Camel metrics
 
-These series describe what the routes do: how many exchanges, how many at once, how long. They are the first place to look when a flow is slow or stalled.
+These series describe what the routes do, namely how many exchanges, how many at once, how long. They are the first place to look when a flow is slow or stalled.
 
 | Metric | Type | Useful labels |
 |---|---|---|
 | `camel_routes_running` | Gauge | `camelcontext` |
 | `camel_exchanges_total` | Counter | `routeid` |
 | `camel_exchanges_inflight` | Gauge | `routeid` |
-| `camel_route_policy_sum`, `camel_route_policy_count` | Timer: seconds and count | `routeid` |
+| `camel_route_policy_sum`, `camel_route_policy_count` | Timer (seconds and count) | `routeid` |
 
 ```promql title="Exchange rate per route"
 sum(rate(camel_exchanges_total{service_name="orders-api"}[5m])) by (routeid)
@@ -47,7 +47,7 @@ These series describe the health of the process that runs the routes. Look here 
 
 ## Gateway metrics (Envoy)
 
-These series describe traffic as the gateway sees it: what callers sent and what they received. They exist even when the backend is down.
+These series describe traffic as the gateway sees it, meaning what callers sent and what they received. They exist even when the backend is down.
 
 | Metric | Meaning | Useful labels |
 |---|---|---|
@@ -86,7 +86,7 @@ them, every five minutes averaged, in three groups:
 | Performance | Storage Query Duration (avg) | Time of a query to the storage of the cluster, in milliseconds |
 
 The series carry the name of the cluster in `service_name`. The Kafka request is in the label
-`api_key`: `0` for produce, `1` for fetch.
+`api_key`, which is `0` for produce and `1` for fetch.
 
 The request rates count requests, not messages. A producer batches its records, so a single
 produce request may carry any number of them across several topics, and a consumer keeps sending
@@ -94,7 +94,7 @@ fetch requests while there is nothing to read.
 
 The **Messages** group counts the records themselves, with the topic in the label `topic`. A
 record counts as written once the storage accepts its batch, and as read once a fetch answer sends
-it. The bytes are those of the record batches: compressed when the producer compresses. A record
+it. The bytes are those of the record batches, so they are compressed when the producer compresses. A record
 read by two consumer groups counts twice in the reads, and since a fetch sends whole batches, a
 batch that starts before the offset asked for counts its earlier records too.
 
@@ -105,14 +105,14 @@ The **Overview** tab of a topic charts the same four metrics for that topic alon
 
 Every chart of a **Dashboard** tab, and of the metrics panel, has two buttons beside its title.
 **i** explains what the chart shows. The table button lists, under the chart, the samples it is
-drawn from: one row per time, newest first, one column per series.
+drawn from, with one row per time, newest first, and one column per series.
 
 ## An empty chart
 
 A chart with nothing to show keeps its size and reads **No data**, with a button that asks again
 for that chart alone, over the same period as the others.
 
-It stays empty when the stream of its first metric does not exist yet: the integration or the
+It stays empty when the stream of its first metric does not exist yet, because the integration or the
 cluster has not emitted that meter. `camel_route_policy_*` appears after the first exchange,
 `jvm_gc_pause_*` after the first collection.
 

@@ -8,7 +8,7 @@ Set the CPU and memory the auth gateway is given.
 ## How it works
 
 The auth gateway is given two amounts of CPU and memory. The reserved amount is set aside for it
-whatever the load. The maximum is the most it may use: above its CPU maximum it slows down and
+whatever the load. The maximum is the most it may use. Above its CPU maximum it slows down and
 answers later, above its memory maximum it is stopped and started again.
 
 ## Prerequisites
@@ -28,8 +28,8 @@ answers later, above its memory maximum it is stopped and started again.
 
 | Field | What it is | Default |
 |---|---|---|
-| **CPU Request** | The CPU set aside for the auth gateway: `50m`, `0.5`. | 50m |
-| **Memory Request** | The memory set aside for it: `64Mi`, `128Mi`. | 64Mi |
+| **CPU Request** | The CPU set aside for the auth gateway, such as `50m` or `0.5`. | 50m |
+| **Memory Request** | The memory set aside for it, such as `64Mi` or `128Mi`. | 64Mi |
 | **CPU Limit** | The most CPU it may use. Beyond it, it slows down. | 1 |
 | **Memory Limit** | The most memory it may use. Beyond it, it is stopped and started again. | 256Mi |
 

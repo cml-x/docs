@@ -36,11 +36,11 @@ A grant can be switched off without being lost. This is the difference between s
 | Reactivate | The grant applies again |
 | Delete | The grant is removed |
 
-Deactivating a grant removes the access without touching the account: the user still signs in,
+Deactivating a grant removes the access without touching the account. The user still signs in,
 and keeps the other grants.
 
 ## Related pages
 
 - [Grant roles on a project](/access/tasks/grant-access-on-a-project)
 - [Assign roles and permissions](/access/assign-roles-and-permissions)
-- [Access design and reference matrix](/access/access-design): who gets which role in a reference organization
+- [Access design and reference matrix](/access/access-design) shows who gets which role in a reference organization

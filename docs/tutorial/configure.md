@@ -62,7 +62,7 @@ A property is read between double braces:
 deployed again.
 
 For passwords and other sensitive values, use a **Secure Properties Configuration** in the same
-way: its content is hidden in the console.
+way. Its content is hidden in the console.
 
 ## Environment variables
 
@@ -83,11 +83,11 @@ In the route, a variable is read with `env:`:
             simple: '{"region":"${env:ORDERS_REGION}"}'
 ```
 
-Two switches are on by default: the integration is told its own namespace and instance name, and
+Two switches are on by default. The integration is told its own namespace and instance name, and
 the proxy settings of the environment are passed on to it.
 
 :::tip[Properties or variables?]
-Use **properties** for the configuration of the application: they are grouped, named and stored
+Use **properties** for the configuration of the application, because they are grouped, named and stored
 once. Use **variables** for the few values a library expects as variables, or that you set by
 hand for one environment.
 :::
@@ -125,7 +125,7 @@ the place it is mounted at, `/etc/orders` for example. The file is then at
             simple: 'resource:file:/etc/orders/catalog.json'
 ```
 
-A configuration can hold several files: they are all mounted in the same place.
+A configuration can hold several files, and they are all mounted in the same place.
 
 ## Complete route with placeholders
 
@@ -171,12 +171,12 @@ Add the setting **Compute**.
 
 ## Rollout without an image rebuild
 
-Choose **Apply changes**. None of these settings rebuilds the image: the integration restarts
+Choose **Apply changes**. None of these settings rebuilds the image. The integration restarts
 with its new configuration.
 
 :::tip[Give a default where one makes sense]
 `{{orders.batch.size:200}}` keeps the route working when the property is absent. Do not give a
-default to a credential or an address: failing at startup is better than calling the wrong
+default to a credential or an address, since failing at startup is better than calling the wrong
 system.
 :::
 
@@ -184,12 +184,12 @@ system.
 
 Everything above applies to every environment the integration is bound to. To give **one**
 environment a different value (more memory in production, another property file), select that
-environment on the integration and set the value there: it overrides the common one for that
+environment on the integration and set the value there. It overrides the common one for that
 environment only.
 
 ## Other integration settings
 
-This step used four settings. The others follow the same pattern: add the capability, fill it in, apply.
+This step used four settings. The others follow the same pattern, which is to add the capability, fill it in, apply.
 
 | Setting | What it does |
 |---|---|
@@ -199,7 +199,7 @@ This step used four settings. The others follow the same pattern: add the capabi
 | **Storage** | Storage that survives restarts, and temporary directories |
 | **Disruption Budget** | How many instances must stay up during maintenance |
 
-Several settings can mount files into the same integration: what each one mounts is added to what
+Several settings can mount files into the same integration, and what each one mounts is added to what
 the others mount.
 
-Next: [add a private CA to the JVM truststore](/tutorial/trust).
+Next, [add a private CA to the JVM truststore](/tutorial/trust).

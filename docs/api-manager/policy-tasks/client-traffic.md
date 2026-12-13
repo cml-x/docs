@@ -7,13 +7,13 @@ Cap the connections a gateway accepts, set how long clients may take, and choose
 
 ## How it works
 
-This policy governs the connection between a client and the gateway, before any route is chosen: how many clients may connect, how long the gateway waits for them, which TLS versions it accepts. It protects the gateway itself and sets the security floor of everything published on it.
+This policy governs the connection between a client and the gateway, before any route is chosen. It decides how many clients may connect, how long the gateway waits for them and which TLS versions it accepts. It protects the gateway itself and sets the security floor of everything published on it.
 
 :::warning[Affects every API of the gateway]
 Raising the minimum TLS version or lowering a timeout applies to all callers of all APIs on that gateway.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/client-traffic-policy).
+Every parameter and its default are in the [reference](/api-manager/reference/client-traffic-policy).
 
 ## Use cases
 
@@ -29,7 +29,7 @@ To protect a gateway from too many connections, or to require a minimum TLS vers
 
 1. In **API Manager**, go to **API Gateways** and open the gateway.
 2. Open its **Client traffic** policies and add a policy.
-3. Fill the limits you need: connections, timeouts, TLS versions.
+3. Fill the limits you need, among connections, timeouts and TLS versions.
 4. Deploy.
 
 ## Parameters

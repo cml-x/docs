@@ -4,9 +4,9 @@ sidebar_position: 8
 ---
 
 Inline mode is the fastest way to start. As soon as an integration matters, its source belongs in
-a repository: it is reviewed, versioned and released like any other code.
+a repository, where it is reviewed, versioned and released like any other code.
 
-This step is a detour: the integration does the same thing, built from Git.
+This step is a detour. The integration does the same thing, built from Git.
 
 ## Inline source versus Git source
 
@@ -20,7 +20,7 @@ Both modes build the same integration. They differ in where the source lives and
 | Several files, tests, shared code | Possible, quickly awkward | Natural |
 | Best for | Trying something, a small route, a demonstration | Anything that goes to production |
 
-Nothing else changes: settings, deployment, exposure and security work the same in both modes.
+Nothing else changes. Settings, deployment, exposure and security work the same in both modes.
 
 ## Repository layout
 
@@ -32,7 +32,7 @@ orders-api/
     └── orders.camel.yaml
 ```
 
-Commit it. When the route is ready to be deployed, create a **release**: a named, fixed version
+Commit it. When the route is ready to be deployed, create a **release**, which is a named, fixed version
 of the repository.
 
 ## Git source by repository, branch or release
@@ -43,10 +43,10 @@ Create a new integration, or edit `orders-api`, and set **Source mode** to **Git
 Project**:
 
 1. choose the **repository**;
-2. choose what to build: a **branch**, to follow its latest commit, or a **release**, to deploy
+2. choose what to build, either a **branch**, to follow its latest commit, or a **release**, to deploy
    exactly that version.
 
-For a private repository, the integration needs credentials: a configuration of the kind
+For a private repository, the integration needs credentials, in a configuration of the kind
 [Git Repository Credentials](/config-sources/templates#git-repository-credentials).
 
 Deploy. The build now starts from the repository instead of the text typed in the console.
@@ -77,4 +77,4 @@ they are when you change the source mode, and they keep differing by environment
 That separation is the point: **the repository holds what the integration does, the settings hold
 where it runs.**
 
-Next: [expose the integration](/tutorial/expose).
+Next, [expose the integration](/tutorial/expose).

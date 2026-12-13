@@ -3,7 +3,7 @@ title: API Instance Reference
 sidebar_position: 3
 ---
 
-An **API Instance** exposes one service through a [gateway](/api-manager/gateway): it says on
+An **API Instance** exposes one service through a [gateway](/api-manager/gateway). It says on
 which access point the API is reached, at which address, and which service answers.
 
 ![API Instances](/img/api-manager/api-instance.drawio.png)
@@ -19,10 +19,10 @@ Open **API Manager**, go to **API Instances**, then create one. Two things are a
 {/* screenshot: api-instance-gateway-select */}
 
 Choose the gateway, then one of its access points. The kind of the access point decides the kind
-of route: an HTTP or HTTPS access point gives an HTTP API, a TLS access point a TLS route, a TCP
+of route. An HTTP or HTTPS access point gives an HTTP API, a TLS access point a TLS route, a TCP
 access point a TCP route.
 
-Nothing else is asked: the address of the API follows from the domain filter of the access point,
+Nothing else is asked, because the address of the API follows from the domain filter of the access point,
 from the name of the API instance and from the environment it is deployed to. For `orders`
 deployed to the environment `dev`:
 
@@ -35,17 +35,17 @@ deployed to the environment `dev`:
 The environment is written in lower case, its spaces turned into hyphens. A host name longer than
 63 characters keeps its first 54 and ends with a short hash of the whole name.
 
-With a path, the prefix is removed before the request reaches your service: `/dev/orders/123`
+With a path, the prefix is removed before the request reaches your service, so `/dev/orders/123`
 arrives as `/123`. Your service answers at its root.
 
-Without a domain filter, only an **HTTP** access point is offered: an HTTPS one needs a domain
+Without a domain filter, only an **HTTP** access point is offered, since an HTTPS one needs a domain
 for its certificate. The path names the business unit, so two business units never share one.
 
 The address is shown under the access point while you choose it, and in the **Route** block of
 the API instance once it is deployed. Promoted to another environment, the API instance takes the
 address of that environment.
 
-Two API instances of the same name cannot exist in the same environment: they would share an
+Two API instances of the same name cannot exist in the same environment. They would share an
 address.
 
 ### Backend reference
@@ -53,7 +53,7 @@ address.
 Choose what answers the requests:
 
 - a **service of the platform**: an integration, a messaging cluster or another service of the
-  environment, with its port. A messaging cluster offers its brokers: with external brokers, the
+  environment, with its port. A messaging cluster offers its brokers. With external brokers, the
   service `<cluster>-external` is the one to publish to clients outside the platform;
 - an [upstream](/api-manager/upstreams), a service outside the environment that you declared.
 
@@ -69,7 +69,7 @@ tokens that are issued for it:
 - the [JWT policy](/auth/protect-api-with-jwt) of the API can refuse a token that does not name
   it.
 
-The audience ID is worked out from the API itself: it does not change when the API is deployed
+The audience ID is worked out from the API itself, so it does not change when the API is deployed
 again, and two different APIs never share one.
 
 :::warning[The audience ID is what ties tokens to this API]

@@ -7,14 +7,14 @@ Integration Fabric is where integrations are designed and versioned before anyth
 rest of this documentation calls it **Project Manager**; in the console it is the application
 named **Integration Fabric**. It is made of four parts that work on the same projects.
 
-![Integration Fabric: an online designer and a schema designer, a Git provider and a schema registry; what is released is published to Assets Explorer, from where it is reused or deployed to an environment](/img/projects/integration-fabric.drawio.png)
+![Integration Fabric is made of an online designer and a schema designer, a Git provider and a schema registry; what is released is published to Assets Explorer, from where it is reused or deployed to an environment](/img/projects/integration-fabric.drawio.png)
 
 ## The four parts
 
 | Part | What it does | What it keeps |
 |---|---|---|
-| **Online designer** | Builds routes in the browser, visually or as code, with no local installation | Nothing: it commits to the repository of the project |
-| **Schema designer** | Edits the contracts of your APIs and messages in the browser | Nothing: it saves to the schema registry |
+| **Online designer** | Builds routes in the browser, visually or as code, with no local installation | Nothing, since it commits to the repository of the project |
+| **Schema designer** | Edits the contracts of your APIs and messages in the browser | Nothing, because it saves to the schema registry |
 | **Git provider** | Holds one repository per project, its branches and its releases | The source and its history |
 | **Schema registry** | Stores every contract and each of its versions | OpenAPI, JSON Schema and Avro documents |
 
@@ -34,7 +34,7 @@ of the others, without an upgrade of anything. See
 
 ## Managed or external Git provider
 
-Every organization starts on the Managed Git Provider, with nothing to set up: the platform runs it, in the same region as the business unit. An organization
+Every organization starts on the Managed Git Provider, with nothing to set up, because the platform runs it, in the same region as the business unit. An organization
 can connect its own instead, so that the source stays where its teams and its pipelines already
 work:
 
@@ -68,6 +68,6 @@ Asset Service. It is published for two uses:
 | **Reuse** | Templates and Kamelets | Another team, starting a project or adding a connector in the designer |
 | **Deployment** | Releases | Runtime Manager, which builds and runs a release in an environment |
 
-This closes the loop of the diagram: the catalog the designer reads on the left is fed by what
+This closes the loop of the diagram, since the catalog the designer reads on the left is fed by what
 was published on the right. [Asset Catalog Model](/library/asset-catalog-model) explains what
 the catalog is for.

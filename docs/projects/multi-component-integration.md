@@ -5,14 +5,14 @@ sidebar_position: 8
 
 An integration is created either **on its own** or in an
 [integration group](/runtime/integration-groups). The choice decides how it is deployed and
-versioned, and it is worth making deliberately: a group couples the release cycle of its
+versioned, and it is worth making deliberately, because a group couples the release cycle of its
 members.
 
 ![On its own, in an integration group, in an API group](/img/runtime/groups.drawio.png)
 
 ## What grouping changes
 
-On its own, an integration is deployed by itself and has its own revisions: you can deploy it,
+On its own, an integration is deployed by itself and has its own revisions, so you can deploy it,
 or roll it back, without touching anything else.
 
 In a group, the members are deployed **together** and share **one** revision history. Deploying

@@ -10,21 +10,21 @@ either on its own or in a group.
 
 ## On its own or in a group
 
-The choice is about deployment, not about traffic: grouped API instances are deployed and rolled back together.
+The choice is about deployment, not about traffic, since grouped API instances are deployed and rolled back together.
 
 | | API instance on its own | API instances in a group |
 |---|---|---|
 | Deployed | By itself | With the other members of the group |
 | Revisions | Its own | One history for the group |
 | Rollback | That API only | Every API of the group |
-| Use for | APIs that evolve independently | Versions or facets of one product: `orders-v1`, `orders-v2`, `orders-admin` |
+| Use for | APIs that evolve independently | Versions or facets of one product, such as `orders-v1`, `orders-v2`, `orders-admin` |
 
 ## Create an API group
 
 {/* screenshot: api-group-create */}
 
 In **API Manager**, go to **API Groups** and create a group. It starts empty. Then create API
-instances **in** it: the creation form of an API instance offers the group, or none.
+instances **in** it. The creation form of an API instance offers the group, or none.
 
 ## Environment binding
 
@@ -32,7 +32,7 @@ A group is bound to an environment before it can be deployed there. A group not 
 selected environment says so and offers to bind it.
 
 :::info[The choice is made at creation]
-An API instance is created in a group or on its own. Decide before creating it: the group is
+An API instance is created in a group or on its own. Decide before creating it, because the group is
 part of how it is deployed and versioned.
 :::
 

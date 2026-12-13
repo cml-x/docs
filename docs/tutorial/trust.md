@@ -63,7 +63,7 @@ integration follows the configuration with no copy of the file to keep up to dat
 
 ### 3. Deploy
 
-**Apply changes**. Before the integration starts, a step builds its truststore: the public
+**Apply changes**. Before the integration starts, a step builds its truststore from the public
 authorities, plus yours. The call to the partner now succeeds, and calls to public services keep
 working.
 
@@ -86,7 +86,7 @@ only for an integration that must talk to private services exclusively.
 
 ## Truststore build failures
 
-The step that builds the truststore fails when the file holds no certificate: the integration then
+The step that builds the truststore fails when the file holds no certificate. The integration then
 does not start, and the instance shows which step failed. Check that the file is a PEM file, with
 its `-----BEGIN CERTIFICATE-----` lines.
 
@@ -104,4 +104,4 @@ The JVM setting is not only about certificates.
 | **Extra Classpath** | Add a driver or a library mounted as a file |
 | **Agents** | Attach a Java agent |
 
-Next: [scale the integration](/tutorial/scale).
+Next, [scale the integration](/tutorial/scale).

@@ -15,7 +15,7 @@ Replace every address and credential with a property placeholder and document th
 
 ## Use cases
 
-When a project is a good starting point for others: a house style, a recurring pattern.
+When a project is a good starting point for others, such as a house style or a recurring pattern.
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@ When a project is a good starting point for others: a house style, a recurring p
 ## Behavior and limits
 
 - A template shows up in **Assets Explorer**, under **Templates**, and in the creation wizard.
-- Topics are what the search uses: add the system, the protocol and the pattern.
+- Topics are what the search uses, so add the system, the protocol and the pattern.
 
 ## See also
 

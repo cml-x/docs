@@ -10,16 +10,16 @@ point with TLS and SCRAM, then a user and a topic for a first client.
 
 - Give the integrations of an environment a Kafka cluster that survives the restart of its brokers.
 - Replace a development cluster on a local storage not kept by one whose messages are kept.
-- Let clients outside the platform produce and consume: a cluster behind a public gateway.
+- Let clients outside the platform produce and consume, with a cluster behind a public gateway.
 
 ## Prerequisites
 
 - The [Camel Messaging Service](/infra/camel-messaging-service) is active in the environment.
-- For S3: a bucket, its region, and an [S3 Credentials](/config-sources/templates#s3-credentials)
+- For S3, a bucket, its region, and an [S3 Credentials](/config-sources/templates#s3-credentials)
   configuration made available to the environment.
-- For PostgreSQL: a database, and a [Username and Password](/config-sources/templates#username-and-password)
+- For PostgreSQL, a database, and a [Username and Password](/config-sources/templates#username-and-password)
   configuration with its user name and password.
-- A [gateway](/api-manager/gateway) of the environment with a TLS access point: public to reach the
+- A [gateway](/api-manager/gateway) of the environment with a TLS access point, public to reach the
   cluster from outside the platform, internal otherwise.
 - A [TLS Certificate](/config-sources/templates#tls-certificate) configuration holding the
   certificate of the brokers, its key and the authority that signed it, whose names cover the name
@@ -60,8 +60,8 @@ point with TLS and SCRAM, then a user and a topic for a first client.
 | **Access key** | An [S3 Credentials](/config-sources/templates#s3-credentials) configuration. |
 | **Provider address** | The endpoint of an S3 service other than AWS. |
 | **Address**, **Port**, **Database name** | The PostgreSQL database every broker reads and writes. |
-| **Credentials** | A [Username and Password](/config-sources/templates#username-and-password) configuration: the user name and password of the database. |
-| **Keep messages across restarts**, **Disk size** | Local: a disk of that size, or a temporary directory limited to it. Sign-in needs the disk. |
+| **Credentials** | A [Username and Password](/config-sources/templates#username-and-password) configuration, with the user name and password of the database. |
+| **Keep messages across restarts**, **Disk size** | On a local storage, a disk of that size, or a temporary directory limited to it. Sign-in needs the disk. |
 | **Clients sign in** | SCRAM authentication. The operator creates the administrator account. |
 | **Gateway and access point** | A TLS access point. The name of the cluster is its domain, `<cluster>-<environment>.<domain>` under a wildcard, or the host name typed when it has no domain. |
 | **Certificate** | The [TLS Certificate](/config-sources/templates#tls-certificate) configuration the brokers present for that name. |
@@ -73,9 +73,9 @@ The number of brokers is set afterwards, in the **Autoscaling** tab of the clust
 
 - The **Properties** block of the cluster shows the state `Ready`, and the conditions `StorageReady`,
   `TLSReady`, `BrokersReady` and `Ready` are true.
-- The **Service** block shows the **Connection address**: the address of the access, where a client
+- The **Service** block shows the **Connection address**, the address of the access, where a client
   connects with TLS and the authority of the certificate.
-- The user shows a **Connection configuration**: the Secret a client connects with.
+- The user shows a **Connection configuration**, the Secret a client connects with.
 
 ## Behavior and limits
 
@@ -83,14 +83,14 @@ The number of brokers is set afterwards, in the **Autoscaling** tab of the clust
 - A cluster on a local storage has one broker; not kept across restarts, it loses its messages when that broker restarts, and has no sign-in nor users.
 - A local storage is deleted with its cluster.
 - A cluster with SCRAM starts a temporary broker without authentication while it creates its
-  administrator: a NetworkPolicy keeps it to the namespace of the operator, which needs a CNI that
+  administrator. A NetworkPolicy keeps it to the namespace of the operator, which needs a CNI that
   enforces NetworkPolicies.
 - Deleting a cluster that still has users or topics is refused, unless its deletion policy says
   otherwise.
 - A cluster announces one address, the one of its access, to every client, those of the platform
   included. The gateway passes the connections through to the brokers by the name the client asks
   for (SNI), and the brokers terminate TLS. A gateway published by Traefik takes them on port 443.
-- The gateway makes the cluster public or internal: a cluster cannot be both.
+- The gateway makes the cluster public or internal, and a cluster cannot be both.
 - Under a wildcard domain, the name of the cluster needs a DNS record of its own.
 
 ## See also

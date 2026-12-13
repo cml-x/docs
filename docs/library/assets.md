@@ -3,7 +3,7 @@ title: Asset Catalog Reference
 sidebar_position: 1
 ---
 
-**Assets Explorer** is a search engine over what already exists: the repositories, templates and
+**Assets Explorer** is a search engine over what already exists, namely the repositories, templates and
 releases of your organization, and the public catalogs of Apache Camel and RMIA Platform.
 
 Rationale: [Why search before building](/library/asset-catalog-model#why-search-before-building).
@@ -34,8 +34,8 @@ offers values that exist.
 
 | Facet | Values | Typical use |
 |---|---|---|
-| Type | `release`, `template` | "Something I can start from": `template` |
-| Topics | The topics of the repositories | "Anything about SAP": topic `sap` |
+| Type | `release`, `template` | `template` for "Something I can start from" |
+| Topics | The topics of the repositories | topic `sap` for "Anything about SAP" |
 | Visibility | Public or private | — |
 | Owner | The organization that owns the asset | "What team X published" |
 

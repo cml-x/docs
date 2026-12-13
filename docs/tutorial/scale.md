@@ -21,14 +21,14 @@ On `orders-api`, choose **Add Capability**, then **Compute**.
 ## JVM heap against the memory limit
 
 The memory limit is enforced on the whole container. The heap is only one part of what the JVM
-uses: metaspace, thread stacks and direct buffers come on top. Set the heap below the limit in the
+uses, and metaspace, thread stacks and direct buffers come on top. Set the heap below the limit in the
 **JVM** setting, under **JVM Options**:
 
 ```text title="JVM Options"
 -Xms256m -Xmx512m
 ```
 
-A container that exceeds its memory limit is killed and restarts in a loop: raise the limit, or
+A container that exceeds its memory limit is killed and restarts in a loop. Raise the limit, or
 lower `-Xmx`.
 
 :::tip[Set requests from what you measure]
@@ -53,7 +53,7 @@ environment.
 | **idleReplicaCount** | Replicas kept when no trigger is active | — |
 | **pollingInterval** | Seconds between two evaluations of the triggers | 30 |
 | **cooldownPeriod** | Seconds without activity before scaling to zero | 300 |
-| **triggers** | Explicit triggers: a `type`, its `metadata`, and the secrets it reads | — |
+| **triggers** | Explicit triggers, each with a `type`, its `metadata`, and the secrets it reads | — |
 
 An explicit trigger for a Kafka consumer:
 
@@ -84,4 +84,4 @@ across nodes, see [Affinity](/runtime/settings/affinity).
 - The page of the integration lists as many instances as replicas, all ready.
 - Under load, the number of instances follows the trigger, within the bounds.
 
-Next: [persistent storage](/tutorial/storage).
+Next comes [persistent storage](/tutorial/storage).

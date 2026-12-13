@@ -23,14 +23,14 @@ For a secret value, read the variable from a stored configuration instead of typ
 
 1. In **Runtime Manager**, go to **Integrations** and open the integration.
 2. Choose **Add Capability**, then **Environment**.
-3. In **Environment Variables**, add one variable per line: `NAME=value`, or `NAME=secret:configuration/key` to read a stored value.
+3. In **Environment Variables**, add one variable per line, written `NAME=value`, or `NAME=secret:configuration/key` to read a stored value.
 4. Choose **Apply changes**.
 
 ## Parameters
 
 | Field | What it is | Default |
 |---|---|---|
-| **Environment Variables** | One per line: `NAME=value`, or `NAME=secret:name/key`. | — |
+| **Environment Variables** | One per line, written `NAME=value` or `NAME=secret:name/key`. | — |
 | **Inject Container Metadata** | Give the integration its namespace and instance name, as `NAMESPACE` and `POD_NAME`. | On |
 | **Propagate HTTP Proxy** | Pass the proxy settings of the environment on to the integration. | On |
 
@@ -44,7 +44,7 @@ For a secret value, read the variable from a stored configuration instead of typ
 ## Behavior and limits
 
 - Applying this setting restarts the integration; it does not rebuild its image.
-- A value written in the setting is visible to anyone who can see the integration: read sensitive values from a stored configuration.
+- A value written in the setting is visible to anyone who can see the integration, so read sensitive values from a stored configuration.
 
 ## See also
 

@@ -13,16 +13,16 @@ The gateway checks the user name and password of the `Authorization: Basic` head
 Basic credentials are sent with every request, merely encoded. Never enable this on an HTTP access point.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/security-policy#http-basic-authentication).
+Every parameter and its default are in the [reference](/api-manager/reference/security-policy#http-basic-authentication).
 
 ## Use cases
 
-For an internal tool or a test environment. The password travels with every request: for a public API, use [tokens](/auth/protect-api-with-jwt).
+For an internal tool or a test environment. The password travels with every request, so for a public API, use [tokens](/auth/protect-api-with-jwt).
 
 ## Prerequisites
 
 - An [API instance](/api-manager/api-instances) that is deployed and answers.
-- A list of users: a stored configuration of the kind [Basic Auth Users](/config-sources/templates#basic-auth-users). It can be created from the rule.
+- A list of users, stored as a configuration of the kind [Basic Auth Users](/config-sources/templates#basic-auth-users). It can be created from the rule.
 
 ## Procedure
 
@@ -53,8 +53,8 @@ HTTP/1.1 200 OK
 
 ## Behavior and limits
 
-- Passwords are kept as fingerprints: they cannot be recovered, only replaced.
-- Publish the API on an HTTPS access point: over HTTP the password would travel in clear.
+- Passwords are kept as fingerprints, which means they cannot be recovered, only replaced.
+- Publish the API on an HTTPS access point, because over HTTP the password would travel in clear.
 
 ## See also
 

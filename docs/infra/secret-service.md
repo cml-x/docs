@@ -26,7 +26,7 @@ alone. The page shows whether the service is healthy.
 |---|---|
 | `Waiting for the operator of the cluster` | The service is being set up on a target |
 | `Signs in to Vault in … as …` | The target reads its configurations |
-| `Cannot sign in to Vault in … as …` | The target was not prepared to read configurations: contact support |
+| `Cannot sign in to Vault in … as …` | The target was not prepared to read configurations. Contact support |
 
 ## See also
 

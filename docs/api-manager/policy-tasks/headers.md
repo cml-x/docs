@@ -7,13 +7,13 @@ Change the headers of requests before they reach your service, and of responses 
 
 ## How it works
 
-The gateway adds, replaces or removes headers on the request before it reaches the service, or on the response before it reaches the client. Typical uses: pass a tenant or a correlation ID to the service, remove internal headers from responses, strip identity headers a caller must not be able to forge.
+The gateway adds, replaces or removes headers on the request before it reaches the service, or on the response before it reaches the client. Typical uses are to pass a tenant or a correlation ID to the service, remove internal headers from responses, and strip identity headers a caller must not be able to forge.
 
 :::tip[Add versus set]
 `set` replaces any value sent by the caller; `add` appends to it. For a header the service trusts, use `set`.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/route-filters).
+Every parameter and its default are in the [reference](/api-manager/reference/route-filters).
 
 ## Use cases
 
@@ -37,7 +37,7 @@ To pass a fixed value to a service, to hide a header that reveals too much, or t
 | Field | What it is | Default |
 |---|---|---|
 | **Add Headers** | Headers added, even when one of the same name is already there. | — |
-| **Set Headers** | Headers set: an existing value is replaced. | — |
+| **Set Headers** | Headers set. An existing value is replaced. | — |
 | **Remove Headers** | Names of the headers removed. | — |
 
 ## Verification

@@ -13,11 +13,11 @@ When a request to the backend fails for a transient reason, the gateway sends it
 Retry on connection failures for any operation. Retry on `5xx` only for idempotent operations, or the backend may create two orders.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/backend-traffic-policy#retry-fields).
+Every parameter and its default are in the [reference](/api-manager/reference/backend-traffic-policy#retry-fields).
 
 ## Use cases
 
-For requests that are safe to repeat: reads, and writes that your service recognises when it receives them twice.
+For requests that are safe to repeat. These are reads, and writes that your service recognises when it receives them twice.
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ For requests that are safe to repeat: reads, and writes that your service recogn
 1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Backend traffic** policies and add the rule **retry**.
 3. In **Max Retries**, give how many times a failed request is sent again.
-4. In **Retry On**, list what triggers a retry: `5xx`, `gateway-error`, `reset`, `connect-failure`.
+4. In **Retry On**, list what triggers a retry, such as `5xx`, `gateway-error`, `reset`, `connect-failure`.
 5. Adjust **Base Interval** and **Max Interval**, the wait between attempts.
 6. Deploy.
 
@@ -45,7 +45,7 @@ For requests that are safe to repeat: reads, and writes that your service recogn
 
 ## Behavior and limits
 
-- A retry sends the same request again: on a write, it can create a duplicate unless your service recognises a request it already handled.
+- A retry sends the same request again. On a write, it can create a duplicate unless your service recognises a request it already handled.
 - Retries add load to a service that is already failing. Combine them with a [circuit breaker](/api-manager/policy-tasks/circuit-breaker).
 - The total time of a request with its retries is bounded by the [timeout](/api-manager/policy-tasks/timeout).
 

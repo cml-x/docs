@@ -11,7 +11,7 @@ and what each action does.
 
 {/* screenshot: projects-repository-page */}
 
-The page of a repository is its control panel: it shows what the repository is, lists its
+The page of a repository is its control panel. It shows what the repository is, lists its
 releases, and gives access to the editor and to the actions below. It does not show the files
 themselves; those are read and edited in the Web IDE.
 
@@ -20,7 +20,7 @@ themselves; those are read and edited in the Web IDE.
 | **Details** | Description, topics, default branch, visibility |
 | **Releases** | The releases of the repository, newest first. **Draft** marks a release not yet published, **Pre** a pre-release |
 | **Edit in Web IDE** | Opens the repository in the route designer of the platform |
-| **Apply** | Kamelet repositories only: applies the Kamelet to an environment |
+| **Apply** | Applies the Kamelet to an environment, for Kamelet repositories only |
 | **Actions** | The menu described in the next section |
 
 ## Actions menu
@@ -46,7 +46,7 @@ integration still points at the repository.
 ## Naming rules
 
 The name of a repository becomes part of its address and is what integrations refer to. Choose
-it to last: renaming means updating every integration that builds from it.
+it to last, because renaming means updating every integration that builds from it.
 
 | Field | Rule |
 |---|---|
@@ -57,13 +57,13 @@ it to last: renaming means updating every integration that builds from it.
 
 Topics are free labels on a repository. They matter for two reasons. The platform uses one of
 them to record the project type. And the search of [Assets Explorer](/library/assets) matches
-them: a repository with the topics `kafka`, `sftp` or `salesforce` is found by someone looking
+them, so a repository with the topics `kafka`, `sftp` or `salesforce` is found by someone looking
 for an existing integration with that system, where a bare name such as `flow-12` is not.
 
 ## Working with a Git client
 
 A repository is an ordinary Git repository. Cloning it and pushing commits from your own tools
-gives the same result as the Web IDE: the commits appear under **Changes** and are built the
+gives the same result as the Web IDE. The commits appear under **Changes** and are built the
 same way.
 
 ## Related pages

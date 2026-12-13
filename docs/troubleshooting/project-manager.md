@@ -38,7 +38,7 @@ team indexes it again.
 ### Release refused because of an invalid version format
 
 The version must be semantic: `MAJOR.MINOR.PATCH`, optionally `-prerelease`, such as `1.2.0`,
-`1.2.0-rc.1`. No `v` prefix: the tag adds it.
+`1.2.0-rc.1`. No `v` prefix, because the tag adds it.
 
 ### Release refused because the version is not greater than the latest release
 
@@ -48,7 +48,7 @@ Versions only go up. Use the next PATCH, MINOR or MAJOR. See
 ### The release does not contain the last change
 
 A release tags what is committed on the default branch at that moment. Check **Actions**,
-**Changes**: a change still open in the Web IDE and not committed is not in the release.
+**Changes**. A change still open in the Web IDE and not committed is not in the release.
 
 ### Integration built from Git does not pick up a commit
 
@@ -57,7 +57,7 @@ What is built depends on what the integration points at.
 | Source | Behavior |
 |---|---|
 | Branch | Built at the head of the branch at each **Apply changes** |
-| Release | Fixed: create a new release and point the integration at it |
+| Release | Fixed. Create a new release and point the integration at it |
 
 ### Repository not listed in Git source mode
 

@@ -3,7 +3,7 @@ title: Configuration Template Reference
 sidebar_position: 4
 ---
 
-A **template** is a kind of configuration: it decides which fields a configuration has and what
+A **template** is a kind of configuration. It decides which fields a configuration has and what
 it is used for. When you create a configuration you first choose its template; the right form
 then appears.
 
@@ -61,7 +61,7 @@ The table lists the templates by who consumes the configuration; the sections be
    the form.
 
 Passwords, keys and tokens are hidden on the page of a configuration until you ask to see them.
-Some values are kept only as a fingerprint and **cannot be read back** at all: the keys of an
+Some values are kept only as a fingerprint and **cannot be read back** at all. These are the keys of an
 API keys list, the passwords of basic auth users, and the secrets of clients. Copy them when
 they are made.
 
@@ -81,7 +81,7 @@ An integration loads them as a property file when the configuration is chosen in
 
 ### Secure Properties Configuration
 
-The same as a Properties Configuration, for sensitive values such as passwords: the content is
+The same as a Properties Configuration, for sensitive values such as passwords. The content is
 hidden on its page until you ask to see it.
 
 ### Resources File
@@ -98,7 +98,7 @@ An integration receives them as files:
 
 ### Secure Resources File
 
-The same as a Resources File, for sensitive files such as keystores: their content is hidden on
+The same as a Resources File, for sensitive files such as keystores, whose content is hidden on
 the page until you ask to see it. Also accepted for the certificate authority of the
 [registry of an environment](/infra/camel-integration-service#registry).
 
@@ -149,10 +149,10 @@ generated on its page.
 ## For gateways and APIs
 
 The two certificate templates are not listed with the others under **Secrets**. They have their
-own menu, **Certificates**, which opens on two cards: **PKI Automatic Certificate** lists the
+own menu, **Certificates**, which opens on two cards. **PKI Automatic Certificate** lists the
 configurations of [Issued Certificate](#issued-certificate) and **Custom Certificate** those of
 [TLS Certificate](#tls-certificate). Each list, and the page of each certificate, works as for any
-other template: search, creation, access by role, content, environments and deletion.
+other template, with search, creation, access by role, content, environments and deletion.
 
 A field that takes a certificate, such as the HTTPS access point of a gateway, offers the
 configurations of both templates.
@@ -167,9 +167,9 @@ pasted or loaded from a file. It is stored as a `kubernetes.io/tls` Secret with 
 |---|---|
 | **Certificate** | The certificate, with its intermediates |
 | **Private Key** | The key of that certificate |
-| **Certificate Authority** | The certificate of the authority that signed it: what the other side trusts |
+| **Certificate Authority** | The certificate of the authority that signed it, which is what the other side trusts |
 
-`ca.crt` is the authority, never a copy of the certificate: the platform does not use self-signed
+`ca.crt` is the authority, never a copy of the certificate, because the platform does not use self-signed
 certificates.
 
 Used for, as is an [Issued Certificate](#issued-certificate):
@@ -192,12 +192,12 @@ asks the PKI engine of the platform's Vault for a certificate of its own and wri
 | **Name** | The common name the certificate is issued for |
 | **Other names** | Subject alternative names, separated by commas |
 | **IP addresses** | IP subject alternative names, separated by commas |
-| **Valid for** | Required. The duration of each certificate, in days or hours: one year by default, one year at most |
+| **Valid for** | Required. The duration of each certificate, in days or hours, one year by default and one year at most |
 | **Renew before the end** | How long before its end a certificate is replaced. 30 days by default, or half of **Valid for** when it is shorter than 60 days; it follows **Valid for** until you change it, and must stay shorter than it |
 
 What differs from [TLS Certificate](#tls-certificate):
 
-- The private key is generated in the environment and never leaves it: neither Vault nor the
+- The private key is generated in the environment and never leaves it. Neither Vault nor the
   console holds it, and the page of the configuration shows the request only.
 - Each environment has a different certificate and key for the same request, with its own end
   date.
@@ -210,7 +210,7 @@ What differs from [TLS Certificate](#tls-certificate):
 
 ### S3 Credentials
 
-An AWS access key: **Access key ID** and **Secret access key**, stored under `AWS_ACCESS_KEY_ID` and
+An AWS access key, made of an **Access key ID** and a **Secret access key**, stored under `AWS_ACCESS_KEY_ID` and
 `AWS_SECRET_ACCESS_KEY`. Chosen as the **Access key** of a
 [messaging cluster on S3](/messaging/clusters#storage).
 
@@ -221,7 +221,7 @@ configuration that holds only these two values uses this template, whatever sign
 
 Used for:
 
-- the authentication of a [log destination](/infra/log-exporter#log-destinations): Elasticsearch,
+- the authentication of a [log destination](/infra/log-exporter#log-destinations), which can be Elasticsearch,
   OpenSearch, Loki, an HTTP endpoint or Kafka over SASL, whose mechanism is set on the destination;
 - the **Credentials** of a [messaging cluster on PostgreSQL](/messaging/clusters#storage).
 
@@ -238,7 +238,7 @@ Chosen in the [API key rule](/api-manager/reference/security-policy#api-key-auth
 
 ### Basic Auth Users
 
-A list of users with their passwords. Passwords are kept as fingerprints: they cannot be
+A list of users with their passwords. Passwords are kept as fingerprints, so they cannot be
 recovered, only replaced.
 
 Chosen in the [user name and password rule](/api-manager/reference/security-policy#http-basic-authentication)

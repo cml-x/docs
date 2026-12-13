@@ -3,14 +3,14 @@ title: Client Lists Read by an Auth Gateway
 sidebar_position: 1
 ---
 
-Choose the lists of clients an auth gateway reads: the applications in them are the ones allowed
+Choose the lists of clients an auth gateway reads. The applications in them are the ones allowed
 to ask it for tokens.
 
 ## How it works
 
 A [list of clients](/auth/client-lists) is a stored configuration holding the applications
 registered with their identifier and secret. The auth gateway reads every list chosen here and
-gathers their clients. It reads them again on its own: a client added, changed or removed in a
+gathers their clients. It reads them again on its own, so a client added, changed or removed in a
 list is taken into account within a couple of minutes, with no restart.
 
 :::warning[No list, no token]

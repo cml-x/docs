@@ -13,7 +13,7 @@ The caller sends a signed token; the gateway verifies its signature with the pub
 Without it, a token issued for another API by the same issuer is accepted here.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/security-policy#jwt-authentication).
+Every parameter and its default are in the [reference](/api-manager/reference/security-policy#jwt-authentication).
 
 ## Use cases
 

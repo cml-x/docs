@@ -53,7 +53,7 @@ The file holds certificates, which are public. It never holds a private key.
 In **Secret Manager**, create a configuration of the kind **Resources File** and drop
 your PEM file in it. Make it available to the environment the integration runs in.
 
-You can also do it from the integration itself: in the field described below, **New secret**
+You can also do it from the integration itself. In the field described below, **New secret**
 opens the same creation panel and selects what you created.
 
 ### 2. Set Trusted CA Certificates in the JVM settings
@@ -78,9 +78,9 @@ starts with it.
 |---|---|---|
 | **Trusted CA Certificates** | The PEM file of your authorities, chosen in a stored configuration. One file; it may hold several certificates. | None |
 | **Keep Public Authorities** | Also trust the public authorities Java ships with, so that calls to public HTTPS services keep working. | On |
-| **Truststore Password** | The password of the truststore that is built, in plain text: at least 6 letters, digits or `. _ @ % + -`. | `changeit` |
+| **Truststore Password** | The password of the truststore that is built, in plain text, made of at least 6 letters, digits or `. _ @ % + -`. | `changeit` |
 
-The truststore only holds certificates, which are public: its password protects nothing secret.
+The truststore only holds certificates, which are public, so its password protects nothing secret.
 The default is the one Java itself uses, and there is rarely a reason to change it.
 
 ## Trust scenarios
@@ -101,11 +101,11 @@ With **Keep Public Authorities** off, every call to a public HTTPS service (a cl
 ## Truststore build sequence (init container)
 
 1. The configuration is mounted in the integration.
-2. A step runs before the integration: it starts from the truststore Java ships with (unless
+2. A step runs before the integration. It starts from the truststore Java ships with (unless
    public authorities are off), then adds each certificate of your file.
 3. The integration starts with that truststore.
 
-If the file holds **no certificate**, the step fails and the integration does not start: you
+If the file holds **no certificate**, the step fails and the integration does not start, so you
 see the error instead of running with an authority that is silently missing.
 
 Changing the file, the password or the switch restarts the integration.
@@ -116,12 +116,12 @@ Changing the file, the password or the switch restarts the integration.
 - A call to the service signed by your authority succeeds.
 
 If the integration stays in its starting phase, open its instance and look at the step that runs
-first: it says which certificate could not be read.
+first. It says which certificate could not be read.
 
 ## Limits and Constraints
 
 - **One file per integration.** Put all the authorities an integration needs in the same file.
-- **PEM only.** A file in another format (DER, PKCS#12, JKS) is not read: convert it to PEM first.
+- **PEM only.** A file in another format (DER, PKCS#12, JKS) is not read. Convert it to PEM first.
 - **For calls the integration makes.** This is about the services an integration *calls*. To
   serve HTTPS to the outside, publish the integration through an
   [API Gateway](/api-manager/gateway), which holds the certificate.

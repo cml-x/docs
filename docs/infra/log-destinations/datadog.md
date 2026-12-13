@@ -16,7 +16,7 @@ options it shares with other destinations are in
 | **Intake Host** | The intake of the Datadog site, such as `http-intake.logs.datadoghq.eu` for the EU site | `http-intake.logs.datadoghq.com` |
 | **Flush Interval** | How often waiting logs are sent | 10 seconds |
 
-The intake host must be that of the site of the account: an API key of one site is refused by the
+The intake host must be that of the site of the account, because an API key of one site is refused by the
 others.
 
 ## Options

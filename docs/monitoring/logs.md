@@ -10,8 +10,8 @@ Rationale: [What logs are for](/monitoring/getting-start#what-logs-are-for).
 ## Fields of a log entry
 
 Integrations write their console output as JSON. The log flow of the environment reads each line
-and keeps the fields that describe the integration, under the same names whatever wrote the line:
-the integration while it runs, its build, or the operator that deploys it. Of the cluster under
+and keeps the fields that describe the integration, under the same names whatever wrote the line,
+be it the integration while it runs, its build, or the operator that deploys it. Of the cluster under
 it, the line keeps where it was written (namespace, pod, container, node, image) under the names
 the metrics and the traces carry, so that one filter reads the three; labels and annotations are
 left out.
@@ -25,7 +25,7 @@ left out.
 | `stage` | `build`, `deploy` or `run` | Every entry of an integration |
 | `level` | `DEBUG`, `INFO`, `WARN` or `ERROR` | Lines that give a level |
 | `message` | Text of the line | Every entry |
-| `logger` | Logger that wrote the line: the `logName` of a `log` step, a component, Maven | Lines that give one |
+| `logger` | Logger that wrote the line, such as the `logName` of a `log` step, a component or Maven | Lines that give one |
 | `build` | Build that produced the running image, or the build being run | `build`, `run`, end of a build |
 | `step` | Task of the build: `builder` (Maven), `package`, `jib` (image) | `build` |
 | `instance` | Last part of the instance name, to tell replicas apart | `run` |
@@ -38,7 +38,7 @@ left out.
 | `k8s_node_name` | Node the pod runs on | Every entry |
 | `container_image_name` | Image of the container, without its tag or digest | Every entry |
 
-`stage = 'deploy'` lines come from the operator: changes of state, the end of a build, errors such
+`stage = 'deploy'` lines come from the operator and report changes of state, the end of a build, and errors such
 as a Maven dependency that cannot be resolved. They name the integration they are about in
 `service_name`.
 
@@ -49,7 +49,7 @@ nothing to read, such as Maven's separators, are dropped.
 
 The other services of the environment keep the same fields without `stage`, their name in
 `service_name`. The servers of a messaging cluster carry the name of their cluster, the one its
-metrics carry: **View Logs** on the cluster's page filters on it.
+metrics carry, and **View Logs** on the cluster's page filters on it.
 
 Logs reach the store through the log flow only. Metrics and traces go through OpenTelemetry, and
 `trace_id` links an entry to its trace.

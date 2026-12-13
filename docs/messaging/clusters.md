@@ -19,15 +19,15 @@ Where the brokers keep topics, messages and accounts. One of three, chosen at cr
 |---|---|---|
 | **S3** | **Bucket name**, **Region**, **Access key** ([S3 Credentials](/config-sources/templates#s3-credentials)), **Provider address** for an S3 service other than AWS | Any number |
 | **PostgreSQL** | **Address**, **Port**, **Database name**, **Credentials** ([Username and Password](/config-sources/templates#username-and-password)) | Any number |
-| **Local** | **Keep messages across restarts**, and a size: a SQLite file on a disk of that size (a PersistentVolumeClaim with the default storage class), or on an `emptyDir` volume limited to that size (500Mi without one) | One |
+| **Local** | **Keep messages across restarts**, and a size, for a SQLite file on a disk of that size (a PersistentVolumeClaim with the default storage class), or on an `emptyDir` volume limited to that size (500Mi without one) | One |
 
-The **Cluster Id**, under which the store keeps the data of the cluster, is not a field: it is a hash
+The **Cluster Id**, under which the store keeps the data of the cluster, is not a field. It is a hash
 of the name of the cluster and the kind of its storage (`local`, `s3` or `postgres`). A cluster
 created again with the same name and the same kind of storage, on the same store, finds its topics,
 messages and users.
 
 :::warning[A local storage not kept is for development]
-Its messages are lost when the broker restarts. It cannot have SCRAM: the operator refuses accounts
+Its messages are lost when the broker restarts. It cannot have SCRAM. The operator refuses accounts
 that a restart would lose, so the console offers no sign-in, and no users, on it. A local storage
 has one broker and cannot be autoscaled, kept or not.
 :::
@@ -44,22 +44,22 @@ how many brokers the cluster will need and from where its messages should live.
 | A cluster that must grow and shrink with its load, or survive the loss of a node | **S3** |
 | A team that already runs and backs up a PostgreSQL database | **PostgreSQL** |
 
-With S3 or PostgreSQL, every write of a message waits for the store: the **Storage Write Duration**
+With S3 or PostgreSQL, every write of a message waits for the store, and the **Storage Write Duration**
 chart of the [metrics](#metrics) shows how long. A bucket in the same region as the cluster keeps
-that time low. A local storage on a disk stays on one broker: it cannot be autoscaled, and it is
+that time low. A local storage on a disk stays on one broker and cannot be autoscaled, and it is
 deleted with its cluster.
 
 ## Access
 
 Every cluster is reached through a TLS access point of a [gateway](/api-manager/gateway) of the
 environment, at one address that its brokers announce to every client, those of the platform
-included. The gateway decides whether the cluster is public or internal: a public gateway makes it
-reachable from outside the platform, an internal one keeps it inside.
+included. The gateway decides whether the cluster is public or internal. A public gateway makes it
+reachable from outside the platform, and an internal one keeps it inside.
 
 | Field | What it does | Default |
 |---|---|---|
 | **Gateway and access point** | A TLS access point of a gateway of the environment, and the host name when it has no domain | — |
-| **Certificate** | The [TLS Certificate](/config-sources/templates#tls-certificate) or Issued Certificate configuration the brokers present: it covers the name of the cluster | — |
+| **Certificate** | The [TLS Certificate](/config-sources/templates#tls-certificate) or Issued Certificate configuration the brokers present, which covers the name of the cluster | — |
 
 The name of the cluster is the domain of the access point, `<cluster>-<environment>.<domain>` under
 a wildcard domain, or the host name typed for an access point without domain. The port is 443 on a
@@ -77,7 +77,7 @@ Connections always use TLS, with the certificate of the access.
 | **Sign-in methods** | `SCRAM-SHA-256`, `SCRAM-SHA-512` | `SCRAM-SHA-512` |
 
 With sign-in, the operator creates the administrator account in the Secret `<cluster>-admin`. Its
-name is a hash of the application and the cluster: it is not a field.
+name is a hash of the application and the cluster, and it is not a field.
 
 :::danger[A cluster without sign-in accepts every client that reaches it]
 On a public gateway, that is anyone on the Internet who knows its address.
@@ -91,8 +91,8 @@ For a cluster that applications depend on:
   knows the address can read and write its topics.
 - Take its certificate from an [Issued Certificate](/config-sources/templates#issued-certificate)
   configuration, so that it is renewed before it expires.
-- Keep the default deletion policies: messages kept, deletion refused while users or topics remain.
-- Declare its topics in the console rather than letting clients create them: a declared topic keeps
+- Keep the default deletion policies, with messages kept and deletion refused while users or topics remain.
+- Declare its topics in the console rather than letting clients create them, since a declared topic keeps
   the partitions and the retention chosen for it.
 
 ## Brokers
@@ -101,15 +101,15 @@ For a cluster that applications depend on:
 |---|---|---|
 | **Clients create topics** | Whether a client may create a topic that is not declared | Off |
 
-The image of the brokers is the platform's: it is not a property of the cluster. Their number is
+The image of the brokers is the platform's and is not a property of the cluster. Their number is
 **Replicas**, in [Autoscaling](#autoscaling). Brokers write their logs to standard output.
 
-Clients see one broker whatever their number: every broker answers with the same id and the address
+Clients see one broker whatever their number, because every broker answers with the same id and the address
 of the access. More brokers serve more clients at once; the rate of one client depends on the size of its
 batches, which the topic's `max.message.bytes` bounds. See
 [Throughput, Partitions and Brokers](/messaging/throughput).
 
-The storage cannot be changed after the creation: the edit panel shows the one chosen, locked.
+The storage cannot be changed after the creation, and the edit panel shows the one chosen, locked.
 
 ## Deletion Policies
 
@@ -117,7 +117,7 @@ Set with their defaults at creation, and applied when the cluster is deleted.
 
 | Policy | Values | Default |
 |---|---|---|
-| **Messages** | `Retain` keeps the data in the store; `Delete` removes it. Not offered on a local storage: its data is always deleted with the cluster. | `Retain` |
+| **Messages** | `Retain` keeps the data in the store; `Delete` removes it. Not offered on a local storage, whose data is always deleted with the cluster. | `Retain` |
 | **Users and topics** | `Block` refuses the deletion while any remains; `Cascade` deletes them; `Orphan` leaves them | `Block` |
 
 With `Block`, the console counts the users and the topics of the cluster before it asks for a
@@ -146,7 +146,7 @@ belongs to:
 
 | `spec.telemetry` | Value |
 |---|---|
-| `endpoint` | `http://otel-collector.monitoring.svc.cluster.local:4318`: OTLP over HTTP, the only protocol of the brokers |
+| `endpoint` | `http://otel-collector.monitoring.svc.cluster.local:4318`, OTLP over HTTP, the only protocol of the brokers |
 | `headers.organization` | The business unit of the cluster |
 | `headers.stream-name` | Its environment |
 | `serviceName` | The name of the cluster |
@@ -156,7 +156,7 @@ The brokers log at the `warn` level.
 
 ## Autoscaling
 
-The number of brokers: **Replicas** (`spec.replicas`) while **Autoscaling** is off, or a
+The number of brokers is **Replicas** (`spec.replicas`) while **Autoscaling** is off, or is set by a
 HorizontalPodAutoscaler created by the operator once it is on. The fields of the autoscaler show
 when it is on.
 
@@ -166,8 +166,8 @@ when it is on.
 | **Autoscaling** | Whether the autoscaler sets the number of brokers | Off |
 | **Fewest servers** | `minReplicas` | `2` |
 | **Most servers** | `maxReplicas` | `5` |
-| **CPU target** | Average CPU utilization, as a share of the reserved CPU: 50% to 90%, or no target | `80%` |
-| **Memory target** | Average memory utilization, as a share of the reserved memory: 50% to 90%, or no target | `80%` |
+| **CPU target** | Average CPU utilization, as a share of the reserved CPU, from 50% to 90%, or no target | `80%` |
+| **Memory target** | Average memory utilization, as a share of the reserved memory, from 50% to 90%, or no target | `80%` |
 
 A utilization target needs the matching reservation in [Resources](#resources), and a metrics
 server in the cluster. Autoscaling is refused on a local storage.
@@ -177,7 +177,7 @@ server in the cluster. Autoscaling is refused on a local storage.
 | | |
 |---|---|
 | **State** | `Pending`, `Provisioning`, `Bootstrapping`, `Ready`, `Degraded` or `Deleting` |
-| **Connection address** | `status.bootstrapServers`, as `host:port`: what clients connect to |
+| **Connection address** | `status.bootstrapServers`, as `host:port`, which is what clients connect to |
 | Conditions | `StorageReady`, `TLSReady`, `Bootstrapped`, `BrokersReady`, and `Ready`, which sums them up. `Insecure` flags a cluster without TLS nor SCRAM, `DeletionBlocked` a deletion refused by its policy, `UpgradePending` a new image being rolled out. |
 
 ## See also

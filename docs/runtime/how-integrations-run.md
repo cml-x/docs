@@ -16,8 +16,8 @@ for each integration. Here you provide routes only. The environment generates th
 resolves the dependencies from the routes, builds an image and writes the deployment, following the model
 of Apache Camel K.
 
-What this buys is speed and uniformity: every integration is built and instrumented the same
-way. What it costs is that the build happens **in the environment**, at deployment time: a
+What this buys is speed and uniformity, since every integration is built and instrumented the same
+way. What it costs is that the build happens **in the environment**, at deployment time. A
 dependency that cannot be resolved, or a registry that refuses the image, fails the deployment
 rather than a pipeline. The phases below are therefore worth knowing.
 
@@ -36,7 +36,7 @@ Between the moment you apply an integration and the moment it answers, the platf
 | **2. Dependencies** | The Camel components the route uses are found from its addresses and added to the ones you listed. | The **Dependencies** of the integration |
 | **3. Build** | Maven resolves the dependencies, the application is compiled and packaged on a base image. | The Maven settings, build settings and base image of the environment |
 | **4. Publish** | The image is pushed to the registry of the environment. | The registry of the environment |
-| **5. Run** | The image is started with your settings: properties, files, variables, memory. | The settings of the integration |
+| **5. Run** | The image is started with your settings (properties, files, variables, memory). | The settings of the integration |
 | **6. Serve** | When **Expose HTTP Endpoint** is on, a service gives the integration a stable name inside the environment. | The integration |
 
 Steps 3 and 4 only happen when the route or its dependencies change. Changing a setting goes
@@ -49,7 +49,7 @@ Each environment has an **operator of its own**, installed by its
 integrations of that environment and keeps them running; nothing is shared with another
 environment.
 
-The service also holds what every build of the environment uses:
+The service also holds what every build of the environment uses.
 
 | Setting of the environment | Used at |
 |---|---|
@@ -63,8 +63,8 @@ A setting of an integration overrides the one of the environment for that integr
 
 ## Build duration and caching
 
-- **The first build of an integration** downloads its dependencies: a few minutes.
-- **An integration with the same dependencies as another** reuses what was already built: much
+- **The first build of an integration** downloads its dependencies, which takes a few minutes.
+- **An integration with the same dependencies as another** reuses what was already built and is much
   faster.
 - **A change of route only** rebuilds a thin layer.
 - **A change of setting** rebuilds nothing.
@@ -90,7 +90,7 @@ Dependencies are written with a prefix that says where they come from.
 | `mvn:com.example:orders-model:1.4.0` | A Maven library, by group, artifact and version |
 
 Components used in the address of a route (`kafka:orders`, `platform-http:/orders`) are found
-for you. Add by hand what does not appear in an address: a data format, a driver, a library of
+for you. Add by hand what does not appear in an address, such as a data format, a driver or a library of
 your own. A library that is not in a public repository needs its repository listed in
 **Repositories**, or in the Maven settings of the environment.
 

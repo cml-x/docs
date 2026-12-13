@@ -50,7 +50,7 @@ Open **API Manager**, go to **API Gateways**, and create `public-gateway`.
 | Domain filter | `*.example.com`, registered in the **Domains** tab of the gateway |
 | Certificate | The TLS Certificate you stored |
 
-Deploy the gateway. One gateway serves many APIs: you create it once per environment and
+Deploy the gateway. One gateway serves many APIs, which means you create it once per environment and
 exposure, not once per API.
 
 ## 3. API instance routed to the integration service
@@ -60,13 +60,13 @@ exposure, not once per API.
 Go to **API Instances** and create `orders`.
 
 **Gateway & Access Point**: choose `public-gateway`, then its access point `https`. The address of
-the API follows from it and is shown below: `https://orders-dev.example.com`, the name of the API
+the API follows from it and is shown below as `https://orders-dev.example.com`, the name of the API
 instance and its environment under the domain. The route of the integration is reached at
 `https://orders-dev.example.com/orders`.
 
 On an access point with a fixed name such as `api.example.com`, the API would be reached at
-`api.example.com/dev/orders`, the prefix removed before the request reaches the integration:
-[the rules](/api-manager/api-instances#gateway-and-access-point).
+`api.example.com/dev/orders`, the prefix removed before the request reaches the integration.
+See [the rules](/api-manager/api-instances#gateway-and-access-point).
 
 **Backend Service**: choose the service of `orders-api`. Its port comes with it.
 
@@ -115,7 +115,7 @@ The kind of the access point decides the kind of route:
 
 ### Internal-only listener
 
-Give the access point the **internal** domain offered in its list: the address of the gateway
+Give the access point the **internal** domain offered in its list, which is the address of the gateway
 inside the platform. Nothing is then published in DNS.
 
 ## Traffic policies
@@ -132,4 +132,4 @@ Once published, the API can be adjusted without touching the integration:
 
 They are described in [Policies](/api-manager/policies).
 
-Next: [secure the API](/tutorial/secure).
+Next, [secure the API](/tutorial/secure).

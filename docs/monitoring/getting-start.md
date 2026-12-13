@@ -6,7 +6,7 @@ sidebar_position: 1
 Monitoring embeds the OpenObserve views (dashboards, logs, metrics, traces, alerts and reports)
 inside the console, scoped to the business unit and the environment selected.
 
-![Telemetry pipeline: from an integration and a gateway to the Monitoring views](/img/monitoring/telemetry-pipeline.drawio.png)
+![The telemetry pipeline, from an integration and a gateway to the Monitoring views](/img/monitoring/telemetry-pipeline.drawio.png)
 
 ## How telemetry reaches the views
 
@@ -26,21 +26,21 @@ The same log flow can also copy logs to systems of yours; that is the
 | Why was this request slow or refused? | Traces | One request, step by step, across services |
 | What exactly did the route do? | Logs | The message, the exception, the business identifier |
 
-In an incident the usual order is metrics, then a trace, then logs: from "something is wrong" to
+In an incident the usual order is metrics, then a trace, then logs, which leads from "something is wrong" to
 "here" to "because".
 
 ## Scope of the views
 
 {/* screenshot: monitoring-embedded-scope */}
 
-Every view shows the data of one business unit and one environment. You do not choose them in Monitoring: they follow what is selected in the console.
+Every view shows the data of one business unit and one environment. You do not choose them in Monitoring, since they follow what is selected in the console.
 
 | OpenObserve notion | Mapped to |
 |---|---|
 | Organization | The business unit selected in the console |
 | Stream | The alias of the environment selected, in lower case |
 
-When a URL carries its own organization or stream, the URL wins: a link shared by a colleague
+When a URL carries its own organization or stream, the URL wins, so a link shared by a colleague
 opens on what they were looking at, not on your current selection.
 
 ## What integrations emit
@@ -51,7 +51,7 @@ Every integration is instrumented at build time. See
 | Signal | Source | Transport |
 |---|---|---|
 | Logs | Console output of the runtime, as JSON | Log flow of the environment |
-| Metrics | Micrometer meters: `camel_*`, `jvm_*`, `process_*` | OTLP |
+| Metrics | Micrometer meters (`camel_*`, `jvm_*`, `process_*`) | OTLP |
 | Traces | OpenTelemetry spans of the Camel exchanges | OTLP |
 
 Resource attributes on metrics and traces:
@@ -62,7 +62,7 @@ service.namespace=<environment alias>
 deployment.environment.name=<environment alias, in lower case>
 ```
 
-Log entries carry their own fields, `service_name` first: see [Fields of a log entry](/monitoring/logs#fields-of-a-log-entry).
+Log entries carry their own fields, `service_name` first. See [Fields of a log entry](/monitoring/logs#fields-of-a-log-entry).
 
 ## What gateways emit
 
@@ -122,7 +122,7 @@ one environment, on `service_namespace`.
 
 ## What traces are for
 
-A trace follows **one request** across everything it touched: the gateway, the integration, the
+A trace follows **one request** across everything it touched, from the gateway to the integration and the
 systems the integration called. It shows where the time went and which step failed.
 
 Reach for a trace when a request is slow or fails and one service's logs do not explain it; the

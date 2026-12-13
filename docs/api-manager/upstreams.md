@@ -30,7 +30,7 @@ These options tune how the gateway connects to the destination. The defaults sui
 | Option | What it does | Default |
 |---|---|---|
 | **TLS** | The gateway speaks TLS to the upstream. Not asked for a platform service. | On |
-| **Application Protocol** | Only when the upstream does not speak HTTP/1.1: HTTP/2 cleartext, WebSocket, or WebSocket over TLS. | — |
+| **Application Protocol** | Only when the upstream does not speak HTTP/1.1. The choices are HTTP/2 cleartext, WebSocket, or WebSocket over TLS. | — |
 
 :::info[What an upstream may point at]
 An upstream points at public host names and public addresses, or at a service of the platform
@@ -40,7 +40,7 @@ chosen by name. Addresses inside the platform cannot be typed in by hand.
 ## Reference an upstream from an API instance
 
 When creating an API instance, choose the upstream as its **Backend Service**. The upstream comes
-with its own ports: none is asked for on the API.
+with its own ports, so none is asked for on the API.
 
 How the gateway negotiates TLS with upstreams (the versions allowed, and the certificate it
 presents to an upstream that requires one) is set with the **Backend TLS** setting. The

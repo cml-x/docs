@@ -3,7 +3,7 @@ title: Backend Traffic Policy Reference
 sidebar_position: 2
 ---
 
-Reference of the backend traffic policy: how the gateway sends requests to the backend of an
+Reference of the backend traffic policy, which sets how the gateway sends requests to the backend of an
 API. It is deployed as an Envoy Gateway `BackendTrafficPolicy`.
 
 ## Policy Target
@@ -56,7 +56,7 @@ Procedure: [Request timeouts](/api-manager/policy-tasks/timeout).
 
 ## Retry Fields
 
-**Why.** Many failures are transient: a connection reset, an instance restarting. A retry hides them from the caller, at the cost of sending the request again.
+**Why.** Many failures are transient, such as a connection reset or an instance restarting. A retry hides them from the caller, at the cost of sending the request again.
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -72,8 +72,8 @@ A retried `POST` may be executed twice by the backend. Retry on `connect-failure
 for any operation; retry on `5xx` only when the operation is idempotent or deduplicated.
 :::
 
-**Consequences.** Worst-case duration is `(numRetries + 1) × perRetryTimeout` plus the waits:
-keep it below `requestTimeout`. Retries multiply load on a backend that is already failing,
+**Consequences.** Worst-case duration is `(numRetries + 1) × perRetryTimeout` plus the waits.
+Keep it below `requestTimeout`. Retries multiply load on a backend that is already failing,
 pair them with a circuit breaker.
 
 Procedure: [Retries](/api-manager/policy-tasks/retry).
@@ -102,7 +102,7 @@ Procedure: [Circuit breaker](/api-manager/policy-tasks/circuit-breaker).
 | Parameter | Default | Meaning |
 |---|---|---|
 | `algorithm` | `RoundRobin` | `RoundRobin`, `LeastRequest`, `Random`, `ConsistentHash` |
-| `affinityKey` | `SourceIP` | With `ConsistentHash`: `SourceIP`, `Header` or `Cookie` |
+| `affinityKey` | `SourceIP` | With `ConsistentHash`, one of `SourceIP`, `Header` or `Cookie` |
 | `headerName` | `x-user-id` | Header used as key |
 | `cookieName` | `session` | Cookie used as key |
 | `cookieTTL` | Session cookie | Lifetime of the cookie, such as `3600s` |

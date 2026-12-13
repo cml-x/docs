@@ -16,7 +16,7 @@ Envoy Gateway `SecurityPolicy`.
 
 ## JWT authentication
 
-**Why.** Authenticate applications without a session: each request carries a signed token that
+**Why.** Authenticate applications without a session. Each request carries a signed token that
 the gateway verifies locally, with the public keys of the issuer.
 
 | Parameter | Default | Meaning |
@@ -45,13 +45,13 @@ Procedure: [JWT authentication](/api-manager/policy-tasks/jwt).
 
 ## OIDC authentication
 
-**Why.** Sign people in from a browser: the gateway runs the authorization code flow with your
+**Why.** Sign people in from a browser. The gateway runs the authorization code flow with your
 identity provider and keeps a session cookie.
 
 | Parameter | Default | Meaning |
 |---|---|---|
 | `issuer` | Required | Address of the identity provider |
-| `clientSecretName` | Required | Stored Client Credentials: client ID and secret |
+| `clientSecretName` | Required | Stored Client Credentials, with client ID and secret |
 | `clientID` | From the stored credentials | Overrides the client ID |
 | `redirectURL` | Required | Callback registered at the provider. HTTPS |
 | `logoutPath` | — | Path that ends the session, such as `/logout` |
@@ -62,7 +62,7 @@ identity provider and keeps a session cookie.
 
 **Consequences.**
 
-- An unauthenticated request is answered with a redirect, not `401`: unsuitable for API clients
+- An unauthenticated request is answered with a redirect, not `401`, which is unsuitable for API clients
   that do not follow browser flows.
 - The redirect URL must match the provider registration character for character.
 
@@ -86,21 +86,21 @@ A key in a query parameter ends up in access logs and browser history. Carry it 
 turn `sanitize` on so that the backend never sees it.
 :::
 
-**Consequences.** A key does not expire and identifies an application, not a user: rotate by
+**Consequences.** A key does not expire and identifies an application, not a user. Rotate by
 adding the new key, moving callers, then removing the old one.
 
 Procedure: [API key authentication](/api-manager/policy-tasks/api-key).
 
 ## HTTP Basic authentication
 
-**Why.** A user name and password checked by the gateway: supported by every HTTP client and every browser, with no identity provider to run. Suitable for internal tools and legacy callers.
+**Why.** A user name and password checked by the gateway are supported by every HTTP client and every browser, with no identity provider to run. Suitable for internal tools and legacy callers.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `usersSecretName` | Required | Stored Basic Auth Users: user names and hashed passwords |
+| `usersSecretName` | Required | Stored Basic Auth Users, with user names and hashed passwords |
 | `forwardUsernameHeader` | — | Header in which the verified user name is passed to the backend |
 
-**Consequences.** Credentials travel with every request: use it on HTTPS access points only. A
+**Consequences.** Credentials travel with every request, so use it on HTTPS access points only. A
 browser shows its native prompt.
 
 Procedure: [HTTP Basic authentication](/api-manager/policy-tasks/basic-auth).
@@ -133,7 +133,7 @@ Procedure: [CORS](/api-manager/policy-tasks/cors).
 |---|---|---|
 | `defaultAction` | `Deny` | What happens when no rule matches |
 | `rules[].action` | `Allow` | `Allow` or `Deny` |
-| `rules[].cidrs` | — | Addresses or ranges in CIDR notation: `10.0.0.0/8`, `203.0.113.42/32` |
+| `rules[].cidrs` | — | Addresses or ranges in CIDR notation, such as `10.0.0.0/8`, `203.0.113.42/32` |
 
 Rules are evaluated in order; the first match wins. `defaultAction: Deny` with `Allow` rules is an
 allowlist; `defaultAction: Allow` with `Deny` rules is a denylist.
@@ -147,7 +147,7 @@ Procedure: [IP allowlist and denylist](/api-manager/policy-tasks/ip-rules).
 
 ## External authorization
 
-**Why.** Decide with your own service: contract status, time of day, fraud score.
+**Why.** Decide with your own service, on contract status, time of day or fraud score.
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -157,7 +157,7 @@ Procedure: [IP allowlist and denylist](/api-manager/policy-tasks/ip-rules).
 | `service.port` | `80` | Port of a service. An upstream carries its own |
 | `failOpen` | Off | Let requests through when the authorization service is unavailable |
 
-**Consequences.** Every request waits for the authorization service: its latency is added to
+**Consequences.** Every request waits for the authorization service, so its latency is added to
 every call, and its availability becomes that of the API.
 
 :::danger[failOpen removes the protection during an outage]

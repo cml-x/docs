@@ -17,7 +17,7 @@ Open **API Manager**, go to **Gateways**, then create one. Two things are asked 
 
 ### Exposure mode
 
-The exposure mode decides from where the gateway can be reached. It determines the kind of load balancer the gateway gets, and cannot be worked around with a policy: a gateway that is not exposed to the internet is unreachable from it, whatever its routes.
+The exposure mode decides from where the gateway can be reached. It determines the kind of load balancer the gateway gets, and cannot be worked around with a policy. A gateway that is not exposed to the internet is unreachable from it, whatever its routes.
 
 | Mode | Who can reach the gateway |
 |---|---|
@@ -51,7 +51,7 @@ open no port of their own:
 - an API on an HTTP access point without domain is reached on port 443 at its path,
   `/<business unit>/<environment>/<name>`; Traefik ends TLS there.
 
-Such a gateway refuses the access points Traefik cannot reach: TCP, and TLS without a domain.
+Such a gateway refuses the access points Traefik cannot reach, which are TCP, and TLS without a domain.
 [Gateway Exposure on Managed and k3s Clusters](/api-manager/gateway-exposure) explains both
 paths, and what to put in front of several servers.
 
@@ -66,7 +66,7 @@ starts with one HTTP access point on port 80; add the ones you need.
 |---|---|---|---|
 | **HTTP** | Standard web traffic | 80 | Reads the requests, unencrypted |
 | **HTTPS** | Encrypted web traffic | 443 | Ends the encryption, with a certificate you choose |
-| **TLS** | Encrypted traffic passed through | 8443 | Forwards without decrypting: the backend holds the certificate |
+| **TLS** | Encrypted traffic passed through | 8443 | Forwards without decrypting, so the backend holds the certificate |
 | **TCP** | Raw TCP connections | 8080 | Forwards the connection as it is |
 
 For each access point:
@@ -74,7 +74,7 @@ For each access point:
 - **Name**: lowercase letters, digits and hyphens. APIs choose an access point by this name.
 - **Domain**: only accept traffic for this domain. Leave it empty to accept every domain. Not
   asked for a TCP access point.
-- **Certificate.** Required for HTTPS: a stored configuration of the kind
+- **Certificate.** Required for HTTPS, as a stored configuration of the kind
   [TLS Certificate](/config-sources/templates#tls-certificate). Choose an existing one or create
   it from the field.
 - **Who may publish on it**: by default, only what belongs to the same environment.
@@ -92,14 +92,14 @@ was registered, a full name or a wildcard:
 
 | Choice shown | Addresses of the APIs |
 |---|---|
-| `*.example.com` | One host name per API and environment: `orders-dev.example.com` |
-| `api.example.com` | One address, one path per API and environment: `api.example.com/dev/orders` |
+| `*.example.com` | One host name per API and environment, such as `orders-dev.example.com` |
+| `api.example.com` | One address, one path per API and environment, such as `api.example.com/dev/orders` |
 
-One more choice is always offered, marked **internal**: the address of the gateway inside the
+One more choice is always offered, marked **internal**, which is the address of the gateway inside the
 platform, `<gateway>.<namespace>`. It is what to choose for an access point reached only from
 inside the platform.
 
-An HTTPS access point on a custom domain needs a certificate covering its host names: see
+An HTTPS access point on a custom domain needs a certificate covering its host names. See
 [Domain filters of a gateway access point](/api-manager/domains#domain-filters-of-a-gateway-access-point-listener).
 
 :::warning[TLS passthrough hides the request from the gateway]

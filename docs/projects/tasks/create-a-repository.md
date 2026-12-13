@@ -3,7 +3,7 @@ title: Create a Repository
 sidebar_position: 1
 ---
 
-Create the Git repository that holds an integration project: its routes, its history and its releases.
+Create the Git repository that holds an integration project, with its routes, its history and its releases.
 
 ## How it works
 
@@ -40,11 +40,11 @@ For anything that will be deployed beyond a first try. An integration typed inli
 
 ## Behavior and limits
 
-- The repository is an ordinary Git repository: it can be cloned and worked on with the tools your team already uses.
-- The name cannot be changed casually afterwards: integrations and releases refer to it.
+- The repository is an ordinary Git repository, which can be cloned and worked on with the tools your team already uses.
+- The name cannot be changed casually afterwards. Integrations and releases refer to it.
 
 ## See also
 
-- [Project Manager: getting started](/projects/getting-start)
+- [Getting started with Project Manager](/projects/getting-start)
 - [Edit a project in the Web IDE](/projects/tasks/edit-in-the-web-ide)
 - [Create a release](/projects/tasks/create-a-release)

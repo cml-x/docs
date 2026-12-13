@@ -43,7 +43,7 @@ Procedure: [URL rewrite](/api-manager/policy-tasks/url-rewrite).
 
 ## Backend TLS
 
-A setting of the **gateway**: how it connects to backends that expect TLS.
+A setting of the **gateway**, for how it connects to backends that expect TLS.
 
 | Parameter | Default | Meaning |
 |---|---|---|

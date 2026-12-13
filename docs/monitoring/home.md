@@ -16,13 +16,13 @@ several dashboard definitions and a README; instantiating it creates each dashbo
 
 ## Panels and queries
 
-A panel charts a query over a stream: PromQL for metrics, a log query for logs. The queries of
+A panel charts a query over a stream, in PromQL for metrics and as a log query for logs. The queries of
 the [Metrics](/monitoring/metrics) page can be pasted as they are.
 
 ## Dashboard Variables
 
-Filter panels on `service_name` and `service_namespace` rather than hard-coding an integration:
-the same dashboard then serves every integration and every environment.
+Filter panels on `service_name` and `service_namespace` rather than hard-coding an integration.
+The same dashboard then serves every integration and every environment.
 
 ## Dashboard Sharing
 

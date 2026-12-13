@@ -58,11 +58,11 @@ camel.main.streamCachingEnabled=true
 ## Behavior and limits
 
 - Applying this setting restarts the integration; it does not rebuild its image.
-- Several configurations can be added: their properties are all available.
-- A property defined twice takes the value of the configuration loaded last: give properties distinct names.
-- For your own application settings, prefer a property file: it is stored once and can differ by environment.
-- The runtime and its version are the ones of the environment: an integration cannot choose others.
-- Properties read when the image is built, such as `quarkus.otel.metrics.enabled`, have no effect as runtime properties: set them in [Build](/runtime/settings/build).
+- Several configurations can be added, and their properties are all available.
+- A property defined twice takes the value of the configuration loaded last, so give properties distinct names.
+- For your own application settings, prefer a property file, which is stored once and can differ by environment.
+- The runtime and its version are the ones of the environment. An integration cannot choose others.
+- Properties read when the image is built, such as `quarkus.otel.metrics.enabled`, have no effect as runtime properties. Set them in [Build](/runtime/settings/build).
 
 ## See also
 

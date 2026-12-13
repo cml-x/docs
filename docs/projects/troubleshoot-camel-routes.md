@@ -12,7 +12,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### The application fails at start on an expression such as `${body.length()}`
 
-- **Possible cause.** The expression uses OGNL: a method call or a nested property
+- **Possible cause.** The expression uses OGNL, that is a method call or a nested property
   (`${body.length()}`, `${header.a.b}`, `${exception.statusCode}`, `${header[x.y]}`). OGNL in
   Simple needs the `bean` language, which a Camel Quarkus build only has when it is declared.
 - **Fix**: set the value in a header or a property first, or read a map body with `jsonpath`.
@@ -21,7 +21,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 ### "Property placeholder" error on a message that contains `{{…}}`
 
 - **Possible cause**: a placeholder `{{prop}}` inside a Simple text that also ends with `}}`,
-  such as a JSON message: the placeholder parser takes the wrong closing braces.
+  such as a JSON message, so the placeholder parser takes the wrong closing braces.
 - **Fix**: read the property into an exchange property first, then use
   `${exchangeProperty.name}` in the text.
 
@@ -33,28 +33,28 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 ### A `loop` with `doWhile` never runs
 
 - **Possible cause**: the condition reads `CamelLoopIndex`, which is only set from the first
-  turn: before it, the condition is false.
+  turn, which leaves the condition false before it.
 - **Fix**: loop on a property set before the loop (`hasMore = true`), and check a page or turn
   limit inside the loop.
 
 ### The application fails at start after the routes were split into several files
 
-- **Possible cause.** The same node `id` is used in two files: every file loaded by
+- **Possible cause.** The same node `id` is used in two files, and every file loaded by
   `camel.main.routes-include-pattern` shares one namespace.
 - **Check**: the start log names the duplicate id.
 - **Fix**: give each node an id unique in the project. If the error is
   `routeConfiguration ... already exists` after a file was renamed, old classes are left in
-  `target/`: build with `mvn clean package`.
+  `target/`, so build with `mvn clean package`.
 
 ### An XPath comparison is refused, or matches nothing
 
 - **Possible cause**: the expression was written with XML entities, `&lt;` or `&gt;`, as in an
-  XML DSL. YAML has no entities: they reach XPath as they are.
+  XML DSL. YAML has no entities, so they reach XPath as they are.
 - **Fix**: write `<` and `>` directly in the YAML string.
 
 ### A text written on several lines arrives on one line
 
-- **Possible cause.** A double-quoted YAML string that spans several lines: YAML folds its line
+- **Possible cause.** A double-quoted YAML string spans several lines, and YAML folds its line
   breaks into spaces.
 - **Fix.** A literal block keeps them:
 
@@ -113,7 +113,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 ### Retries and `onException` of a route never apply to a failing call
 
 - **Possible cause**: the call is in a `direct:` sub-route that keeps the default error
-  handler: the failure is handled there, and the calling route sees an exchange already
+  handler, where the failure is handled, and the calling route sees an exchange already
   exhausted.
 - **Fix**: give the sub-route a route configuration without error handler, and let the caller
   decide:
@@ -134,7 +134,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### No retry and an empty error answer inside `doTry`
 
-- **Possible cause.** The route error handler is turned off inside `doTry`: `onException` and
+- **Possible cause.** The route error handler is turned off inside `doTry`, so `onException` and
   redelivery do not apply to the steps it holds.
 - **Fix**: keep in `doTry` only what is answered at once (a validation answered 400), and make
   the calls to retry after it.
@@ -143,7 +143,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 - **Possible cause**: the HTTP component throws the same exception for every status.
 - **Fix.** Call with `throwExceptionOnFailure: false`, then `choice` on
-  `CamelHttpResponseCode`: throw `IllegalStateException` for 429 and 5xx, retried by
+  `CamelHttpResponseCode` to throw `IllegalStateException` for 429 and 5xx, retried by
   `onException`, and `IllegalArgumentException` for other 4xx, parked or answered at once.
 
 ### Resilience4j is not found
@@ -181,11 +181,11 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 - **Possible cause**: HttpClient 5 retries a 429 or a 503 once by itself, honouring
   `Retry-After`, before Camel sees the answer.
-- **Fix.** Nothing to fix: count on two retry layers, the client's and Camel's.
+- **Fix.** Nothing to fix. Count on two retry layers, the client's and Camel's.
 
 ### Endpoint options end up in the query string
 
-- **Possible cause.** A query string written in the URI of `toD`: Camel appends its own
+- **Possible cause.** A query string is written in the URI of `toD`, and Camel appends its own
   options after a second `?`.
 - **Fix**: put the query in the `CamelHttpQuery` header, and clear it after the call so that
   the next call does not inherit it.
@@ -218,18 +218,18 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 ### Records are published at a few dozen per second
 
 - **Possible cause**: records sent one by one, each waiting for its acknowledgement, with the
-  Kafka 4 client's default `linger.ms` of 5 ms: every record waits to be batched with others
+  Kafka 4 client's default `linger.ms` of 5 ms, so every record waits to be batched with others
   that never come.
 - **Check**: the threads of the integration are waiting, not computing; the broker is not the
   cause.
-- **Fix**: `lingerMs: 0` on the endpoint for a flow that sends one record at a time. In a test
-  of 10,000 records: 180 s with the default, 43 s without.
+- **Fix**: `lingerMs: 0` on the endpoint for a flow that sends one record at a time. A test
+  of 10,000 records took 180 s with the default and 43 s without.
 
 ### A record whose processing failed is skipped
 
 - **Possible cause**: the Kafka consumer commits the offset of a record whose exchange failed,
   and reads the next.
-- **Fix**: `breakOnFirstError: true` on the consumer, and leave the failure unhandled: the
+- **Fix**: `breakOnFirstError: true` on the consumer, and leave the failure unhandled, so that the
   consumer reads the record again.
 
 ## Debezium change data capture
@@ -264,8 +264,8 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 - **Possible cause**: the headers of the object read, `CamelAwsS3ContentLength` among them,
   are still on the exchange when another object is written.
-- **Fix**: `removeHeaders` with pattern `*` just before the `put`. Not at the start of the
-  route: the consumer needs those headers for `deleteAfterRead`.
+- **Fix**: `removeHeaders` with pattern `*` just before the `put`. Do not remove them at the start of the
+  route, because the consumer needs those headers for `deleteAfterRead`.
 
 ### `deleteAfterRead` no longer deletes the objects read
 
@@ -282,7 +282,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### An incremental synchronisation skips rows
 
-- **Possible cause.** The position is a single timestamp: two rows changed at the same instant
+- **Possible cause.** The position is a single timestamp. Two rows changed at the same instant
   on both sides of a batch limit, and the second is never read.
 - **Fix.** Compare and order by the pair: `where (updated_at, id) > (:watermark, :watermarkId)
   order by updated_at, id`.
@@ -294,7 +294,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### An event is published for an order that was rolled back, or an order has no event
 
-- **Possible cause.** The order is stored, then the event is published, in two steps: a failure
+- **Possible cause.** The order is stored, then the event is published, in two steps, and a failure
   between them leaves one without the other.
 - **Fix**: write the order and its event in the same SQL statement (a CTE that inserts into the
   orders and into an outbox table), and publish from the outbox with an SQL consumer whose
@@ -310,7 +310,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### Validation messages are not in English
 
-- **Fix.** They follow the language of the JVM: `-Duser.language=en`.
+- **Fix.** They follow the language of the JVM, set with `-Duser.language=en`.
 
 ### A file is partly imported when one of its rows is wrong
 
@@ -326,7 +326,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
   `<INTERNATIONAL_PID type="gtin">4012…</INTERNATIONAL_PID>` becomes
   `{"type":"gtin","":"4012…"}`.
 - **Fix**: read it with `$lookup($value, "")` in JSONata. A repeated element is a list and a
-  single one an object: write paths that work with both.
+  single one an object, so write paths that work with both.
 
 ### An XSLT run by `xj` selects nothing
 
@@ -361,7 +361,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### A scheduled run starts while the previous one is still running
 
-- **Fix**: `stateful: true` on the Quartz endpoint. Quartz is not clustered here: run a single
+- **Fix**: `stateful: true` on the Quartz endpoint. Quartz is not clustered here, so run a single
   replica, or each replica runs the job.
 
 ## Salesforce
@@ -375,7 +375,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### The client credentials login is refused
 
-- **Possible cause**: `loginUrl` is `https://login.salesforce.com`: the client credentials flow
+- **Possible cause**: `loginUrl` is `https://login.salesforce.com`, whereas the client credentials flow
   only answers on the My Domain URL of the org.
 - **Fix**: `camel.component.salesforce.login-url = https://<domain>.my.salesforce.com`.
 
@@ -399,15 +399,15 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 ### A partner's negative MDN is taken for a success
 
 - **Possible cause**: the MDN says `processed/Error:decryption-failed`, without a space after
-  the colon, as OpenAS2 writes it: the parser of the AS2 component does not recognise the
+  the colon, as OpenAS2 writes it, and the parser of the AS2 component does not recognise the
   modifier and reports `processed`.
 - **Fix**: read the `Disposition:` line of the MDN as the partner wrote it, and count only
   `processed` and `processed/warning` as success (RFC 4130).
 
 ### The partner gets HTTP 500 instead of an MDN
 
-- **Possible cause.** The route behind `as2:server/listen` failed: the AS2 server sends no MDN.
-- **Fix.** Nothing to fix when it is meant: the partner's AS2 software keeps the message and sends
+- **Possible cause.** The route behind `as2:server/listen` failed, so the AS2 server sends no MDN.
+- **Fix.** Nothing to fix when it is meant, since the partner's AS2 software keeps the message and sends
   it again. Make it so for Kafka outages only, and handle the other failures in the route.
 
 ### Keys and certificates cannot be given to the AS2 component
@@ -434,7 +434,7 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 
 ### Every LDIF change times out, while JNDI searches work
 
-- **Possible cause.** The connection opens TLS on a plain port: in Groovy, `'false' as boolean`
+- **Possible cause.** The connection opens TLS on a plain port, because in Groovy `'false' as boolean`
   is `true`.
 - **Check**: the MINA debug log shows an SSL handshake.
 - **Fix**: `'{{ldap.use-ssl}}'.toBoolean()`.
@@ -481,17 +481,17 @@ Versions: Camel 4.22, Camel Quarkus 3.39. Why the templates handle errors the wa
 ### The log shows failed requests to `169.254.169.254`
 
 - **Possible cause**: the driver looks for the metadata service of a cloud at start-up.
-- **Fix.** Nothing to fix outside a cloud: it goes on without it.
+- **Fix.** Nothing to fix outside a cloud, where it goes on without it.
 
 ### A row comparison on two columns is refused
 
-- **Possible cause**: Snowflake has no row comparison: `(a, b) > (x, y)` is not valid.
+- **Possible cause**: Snowflake has no row comparison, so `(a, b) > (x, y)` is not valid.
 - **Fix.** Write it out: `a > x or (a = x and b > y)`.
 
 ### Column names come back in upper case
 
 - **Possible cause**: Snowflake folds unquoted identifiers to upper case.
-- **Fix.** Read `$.WATERMARK`, or alias in double quotes to keep a case: `ERP_ID as "ERP_Id__c"`.
+- **Fix.** Read `$.WATERMARK`, or alias in double quotes to keep a case, as in `ERP_ID as "ERP_Id__c"`.
 
 ## Kafka batches
 
@@ -530,7 +530,7 @@ Symptoms met when running a template on a workstation with the commands of its w
 
 ### An XML message sent with `nisshi cat produce` arrives between quotes
 
-- **Possible cause**: `nisshi cat produce` writes the value as JSON: a text becomes a JSON string.
+- **Possible cause**: `nisshi cat produce` writes the value as JSON, so a text becomes a JSON string.
 - **Fix**: send raw values with the console producer of Kafka, run on the network of the broker
   container, one message per line:
   `docker run --rm -i --network container:nisshi apache/kafka:3.9.0 /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic <topic>`.
@@ -553,5 +553,5 @@ Symptoms met when running a template on a workstation with the commands of its w
 
 ### Flyway refuses to start because migration validation fails
 
-- **Possible cause.** Two templates use the same test database: each finds the other's history.
+- **Possible cause.** Two templates use the same test database, and each finds the other's history.
 - **Fix**: one database per template.

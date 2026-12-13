@@ -17,7 +17,7 @@ verified version to the next environment.
 ## Procedure
 
 1. Open the integration and choose **Bind to environment**.
-2. For a Git source, choose what to build: a branch in development, a release elsewhere.
+2. For a Git source, choose what to build, a branch in development or a release elsewhere.
 3. Add the settings the environment needs: [property files](/runtime/settings/configuration),
    [environment variables](/runtime/settings/environment),
    [compute resources](/runtime/settings/compute).

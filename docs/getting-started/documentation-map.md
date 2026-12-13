@@ -7,7 +7,7 @@ This documentation is organized by **what you need at the moment you open it**. 
 subject (a JWT policy, a release) appears in up to four places, each written for a different
 need.
 
-![The four kinds of pages: tutorials, how-to guides, concepts, reference](/img/docs-map.drawio.png)
+![The four kinds of pages are tutorials, how-to guides, concepts and reference](/img/docs-map.drawio.png)
 
 ## The four kinds of pages
 
@@ -38,7 +38,7 @@ Take JWT authentication on an API:
 
 ## Documentation Conventions
 
-- **Bold** marks a label you see in the console: **Apply changes**.
+- **Bold** marks a label you see in the console, such as **Apply changes**.
 - `Monospace` marks what you type or read in a file, a log or a command.
 - Coloured blocks mark what must not be missed:
 

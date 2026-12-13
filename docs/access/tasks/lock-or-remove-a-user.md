@@ -22,13 +22,13 @@ The account and its grants cannot be restored. Deactivate first; delete when not
 {/* screenshot: access-tasks-lock-or-remove-a-user */}
 
 1. In **Access Manager**, go to **Users** and open the user.
-2. Choose what fits: **lock** the account, **deactivate** it, or **delete** the user.
+2. Choose what fits, whether to **lock** the account, **deactivate** it, or **delete** the user.
 3. Confirm.
 
 ## Behavior and limits
 
-- **Lock** and **deactivate** are reversible: the account and its access are kept.
-- **Delete** is permanent: the user loses access to every resource.
+- **Lock** and **deactivate** are reversible. The account and its access are kept.
+- **Delete** is permanent, and the user loses access to every resource.
 - When someone leaves, deactivate first; delete once nothing depends on the account.
 - To reset how a user proves who they are, open **Two-Factor Authentication** on the user and remove the factor they lost.
 

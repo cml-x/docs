@@ -10,10 +10,10 @@ Refuse requests beyond a number per second, minute or hour, before they reach yo
 The gateway counts requests over a window and answers `429` beyond the limit. It protects the service from overload and keeps one caller from consuming everything.
 
 :::info[Counted per gateway instance]
-Each instance of the gateway keeps its own counter: with three instances the effective limit is up to three times the value.
+Each instance of the gateway keeps its own counter, so with three instances the effective limit is up to three times the value.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/backend-traffic-policy#rate-limit).
+Every parameter and its default are in the [reference](/api-manager/reference/backend-traffic-policy#rate-limit).
 
 ## Use cases
 
@@ -30,7 +30,7 @@ To protect a service from overload, from a client that loops, or from an unexpec
 1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Backend traffic** policies and add the rule **rate limit**.
 3. In **Max Requests**, give the number of requests allowed.
-4. In **Time Unit**, choose the window: second, minute or hour.
+4. In **Time Unit**, choose second, minute or hour as the window.
 5. Deploy.
 
 ## Parameters
@@ -38,7 +38,7 @@ To protect a service from overload, from a client that loops, or from an unexpec
 | Field | What it is | Default |
 |---|---|---|
 | **Max Requests** | The number of requests allowed in the window. | 100 |
-| **Time Unit** | The window the limit is counted over: second, minute or hour. | Minute |
+| **Time Unit** | The window the limit is counted over, either second, minute or hour. | Minute |
 
 ## Verification
 

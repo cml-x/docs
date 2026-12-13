@@ -3,7 +3,7 @@ title: Secret Reference
 sidebar_position: 2
 ---
 
-**Secrets** lists the **sensitive** configurations of the business unit: credentials, tokens,
+**Secrets** lists the **sensitive** configurations of the business unit, that is credentials, tokens,
 keys and certificates.
 
 ## What makes a configuration a secret
@@ -12,7 +12,7 @@ Its template. Templates such as Secure Properties, TLS Certificate, API Keys or 
 Credentials are sensitive by nature; Properties and Resources File are not. See
 [Templates](/config-sources/templates).
 
-Certificates are the exception: their two templates are listed under the **Certificates** menu,
+Certificates are the exception, since their two templates are listed under the **Certificates** menu,
 not among the templates of **Secrets**. See
 [the certificate templates](/config-sources/templates#for-gateways-and-apis).
 
@@ -47,7 +47,7 @@ The **Actions** menu, next to **Access**, holds **Edit** for the name and the de
 
 :::danger[Deleting a configuration that is in use]
 Deleting a configuration, or withdrawing its distribution, breaks what references it at the
-next restart or reload: an integration no longer starts, a policy refuses every caller. Remove
+next restart or reload. An integration no longer starts, and a policy refuses every caller. Remove
 the references first.
 :::
 

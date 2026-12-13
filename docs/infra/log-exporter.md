@@ -4,7 +4,7 @@ sidebar_position: 6
 ---
 
 The **Log Exporter** collects the logs of everything that runs in an
-[environment](/infra/environments) and sends them where you want them: your own Elasticsearch,
+[environment](/infra/environments) and sends them where you want them, such as your own Elasticsearch,
 Splunk, Datadog, a Kafka topic, or any HTTP endpoint.
 
 It works with three things:
@@ -28,7 +28,7 @@ Open the environment, go to **Logging**, and configure the service.
 | **Parse JSON Logs** | Read logs written as JSON into separate fields, which makes them easier to search. | On |
 | **Keep Original Message** | Also keep the message as it was written, beside the fields. Useful when working out a parsing problem. | Off |
 
-Saving opens **Apply**, as the **Apply** button of the environment does: choose **All** to apply every service of the environment, or this service alone.
+Saving opens **Apply**, as the **Apply** button of the environment does. Choose **All** to apply every service of the environment, or this service alone.
 
 ## Log Destinations
 
@@ -47,11 +47,11 @@ A destination is a place logs are sent to. Create as many as you need.
 | **OpenObserve** | The ingest address of your instance | [OpenObserve](/infra/log-destinations/openobserve) |
 | **HTTP endpoint** | Any address that receives logs over HTTP | [HTTP](/infra/log-destinations/http) |
 
-Every destination also has a **Flush Interval**: how often waiting logs are sent, 10 seconds
+Every destination also has a **Flush Interval**, which sets how often waiting logs are sent, 10 seconds
 by default. How logs are grouped, sent and sent again is in
 [How Logs Are Sent](/infra/log-destinations/options#how-logs-are-sent).
 
-The environment also has a **default destination**: the log store of the platform itself, with
+The environment also has a **default destination**, which is the log store of the platform itself, with
 nothing to configure.
 
 ### Destination options
@@ -78,7 +78,7 @@ Credentials are stored configurations. See the
 [templates for log destinations](/config-sources/templates#for-log-destinations).
 
 :::warning[Credentials of a destination are stored configurations]
-An API key or a password is never typed into the destination itself: it is chosen among the
+An API key or a password is never typed into the destination itself. It is chosen among the
 configurations of Secret Manager, which must be made available to the environment.
 :::
 
@@ -97,7 +97,7 @@ A flow can also change the logs on their way:
 
 | Option | What it does |
 |---|---|
-| **Parser** | Reads fields out of the message: JSON, Nginx, Apache, Syslog, or a pattern of your own. |
+| **Parser** | Reads fields out of the message, written as JSON, Nginx, Apache or Syslog, or matching a pattern of your own. |
 | **Filter** | Keeps only the entries where a field matches a pattern, or drops those that match. |
 | **Enrich** | Adds fields to every entry (`environment=production` for example) or removes some. |
 

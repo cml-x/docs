@@ -3,7 +3,7 @@ title: RBAC Model
 sidebar_position: 3
 ---
 
-Access control answers one question: **what is this user
+Access control answers one question, **what is this user
 allowed to do, and where?** This page explains the model behind it. To put it into practice, follow
 the [Create and Manage Roles](/access/create-and-manage-roles) tutorial; for which roles to build
 and whom to give them to, see [Access design](/access/access-design).
@@ -12,7 +12,7 @@ and whom to give them to, see [Access design](/access/access-design).
 
 ![A user is assignee of a role; the role holds permissions on a business unit or on one environment; organization administrators and viewers reach every business unit](/img/access/role-structure.drawio.png)
 
-The model is **relationship-based**: access is not a list of rights attached to a user, it is a
+The model is **relationship-based**. Access is not a list of rights attached to a user, it is a
 set of **relations between objects**. A user is *assignee* of a role; the role holds a
 permission *on* a business unit; an environment *belongs to* a business unit. Deciding whether
 a request is allowed means following those relations. The platform evaluates them with
@@ -43,7 +43,7 @@ A role sits between people and permissions, and each side of it is a relation.
 | `business_unit` | Environment | Business unit | The environment belongs to the unit and inherits its permissions |
 | `organization` | Business unit | Organization | The unit belongs to the organization |
 
-A permission is named after what it allows: `can_edit_gateway`, `can_deploy_integration`,
+A permission is named after what it allows, such as `can_edit_gateway`, `can_deploy_integration`,
 `can_view_secret_config`. The role editor shows them in plain language (**Create and manage
 Gateway**, **Apply changes on Integration**), but the name is what a `403` reports and what an
 exported role contains.
@@ -53,16 +53,16 @@ exported role contains.
 Take the role *Platform Editor Access* of the business unit `payments`:
 
 1. `alice`, `bob` and the service account `ci-deployer` are **assignees** of the role.
-2. The role holds **Create and manage Integration** on the business unit: its assignees may
+2. The role holds **Create and manage Integration** on the business unit. Its assignees may
    edit integrations in every environment of `payments`, including ones created later.
-3. The role holds **Apply changes on Gateway** on the environment `development` only: its
+3. The role holds **Apply changes on Gateway** on the environment `development` only, so its
    assignees may deploy gateways there, and nowhere else.
-4. Nothing links the role to `production` for gateways: a deployment there is refused.
+4. Nothing links the role to `production` for gateways. A deployment there is refused.
 
 ### How a check is resolved
 
-When `alice` deploys a gateway in `development`, the service asks one question: *does `alice`
-have `can_deploy_gateway` on `environment:development`?* The answer is yes if **any** of these
+When `alice` deploys a gateway in `development`, the service asks whether `alice`
+has `can_deploy_gateway` on `environment:development`. The answer is yes if **any** of these
 holds:
 
 | Path | Why it grants |
@@ -72,7 +72,7 @@ holds:
 | `alice` is administrator of the business unit | Administrators hold every permission of the unit |
 | `alice` is administrator of the organization | An organization administrator is administrator of every unit |
 
-For a **view** permission, two more paths exist: holding *edit* or *delete* on the same
+For a **view** permission, two more paths exist, namely holding *edit* or *delete* on the same
 resource, and being **viewer** of the organization.
 
 :::info[Permissions add up, they never subtract]
@@ -83,11 +83,11 @@ away, remove it from the role or remove the role from the user.
 ## Organization-level relations
 
 Above business units, the organization has relations of its own. They are not part of the role
-catalog: they are given to a user for the whole organization.
+catalog and are given to a user for the whole organization.
 
 | Relation | Effect |
 |---|---|
-| **admin** | Administrator of every business unit: bypasses the catalog everywhere |
+| **admin** | Administrator of every business unit, which bypasses the catalog everywhere |
 | **viewer** | Read access to every resource of every business unit; no change allowed |
 | **member** | Belongs to the organization; sees only the business units where a role is granted |
 | **support agent** | Handles support cases |
@@ -148,7 +148,7 @@ catalog and cannot invent new permissions.
 | Project Manager | Repos, releases, tags, artifacts, builds, teams |
 | Support Manager | Support cases |
 
-[Auth gateways](/auth/auth-gateway) are resources of the **API Manager** category: there is no
+[Auth gateways](/auth/auth-gateway) are resources of the **API Manager** category, and there is no
 separate category for authentication.
 
 For each resource the catalog offers up to five actions:
@@ -157,7 +157,7 @@ For each resource the catalog offers up to five actions:
 |---|---|
 | **View** | Read-only access. |
 | **Edit** | Create and modify. Also covers binding a resource to a new environment. |
-| **Deploy** | Apply changes: deploy, roll back and recycle. Only exists for resources that are deployed. |
+| **Deploy** | Apply changes (deploy, roll back and recycle). Only exists for resources that are deployed. |
 | **Recycle** | Remove from an environment what a service deployed there. Only exists for the services of an environment. |
 | **Delete** | Remove the resource, including removing it from an environment. |
 
@@ -165,7 +165,7 @@ In the role editor these are presented as plain-language choices (**"Create and 
 **"Apply changes on Gateway"**) rather than raw action names.
 
 :::info[View is never a checkbox of its own]
-**View is implied** by Edit and Delete on the same resource: if a role can edit gateways, it can
+**View is implied** by Edit and Delete on the same resource. If a role can edit gateways, it can
 obviously see them. That is why you will not find a standalone "View" checkbox for most resources.
 :::
 
@@ -195,7 +195,7 @@ Rules worth knowing:
 
 1. **Restriction is per category, not per permission.** Within a category, either all its
    permissions are business-unit-wide or all are restricted to the environments you chose.
-   Categories are independent: API Manager can be restricted to `dev` while Applications
+   Categories are independent, so API Manager can be restricted to `dev` while Applications
    Manager is business-unit-wide.
 2. **View stays business-unit-wide.** Even when a category is restricted, the ability to *see* its
    resources is kept business-unit-wide. Otherwise the resource would disappear from lists and
@@ -233,7 +233,7 @@ cannot bypass a missing permission by calling an API directly. When a check fail
 - Business-unit administrators are not restricted by the catalog.
 
 :::note
-A failed check never fails open: if the authorization service cannot be reached, the request is
+A failed check never fails open. If the authorization service cannot be reached, the request is
 refused rather than allowed.
 :::
 
@@ -248,13 +248,13 @@ Each part of the model is managed in its own screen of Access Manager. This tabl
 | Review and manage grants across users | Access Manager → **RBAC** ([Authorizations](/access/authorizations)) |
 | Organization-level admin roles | Access Manager → [Users](/access/users) |
 
-Organization-level admin roles (Owner, Viewer, User Manager…) are a separate concept: they control
+Organization-level admin roles (Owner, Viewer, User Manager…) are a separate concept. They control
 who can administer the *platform*. Roles described here control what people can do *inside a
 business unit*.
 
 ## Why grants are separate from accounts
 
-What someone may do depends on the project: the same person can administer one project and only
+What someone may do depends on the project, since the same person can administer one project and only
 read another. A grant therefore ties a user to roles **on one project**, and a user has as many
 grants as projects they work on.
 

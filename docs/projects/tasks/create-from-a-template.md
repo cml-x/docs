@@ -7,7 +7,7 @@ Create a repository that already holds a working integration, taken from a templ
 
 ## How it works
 
-Starting from a template gives you routes that already run and the conventions of whoever published it. The content is copied: your repository is independent from the first commit.
+Starting from a template gives you routes that already run and the conventions of whoever published it. The content is copied, so your repository is independent from the first commit.
 
 :::info[Read what the template expects]
 Its documentation lists the properties and stored configurations to create before the first deployment.
@@ -15,7 +15,7 @@ Its documentation lists the properties and stored configurations to create befor
 
 ## Use cases
 
-When a template matches what you are about to build: an API over a database, a file transfer, a queue listener. The templates the platform provides, and what each expects, are in the [RMIA template reference](/projects/template-catalog).
+When a template matches what you are about to build, such as an API over a database, a file transfer or a queue listener. The templates the platform provides, and what each expects, are in the [RMIA template reference](/projects/template-catalog).
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@ When a template matches what you are about to build: an API over a database, a f
 
 ## Behavior and limits
 
-- A template is copied when the repository is created: later changes to the template do not reach your repository.
+- A template is copied when the repository is created. Later changes to the template do not reach your repository.
 - Any repository of yours can become a template. See [Share a repository as a template](/projects/tasks/share-as-a-template).
 
 ## See also

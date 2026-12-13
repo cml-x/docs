@@ -28,7 +28,7 @@ Use a fixed version in test and production. "Latest" changes under you.
 ## Behavior and limits
 
 - Use a fixed version in test and production, so that what you tested is what runs.
-- A major version announces a breaking change: read its notes before moving to it.
+- A major version announces a breaking change, so read its notes before moving to it.
 
 ## See also
 

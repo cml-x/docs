@@ -42,7 +42,7 @@ example.
    address of the API, then the service that answers.
 3. **Deploy**, then call the address.
 
-The API is then open to everyone: protect it before giving the address out.
+The API is then open to everyone, so protect it before giving the address out.
 
 :::danger[A published API is open]
 A new API instance has no authentication. On a public gateway it answers anyone as soon as its
@@ -81,7 +81,7 @@ limits, or a workload whose traffic must not compete with the rest.
 
 :::tip[How many gateways]
 Start with one public gateway and, if needed, one internal. Each gateway has its own load
-balancer and its own instances: more gateways means more to pay for and to watch.
+balancer and its own instances, so more gateways means more to pay for and to watch.
 :::
 
 ## What an API instance decides
@@ -101,7 +101,7 @@ two API instances on that host name with different paths.
 ## Why upstreams exist
 
 An API instance normally routes to a service of the environment, usually an integration. Sometimes the
-service lives elsewhere: a partner API, a legacy system, a SaaS. You still want it behind your
+service lives elsewhere, such as a partner API, a legacy system or a SaaS. You still want it behind your
 gateway, to give it your host name, your authentication and your rate limits.
 
 An upstream declares that outside destination once. API instances then route to it exactly as

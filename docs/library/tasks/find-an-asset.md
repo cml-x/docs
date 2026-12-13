@@ -24,13 +24,13 @@ Clear the facets and try the name of the system rather than the name you would h
 1. Open **Assets Explorer**.
 2. Search by name, or filter by type and by topic.
 3. Open an asset to read what it is, who owns it and its versions.
-4. Use it: start a repository from a template, add a connector to a route, deploy a release.
+4. Use it to start a repository from a template, add a connector to a route or deploy a release.
 
 ## Behavior and limits
 
 - **Templates** in the menu shows the templates only.
-- Topics are how assets are found: search the system (`sap`, `kafka`), the protocol (`sftp`) or the pattern.
-- Nothing appears when a filter is too narrow: clear the filters before concluding it does not exist.
+- Topics are how assets are found, so search the system (`sap`, `kafka`), the protocol (`sftp`) or the pattern.
+- Nothing appears when a filter is too narrow. Clear the filters before concluding it does not exist.
 
 ## See also
 

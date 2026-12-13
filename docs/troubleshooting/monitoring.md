@@ -5,7 +5,7 @@ sidebar_position: 7
 
 ### Views are empty
 
-Every view shows nothing at all: the scope or the period is wrong more often than the data is missing.
+When every view shows nothing at all, the scope or the period is wrong more often than the data is missing.
 
 | Cause | Check | Fix |
 |---|---|---|
@@ -25,10 +25,10 @@ Clients wrote or read messages, and the **Messages** charts of the cluster show 
 | Cause | Check | Fix |
 |---|---|---|
 | The charts show a rate over five minutes | A burst of a few seconds shows as a short, low peak | Widen the range, or read the message counters of the cluster as they are, per broker, in [Metrics](/monitoring/metrics) |
-| The topic was created and used within one minute | The first point of the topic's series already holds its first messages | Nothing to fix: the next writes count |
-| Monitoring stores nothing | The collector logs `No online ingester nodes` or `tcp connect error` | Report it to the platform team: the storage of Monitoring is down |
+| The topic was created and used within one minute | The first point of the topic's series already holds its first messages | Nothing to fix, since the next writes count |
+| Monitoring stores nothing | The collector logs `No online ingester nodes` or `tcp connect error` | Report it to the platform team, because the storage of Monitoring is down |
 
-The counters are kept by each broker from its start: a broker that restarts starts them again at
+The counters are kept by each broker from its start, so a broker that restarts starts them again at
 zero. See [Message Metrics](/messaging/throughput#message-metrics).
 
 ### No metric for one integration
@@ -52,5 +52,5 @@ with a client that does not forward the `traceparent` header.
 
 ### Alert never fires
 
-Run the query of the rule in **Metrics** over the period: an empty result means a selector that
+Run the query of the rule in **Metrics** over the period. An empty result means a selector that
 matches nothing. Then check that the rule has a destination.

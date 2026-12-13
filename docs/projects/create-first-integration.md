@@ -37,7 +37,7 @@ Add the file `routes/orders.camel.yaml` and commit it.
 ```
 
 Back on the page of the repository, **Actions**, **Changes** lists the commit. Nothing is
-deployed yet: a commit only changes the repository.
+deployed yet, because a commit only changes the repository.
 
 ## 3. Build the branch in development
 
@@ -63,8 +63,8 @@ Production now runs exactly the commit you released. Further commits on the bran
 development and do not reach production.
 
 :::info[One integration, two sources]
-The same integration is bound to both environments, and each binding has its own source: the
-branch in development, a release in production. That is what keeps the two apart.
+The same integration is bound to both environments, and each binding has its own source, the
+branch in development and a release in production. That is what keeps the two apart.
 :::
 
 ## 6. Ship a change
@@ -74,7 +74,7 @@ branch in development, a release in production. That is what keeps the two apart
 3. In `production`, point the source at `1.1.0` and **Apply changes**.
 
 Each deployment is a revision of the integration. If `1.1.0` misbehaves in production, roll back
-to the previous revision: the image of `1.0.0` runs again without a rebuild.
+to the previous revision. The image of `1.0.0` runs again without a rebuild.
 
 ## What you learned
 
@@ -82,5 +82,5 @@ to the previous revision: the image of `1.0.0` runs again without a rebuild.
 - A branch build moves with the branch; a release build is fixed.
 - Promotion is pointing the next environment at the release that was verified.
 
-Next: [Releases](/projects/create-release) for the versioning rules, and
+Next, read [Releases](/projects/create-release) for the versioning rules, and
 [Build from a Git repository](/tutorial/from-git) for the options of the Git source.

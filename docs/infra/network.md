@@ -18,14 +18,14 @@ An environment carries as many network policies as it needs. Each one has:
 | Part | What it is |
 |---|---|
 | **Name** | Lowercase letters, digits and dashes; unique in the environment |
-| **Applies to** | The workloads it concerns, chosen by label. Empty: every workload of the environment |
+| **Applies to** | The workloads it concerns, chosen by label. Left empty, it concerns every workload of the environment |
 | **Ingress Rules** and **Egress Rules** | What it allows in, and out |
 
 Create one with **New policy**, name it, then set what it applies to and write its rules on
-its page. A policy is removed from the list, or with **Delete** on its page: its rules are
+its page. A policy is removed from the list, or with **Delete** on its page, and its rules are
 lifted at once.
 
-Policies add up: traffic is allowed as soon as one policy that applies to the workload allows
+Policies add up, so traffic is allowed as soon as one policy that applies to the workload allows
 it. Use several to keep unrelated rules apart (one for the database tier, one for what partners
 may reach) so that changing one never redeploys the other.
 
@@ -43,8 +43,8 @@ Rules come in two lists, each a tab of the policy's page:
 
 | List | What its rules describe |
 |---|---|
-| **Ingress Rules** | Traffic coming **into** the environment: who may call what runs in it |
-| **Egress Rules** | Traffic going **out of** the environment: what it may call |
+| **Ingress Rules** | Traffic coming **into** the environment, that is who may call what runs in it |
+| **Egress Rules** | Traffic going **out of** the environment, that is what it may call |
 
 ### Defining a rule with peers and ports
 
@@ -69,7 +69,7 @@ port.
 
 ### Preset rules
 
-A rule can start from a preset. **DNS — kube-dns** lets the environment resolve names: UDP and TCP
+A rule can start from a preset. **DNS — kube-dns** lets the environment resolve names. It allows UDP and TCP
 on port 53, to the name service of the cluster. Add it to the egress rules of an environment
 whose outgoing traffic you restrict, or its workloads will not find the services they call.
 
@@ -81,8 +81,8 @@ working; rules on internal IP ranges do not.
 ## Apply the Policies
 
 A policy takes effect when you click **Deploy changes** on its page. That deploys this policy
-alone: nothing else of the environment is touched, and **Apply** on the environment does not
-deploy it. A policy only holds configuration: it has no running part of its own to watch.
+alone. Nothing else of the environment is touched, and **Apply** on the environment does not
+deploy it. A policy only holds configuration, so it has no running part of its own to watch.
 
 ## Behavior and limits
 

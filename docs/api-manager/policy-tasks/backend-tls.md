@@ -13,7 +13,7 @@ By default the gateway talks to a backend as the backend is declared. When a bac
 The setting applies to every backend the gateway connects to, not to one API.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/route-filters#backend-tls).
+Every parameter and its default are in the [reference](/api-manager/reference/route-filters#backend-tls).
 
 ## Use cases
 

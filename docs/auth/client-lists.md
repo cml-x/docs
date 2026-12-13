@@ -7,7 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 A **client** is an application allowed to obtain tokens from an
-[auth gateway](/auth/auth-gateway). Clients are kept in **lists of clients**: stored
+[auth gateway](/auth/auth-gateway). Clients are kept in **lists of clients**, which are stored
 configurations that one or several auth gateways read.
 
 ## Create a client list
@@ -16,9 +16,9 @@ configurations that one or several auth gateways read.
 
 A list is created **empty**, in one step, then filled in on its own page.
 
-- From an auth gateway: in its **Clients** setting, **New list of clients**. Give it a name and
+- From an auth gateway, in its **Clients** setting, choose **New list of clients**. Give it a name and
   create it; it is selected for you.
-- From **Secret Manager**: create a configuration of the kind **Auth Gateway Clients**.
+- From **Secret Manager**, create a configuration of the kind **Auth Gateway Clients**.
 
 Then make the list available to the environment of the auth gateway, and choose it in the
 **Clients** setting of that auth gateway.
@@ -32,7 +32,7 @@ are shown in a table you can search, filter and sort.
 
 | Field | What it is |
 |---|---|
-| **Name** | For the people reading the list: the ID alone says nothing of what the client is. |
+| **Name** | For the people reading the list, since the ID alone says nothing of what the client is. |
 | **How it proves who it is** | A secret in the request header, a secret in the request body, or a key of its own. See below. |
 | **Client ID** | What the application presents itself as. Given when the client is made, and never changed. |
 | **Secret** or **Public keys** | The proof, according to the choice above. |
@@ -49,13 +49,13 @@ A client proves its identity when it asks for a token. The method is chosen per 
 | **A secret, in the request body** | The ID and secret are sent as form fields. | For a client that cannot set a header |
 | **A key of its own** | The client signs each request with its private key. Only its public key is kept. | When no secret should be shared at all |
 
-**With a secret.** Choose **Generate a secret**. The secret is shown **once**: copy it then. It
+**With a secret.** Choose **Generate a secret**. The secret is shown **once**, so copy it then. It
 is kept as a fingerprint and cannot be read back; a new one replaces it, and the application must
 be given the new one.
 
-**With a key**: choose **Add a key**, then either have a pair generated and **Download the key
+**With a key.** Choose **Add a key**, then either have a pair generated and **Download the key
 pair**, or give the public key you were sent. The downloaded file holds the private key and is
-offered **once**: it is kept nowhere else. A client can have several keys, which lets you replace
+offered **once** and is kept nowhere else. A client can have several keys, which lets you replace
 one without interruption.
 
 ### Token audiences
@@ -70,7 +70,7 @@ it.
 | Several audience IDs | Name them all | Each of those APIs accepts them |
 | Nothing | Name no API | Refuses them |
 
-Leaving the field empty is allowed: it suits APIs that do not check the audience.
+Leaving the field empty is allowed. It suits APIs that do not check the audience.
 
 ## Token request (client credentials grant)
 
@@ -135,5 +135,5 @@ Changes are picked up by the auth gateways that read the list within a couple of
 
 ## Multiple client lists
 
-An auth gateway can read several lists: use one per team, per partner or per application family.
+An auth gateway can read several lists. Use one per team, per partner or per application family.
 A client belongs to one list only.

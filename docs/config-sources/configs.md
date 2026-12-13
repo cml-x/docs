@@ -3,7 +3,7 @@ title: Config Map Reference
 sidebar_position: 3
 ---
 
-**Config Maps** lists the **non-sensitive** configurations: property files and resource files
+**Config Maps** lists the **non-sensitive** configurations, meaning the property files and resource files
 that integrations read.
 
 ## Typical content
@@ -13,7 +13,7 @@ Two templates produce non-sensitive configurations. One holds key-value properti
 | Template | Holds | Read by an integration as |
 |---|---|---|
 | **Properties Configuration** | Key-value properties | Property placeholders. See [Property files](/runtime/settings/configuration) |
-| **Resources File** | Any files: a catalog, a mapping, an XSLT, a PEM bundle | Files mounted at a path. See [Mounted files](/runtime/settings/resources) |
+| **Resources File** | Any files, such as a catalog, a mapping, an XSLT or a PEM bundle | Files mounted at a path. See [Mounted files](/runtime/settings/resources) |
 
 ```properties title="orders-settings"
 orders.greeting=Hello
@@ -23,7 +23,7 @@ orders.batch.size=200
 
 ## Available Operations
 
-A configuration is managed from its page. Distribution is separate from creation: an existing configuration can be made available to more environments at any time.
+A configuration is managed from its page. Distribution is separate from creation, so an existing configuration can be made available to more environments at any time.
 
 | Operation | Effect |
 |---|---|

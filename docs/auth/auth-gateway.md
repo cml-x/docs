@@ -8,7 +8,7 @@ compatible with OpenID Connect and issuing JWT access tokens. The applications r
 [clients](/auth/client-lists) obtain the tokens your APIs ask for.
 
 It issues tokens to **applications**, with the OAuth 2.0 *client credentials* flow. It is not a
-sign-in page for people: for that, see
+sign-in page for people. For that, see
 [Sign In with an Identity Provider](/auth/configure-oidc).
 
 Rationale: [What an auth gateway does](/auth/getting-start#what-an-auth-gateway-does).
@@ -25,7 +25,7 @@ Open **API Manager**, go to **Auth Gateways**, then create one.
 | **Version** | The version of the Auth Gateway to run. |
 
 :::info[The address is the issuer]
-Tokens are issued in the name of the address you choose here: `https://auth.example.com`. APIs
+Tokens are issued in the name of the address you choose here, such as `https://auth.example.com`. APIs
 that check the tokens are given that same address. Changing it later means every token already
 issued is refused.
 :::
@@ -55,10 +55,10 @@ Once created, an auth gateway is tuned through four settings. Only **Clients** i
 
 | Setting | What it sets | Defaults |
 |---|---|---|
-| [**Clients**](/auth/settings/clients) | The [lists of clients](/auth/client-lists) the service reads. Several lists can be chosen: their clients are gathered. | None |
+| [**Clients**](/auth/settings/clients) | The [lists of clients](/auth/client-lists) the service reads. Several lists can be chosen, and their clients are gathered. | None |
 | [**Sessions**](/auth/settings/sessions) | How long a session lasts and how long it survives unused, and whether the service keeps what it remembers across restarts. | 1 h, 5 min idle, nothing kept |
 | [**Resources**](/auth/settings/resources) | The CPU and memory the service is given. | 50m / 64Mi requested, 1 CPU / 256Mi at most |
-| [**Logging**](/auth/settings/logging) | How much it logs: info, debug or trace. | Info |
+| [**Logging**](/auth/settings/logging) | How much it logs (info, debug or trace). | Info |
 
 ### Clients
 
@@ -75,7 +75,7 @@ it.
 
 ### Session persistence
 
-By default the service starts from an empty memory each time it restarts: the tokens it issued
+By default the service starts from an empty memory each time it restarts. The tokens it issued
 stay valid until they expire, but it no longer knows which ones were revoked.
 
 Turn **Keep data across restarts** on to reserve space for that data. The reserved space can be

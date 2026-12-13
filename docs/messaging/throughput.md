@@ -14,7 +14,7 @@ Every broker of a cluster answers with the same broker id and announces the same
 of its [access](/messaging/clusters#access). A Metadata request therefore lists one broker, leader
 of every partition, with a replication factor of 1, whatever the number of brokers.
 
-This is not a lack of redundancy: no broker keeps data, and any broker serves any partition from the
+This is not a lack of redundancy, since no broker keeps data and any broker serves any partition from the
 shared store (see [Diskless Brokers](/messaging/getting-start#diskless-brokers)). The gateway
 spreads the connections of the clients among the brokers, and keeps each connection on the broker
 it reached.
@@ -22,12 +22,12 @@ it reached.
 ## What Limits Writes
 
 A write is accepted once its batch is in the store. For every batch, the broker makes two writes to
-the bucket, one after the other: a conditional update of the position of the partition, which gives
-the batch its offsets, then the object that holds the batch. A batch therefore has a fixed cost of
+the bucket, one after the other. The first is a conditional update of the position of the partition, which gives
+the batch its offsets, and the second is the object that holds the batch. A batch therefore has a fixed cost of
 about a quarter of a second, whatever its size, and three facts follow from it:
 
 - **The size of the batches sets the rate.** A batch of 1 MiB costs almost as much as a batch of
-  100 KiB. Larger batches carry more messages for the same cost: in the measurements, batches of
+  100 KiB. Larger batches carry more messages for the same cost. In the measurements, batches of
   up to 8 MiB more than doubled the rate of batches of 1 MiB.
 - **The batches of one request are written one after the other.** A producer request that carries
   batches for three partitions takes about three times as long as one that carries one batch.
@@ -36,17 +36,17 @@ about a quarter of a second, whatever its size, and three facts follow from it:
   the position of the partition. Partitions add parallelism only when they are written through
   several connections.
 
-A batch is at most the `max.message.bytes` of its topic: 1 MiB plus 12 bytes by default, as in
+A batch is at most the `max.message.bytes` of its topic, which is 1 MiB plus 12 bytes by default, as in
 Kafka. Larger batches need the topic to accept them.
 
-The broker itself is not the limit: under every load measured, a broker used less than a tenth of a
+The broker itself is not the limit, since under every load measured a broker used less than a tenth of a
 CPU. The gateway adds less than 5 ms to a request, once its connection is open.
 
 ## What More Brokers Change
 
 | Clients | Effect of a second broker |
 |---|---|
-| One producer or one consumer | None on its rate: its connection stays on one broker |
+| One producer or one consumer | None on its rate, because its connection stays on one broker |
 | Many clients at once | Their connections are spread, so the work of each broker is shared by fewer clients |
 | Any | A broker that stops leaves the others answering, with nothing to recover |
 
@@ -76,7 +76,7 @@ field of its creation panel, and of its **Edit** panel afterwards ([CMS Topic Re
 - **Raise `batch.size` and `max.message.bytes` together.** A batch larger than the topic accepts is
   refused with `MESSAGE_TOO_LARGE`.
 - **Do not raise `max.request.size` alone.** It lets a request carry more batches, which the broker
-  writes one after the other: in the measurements, the rate went down and the delay doubled.
+  writes one after the other. In the measurements, the rate went down and the delay doubled.
 - **Expect seconds, not milliseconds, under load.** A batch waits for the two writes of the batch
   before it, so a producer that sends faster than the cluster writes fills its buffer. In the
   measurements, the delay of a message was 5 to 10 seconds under full load.
@@ -92,7 +92,7 @@ field of its creation panel, and of its **Edit** panel afterwards ([CMS Topic Re
 | Low delay per message | Default (1 MiB) | Defaults (1 byte, 500 ms) | As many as the partitions read in parallel |
 | High rate | At least the `max.message.bytes` of the topic | `1048576` / `500` | Up to the number of partitions |
 
-- **Read with as many members as partitions** for the highest rate: a partition is read by one
+- **Read with as many members as partitions** for the highest rate, because a partition is read by one
   member of a group at a time, and a member beyond the number of partitions waits.
 - **Let `max.partition.fetch.bytes` hold a whole batch.** The broker sends whole batches, and every
   object read from the bucket takes about 50 ms.
@@ -107,10 +107,10 @@ field of its creation panel, and of its **Edit** panel afterwards ([CMS Topic Re
 | Up to 1,000 messages per second, low delay | 2 brokers, default topic settings, batches of 1 MiB | 89 messages per second for one producer with defaults, 739 with batches of 1 MiB |
 | Up to 6,000 messages per second | 2 brokers, batches of 1 MiB, 4 producer connections or more | 5,854 to 7,229 messages per second |
 | Up to 15,000 messages per second | 2 brokers, `max.message.bytes` and `batch.size` of 4 to 8 MiB, 4 producer connections | 13,333 to 16,000 messages per second |
-| Above | Not measured: add producer connections and partitions, and measure | — |
+| Above | Not measured. Add producer connections and partitions, and measure | — |
 
 The rates are for messages of 1 KiB; with larger messages the rate in messages goes down and the
-rate in bytes stays about the same. They depend on how far the bucket is from the brokers: every
+rate in bytes stays about the same. They depend on how far the bucket is from the brokers, since every
 batch pays two writes to it.
 
 ## Measurements
@@ -157,7 +157,7 @@ Batches of 1 MiB (`batch.size=1048576`, `linger.ms=100`), requests of 1 MiB:
 | One consumer, 2 partitions | 310 to 420 messages/s |
 | A request that reads no storage (ApiVersions) | 9.9 ms round trip, the same as a ping to the gateway |
 
-The rates of one run can differ by half from those of another: compare runs made the same day.
+The rates of one run can differ by half from those of another, so compare runs made the same day.
 
 ## Consumer Groups Across Brokers
 
@@ -170,14 +170,14 @@ through the other:
   (45 seconds by default);
 - the 12,000 records were all read, none twice, with no gap.
 
-A member stopped abruptly does not commit its last offsets: whoever takes its partition over reads
+A member stopped abruptly does not commit its last offsets, so whoever takes its partition over reads
 again what it had read since its last commit (450 records in a test on a 2-partition topic). This is
 Kafka's usual at-least-once delivery; a consumer that commits after processing, or that processes
 idempotently, is not affected.
 
 ## Message Metrics
 
-Each broker counts the records and bytes it writes and sends, per topic, from its start: the counters
+Each broker counts the records and bytes it writes and sends, per topic, from its start. The counters
 are those of one broker, and start again at zero when it restarts. The
 [Messages charts](/monitoring/metrics#messaging-cluster-metrics) show their rate over five minutes,
 summed over the brokers, so a test of a few seconds shows as a short, low peak.

@@ -5,7 +5,7 @@ sidebar_position: 9
 draft: true
 ---
 
-Run an integration at set times instead of continuously: it starts, does its work and stops.
+Run an integration at set times instead of continuously, so that it starts, does its work and stops.
 
 ## How it works
 
@@ -36,15 +36,15 @@ It suits routes that start from a timer or a scheduler. A route that listens for
 |---|---|---|
 | **Schedule** | When the integration runs, as a cron expression. | — |
 | **Time Zone** | The time zone of the schedule, such as `Europe/Paris`. | — |
-| **Concurrency Policy** | When a run is still going at the next one: **Allow** both, **Forbid** the new one, or **Replace** the old one. | — |
+| **Concurrency Policy** | Whether to **Allow** both, **Forbid** the new one, or **Replace** the old one when a run is still going at the next one. | — |
 | **Starting Deadline** | How late a missed run may still start, in seconds. | — |
 | **Active Deadline** | The longest a run may take, in seconds. | 60 |
 | **Backoff Limit** | How many times a failed run is tried again. | 2 |
 
 ## Behavior and limits
 
-- Between two runs nothing runs: a scheduled integration uses no CPU or memory while it waits.
-- It is not exposed and cannot be called: it is for batch work.
+- Between two runs nothing runs, so a scheduled integration uses no CPU or memory while it waits.
+- It is for batch work. It is not exposed and cannot be called.
 
 ## See also
 

@@ -6,7 +6,7 @@ sidebar_position: 4
 A **custom domain** is a DNS domain of your own registered on a **public gateway**, so that its
 access points and the APIs behind them answer under names such as `orders.example.com`.
 
-The domains belong to the gateway: there is no list of domains apart from it. Each access point
+The domains belong to the gateway, and there is no list of domains apart from it. Each access point
 of the gateway chooses its domain filter among them.
 
 ```
@@ -24,7 +24,7 @@ per line, in one of two forms:
 | Form | Example | What it covers |
 |---|---|---|
 | Full name | `api.example.com` | That name only |
-| Wildcard | `*.example.com` | Every name one level under `example.com`: `orders.example.com`, `billing.example.com` |
+| Wildcard | `*.example.com` | Every name one level under `example.com`, such as `orders.example.com`, `billing.example.com` |
 
 A domain is written without scheme, path or port, and a wildcard only as its first part
 (`*.example.com`, not `api.*.example.com`). Save, then apply the gateway.
@@ -47,8 +47,8 @@ points**, and choose the filter among:
 
 | Filter chosen | Addresses of the APIs |
 |---|---|
-| `*.example.com` | One host name per API and environment: `orders-dev.example.com` |
-| `api.example.com` | One address, one path per API and environment: `api.example.com/dev/orders` |
+| `*.example.com` | One host name per API and environment, such as `orders-dev.example.com` |
+| `api.example.com` | One address, one path per API and environment, such as `api.example.com/dev/orders` |
 
 An access point serves one domain. To serve two domains, add one access point per domain. Apply
 the gateway for the change to take effect.
@@ -57,7 +57,7 @@ the gateway for the change to take effect.
 
 An **HTTPS** access point ends the encryption with a certificate you provide, stored as a
 [TLS Certificate](/config-sources/templates#tls-certificate) configuration and made available
-to the environment of the gateway. It must cover the domain of the access point: a wildcard
+to the environment of the gateway. It must cover the domain of the access point. That means a wildcard
 certificate for `*.example.com`, a certificate for the name itself for `api.example.com`.
 
 No certificate is issued for a custom domain on your behalf. On a **TLS** access point the
@@ -80,6 +80,6 @@ name of the API instance and its environment; nothing is typed:
   its internal host.
 - A domain is offered only to the access points of the gateway it is registered on. To serve the
   same domain on two gateways, register it on both.
-- Removing a domain from the gateway does not change the access points that use it: change them
+- Removing a domain from the gateway does not change the access points that use it. Change them
   before applying.
 - Certificates of custom domains are not issued by the platform.

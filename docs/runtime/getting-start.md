@@ -10,11 +10,11 @@ holds their source; Runtime Manager decides what runs, where, and with which set
 
 ## What an integration is here
 
-An integration is the **deployable unit**: a set of Camel routes plus everything needed to run
-them: dependencies, properties, files, memory, replicas. It is not a file and not an image: the
+An integration is the **deployable unit**, a set of Camel routes plus everything needed to run
+them (dependencies, properties, files, memory, replicas). It is not a file and not an image, since the
 platform builds the image from it each time its source or dependencies change.
 
-Two properties of this model explain most of what you will do in Runtime Manager:
+Two properties of this model explain most of what you will do in Runtime Manager.
 
 - **Source and settings are separate.** The routes say what the integration does; its settings
   say how it runs in a given environment. Changing a setting never rebuilds the image.
@@ -67,12 +67,12 @@ Later builds reuse what was downloaded; a change of settings alone does not buil
 ## What "Apply changes" does
 
 Nothing you edit in Runtime Manager takes effect until it is applied. **Apply changes** sends the
-current definition of the integration to the selected environment, which works out what to do:
+current definition of the integration to the selected environment, which works out what to do.
 
 | You changed | The environment |
 |---|---|
 | A route, a dependency | Rebuilds the image, then rolls it out |
-| A setting: properties, variables, memory, replicas | Rolls out the existing image with the new settings |
+| A setting, such as properties, variables, memory or replicas | Rolls out the existing image with the new settings |
 | Nothing | Does nothing |
 
 Each apply that changes something creates a **revision**, which you can roll back to.

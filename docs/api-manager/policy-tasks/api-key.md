@@ -10,10 +10,10 @@ Refuse every request that does not carry a key you issued. Each client has its o
 The gateway compares a key sent by the caller with a list you store. A request without a key from the list is answered `401` before it reaches the service. Each caller should have its own key, so that one can be withdrawn without affecting the others.
 
 :::warning[A key never expires on its own]
-Plan its rotation: add the new key to the list, move the caller, then remove the old one.
+Plan its rotation by adding the new key to the list, moving the caller, then removing the old one.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/security-policy#api-key-authentication).
+Every parameter and its default are in the [reference](/api-manager/reference/security-policy#api-key-authentication).
 
 ## Use cases
 
@@ -22,7 +22,7 @@ For a small number of known applications, when a key in a header is enough. For 
 ## Prerequisites
 
 - An [API instance](/api-manager/api-instances) that is deployed and answers.
-- A list of keys: a stored configuration of the kind [API Keys](/config-sources/templates#api-keys). It can be created from the rule.
+- A list of keys, which is a stored configuration of the kind [API Keys](/config-sources/templates#api-keys). It can be created from the rule.
 
 ## Procedure
 
@@ -30,8 +30,8 @@ For a small number of known applications, when a key in a header is enough. For 
 
 1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Security** policies and add the rule **API keys**.
-3. In **API Keys**, choose the list of keys, or **New secret** to create one. Add one entry per client and copy each key: it is shown once.
-4. Say where callers send the key: fill **Extract from Header** with `x-api-key`, or use a query parameter or a cookie.
+3. In **API Keys**, choose the list of keys, or **New secret** to create one. Add one entry per client and copy each key, because it is shown once.
+4. Say where callers send the key. Fill **Extract from Header** with `x-api-key`, or use a query parameter or a cookie.
 5. Optionally fill **Forward Client ID Header** and turn **Sanitize Key** on.
 6. Deploy.
 
@@ -67,8 +67,8 @@ HTTP/1.1 200 OK
 ## Behavior and limits
 
 - A key does not expire. Remove a client from the list to withdraw its key.
-- A key in a query parameter ends up in logs and browser histories: prefer a header.
-- Keys are kept as fingerprints and cannot be read back: copy them when they are made.
+- A key in a query parameter ends up in logs and browser histories, so prefer a header.
+- Keys are kept as fingerprints and cannot be read back. Copy them when they are made.
 
 ## See also
 

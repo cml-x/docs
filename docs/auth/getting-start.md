@@ -3,7 +3,7 @@ title: API Authentication Model
 sidebar_position: 1
 ---
 
-Authentication answers one question for your APIs: **who is calling?**
+For your APIs, authentication answers the question **who is calling?**
 
 RMIA Platform covers the two usual situations:
 
@@ -19,14 +19,14 @@ Simpler means exist too (API keys, user name and password), described with the o
 
 An API key is a shared secret that never expires and says nothing about what it may be used
 for. A token is issued for a short time, for named APIs, and is verified by the gateway from its
-signature alone: no lookup, no shared secret travelling with every call.
+signature alone, with no lookup and no shared secret travelling with every call.
 
 The price is one more component, an identity provider, and one more call for the application. The
 platform provides it as the **Auth Gateway**, an identity provider compatible with OpenID Connect
 that issues JWT access tokens.
 
 :::tip[When an API key is enough]
-A handful of internal callers, a tool that cannot run OAuth, a quick integration test: an API key
+For a handful of internal callers, a tool that cannot run OAuth or a quick integration test, an API key
 is a reasonable choice. Move to tokens when callers multiply or when one credential must not
 open every API.
 :::
@@ -53,7 +53,7 @@ their expiry. Keep token lifetimes short for sensitive APIs.
 ## Console locations
 
 - **Auth gateways** are created in **API Manager**, under **Auth Gateways**.
-- **Lists of clients** are stored configurations: they live in **Secret Manager**, and
+- **Lists of clients** are stored configurations. They live in **Secret Manager**, and
   can be created from the auth gateway itself.
 - **Policies** are attached from the page of an API instance or of a gateway.
 

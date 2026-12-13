@@ -33,9 +33,9 @@ The shape of a trace usually points at the cause of a slow request.
 | Pattern | Likely cause |
 |---|---|
 | One long child span | The system called is slow |
-| A long parent whose children are short | Time spent in the route itself: transformation, aggregation, waiting on a thread pool |
+| A long parent whose children are short | Time spent in the route itself, on transformation, aggregation or waiting on a thread pool |
 | Many short sequential children | Calls made one by one that could be batched or made in parallel |
-| A span in error with no child | The failure happened before any outgoing call: validation, marshalling |
+| A span in error with no child | The failure happened before any outgoing call, during validation or marshalling |
 
 :::tip[Start from the slowest]
 Sort traces by duration and open the slowest of the period. One slow trace usually shows the

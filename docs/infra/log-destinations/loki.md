@@ -14,7 +14,7 @@ its labels. The options it shares with other destinations are in
 | **Loki URL** | The address of the Loki instance, such as `http://loki.monitoring:3100` | `https://logs-us-west1.grafana.net` |
 | **Flush Interval** | How often waiting logs are sent | 10 seconds |
 
-Change **Loki URL**: its default is one region of Grafana Cloud, which may not be yours.
+Change **Loki URL**, because its default is one region of Grafana Cloud, which may not be yours.
 
 ## Options
 
@@ -36,13 +36,13 @@ Change **Loki URL**: its default is one region of Grafana Cloud, which may not b
 
 ## Recommended Settings
 
-- **Few labels, each with few values**: the environment, the application, the namespace. Every
+- **Few labels, each with few values**, such as the environment, the application and the namespace. Every
   combination of values is a stream of its own, and Loki indexes streams, not lines. A request id or
   a user id belongs in the line, where a query filters it.
-- **Promote Pod Labels** off unless the pod labels are few and stable: one label that changes with
+- **Promote Pod Labels** off unless the pod labels are few and stable, because one label that changes with
   each deployment multiplies the streams.
 - **Batch Size** under the ingestion burst of the tenant, `ingestion_burst_size_mb`, 6 MB by default
-  on a self-managed Loki: a larger push is refused.
+  on a self-managed Loki. A larger push is refused.
 
 ## See also
 

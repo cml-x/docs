@@ -3,7 +3,7 @@ title: Sign-In and Identity Model
 sidebar_position: 2.8
 ---
 
-Before any role is checked, the platform must know **who** is asking: a person who signed in,
+Before any role is checked, the platform must know **who** is asking, whether a person who signed in,
 or a program that presented a credential. This page explains the choices behind sign-in and
 machine identities. What each identity may then do is the subject of the
 [RBAC model](/access/rbac-principles).
@@ -12,7 +12,7 @@ machine identities. What each identity may then do is the subject of the
 
 Without an identity provider, every user has one more password, and leaving the company does not
 remove access to the console until someone remembers to. With one, people sign in with their
-company account: its password policy, its second factor and its offboarding apply here too.
+company account, so its password policy, its second factor and its offboarding apply here too.
 
 The console still decides **what** each person may do, through roles. The provider only answers
 **who** they are.
@@ -30,7 +30,7 @@ production can be deployed, exposed and deleted), it is the single most effectiv
 Registering signs the user in at once. Nothing is asked first (no code to copy from an email,
 no second factor to enroll), so that a first visit goes straight to building an integration.
 
-The address still has to be verified: it is how an account is recovered and how notifications
+The address still has to be verified, because it is how an account is recovered and how notifications
 reach its owner. The console asks for it afterwards, in a dialog shown after sign-in:
 
 - **not on the sign-in that created the account**, only from the next one on;
@@ -40,14 +40,14 @@ reach its owner. The console asks for it afterwards, in a dialog shown after sig
   profile page.
 
 What an organization requires for the security of an account (a second factor) is reminded
-the same way, in a band at the top of the home page: see
+the same way, in a band at the top of the home page. See
 [MFA Policy Reference](/access/mfa-policy#reminder-for-an-account-without-a-second-factor).
 
 ## Why programs get their own identity
 
 A pipeline or a script that uses a person's credentials stops working when that person leaves,
 acts with all of their rights, and makes the audit trail say a human did what a robot did. A
-service account fixes the three: it belongs to no one, has only the roles you grant it, and
+service account fixes the three. It belongs to no one, has only the roles you grant it, and
 appears under its own name.
 
 :::tip[One account per program]
@@ -63,4 +63,4 @@ The right credential depends on what the calling program can do and on how much 
 |---|---|
 | A script, a quick automation | Personal access token with a short expiration |
 | A service that can run an OAuth flow | Client ID and secret |
-| No shared secret may be stored on the platform side | JWT key: only the public key is kept |
+| No shared secret may be stored on the platform side | JWT key, of which only the public key is kept |

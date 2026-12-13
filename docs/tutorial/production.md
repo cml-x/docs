@@ -4,11 +4,11 @@ sidebar_position: 12
 ---
 
 The example works. Before it takes real traffic, settle the points below. Each is a decision more
-than a task: the right answer depends on your context.
+than a task, since the right answer depends on your context.
 
 ## Source and versioning
 
-Production must be reproducible: you should be able to say exactly what runs and to rebuild it.
+Production must be reproducible, which means you should be able to say exactly what runs and to rebuild it.
 
 | Question | Recommendation |
 |---|---|
@@ -18,11 +18,11 @@ Production must be reproducible: you should be able to say exactly what runs and
 
 ## Configuration and secrets
 
-- Nothing sensitive in the route or in a variable written in clear: use **Secure Properties**, or
+- Nothing sensitive in the route or in a variable written in clear. Use **Secure Properties**, or
   a variable that reads a stored configuration.
 - One configuration per environment where values differ (addresses, credentials, limits) and
   the same names in each.
-- Certificates and keys are stored configurations too: they are replaced without touching the
+- Certificates and keys are stored configurations too, so they are replaced without touching the
   integration.
 
 ## Replicas, resources and disruption budget
@@ -40,7 +40,7 @@ On the gateway, **Autoscaling** adds instances when traffic rises; keep at least
 
 ## Gateway and API policies
 
-A public API needs more than a route: decide who may call it and what happens under load.
+A public API needs more than a route. Decide who may call it and what happens under load.
 
 | Question | Recommendation |
 |---|---|
@@ -79,7 +79,7 @@ Permissions can be restricted to some environments. See
 
 ## Dashboards, alerts and logs
 
-- A dashboard for the API: requests, errors, response time.
+- A dashboard for the API, with requests, errors and response time.
 - An alert when errors or response time rise.
 - Traces kept long enough to investigate an incident.
 

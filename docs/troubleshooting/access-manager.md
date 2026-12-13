@@ -8,7 +8,7 @@ sidebar_position: 6
 - **Possible cause**: the user has no active [authorization](/access/assign-roles-and-permissions)
   for this project, or the grant was deactivated.
 - **Check**: open **Authorizations**, filter to the user and project, and confirm a grant exists
-  and is **active**: a deactivated grant blocks access immediately without deleting it.
+  and is **active**. A deactivated grant blocks access immediately without deleting it.
 - **Fix**: activate the existing grant, or create a new authorization with the role that covers
   what the user needs.
 

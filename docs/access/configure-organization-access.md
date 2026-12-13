@@ -8,7 +8,7 @@ second factor.
 
 ## Target state
 
-The steps below lead to this configuration. Read it first: it tells you whether this hardening fits your organization before you change anything.
+The steps below lead to this configuration. Read it first, since it tells you whether this hardening fits your organization before you change anything.
 
 | Aspect | Setting |
 |---|---|
@@ -45,5 +45,5 @@ the break-glass administrators can sign in with **Passwordless Login**.
 
 ## 5. Review access
 
-In **RBAC**, review the grants: deactivate those that are no longer needed, and replace broad
+In **RBAC**, review the grants. Deactivate those that are no longer needed, and replace broad
 roles with roles restricted to environments. See the [RBAC model](/access/rbac-principles).

@@ -15,8 +15,8 @@ Start from the minute of the incident and widen. A search over a day of logs is 
 
 ## Prerequisites
 
-- Something running in the environment: an integration, a gateway.
-- The business unit and the environment selected in the console: the views open on them.
+- Something running in the environment, such as an integration or a gateway.
+- The business unit and the environment selected in the console, because the views open on them.
 
 ## Procedure
 
@@ -29,8 +29,8 @@ Start from the minute of the incident and widen. A search over a day of logs is 
 
 ## Behavior and limits
 
-- Integrations log in a structured form: each entry has fields (level, logger, message) that can be filtered on.
-- An entry that belongs to a traced request carries its trace: from there you can follow the whole request.
+- Integrations log in a structured form, in which each entry has fields (level, logger, message) that can be filtered on.
+- An entry that belongs to a traced request carries its trace, and from there you can follow the whole request.
 - To send logs to your own tools as well, see [Log Exporter](/infra/log-exporter).
 
 ## See also

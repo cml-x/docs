@@ -13,11 +13,11 @@ The gateway stops waiting for the backend after a set time and answers `504`. Wi
 Set the request timeout below the timeout of the applications that call the API, so that they get a clear `504` rather than giving up first.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/backend-traffic-policy#timeout-fields).
+Every parameter and its default are in the [reference](/api-manager/reference/backend-traffic-policy#timeout-fields).
 
 ## Use cases
 
-Always, on an API in production: without a timeout, a slow service holds connections until the caller gives up.
+Always, on an API in production. Without a timeout, a slow service holds connections until the caller gives up.
 
 ## Prerequisites
 
@@ -54,7 +54,7 @@ HTTP/1.1 504 Gateway Timeout
 ## Behavior and limits
 
 - Set the timeout shorter than the one of the caller, so that the gateway answers before the caller gives up.
-- A timeout does not stop the work already started in your service: make long operations asynchronous.
+- A timeout does not stop the work already started in your service. Make long operations asynchronous.
 
 ## See also
 

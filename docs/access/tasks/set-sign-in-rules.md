@@ -22,7 +22,7 @@ Before disabling password login, verify that an administrator can sign in throug
 {/* screenshot: access-tasks-set-sign-in-rules */}
 
 1. In **Access Manager**, go to **Settings**.
-2. In **Authentication Methods**, choose what is allowed: user name and password, external identity providers, security keys, and whether new users may register themselves.
+2. In **Authentication Methods**, choose what is allowed among user name and password, external identity providers and security keys, and whether new users may register themselves.
 3. In the password rules, set the length and the characters required.
 4. In the lockout policy, set after how many failed attempts an account is locked.
 

@@ -3,7 +3,7 @@ title: Lua Policy Reference
 sidebar_position: 4
 ---
 
-Reference of the custom policy: a Lua script run by the gateway on each request and each
+Reference of the custom policy, a Lua script run by the gateway on each request and each
 response. It is deployed as an Envoy Gateway `EnvoyExtensionPolicy`.
 
 ## Policy Target
@@ -42,9 +42,9 @@ end
 
 ## Behavior and limits
 
-- The script runs in the request path of the gateway: keep it short and free of blocking calls.
+- The script runs in the request path of the gateway, so keep it short and free of blocking calls.
 - A runtime error in the script fails the request.
-- A stored script is shared by every policy that references it: a change reaches all of them.
+- A stored script is shared by every policy that references it, which means a change reaches all of them.
 
 :::warning[Prefer a built-in rule when one exists]
 Header changes, URL rewrite, authentication and rate limiting have dedicated rules that are

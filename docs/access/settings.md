@@ -33,7 +33,7 @@ These switches decide which sign-in methods the organization accepts at all, and
 
 ## Password policy
 
-The password policy applies when a password is set or changed. It does not invalidate existing passwords: a stricter rule takes effect at each user's next change.
+The password policy applies when a password is set or changed. It does not invalidate existing passwords, so a stricter rule takes effect at each user's next change.
 
 | Setting | Effect |
 |---|---|
@@ -65,4 +65,4 @@ A locked account is unlocked from [Users](/access/users).
 
 - [Login, password and lockout policies: procedure](/access/tasks/set-sign-in-rules)
 - [MFA policy](/access/mfa-policy)
-- [Access design and reference matrix](/access/access-design): recommended values
+- [Access design and reference matrix](/access/access-design), for recommended values

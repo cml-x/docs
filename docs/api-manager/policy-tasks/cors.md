@@ -10,10 +10,10 @@ Let web pages served from another site call the API. Browsers refuse such calls 
 Browsers refuse a page from one origin calling an API on another unless the API allows it. The gateway answers the preflight `OPTIONS` request and adds the CORS headers, so the service does not have to. This matters only for calls made from a browser; server-to-server calls ignore CORS.
 
 :::info[CORS is not access control]
-It tells browsers what to allow. A client that is not a browser ignores it: authenticate the API as well.
+It tells browsers what to allow. A client that is not a browser ignores it, so authenticate the API as well.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/security-policy#cors-fields).
+Every parameter and its default are in the [reference](/api-manager/reference/security-policy#cors-fields).
 
 ## Use cases
 
@@ -60,8 +60,8 @@ access-control-allow-origin: https://app.example.com
 
 ## Behavior and limits
 
-- **Allow Credentials** requires named origins: it does not work with `*`.
-- CORS is not a protection: it tells browsers what is allowed. Combine it with an authentication rule.
+- **Allow Credentials** requires named origins and does not work with `*`.
+- CORS is not a protection. It tells browsers what is allowed. Combine it with an authentication rule.
 
 ## See also
 

@@ -3,7 +3,7 @@ title: Organization and Business Units
 sidebar_position: 2.5
 ---
 
-Everything in the platform sits in a two-level structure: an **organization**, which contains
+Everything in the platform sits in a two-level structure made of an **organization**, which contains
 **business units**. Understanding the two levels explains why a colleague cannot see your
 integration, why a role created in one place does not exist in another, and where to grant
 what.
@@ -20,9 +20,9 @@ What belongs to the organization is what concerns *people and how they sign in*:
 
 | Belongs to the organization | Managed in |
 |---|---|
-| Users and service accounts | Access Manager: [Users](/access/users), [Service accounts](/access/connected-apps) |
-| Identity providers | Access Manager: [Identity Providers](/access/identity-providers) |
-| MFA, login, password and lockout policies | Access Manager: [MFA Policy](/access/mfa-policy), [Sign-in policies](/access/settings) |
+| Users and service accounts | Access Manager, in [Users](/access/users) and [Service accounts](/access/connected-apps) |
+| Identity providers | Access Manager, in [Identity Providers](/access/identity-providers) |
+| MFA, login, password and lockout policies | Access Manager, in [MFA Policy](/access/mfa-policy) and [Sign-in policies](/access/settings) |
 | The list of business units | The **Organization** page |
 | Organization administrators | [Users](/access/users) |
 
@@ -31,8 +31,8 @@ decided separately, business unit by business unit.
 
 ## Business unit
 
-A business unit is the **boundary of work and of access** inside the organization: a team, a
-department, a product line, a subsidiary. It is what you select at the top of the console, and
+A business unit is the **boundary of work and of access** inside the organization, such as a team, a
+department, a product line or a subsidiary. It is what you select at the top of the console, and
 everything you then see belongs to it.
 
 A business unit owns:
@@ -47,7 +47,7 @@ A business unit owns:
 | **Telemetry** | Logs, metrics and traces are read per business unit |
 
 :::warning[A business unit is a hard boundary]
-Nothing is shared across business units: not a role, not a configuration, not a gateway. Two
+No role, configuration or gateway is shared across business units. Two
 teams that must share a gateway or a secret belong in the same business unit, with roles that
 separate what each may do.
 :::
@@ -67,7 +67,7 @@ work in. Someone who works for two teams has two grants, possibly with different
 ## Environments, inside a business unit
 
 An [environment](/infra/environments) belongs to exactly one business unit. It is the third
-level of the structure, and the one at which a role can be **restricted**: a role may allow
+level of the structure, and the one at which a role can be **restricted**. A role may allow
 deployments in `development` and not in `production`. See
 [RBAC model](/access/rbac-principles).
 
@@ -91,7 +91,7 @@ resources.
 ## Create a business unit
 
 On the **Organization** page, **Create Business Unit** asks for a name. The unit is created
-empty: add environments, then members and roles.
+empty. Add environments, then members and roles.
 
 ## Deleting a business unit or an organization
 
@@ -160,7 +160,7 @@ the console.
   period starts with the request, not with a deletion from the console.
 
 :::warning[Reduce consumption yourself in the meantime]
-What you can do at once, from the console, is stop what consumes: **undeploy** the integrations
+What you can do at once, from the console, is stop what consumes. You can **undeploy** the integrations
 and gateways of the business unit and **recycle** the services of its environments. That reduces
 what runs; it does not end the service or the contract.
 :::
@@ -195,7 +195,7 @@ opened. A role given or withdrawn applies at the next page load.
 
 ## Related pages
 
-- [RBAC model](/access/rbac-principles): how roles are structured and checked
+- [RBAC model](/access/rbac-principles) explains how roles are structured and checked
 - [Create and manage roles](/access/create-and-manage-roles)
-- [Access design and reference matrix](/access/access-design): profiles and roles for a reference organization
-- [Runtime planes](/infra/runtime-planes): where the environments of a unit run
+- [Access design and reference matrix](/access/access-design) gives profiles and roles for a reference organization
+- [Runtime planes](/infra/runtime-planes) shows where the environments of a unit run

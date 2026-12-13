@@ -4,8 +4,8 @@ sidebar_position: 1.7
 ---
 
 A **target** is a namespace on a [runtime plane](/infra/runtime-planes), reserved for a business
-unit. It is the unit an [environment](/infra/environments) is bound to: the target says *which
-cluster and which namespace*, the environment says *which stage and which services*.
+unit. It is the unit an [environment](/infra/environments) is bound to. The target says *which
+cluster and which namespace*, and the environment says *which stage and which services*.
 
 ![Control plane, runtime planes, targets and environments](/img/infra/runtime-planes.drawio.png)
 
@@ -33,7 +33,7 @@ In **Environment Manager**, go to **Targets**, then **Create target**.
 
 ## Target page
 
-The page of a target shows where it is: which cluster, which region. Use it to confirm where an environment really runs.
+The page of a target shows which cluster and which region it is in. Use it to confirm where an environment really runs.
 
 | Element | Content |
 |---|---|
@@ -54,7 +54,7 @@ A business unit creates as many targets as it needs, on any mix of runtime plane
 
 ## Behavior and limits
 
-- A target belongs to one runtime plane and cannot be moved: create a new target and rebind the
+- A target belongs to one runtime plane and cannot be moved. Create a new target and rebind the
   environment.
 - By default a target backs one environment. See
   [Target binding](/infra/environments#target-binding).

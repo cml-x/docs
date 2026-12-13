@@ -33,5 +33,5 @@ A commit changes the repository only. The change runs once an integration built 
 
 ## See also
 
-- [Project Manager: getting started](/projects/getting-start)
+- [Getting started with Project Manager](/projects/getting-start)
 - [Create a release](/projects/tasks/create-a-release)

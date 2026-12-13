@@ -3,7 +3,7 @@ title: Release Reference
 sidebar_position: 5
 ---
 
-A **release** is a named, fixed version of a repository: a Git tag on one commit, with a
+A **release** is a named, fixed version of a repository, made of a Git tag on one commit and a
 description of what changed. It is what you deploy outside development.
 
 Rationale: [Why deploy releases and not branches](/projects/getting-start#why-deploy-releases-and-not-branches).
@@ -26,7 +26,7 @@ Two further rules are checked when you create a release:
 - **The tag is the version prefixed with `v`.** Enter `1.2.0`; the tag created is `v1.2.0`. Do
   not type the `v` yourself.
 
-A pre-release sorts before the version it prepares: `1.2.0-rc.1` comes before `1.2.0`. That is
+A pre-release sorts before the version it prepares, so `1.2.0-rc.1` comes before `1.2.0`. That is
 what lets you publish release candidates and then the final version.
 
 ## Which number to increase
@@ -49,7 +49,7 @@ other.
 | Marker | Meaning |
 |---|---|
 | **Draft** | The release is being prepared and is not published yet |
-| **Pre** | A pre-release: a candidate, not meant for production |
+| **Pre** | A pre-release, meaning a candidate that is not meant for production |
 
 ## What a release contains
 

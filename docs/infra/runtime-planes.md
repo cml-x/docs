@@ -20,7 +20,7 @@ What differs between the two kinds is who operates the cluster and where it runs
 | Targets, environments, deployments | Identical | Identical |
 
 Once a cluster is a runtime plane, its provider, its distribution and its location no longer
-matter to what you deploy: the console shows them for information.
+matter to what you deploy, and the console shows them for information.
 
 ## Attributes of a runtime plane
 
@@ -83,7 +83,7 @@ on it. Nothing is installed in a namespace until an environment bound to it acti
 
 ### Removing a runtime plane
 
-**Delete cluster** disconnects it. Delete its environments and targets first: workloads already
+**Delete cluster** disconnects it. Delete its environments and targets first, because workloads already
 running on the cluster are not removed by the disconnection.
 
 ## Related pages

@@ -23,7 +23,7 @@ Four objects take part in routing a request. Each decides one thing, and each is
 
 | Object | Decides | You manage it in |
 |---|---|---|
-| **Gateway** | Who can reach it at all: the internet, or the platform only | [API Gateways](/api-manager/gateway) |
+| **Gateway** | Who can reach it at all, the internet or the platform only | [API Gateways](/api-manager/gateway) |
 | **Access point** | The port, the kind of traffic, and (for HTTPS) the certificate | The gateway |
 | **API instance** | Which requests are for this API (by host name and path) and which service answers | [API Instances](/api-manager/api-instances) |
 | **Policy** | Whether a request may go on, and how the gateway treats it | [Policies](/api-manager/policies) |
@@ -34,7 +34,7 @@ Four objects take part in routing a request. Each decides one thing, and each is
 1. The request arrives on an **access point** of the gateway.
 2. Among the API instances published on that access point, the gateway keeps those whose **host
    name** matches the one of the request.
-3. Among those, it keeps the one whose **path** matches best: the longest prefix wins.
+3. Among those, it keeps the one whose **path** matches best, which means the longest prefix wins.
 4. If none matches, the gateway answers `404`.
 
 | Request | API instances published | Goes to |
@@ -50,10 +50,10 @@ Where TLS ends decides who holds the certificate and what the gateway can see. O
 | Access point | The gateway | Your service receives |
 |---|---|---|
 | **HTTPS** | Ends the encryption with its certificate, reads the request | Plain HTTP |
-| **TLS** | Does not decrypt: it reads only the name asked for, then forwards | The encrypted connection, which it must decrypt itself |
+| **TLS** | Does not decrypt. It reads only the name asked for, then forwards | The encrypted connection, which it must decrypt itself |
 | **HTTP**, **TCP** | Forwards as it is | What the caller sent |
 
-Policies that read the request (a key, a token, a header) need the gateway to see it: they
+Policies that read the request (a key, a token, a header) need the gateway to see it, so they
 apply to HTTP and HTTPS access points, not to TLS or TCP ones.
 
 ## Policy evaluation order
@@ -67,7 +67,7 @@ A request passes, in this order:
 5. the service.
 
 A policy attached to an **API instance** takes precedence over the same kind of policy attached
-to its **gateway**: the gateway's applies to the APIs that have none of their own.
+to its **gateway**. The gateway's applies to the APIs that have none of their own.
 
 ## DNS and wiring automated by the platform
 

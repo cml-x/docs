@@ -20,13 +20,13 @@ Open the environment, go to **Camel Integration**, then **Activate Camel integra
 | Field | What it is | Default |
 |---|---|---|
 | **Version** | The version of Camel K that builds and runs the integrations of this environment. Its chart and its operator image are published together under the same version. | `2.11` |
-| **Runtime** | The runtime integrations are built for: Quarkus, or the legacy Quarkus runtime. | Quarkus |
+| **Runtime** | The runtime integrations are built for, either Quarkus or the legacy Quarkus runtime. | Quarkus |
 | **Runtime Version** | Only for the legacy runtime. | — |
 | **Base Image** | The image integrations are built on, chosen from the images the platform offers. | OpenJDK 17 (Microsoft, distroless) |
 
 These fields can be changed later from the **Properties** tab of the service.
 
-Saving opens **Apply**, as the **Apply** button of the environment does: choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
+Saving opens **Apply**, as the **Apply** button of the environment does. Choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
 
 ## Service Settings
 
@@ -42,8 +42,8 @@ The container registry the integrations of this environment are published to.
 |---|---|---|
 | **Address** | The address of the registry, such as `ghcr.io` or `registry.example.com:5000`. | `ghcr.io` |
 | **Organization** | The organization, or the prefix of the repositories, inside the registry. | — |
-| **Credentials** | The credentials of the registry: a configuration of the kind [Image Registry](/config-sources/templates#image-registry). | — |
-| **Certificate Authority** | The certificate authority of the registry, when it is a private one: a [TLS Certificate](/config-sources/templates#tls-certificate) or a [Secure Resources File](/config-sources/templates#secure-resources-file). | None |
+| **Credentials** | The credentials of the registry, as a configuration of the kind [Image Registry](/config-sources/templates#image-registry). | — |
+| **Certificate Authority** | The certificate authority of the registry, when it is a private one. It is a [TLS Certificate](/config-sources/templates#tls-certificate) or a [Secure Resources File](/config-sources/templates#secure-resources-file). | None |
 | **Skip Certificate Check** | Allow connections to the registry without verifying its certificate. | Off |
 
 :::warning[A wrong registry setting fails every build]
@@ -78,7 +78,7 @@ How the integrations of this environment are built. Each build runs in a pod of 
 
 | Field | What it is | Default |
 |---|---|---|
-| **Build Order** | In which order waiting builds run: one after the other, by dependencies, or first in first out. | One after the other |
+| **Build Order** | In which order waiting builds run. The choices are one after the other, by dependencies, or first in first out. | One after the other |
 | **CPU Request**, **Memory Request** | What a build asks for. | 200m, 512Mi |
 | **CPU Limit**, **Memory Limit** | The most a build may use. | 1000m, 1Gi |
 | **Build Timeout** | The longest a build may take, such as `10m`. | — |
@@ -105,7 +105,7 @@ From the page of the environment itself, both act on every service that is confi
 
 ## Behavior and limits
 
-- Each environment has its **own** operator: what you set here does not affect another
+- Each environment has its **own** operator, so what you set here does not affect another
   environment.
 - A change of registry or of base image applies to the integrations built **after** it. Deploy an
   integration again for it to be rebuilt.

@@ -26,7 +26,7 @@ Click **Create Role**. The wizard has three steps.
 ### Step 1. Identify the role
 
 - **Name**: type `Platform Editor`. The key is derived automatically (`platform-editor-access`).
-  You do not need to type "Access": it is added for you when you continue.
+  You do not need to type "Access", since it is added for you when you continue.
 - **Group** *(optional)*: a label such as `management` to organize the list.
 - **Import permissions from JSON** *(optional)*: start from a file exported from another role
   instead of ticking everything by hand. See [Import and export](#import-and-export).

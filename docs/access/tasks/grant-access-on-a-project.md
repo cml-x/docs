@@ -29,7 +29,7 @@ Grant the smallest role that covers the work, restricted to the environments the
 
 ## Behavior and limits
 
-- An authorization can be deactivated without being deleted: the user loses the access, and gets it back when it is reactivated.
+- An authorization can be deactivated without being deleted. The user loses the access, and gets it back when it is reactivated.
 - Give the smallest role that lets the person do their work, and restrict it to the environments they work in.
 
 ## See also

@@ -22,7 +22,7 @@ A team governs access to source. What someone may deploy or expose is granted by
 {/* screenshot: projects-tasks-manage-a-team */}
 
 1. Open the team.
-2. Add a member: search the user and select them.
+2. To add a member, search the user and select them.
 3. Set the **Permission Level** of the team on its repositories.
 
 ## Behavior and limits
@@ -32,5 +32,5 @@ A team governs access to source. What someone may deploy or expose is granted by
 
 ## See also
 
-- [Project Manager: getting started](/projects/getting-start)
+- [Getting started with Project Manager](/projects/getting-start)
 - [RBAC principles](/access/rbac-principles)

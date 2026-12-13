@@ -18,7 +18,7 @@ receives them. The options it shares with other destinations are in
 
 | Option | See |
 |---|---|
-| **Authentication** | Basic authentication: **Credentials Secret**, **Username Key**, **Password Key** ([Authentication](/infra/log-destinations/options#authentication)) |
+| **Authentication** | Basic authentication, with **Credentials Secret**, **Username Key** and **Password Key** ([Authentication](/infra/log-destinations/options#authentication)) |
 | **TLS** | [TLS](/infra/log-destinations/options#tls), with **Verify Mode**, **TLS Version**, **Private Key Passphrase Secret** and **Cipher Suites** |
 | **Headers** | Below |
 | **Settings** | Below |
@@ -38,7 +38,7 @@ receives them. The options it shares with other destinations are in
 ## Recommended Settings
 
 - **Endpoint** in HTTPS, with **Verify Mode** on its default, verify peer.
-- No key or token in **Static Headers**: their values are stored with the destination, in clear. A
+- No key or token in **Static Headers**, since their values are stored with the destination, in clear. A
   service that takes a key in a header and nothing else is better reached through **Authentication**
   when it accepts basic authentication.
 - **JSON Array** on when the service reads a batch as one JSON document; off when it reads one entry

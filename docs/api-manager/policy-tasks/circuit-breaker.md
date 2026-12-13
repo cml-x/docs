@@ -10,10 +10,10 @@ Stop sending traffic to a service that is overwhelmed, by capping what the gatew
 A backend that slows down makes requests pile up in front of it, which slows it further. A circuit breaker caps how many connections and requests the gateway keeps open to the backend; beyond the cap it answers `503` at once, which lets the backend recover and lets callers fail fast.
 
 :::tip[Size the caps from normal traffic]
-Set them above the peak you observe in the gateway metrics, not at the default: too low a cap rejects healthy traffic.
+Set them above the peak you observe in the gateway metrics, not at the default. Too low a cap rejects healthy traffic.
 :::
 
-Every parameter and its default: [reference](/api-manager/reference/backend-traffic-policy#circuit-breaker).
+Every parameter and its default are in the [reference](/api-manager/reference/backend-traffic-policy#circuit-breaker).
 
 ## Use cases
 
@@ -29,7 +29,7 @@ When a service slows down under load and makes things worse by receiving more.
 
 1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Backend traffic** policies and add the rule **circuit breaker**.
-3. Lower the caps that fit your service: connections, waiting requests, parallel requests, parallel retries.
+3. Lower the caps that fit your service, among connections, waiting requests, parallel requests and parallel retries.
 4. Deploy.
 
 ## Parameters
@@ -44,7 +44,7 @@ When a service slows down under load and makes things worse by receiving more.
 ## Behavior and limits
 
 - A request beyond a cap is refused at once with `503`, instead of waiting.
-- The defaults are high: measure what your service handles before lowering them.
+- The defaults are high, so measure what your service handles before lowering them.
 
 ## See also
 

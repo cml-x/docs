@@ -40,7 +40,7 @@ With one replica, every restart (a deployment, a node drain) is an interruption.
 
 - Applying this setting restarts the integration; it does not rebuild its image.
 - `1000m` is one core. Memory is written `128Mi`, `1Gi`.
-- An integration stopped for using too much memory restarts in a loop: raise the memory limit.
+- When an integration stopped for using too much memory restarts in a loop, raise the memory limit.
 - Two instances or more keep the integration answering while one restarts.
 
 ## See also

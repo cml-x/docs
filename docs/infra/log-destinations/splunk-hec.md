@@ -35,7 +35,7 @@ A **Splunk** destination sends the logs of the environment as events to an HTTP 
 ## Recommended Settings
 
 - **Protocol** HTTPS, with **Skip SSL Verification** off.
-- A token whose allowed indices are those of the logs, and **Index** among them: an index the token
+- A token whose allowed indices are those of the logs, and **Index** among them, because an index the token
   does not allow refuses every event.
 - **Sourcetype** `_json` for logs written as JSON, so that Splunk reads their fields.
 - **Batch Size** at most the `max_content_length` of the collector's `limits.conf`.

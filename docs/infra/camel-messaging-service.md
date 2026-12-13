@@ -20,17 +20,17 @@ Open the environment, go to **Camel Messaging**, then **Activate Camel messaging
 |---|---|---|
 | **Version** | The version of the operator chart, which is also the version of its operator. | `0.2.0` |
 
-Saving opens **Apply**, as the **Apply** button of the environment does: choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
+Saving opens **Apply**, as the **Apply** button of the environment does. Choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
 
 ## Operator Scope
 
 The service installs the Helm chart `oci://ghcr.io/cml-x/charts/cms-operator` in the namespace of
-the environment. The operator is started with `--watch-namespace`: its cache holds that namespace
+the environment. The operator is started with `--watch-namespace`, so its cache holds that namespace
 only, and it has a `Role` there rather than cluster-wide rights.
 
 | | |
 |---|---|
-| CRDs | `clusters`, `users`, `topics` and `usergroups` of `cms.camelx.io`. They are in the `crds/` folder of the chart: the first environment of a workload cluster creates them, and each upgrade of the service replaces them with those of its version. |
+| CRDs | `clusters`, `users`, `topics` and `usergroups` of `cms.camelx.io`. They are in the `crds/` folder of the chart. The first environment of a workload cluster creates them, and each upgrade of the service replaces them with those of its version. |
 | User roles | The cluster-wide roles of the chart are not installed by an environment. |
 
 ## Service Status
@@ -46,7 +46,7 @@ only, and it has a `Role` there rather than cluster-wide rights.
 
 ## Service Removal
 
-Recycle or remove the service only once the environment holds no cluster, user or topic: the
+Recycle or remove the service only once the environment holds no cluster, user or topic, because the
 operator is what releases them when they are deleted.
 
 ## See also

@@ -3,7 +3,7 @@ title: Architecture and Request Path
 sidebar_position: 0.5
 ---
 
-A call to one of your APIs crosses the same four stages whatever the API: an entry that depends
+A call to one of your APIs crosses the same four stages whatever the API. They are an entry that depends
 on the exposure of the gateway, the proxy of the gateway, a route, and the service that answers.
 
 ![A caller enters through the exposure of the gateway (public or internal), then the gateway proxy ends TLS on an access point, matches an API instance, applies its policies and forwards to an integration or to an upstream](/img/api-manager/api-delivery.drawio.png)
@@ -19,7 +19,7 @@ reached at all, before any route or policy is looked at.
 | **Internal** | Only what runs inside the platform | An address inside the platform, no load balancer facing outside |
 
 To publish the same service to partners and to other teams, use two gateways with two
-exposures: nothing has to change in the service. [API Gateway Reference](/api-manager/gateway)
+exposures, and nothing has to change in the service. [API Gateway Reference](/api-manager/gateway)
 describes each mode.
 
 ## Proxy access point, route and policies

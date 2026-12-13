@@ -24,7 +24,7 @@ On `orders-api`, choose **Add Capability**, then **Storage**, a tab of the overv
 
 In **Storages**, add:
 
-- `orders-data` at `/var/orders`, **Persistent**, `5Gi`: the claim is created with the default
+- `orders-data` at `/var/orders`, **Persistent**, `5Gi`, for which the claim is created with the default
   storage class of the cluster;
 - `scratch` at `/tmp/orders`, **Volatile**, for temporary files.
 
@@ -62,13 +62,13 @@ restarts:
 
 ## Replicas and access modes
 
-A persistent storage is mounted read-write by one node at a time (`ReadWriteOnce`): it cannot back
+A persistent storage is mounted read-write by one node at a time (`ReadWriteOnce`), so it cannot back
 several replicas spread over nodes. With more than one replica, keep the state outside the
 integration, in a database or an object store.
 
 ## Verification
 
-- Restart the integration: the files under `/var/orders` are still there, those under
+- Restart the integration. The files under `/var/orders` are still there, those under
   `/tmp/orders` are gone.
 
-Next: [build from Git](/tutorial/from-git).
+Next, [build from Git](/tutorial/from-git).

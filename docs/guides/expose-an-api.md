@@ -14,17 +14,17 @@ Until a security policy is added, anyone who can reach the gateway can call the 
 
 ## Prerequisites
 
-- A running service: an integration with **Expose HTTP Endpoint** on, or an
+- A running service, either an integration with **Expose HTTP Endpoint** on or an
   [upstream](/api-manager/upstreams) for a service outside the environment.
 - A [domain](/api-manager/domains) attached to the environment, for a public host name.
 - For HTTPS, a **TLS Certificate** configuration covering the host name.
 
 ## Procedure
 
-1. In **API Manager**, **API Gateways**: create a gateway, or reuse one. Choose its exposure,
-   **Public**, **Private** or **Internal**, and add an access point: HTTPS on 443 with the
+1. In **API Manager**, **API Gateways**, create a gateway or reuse one. Choose its exposure,
+   **Public**, **Private** or **Internal**, and add an access point, HTTPS on 443 with the
    certificate.
-2. In **API Instances**: create the API. Choose the gateway and the access point, the host name,
+2. In **API Instances**, create the API. Choose the gateway and the access point, the host name,
    then the backend service and its port.
 3. Add policies as needed: [authentication](/guides/secure-an-api),
    [rate limiting](/api-manager/policy-tasks/rate-limit),
@@ -47,5 +47,5 @@ The kind of access point you choose decides what kind of route the API instance 
 curl -i https://orders.example.com/orders
 ```
 
-Response codes and what they point to: [Request routing](/api-manager/how-requests-are-routed).
-A complete example: [tutorial, step 8](/tutorial/expose).
+Response codes and what they point to are in [Request routing](/api-manager/how-requests-are-routed).
+A complete example is in [tutorial, step 8](/tutorial/expose).

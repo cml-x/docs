@@ -11,7 +11,7 @@ A request crosses several controls before it reaches your service. Each layer st
 
 | Layer | Control | Where |
 |---|---|---|
-| Network reachability | Exposure mode of the gateway: Public, Private, Internal | [API Gateways](/api-manager/gateway) |
+| Network reachability | Exposure mode of the gateway (Public, Private or Internal) | [API Gateways](/api-manager/gateway) |
 | Transport | TLS on the access point; versions and ciphers | [Client Traffic Policy](/api-manager/reference/client-traffic-policy) |
 | Source | IP allowlist and denylist | [Security Policy](/api-manager/reference/security-policy#ip-allowlist-and-denylist) |
 | Identity | JWT, OIDC, API key, Basic | [Security Policy](/api-manager/reference/security-policy) |
@@ -32,7 +32,7 @@ Read this table from the threat you are worried about to the control that addres
 | Credential stuffing, scraping | Rate limit; IP rules |
 | Slow clients exhausting connections | `requestReceivedTimeout`, `maxConnections` |
 | Downgrade to weak TLS | `tlsMinVersion` |
-| Backend bypassing the gateway | Network policies: ingress to the integration from the gateway only |
+| Backend bypassing the gateway | Network policies that allow ingress to the integration from the gateway only |
 | Header spoofing of identity | Remove identity headers on the way in |
 | Cascading failure of a slow backend | Timeout, circuit breaker |
 

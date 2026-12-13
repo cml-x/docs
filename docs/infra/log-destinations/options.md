@@ -11,12 +11,12 @@ of a search engine. The page of each destination gives what is its own.
 
 The aggregator of the exporter keeps the logs of a destination in a buffer, cut into batches, and
 sends a batch when it is full or when its interval has passed, whichever comes first. A batch that
-fails is sent again, after a longer wait each time, and stays in the buffer until then: logs are
+fails is sent again, after a longer wait each time, and stays in the buffer until then, so logs are
 delayed, not dropped, while the destination is unreachable. With **Temporary** buffer storage
 ([exporter configuration](/infra/log-exporter#exporter-configuration)), what waits is lost if the
 exporter restarts.
 
-A batch the destination refuses for its size is sent again and refused again: it holds back every
+A batch the destination refuses for its size is sent again and refused again, and it holds back every
 log behind it. Keep **Batch Size** under the largest request the destination accepts.
 
 | Field | Where | What it sets | Default |
@@ -33,7 +33,7 @@ The **Buffer** option is offered on Datadog, Elasticsearch, OpenSearch, Loki, Sp
 | A destination that limits its requests | As above | Under that limit |
 
 A shorter interval shows logs sooner and makes more requests. A larger batch makes fewer requests
-and holds more memory in the aggregator while it fills: raise the
+and holds more memory in the aggregator while it fills, so raise the
 [aggregator's resources](/infra/log-exporter#resource-settings) with it.
 
 ## TLS

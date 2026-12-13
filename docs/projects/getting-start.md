@@ -4,12 +4,12 @@ sidebar_position: 1
 ---
 
 Project Manager (**Integration Fabric** in the menu) is where the **source** of your
-integrations lives. Runtime Manager runs things; Project Manager keeps what they are built from:
+integrations lives. Runtime Manager runs things; Project Manager keeps what they are built from, which is
 one Git repository per project, its history, its releases, and the contracts of your APIs and
 messages.
 
 You need it as soon as an integration must be reviewed, versioned or deployed to more than one
-environment. An integration typed inline in the console has none of that: it has no history and
+environment. An integration typed inline in the console has none of that. It has no history and
 cannot be promoted as a fixed version.
 
 ![From a repository to a running integration](/img/projects/source-to-runtime.drawio.png)
@@ -36,8 +36,8 @@ repository contains and how it is used; it is stored as a topic on the repositor
 | Type | Content of the repository | How it is used |
 |---|---|---|
 | **Routes** | Camel routes in YAML, Java or XML DSL | Built and run as an [integration](/runtime/integrations) |
-| **Kamelet** | A Kamelet: a parameterized route template | Applied to an environment, then used in routes as `kamelet:<name>` |
-| **Pipe** | A Pipe: a source Kamelet bound to a sink | Deployed in an environment |
+| **Kamelet** | A Kamelet, which is a parameterized route template | Applied to an environment, then used in routes as `kamelet:<name>` |
+| **Pipe** | A Pipe, which binds a source Kamelet to a sink | Deployed in an environment |
 | **API specification** | An OpenAPI document | Kept in the [schema registry](/projects/schemas) |
 
 If you write integrations, you want **Routes**. Choose **Kamelet** when several teams need the
@@ -67,7 +67,7 @@ lets one release run with different settings in each environment.
 
 ## Where to go next
 
-The usual next step is to create an integration from a template: its repository starts with
+The usual next step is to create an integration from a template, because its repository starts with
 routes that already run, error handling included, instead of an empty project. The templates the
 platform provides are listed in the [RMIA template reference](/projects/template-catalog).
 
@@ -84,7 +84,7 @@ platform provides are listed in the [RMIA template reference](/projects/template
 
 A branch changes with every commit. If production builds from a branch, two deployments a week
 apart can produce two different integrations without anyone deciding it, and a rollback cannot
-say precisely what it returns to. A release removes that uncertainty: `1.4.0` is the same
+say precisely what it returns to. A release removes that uncertainty, since `1.4.0` is the same
 source today and in a year.
 
 ## Why contracts are kept apart from repositories
@@ -92,5 +92,5 @@ source today and in a year.
 A contract is shared by a producer and its consumers, which usually live in different
 repositories and are released at different times. Keeping it in the repository of one of them
 makes the others depend on that repository's history. In the registry, a contract has its own
-identity and its own versions: every party refers to `orders/order-created`, version 3,
+identity and its own versions, so every party refers to `orders/order-created`, version 3,
 whatever the state of the code.

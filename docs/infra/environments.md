@@ -31,14 +31,14 @@ Because an environment only refers to a target, the same model covers very diffe
 | Hybrid | `production`, `production-onprem` | A managed runtime plane and your own cluster |
 
 An integration is bound to each environment it must run in, and is built and deployed separately
-in each. Multi-region is therefore explicit: one binding per region.
+in each. Multi-region is therefore explicit, with one binding per region.
 
 :::tip[Name environments after their stage, not their cluster]
 `production` says what the environment is for; `aws-eu-west-1` only says where it runs. The alias
 is written in lower case, and it names the stream of the logs of the environment.
 :::
 
-An environment is not edited once created: its alias, type and target stay as they were chosen.
+An environment is not edited once created. Its alias, type and target stay as they were chosen.
 To change them, create another environment and bind the integrations to it.
 
 ## Environment services
@@ -52,8 +52,8 @@ healthy, in warning, or not configured yet.
 
 | Service | What it does | Details |
 |---|---|---|
-| **Camel Integration** | Sets the environment up for Apache Camel integrations: an operator of its own that builds and runs them, and its registry, Maven, build and runtime settings. | [Camel Integration Service](/infra/camel-integration-service) |
-| **Camel Messaging** | Sets the environment up for Kafka messaging: an operator of its own that runs its Kafka clusters with their users and topics. | [Camel Messaging Service](/infra/camel-messaging-service) |
+| **Camel Integration** | Sets the environment up for Apache Camel integrations, with an operator of its own that builds and runs them, and its registry, Maven, build and runtime settings. | [Camel Integration Service](/infra/camel-integration-service) |
+| **Camel Messaging** | Sets the environment up for Kafka messaging. An operator of its own runs its Kafka clusters with their users and topics. | [Camel Messaging Service](/infra/camel-messaging-service) |
 | **Logging** | Collects the logs of the environment and sends them to your destinations. | [Log Exporter](/infra/log-exporter) |
 | **Secrets** | Lets the applications of the environment use the configurations of Secret Manager made available to it. | [Secret Service](/infra/secret-service) |
 | **Network** | The rules for traffic in and out of the environment, and its private links to remote networks. | [Network](/infra/network), [Private Links](/infra/private-links) |
@@ -98,7 +98,7 @@ Environments Manager itself, show no selector.
 Changing the environment keeps you on the page you are on. A list shows what the new environment
 holds; the page of a resource that is not bound to it offers to bind it.
 
-The environment a business unit is created with, `sync-<business unit>`, is never offered: it
+The environment a business unit is created with, `sync-<business unit>`, is never offered, because it
 holds resources that belong to the unit as a whole, whose pages do not depend on the selector.
 
 ## Target binding
@@ -107,7 +107,7 @@ An environment is bound to exactly one target, chosen at creation.
 
 By default, a target backs one environment. **Allow target conflict**, at creation, lets several
 environments share one target, for small setups where a namespace per environment is not
-justified. The environments then share that namespace: prefer one target per environment for
+justified. The environments then share that namespace, so prefer one target per environment for
 production.
 
 To move an environment to another cluster or region, bind it to another target, then apply its

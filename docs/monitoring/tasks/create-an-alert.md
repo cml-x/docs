@@ -15,9 +15,9 @@ Alert when the threshold is crossed for several minutes. A single slow request s
 
 ## Prerequisites
 
-- Something running in the environment: an integration, a gateway.
-- The business unit and the environment selected in the console: the views open on them.
-- Where the alert is sent: an address your team reads.
+- Something running in the environment, such as an integration or a gateway.
+- The business unit and the environment selected in the console, because the views open on them.
+- An address your team reads, where the alert is sent.
 
 ## Procedure
 
@@ -31,7 +31,7 @@ Alert when the threshold is crossed for several minutes. A single slow request s
 ## Behavior and limits
 
 - Alert on what a user feels (errors, response time) before alerting on causes.
-- Require the threshold to be crossed for some minutes: a single slow request should wake no one.
+- Require the threshold to be crossed for some minutes, because a single slow request should wake no one.
 - The history of an alert shows when it fired and when it stopped.
 
 ## See also
