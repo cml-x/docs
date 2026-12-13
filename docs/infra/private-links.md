@@ -48,6 +48,9 @@ built around that:
 
 Until step 4, the link is not in error. It shows **Waiting for the remote side**.
 
+When the remote side is a Linux machine, step 3 can be done with the rmia CLI. See
+[Install the Remote Side of a Private Link with rmia](/infra/tasks/install-the-remote-side-of-a-private-link).
+
 ## Create a link
 
 Open the environment, go to **Network**, then **New link**. Creation takes three steps. Every

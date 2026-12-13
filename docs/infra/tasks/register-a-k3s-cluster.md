@@ -1,0 +1,112 @@
+---
+title: Install k3s on a Server and Register It as a Runtime Plane
+sidebar_position: 2
+---
+
+Install a single-node k3s on a server you rent or own, then register it with the platform as a
+[runtime plane](/infra/runtime-planes) of your business unit, so that targets and environments can
+be created on it.
+
+## Use cases
+
+- Run environments on a VPS, an EC2 instance or a VM of your data center, with the same console as
+  the managed runtime planes.
+- Keep the data and the traffic of an environment in a jurisdiction or a network of your choice.
+- Give every business unit of the organization a shared cluster.
+
+## Prerequisites
+
+- The CLI installed and signed in, with a business unit chosen:
+  [Install the rmia CLI and Sign In](/infra/tasks/install-the-rmia-cli).
+- A Linux server with systemd (Ubuntu, Debian, RHEL and derivatives) and a public IP address.
+- SSH access by key, as `root` or as a user with `sudo` without password. On EC2, `ubuntu` or
+  `ec2-user` with the key pair of the instance.
+- The address of the hub of the platform, given by the platform team, to allow on port 6443.
+- These ports open in the firewall of the provider (security group, VPS firewall). `rmia` only
+  sets `ufw` on the server itself.
+
+| Port | From | Why |
+|---|---|---|
+| 22/tcp | Your workstation | SSH, for every command of `rmia` that acts on the server |
+| 6443/tcp | The hub only | Kubernetes API, through which the platform drives the cluster |
+| 80/tcp, 443/tcp | Internet | Gateways of the platform, when the cluster exposes integrations or APIs |
+
+Never open 6443 to the internet. For that reason, `rmia` does not test the API from your
+workstation; the hub does it when the cluster is registered.
+
+## Procedure
+
+1. Install k3s.
+
+   ```sh
+   rmia install k3s --host 198.51.100.7 --user ubuntu --ssh-key ~/.ssh/server.pem \
+     --hub-cidr 203.0.113.10/32
+   ```
+
+   The first time, `rmia` refuses the server because its key is not in `~/.ssh/known_hosts`.
+   Compare the fingerprint it prints with the one of your provider, then run the command again
+   with `--accept-new-host`.
+
+   On the server, `rmia` then
+   - checks the system, the architecture, the CPUs, the memory and the free disk;
+   - writes `/etc/rancher/k3s/config.yaml` with the public address in the certificate of the API
+     (`tls-san`), Traefik disabled so that the gateways of the platform get ports 80 and 443, and the
+     labels of `--node-label`;
+   - downloads `https://get.k3s.io`, prints its sha256 and runs it as a server, at
+     `--k3s-version` or `--channel`, the stable channel otherwise;
+   - allows the hub on 6443 with `ufw`, when `ufw` is installed;
+   - waits for the node to be `Ready`, five minutes at most (`--wait`).
+
+   It finally writes the kubeconfig of the cluster, on the public address, to
+   `~/.rmia/clusters/198.51.100.7.yaml`.
+
+2. Register the cluster.
+
+   ```sh
+   rmia create cluster --name paris-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml \
+     --provider ovh --region eu-west
+   ```
+
+   The platform checks your rights on the business unit, sets the labels `rmia.io/org` and
+   `rmia.io/business-unit` itself, and the hub joins the cluster on port 6443. If the port is
+   closed to the hub, the error shows here.
+
+3. In the console, open **Targets › Create target**. The cluster is listed among the runtime
+   planes of the business unit once it is healthy.
+
+## Register for the whole organization
+
+```sh
+rmia create cluster --name shared-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml --org <organization id>
+```
+
+The cluster is offered to every business unit of the organization. This needs the rights of an
+administrator of the organization.
+
+## Turn on a service of the platform on the cluster
+
+```sh
+rmia enable otel --cluster paris-1
+rmia disable otel --cluster paris-1
+```
+
+A service such as the sending of metrics and traces (`otel`) is set up once by the platform.
+`enable` adds the cluster to the clusters it is deployed on, and `disable` removes it without
+touching the other clusters. The settings of the service come from the platform.
+
+## Behavior and limits
+
+- Every command can be run again, and what is in place is kept. Running `install k3s` again with
+  other options rewrites `config.yaml` and runs the k3s script again, which restarts k3s.
+- Without `--kubeconfig`, `create cluster` reads the kubeconfig from the server over SSH (`--host`,
+  `--user`, `--ssh-key`).
+- A cluster shared by every organization is declared by the platform only, never from the CLI.
+- The kubeconfig in `~/.rmia/clusters/` gives full rights on the cluster. Keep it as you keep an
+  SSH key.
+
+## Related pages
+
+- [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node)
+- [Runtime Planes and BYOC](/infra/runtime-planes)
+- [Target Reference](/infra/targets)
+- [rmia CLI Reference](/infra/rmia-cli)

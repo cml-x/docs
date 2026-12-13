@@ -151,6 +151,23 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
+          "label": "Run Your Own k3s Cluster",
+          "collapsed": true,
+          "items": [
+            "infra/tasks/install-the-rmia-cli",
+            "infra/tasks/register-a-k3s-cluster",
+            "infra/tasks/add-a-k3s-node",
+            "infra/tasks/install-the-remote-side-of-a-private-link"
+          ],
+          "link": {
+            "type": "generated-index",
+            "slug": "/infra/tasks",
+            "title": "Run Your Own k3s Cluster",
+            "description": "Turn a server you operate into a runtime plane with the rmia CLI."
+          }
+        },
+        {
+          "type": "category",
           "label": "Query Telemetry and Alert",
           "collapsed": true,
           "items": [
@@ -560,7 +577,8 @@ const sidebars: SidebarsConfig = {
               ]
             },
             "infra/network",
-            "infra/private-links"
+            "infra/private-links",
+            "infra/rmia-cli"
           ]
         },
         {

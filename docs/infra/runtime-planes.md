@@ -62,6 +62,10 @@ A cluster is connected with a name and its **kubeconfig**. The platform register
 plane, checks its health, and from then on deploys into the namespaces of the targets you create
 on it. Nothing is installed in a namespace until an environment bound to it activates a service.
 
+On a server of your own (VPS, EC2 instance, VM), the [rmia CLI](/infra/rmia-cli) installs k3s
+over SSH and registers the cluster in two commands. See
+[Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster).
+
 ### Requirements
 
 - A Kubernetes API reachable from the control plane.
@@ -91,3 +95,4 @@ running on the cluster are not removed by the disconnection.
 - [Targets](/infra/targets)
 - [Environments](/infra/environments)
 - [Private Links](/infra/private-links)
+- [rmia CLI Reference](/infra/rmia-cli)
