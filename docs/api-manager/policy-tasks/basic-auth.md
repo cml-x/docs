@@ -59,4 +59,4 @@ HTTP/1.1 200 OK
 ## See also
 
 - [Policies](/api-manager/policies): every rule at a glance
-- [Templates: Basic Auth Users](/config-sources/templates#basic-auth-users)
+- [The Basic Auth Users template](/config-sources/templates#basic-auth-users)

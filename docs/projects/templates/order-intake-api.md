@@ -1,7 +1,7 @@
 ---
 title: "Order Intake API with Transactional Outbox"
 sidebar_label: "Order Intake API with Transactional Outbox"
-description: "Contract-first order API: JSON Schema validation, Idempotency-Key, order and event stored in one statement, transactional outbox relayed to Kafka."
+description: "Contract-first order API with JSON Schema validation, Idempotency-Key, order and event stored in one statement, transactional outbox relayed to Kafka."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "api", "openapi", "idempotency", "outbox", "kafka", "postgresql"]
 ---
 
@@ -44,11 +44,11 @@ Under `src/main/resources`, one file per route, error handling configuration and
 
 #### Why an outbox
 
-Writing the order and then publishing to Kafka leaves two windows: the order
-stored and the event lost when Kafka fails, or the event sent for an order whose
+Writing the order and then publishing to Kafka leaves two windows. Either the order is
+stored and the event lost when Kafka fails, or the event is sent for an order whose
 transaction then failed. Here the event is a row of the same statement as the
-order: both exist or neither does. The relay publishes it afterwards and marks it
-published only once Kafka has taken it. Delivery is at least once: a crash
+order, so both exist or neither does. The relay publishes it afterwards and marks it
+published only once Kafka has taken it. Delivery is at least once. A crash
 between the publication and the mark sends the event again, so consumers should
 use the `orderId` key to recognise it.
 
@@ -78,31 +78,31 @@ API on a gateway in API Manager with the contract in `api/orders-api.yaml`.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Order Intake API with Transactional Outbox*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `b2b-orders-api`, not `order-intake-api` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `DB_PASSWORD`, available in the environment.
 - **Kafka topics** — the topics named by `kafka.topic`, created on the cluster.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — one, or more if consumers accept the rare duplicate event.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — one, or more if consumers accept the rare duplicate event.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 8. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -110,12 +110,12 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
 | `quarkus.datasource.jdbc.url` | `jdbc:postgresql://localhost:5432/orders` | JDBC address of the database. | `jdbc:postgresql://<host>:<port>/<database>`; add `?sslmode=require` for a database that requires TLS. | Property file of the integration, one per environment |
-| `quarkus.datasource.username` | `orders` | Database user. | The user needs the rights the migrations and the queries use: create the tables once, then read and write them. | Property file of the integration, one per environment |
+| `quarkus.datasource.username` | `orders` | Database user. | The user needs the rights the migrations and the queries use, enough to create the tables once, then read and write them. | Property file of the integration, one per environment |
 | `quarkus.datasource.password` | `${DB_PASSWORD:}` | Password of the database user. | Read from the environment, never written in the file. | Stored configuration in Secret Manager, given to the integration as the environment variable `DB_PASSWORD` |
 | `quarkus.flyway.migrate-at-start` | `true` | Applies the migrations of `db/migration` at start-up. | Creates the tables the routes use, and upgrades them when a new migration is added. Set it to `false` only when a DBA applies the migrations. | Property file of the integration; the default suits most cases |
 | `kafka.brokers` | `localhost:9092` | Kafka bootstrap servers. | Comma-separated `host:port`. A secured cluster also needs `camel.component.kafka.security-protocol`, `sasl-mechanism` and `sasl-jaas-config` in the same property file, the JAAS configuration from a stored configuration. | Property file of the integration, one per environment |
@@ -138,10 +138,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -149,7 +149,7 @@ The template takes in requests that must be recorded exactly once, even when the
 
 ### B2B order API for distributors (wholesale, industrial supplies)
 
-Distributors' purchasing systems send orders directly, machine to machine. Their networks are unreliable: they send again when they get no answer.
+Distributors' purchasing systems send orders directly, machine to machine. Their networks are unreliable, so they send again when they get no answer.
 
 | Role | System | Hosting | Protocol |
 |---|---|---|---|
@@ -186,5 +186,5 @@ Internal applications submit payment instructions to the payment hub. A duplicat
 
 ### When it does not fit
 
-- The request must be answered with data from other systems: see [`rest-to-https`](/projects/templates/rest-to-https).
-- Nothing needs to be stored by the integration: publish directly, as [`crm-webhook-to-kafka`](/projects/templates/crm-webhook-to-kafka) does.
+- If the request must be answered with data from other systems, see [`rest-to-https`](/projects/templates/rest-to-https).
+- When nothing needs to be stored by the integration, publish directly, as [`crm-webhook-to-kafka`](/projects/templates/crm-webhook-to-kafka) does.

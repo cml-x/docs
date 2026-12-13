@@ -68,4 +68,4 @@ camel.main.streamCachingEnabled=true
 
 - [Integrations](/runtime/integrations): every setting at a glance
 - [Change how an integration is built](/runtime/settings/build)
-- [Tutorial: configure it](/tutorial/configure)
+- [Tutorial on configuring it](/tutorial/configure)

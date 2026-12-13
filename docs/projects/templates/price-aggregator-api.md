@@ -1,11 +1,11 @@
 ---
 title: "Supplier Price Aggregator API"
 sidebar_label: "Supplier Price Aggregator API"
-description: "Supplier price API: parallel scatter-gather with a timeout, every answer in one format, best sellable offer and the suppliers left out."
+description: "Supplier price API by parallel scatter-gather with a timeout, every answer in one format, best sellable offer and the suppliers left out."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "api", "scatter-gather", "multicast", "timeout", "jsonata"]
 ---
 
-Supplier price aggregation API: parallel scatter-gather with a timeout and partial answers.
+Supplier price aggregation API with parallel scatter-gather, a timeout and partial answers.
 
 Template `price-aggregator-api` of the [RMIA Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -89,28 +89,28 @@ gateway in API Manager.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Supplier Price Aggregator API*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `parts-pricing-api`, not `price-aggregator-api` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Compute**: replicas — two or more.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Compute**, set the replicas — two or more.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 7. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -118,12 +118,12 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
 | `suppliers.timeout` | `2000` | Milliseconds the API waits for the suppliers. | A supplier slower than this is reported in `missing`; the answer comes back on time anyway. | Property file of the integration; the default suits most cases |
-| `suppliers.names` | `northwind,contoso,fabrikam,tailspin` | Suppliers expected in every answer. | Must match the pipelines of `route-quote.camel.yaml`: a supplier added here also needs its pipeline and its mapping. | Property file of the integration, one per environment |
+| `suppliers.names` | `northwind,contoso,fabrikam,tailspin` | Suppliers expected in every answer. | Must match the pipelines of `route-quote.camel.yaml`. A supplier added here also needs its pipeline and its mapping. | Property file of the integration, one per environment |
 | `suppliers.northwind.url` | `https://api.northwind.example` | Base address of the Northwind API. | Called as `<url>/prices/{sku}`. | Property file of the integration, one per environment |
 | `suppliers.contoso.url` | `https://api.contoso.example` | Base address of the Contoso API. | Called as `<url>/prices/{sku}`. | Property file of the integration, one per environment |
 | `suppliers.fabrikam.url` | `https://api.fabrikam.example` | Base address of the Fabrikam API. | Called as `<url>/prices/{sku}`. | Property file of the integration, one per environment |
@@ -142,10 +142,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -187,5 +187,5 @@ A travel agency platform shows a hotel's best available rate across several chan
 
 ### When it does not fit
 
-- One backend is enough: see [`rest-to-https`](/projects/templates/rest-to-https).
-- The answers must all arrive, whatever the delay: use an aggregator over Kafka instead of a synchronous API.
+- When one backend is enough, see [`rest-to-https`](/projects/templates/rest-to-https).
+- If the answers must all arrive, whatever the delay, use an aggregator over Kafka instead of a synchronous API.

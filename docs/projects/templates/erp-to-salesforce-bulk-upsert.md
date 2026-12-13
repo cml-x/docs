@@ -1,11 +1,11 @@
 ---
 title: "ERP Accounts to Salesforce, Bulk API 2.0"
 sidebar_label: "ERP Accounts to Salesforce, Bulk API 2.0"
-description: "ERP accounts to Salesforce with Bulk API 2.0: incremental read, upsert by external id, job followed to its end, refused rows kept with their reason."
+description: "ERP accounts to Salesforce with Bulk API 2.0, by incremental read, upsert by external id, job followed to its end, refused rows kept with their reason."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "salesforce", "bulk-api", "erp", "sync", "postgresql", "crm"]
 ---
 
-ERP accounts to Salesforce with Bulk API 2.0: upsert by external id, job follow-up, refused rows kept.
+ERP accounts to Salesforce with Bulk API 2.0, upserted by external id, with job follow-up and refused rows kept.
 
 Template `erp-to-salesforce-bulk-upsert` of the [RMIA Template Reference](/projects/template-catalog), category **Salesforce**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -48,11 +48,11 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | the job is still running after `sync.max-polls` checks | same; the job goes on in Salesforce and the next run sends the accounts again |
 | the ERP database unreachable | same |
 
-Sending the same accounts again is harmless: an upsert by external id updates
+Sending the same accounts again is harmless, because an upsert by external id updates
 the account it finds. A refused account is fixed in the ERP; its new
 `updated_at` makes the next run send it again.
 
-Tested against PostgreSQL and a Bulk API 2.0 mock: three accounts sent, one
+Tested against PostgreSQL and a Bulk API 2.0 mock with three accounts sent, one
 refused for a missing `Name` and kept in `sync_errors`, the position moved past
 the batch; then the job creation answered 503, the run failed and the position
 stayed; then the next run sent the new account.
@@ -72,19 +72,19 @@ State and Country picklists enabled, send `BillingCountryCode` (`FR`) instead of
 
 ### Things worth knowing
 
-- The job's `Job` object carries `java.time.Instant` dates: it is serialised with
+- The job's `Job` object carries `java.time.Instant` dates, so it is serialised with
   the `JavaTimeModule` of Jackson.
 - A job costs a handful of API calls whatever its size — create, upload, close,
   and one per status check, which `sync.poll-delay` sets — instead of one per
   record; Bulk API 2.0 has its own daily limit on records processed.
-- The Quartz trigger is `stateful`: a run that lasts longer than the interval
+- The Quartz trigger is `stateful`, which means a run that lasts longer than the interval
   is not started twice.
 
 ### What was tested, and what was not
 
 The Bulk API 2.0 calls were answered by WireMock, following the shapes of the
 Salesforce documentation; a real org was not reached. Test against a Developer
-Edition org before production: field-level security and validation rules decide
+Edition org before production, since field-level security and validation rules decide
 which rows Salesforce refuses.
 
 ### Deploying on RMIA Platform
@@ -93,44 +93,44 @@ See [How to use](#how-to-use). Run a single replica.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *ERP Accounts to Salesforce, Bulk API 2.0*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `erp-accounts-to-salesforce`, not `erp-to-salesforce-bulk-upsert` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `DB_PASSWORD`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET`, available in the environment.
 - **Database** — the ERP database reachable, with a user that reads the accounts; Flyway creates `sync_state` and `sync_errors` next to them.
 - **Salesforce** — the custom fields `ERP_Id__c` (External ID, Unique) and `VAT_Number__c` on Account; a connected app with the client credentials flow, whose run-as user may create and edit accounts and use the Bulk API.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`, `SF_CLIENT_ID=secret:<configuration>/<key>`, `SF_CLIENT_SECRET=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — one.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`, `SF_CLIENT_ID=secret:<configuration>/<key>`, `SF_CLIENT_SECRET=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — one.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
 | `quarkus.datasource.jdbc.url` | `jdbc:postgresql://localhost:5432/erp` | JDBC address of the database. | `jdbc:postgresql://<host>:<port>/<database>`; add `?sslmode=require` for a database that requires TLS. | Property file of the integration, one per environment |
-| `quarkus.datasource.username` | `sync` | Database user. | The user needs the rights the migrations and the queries use: create the tables once, then read and write them. | Property file of the integration, one per environment |
+| `quarkus.datasource.username` | `sync` | Database user. | The user needs the rights the migrations and the queries use, enough to create the tables once, then read and write them. | Property file of the integration, one per environment |
 | `quarkus.datasource.password` | `${DB_PASSWORD:}` | Password of the database user. | Read from the environment, never written in the file. | Stored configuration in Secret Manager, given to the integration as the environment variable `DB_PASSWORD` |
 | `quarkus.flyway.migrate-at-start` | `true` | Applies the migrations of `db/migration` at start-up. | Creates the tables the routes use, and upgrades them when a new migration is added. Set it to `false` only when a DBA applies the migrations. | Property file of the integration; the default suits most cases |
 | `camel.component.salesforce.login-url` | `https://mycompany.my.salesforce.com` | Address the integration logs in at. | The My Domain URL of the org (`https://<domain>.my.salesforce.com`), which the client credentials flow requires; for a sandbox, its own My Domain URL. | Property file of the integration, one per environment |
@@ -154,16 +154,16 @@ Kept as they are; listed so that their role is known.
 | `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | Monitoring reads the route and JVM metrics from there. |
 | `quarkus.datasource.db-kind` | `postgresql` | Kind of database. | The driver and the migrations are written for PostgreSQL. |
 | `quarkus.datasource.devservices.enabled` | `false` | Stops Quarkus from starting a database container of its own in dev mode. | The integration always uses the database it is given. |
-| `quarkus.flyway.baseline-on-migrate` | `true` | Accepts a database that already has tables. | The customer tables exist before the integration: Flyway starts its history next to them instead of refusing the schema. |
+| `quarkus.flyway.baseline-on-migrate` | `true` | Accepts a database that already has tables. | The customer tables exist before the integration, so Flyway starts its history next to them instead of refusing the schema. |
 | `quarkus.flyway.baseline-version` | `0` | Version given to the existing schema. | `0`, so that the migration `V1` of the template still runs. |
 | `camel.component.salesforce.authentication-type` | `CLIENT_CREDENTIALS` | OAuth flow used to log in to Salesforce. | `CLIENT_CREDENTIALS`: a connected app with the client credentials flow enabled and a run-as user. `JWT` needs a keystore instead of a secret. |
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -172,7 +172,7 @@ the system that owns them.
 
 ### Customer accounts from the ERP (manufacturing, distribution)
 
-The ERP owns customers: legal name, VAT number, billing address, credit status.
+The ERP owns customers, with their legal name, VAT number, billing address and credit status.
 Sales must see the same in Salesforce, for 80,000 accounts.
 
 | Role | System | Hosting | Protocol |
@@ -213,6 +213,6 @@ contracts managed in a billing system.
 
 ### When it does not fit
 
-- A few changes that must arrive within seconds: call the REST API per record
+- For a few changes that must arrive within seconds, call the REST API per record
   (`upsertSObject`), or `composite` for small groups.
-- Changes go from Salesforce to other systems: see [`salesforce-cdc-to-kafka`](/projects/templates/salesforce-cdc-to-kafka).
+- When changes go from Salesforce to other systems, see [`salesforce-cdc-to-kafka`](/projects/templates/salesforce-cdc-to-kafka).

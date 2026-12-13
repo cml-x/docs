@@ -1,7 +1,7 @@
 ---
 title: "PostgreSQL Change Data Capture to Kafka"
 sidebar_label: "PostgreSQL Change Data Capture to Kafka"
-description: "PostgreSQL change data capture with Debezium: one Kafka topic per table, keyed by primary key; capture waits for Kafka rather than lose a change."
+description: "PostgreSQL change data capture with Debezium, one Kafka topic per table, keyed by primary key; capture waits for Kafka rather than lose a change."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "cdc", "debezium", "postgresql", "kafka"]
 ---
 
@@ -36,10 +36,10 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | a change cannot be turned into an event | retried `cdc.max-redeliveries` times, then sent as it is to `kafka.error-topic` |
 | the application stops | Debezium resumes from the offset file at the next start, without a new snapshot |
 
-Why Kafka failures are never dead-lettered: Debezium moves its position once the
+Kafka failures are never dead-lettered because Debezium moves its position once the
 route returns, whatever happened. A change sent to an error topic on the same
 unreachable broker, or given up after a few retries, would be skipped for good.
-This was tested by stopping Kafka for 90 s while a row was inserted: the change
+This was tested by stopping Kafka for 90 s while a row was inserted. The change
 was retried 13 times and published once Kafka was back.
 
 ### Preparing the database
@@ -73,7 +73,7 @@ or a DBA creates it beforehand.
 
 ### Things worth knowing
 
-- A replication slot keeps the log until it is read: an integration stopped for
+- A replication slot keeps the log until it is read, so an integration stopped for
   days makes the database keep its WAL. Monitor `pg_replication_slots`.
 - Delete the slot (`pg_drop_replication_slot`) when the integration is removed.
 - The offset file must survive a restart, or the next start takes a new snapshot.
@@ -82,45 +82,45 @@ or a DBA creates it beforehand.
 
 Create the integration from this template, mount a persistent volume at the
 directory of `cdc.offset-file` (Storages in Runtime Manager), keep the database
-password in Secret Manager as `CDC_DB_PASSWORD`, and run a single replica: two
+password in Secret Manager as `CDC_DB_PASSWORD`, and run a single replica, because two
 engines on the same slot would compete for it.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *PostgreSQL Change Data Capture to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `erp-orders-cdc`, not `cdc-postgres-to-kafka` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `CDC_DB_PASSWORD`, available in the environment.
 - **Storage** — a volume for the directory of `cdc.offset-file`, persistent.
 - **Database** — the source database prepared for logical replication (see the Home page).
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `CDC_DB_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Volumes**: mount the volume at the directory of `cdc.offset-file`.
-7. **Add Capability**, **Compute**: replicas — one: two engines would compete for the slot.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `CDC_DB_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Volumes**, mount the volume at the directory of `cdc.offset-file`.
+7. Under **Add Capability**, **Compute**, set the replicas — one, because two engines would compete for the slot.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -132,10 +132,10 @@ The values in `application.properties` are defaults for running the project loca
 | `cdc.database.password` | `${CDC_DB_PASSWORD:}` | Password of the replication user. | Read from the environment, never written in the file. | Stored configuration in Secret Manager, given to the integration as the environment variable `CDC_DB_PASSWORD` |
 | `cdc.topic-prefix` | `shop` | First part of the topic names. | Topics are `<prefix>.<schema>.<table>`; create them before the first deployment. | Property file of the integration, one per environment |
 | `cdc.tables` | `public.customers,public.orders` | Tables captured, as `schema.table`, comma-separated. | A table added later is captured from that moment on, without its existing rows. | Property file of the integration, one per environment |
-| `cdc.slot` | `camel_cdc` | Logical replication slot. | One slot per integration: two integrations on the same slot compete for its changes. | Property file of the integration, one per environment |
+| `cdc.slot` | `camel_cdc` | Logical replication slot. | One slot per integration, because two integrations on the same slot compete for its changes. | Property file of the integration, one per environment |
 | `cdc.publication` | `camel_cdc` | PostgreSQL publication. | Created by Debezium for the tables listed, or beforehand by a DBA. | Property file of the integration, one per environment |
 | `cdc.snapshot-mode` | `initial` | What happens at the first start. | `initial` publishes the existing rows first, as `snapshot`; `never` starts from the changes made from then on. | Property file of the integration; the default suits most cases |
-| `cdc.offset-file` | `/deployments/data/cdc-offsets.dat` | Where the position in the log is kept. | On a persistent volume: without it, each restart takes a new snapshot. | Property file of the integration, one per environment |
+| `cdc.offset-file` | `/deployments/data/cdc-offsets.dat` | Where the position in the log is kept. | On a persistent volume. Without it, each restart takes a new snapshot. | Property file of the integration, one per environment |
 | `cdc.max-redeliveries` | `3` | Retries of a change that cannot be turned into an event. | After them, the change goes to `kafka.error-topic`. Kafka failures are retried without end. | Property file of the integration; the default suits most cases |
 | `cdc.redelivery-delay` | `1000` | Milliseconds before the first retry, doubled each time. | — | Property file of the integration; the default suits most cases |
 | `cdc.max-redelivery-delay` | `60000` | Longest delay between two retries. | Also the longest wait between two attempts while Kafka is down. | Property file of the integration; the default suits most cases |
@@ -157,10 +157,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -202,5 +202,5 @@ Compliance requires a record of every change to customer data, with its before a
 
 ### When it does not fit
 
-- The database is not PostgreSQL: Debezium has connectors for MySQL, SQL Server, Oracle and others, used the same way with another component.
-- Logical replication cannot be enabled (some managed offers, no DBA agreement): poll with an incremental query as [`contacts-db-to-crm`](/projects/templates/contacts-db-to-crm) does.
+- The database is not PostgreSQL. Debezium has connectors for MySQL, SQL Server, Oracle and others, used the same way with another component.
+- When logical replication cannot be enabled (some managed offers, no DBA agreement), poll with an incremental query as [`contacts-db-to-crm`](/projects/templates/contacts-db-to-crm) does.

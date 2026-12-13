@@ -34,6 +34,6 @@ A counter only ever grows. Wrap it in `rate(...[5m])` to see requests per second
 
 ## See also
 
-- [Monitoring: getting started](/monitoring/getting-start)
+- [Getting started with Monitoring](/monitoring/getting-start)
 - [Build a dashboard](/monitoring/tasks/build-a-dashboard)
 - [Metrics](/monitoring/metrics)

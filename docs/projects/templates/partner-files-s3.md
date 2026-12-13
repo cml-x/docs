@@ -1,7 +1,7 @@
 ---
 title: "Partner Files from S3, per Warehouse"
 sidebar_label: "Partner Files from S3, per Warehouse"
-description: "Partner CSV files from S3: every row checked, bad files quarantined whole, stock movements aggregated per warehouse over a window."
+description: "Partner CSV files from S3 with every row checked, bad files quarantined whole, stock movements aggregated per warehouse over a window."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "s3", "csv", "aggregator", "quarantine", "file-transfer"]
 ---
 
@@ -12,7 +12,7 @@ Template `partner-files-s3` of the [RMIA Template Reference](/projects/template-
 ## How it works
 
 Partners drop stock movement files (CSV) in a bucket. Each file is checked row by
-row: one bad row and the whole file is set aside, since a partial import of a
+row. One bad row and the whole file is set aside, since a partial import of a
 partner's file is worse than none. The rows of valid files, whichever partner
 sent them, are gathered per warehouse and written as one summary per warehouse
 and per window.
@@ -41,7 +41,7 @@ Moving a file back from quarantine to the drop bucket processes it again.
 
 #### The aggregation is in memory
 
-The movements waiting for their window are held in memory: a restart within a
+The movements waiting for their window are held in memory, so a restart within a
 window loses them, although their files were already removed from the drop
 bucket. Where that matters, give the `aggregate` a persistent
 `aggregationRepository` (JDBC), or shorten the window.
@@ -78,43 +78,43 @@ A negative quantity is a stock decrease.
 ### Deploying on RMIA Platform
 
 Create the integration from this template, keep the S3 keys in Secret Manager as
-`S3_ACCESS_KEY` and `S3_SECRET_KEY`, and run a single replica: two consumers
+`S3_ACCESS_KEY` and `S3_SECRET_KEY`, and run a single replica, because two consumers
 would split the same window between them.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Partner Files from S3, per Warehouse*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `carrier-stock-files`, not `partner-files-s3` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `S3_ACCESS_KEY`, `S3_SECRET_KEY`, available in the environment.
 - **Buckets** — the buckets named by `s3.bucket.drop`, `s3.bucket.quarantine`, `s3.bucket.results`, and an account that can read and write them.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `S3_ACCESS_KEY=secret:<configuration>/<key>`, `S3_SECRET_KEY=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — one: two would split a window.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `S3_ACCESS_KEY=secret:<configuration>/<key>`, `S3_SECRET_KEY=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — one, because two would split a window.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -128,7 +128,7 @@ The values in `application.properties` are defaults for running the project loca
 | `s3.bucket.quarantine` | `partner-quarantine` | Bucket of the refused files. | Same key as in the drop bucket; moving a file back processes it again. | Property file of the integration, one per environment |
 | `s3.bucket.results` | `partner-results` | Bucket of the summaries. | Keys are `warehouse=<w>/<time>-<id>.json`. | Property file of the integration, one per environment |
 | `s3.poll-delay` | `10000` | Milliseconds between two reads of the drop bucket. | — | Property file of the integration; the default suits most cases |
-| `aggregate.window-ms` | `60000` | Milliseconds a warehouse summary gathers movements. | The window is held in memory: a restart within it loses the movements waiting. | Property file of the integration; the default suits most cases |
+| `aggregate.window-ms` | `60000` | Milliseconds a warehouse summary gathers movements. | The window is held in memory, so a restart within it loses the movements waiting. | Property file of the integration; the default suits most cases |
 | `aggregate.max-movements` | `1000` | Movements after which a summary is written before the end of its window. | — | Property file of the integration; the default suits most cases |
 
 #### Properties of the project
@@ -142,10 +142,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -187,5 +187,5 @@ Sensor gateways upload batches of readings as CSV; agronomists want one summary 
 
 ### When it does not fit
 
-- Each line must be loaded on its own, bad lines set aside: see [`csv-to-database`](/projects/templates/csv-to-database).
-- The files must only be moved: see [`sftp-to-sftp`](/projects/templates/sftp-to-sftp).
+- To load each line on its own, with bad lines set aside, see [`csv-to-database`](/projects/templates/csv-to-database).
+- When the files must only be moved, see [`sftp-to-sftp`](/projects/templates/sftp-to-sftp).

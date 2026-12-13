@@ -1,11 +1,11 @@
 ---
 title: "Nightly CRM Export to S3"
 sidebar_label: "Nightly CRM Export to S3"
-description: "Nightly paginated CRM export to S3 as JSON Lines, date-partitioned: cron schedule, loop over pages, page retries, nothing written on failure."
+description: "Nightly paginated CRM export to S3 as JSON Lines, date-partitioned, with cron schedule, loop over pages, page retries, nothing written on failure."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "crm", "s3", "export", "scheduler", "pagination"]
 ---
 
-Nightly paginated CRM export to S3 as JSON Lines: cron schedule, loop, page retries, all-or-nothing.
+Nightly paginated CRM export to S3 as JSON Lines with a cron schedule, a loop, page retries and all-or-nothing writes.
 
 Template `crm-export-to-s3` of the [RMIA Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -40,8 +40,8 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | the CRM keeps saying there is more | the loop stops at `export.max-pages`, logged `export.page_limit` |
 | no contact at all | `export.empty`, no file |
 
-The next run starts from the first page again: an export is a snapshot, not an
-increment. Tested: a page failing once was read on the second try and the three
+The next run starts from the first page again, because an export is a snapshot, not an
+increment. In the tests, a page failing once was read on the second try and the three
 contacts written; an unreachable CRM gave four attempts and no file.
 
 ### The file
@@ -66,7 +66,7 @@ moment the export becomes visible.
 
 | property | default | what it is |
 |---|---|---|
-| `export.cron` | `0 0 2 * * ?` | Quartz cron: seconds, minutes, hours, day, month, weekday |
+| `export.cron` | `0 0 2 * * ?` | Quartz cron (seconds, minutes, hours, day, month, weekday) |
 | `export.page-size` | `100` | contacts per page |
 | `export.max-pages` | `10000` | safety limit |
 | `crm.url` / `crm.token` | `https://api.crm.example/crm/v1` / `${CRM_TOKEN}` | CRM API |
@@ -84,47 +84,47 @@ moment the export becomes visible.
 ### Deploying on RMIA Platform
 
 Create the integration from this template, keep the CRM token and the S3 keys
-in Secret Manager, and run a single replica: Quartz is not clustered here, and
+in Secret Manager, and run a single replica. Quartz is not clustered here, and
 two replicas would each run the export.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Nightly CRM Export to S3*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `crm-nightly-export`, not `crm-export-to-s3` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `CRM_TOKEN`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, available in the environment.
 - **Buckets** — the buckets named by `s3.bucket`, and an account that can read and write them.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `CRM_TOKEN=secret:<configuration>/<key>`, `S3_ACCESS_KEY=secret:<configuration>/<key>`, `S3_SECRET_KEY=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — one: each replica would run the export.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `CRM_TOKEN=secret:<configuration>/<key>`, `S3_ACCESS_KEY=secret:<configuration>/<key>`, `S3_SECRET_KEY=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — one, because each replica would run the export.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
-| `export.cron` | `0 0 2 * * ?` | When the export runs, as a Quartz cron expression. | Six fields: seconds, minutes, hours, day of month, month, day of week; `0 0 2 * * ?` is every day at 02:00, in the time zone of the runtime. | Property file of the integration, one per environment |
+| `export.cron` | `0 0 2 * * ?` | When the export runs, as a Quartz cron expression. | The six fields are seconds, minutes, hours, day of month, month and day of week; `0 0 2 * * ?` is every day at 02:00, in the time zone of the runtime. | Property file of the integration, one per environment |
 | `export.page-size` | `100` | Contacts per page. | Within the largest page the CRM API accepts. | Property file of the integration; the default suits most cases |
 | `export.max-pages` | `10000` | Safety limit on the pages read. | Stops a CRM that always says there is more. | Property file of the integration; the default suits most cases |
 | `crm.url` | `https://api.crm.example/crm/v1` | Base address of the CRM API. | The routes add the paths of the API (`/contacts`, `/leads`, `/deals`) to it. | Property file of the integration, one per environment |
@@ -150,10 +150,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -195,5 +195,5 @@ Marketplaces and affiliates fetch the catalogue every morning from a bucket the 
 
 ### When it does not fit
 
-- Millions of records: write each page as part of a multipart upload rather than holding the export in memory.
-- Only the changes are wanted: an incremental export on a modification date, as [`contacts-db-to-crm`](/projects/templates/contacts-db-to-crm) reads its source.
+- With millions of records, write each page as part of a multipart upload rather than holding the export in memory.
+- When only the changes are wanted, make an incremental export on a modification date, as [`contacts-db-to-crm`](/projects/templates/contacts-db-to-crm) reads its source.

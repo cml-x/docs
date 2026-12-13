@@ -1,11 +1,11 @@
 ---
 title: "CRM Lead Capture API"
 sidebar_label: "CRM Lead Capture API"
-description: "CRM lead capture API: schema validation, consent required, normalisation, deduplication against CRM contacts, retries then 503 with Retry-After."
+description: "CRM lead capture API with schema validation, consent required, normalisation, deduplication against CRM contacts, retries then 503 with Retry-After."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "crm", "api", "leads", "gdpr", "retry"]
 ---
 
-Lead capture API to the CRM: validation, consent, deduplication and rate-limited retries.
+Lead capture API to the CRM with validation, consent, deduplication and rate-limited retries.
 
 Template `lead-capture-api` of the [RMIA Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -15,7 +15,7 @@ The landing page, the webinar platform or the trade-show app sends a lead. Befor
 it reaches the CRM, the lead is checked, refused when the person did not consent,
 normalised, and matched against the contacts the CRM already has, so that sales
 does not get a second record for a known person. A CRM that throttles or fails
-is retried; a lead that still cannot be taken is never dropped silently: the
+is retried; a lead that still cannot be taken is never dropped silently, since the
 caller is told to send it again.
 
 ### Files
@@ -57,7 +57,7 @@ their own back-off, for failures that last longer.
 Camel turns a route's error handler off inside `doTry`. The validation is in a
 `doTry` to answer 400; the CRM calls come after it, so that the retries and the
 503 of `crm-unavailable` apply to them. Put inside the `doTry`, a failing CRM
-gave an empty 503 and no retry: this was tested.
+gave an empty 503 and no retry in the tests.
 
 ### Configuration
 
@@ -68,42 +68,42 @@ gave an empty 503 and no retry: this was tested.
 | `crm.max-redeliveries` | `3` | Camel retries of a CRM call |
 | `crm.redelivery-delay` | `1000` | first retry delay, doubled each time |
 
-The JSON Schema checks the e-mail with a pattern rather than the `email` format:
-the format checks the domain against the list of known top-level domains, and
+The JSON Schema checks the e-mail with a pattern rather than the `email` format,
+because the format checks the domain against the list of known top-level domains, and
 refuses a new one or a test domain such as `.example`.
 
 ### Deploying on RMIA Platform
 
 Create the integration from this template, keep the CRM token in Secret Manager
 as `CRM_TOKEN`, and publish the API on a gateway in API Manager, with a rate
-limit policy: a public form is a target for bots.
+limit policy, because a public form is a target for bots.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *CRM Lead Capture API*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `website-leads-api`, not `lead-capture-api` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `CRM_TOKEN`, available in the environment.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `CRM_TOKEN=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — two or more.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `CRM_TOKEN=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — two or more.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 8. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -111,14 +111,14 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
 | `crm.url` | `https://api.crm.example/crm/v1` | Base address of the CRM API. | The routes add the paths of the API (`/contacts`, `/leads`, `/deals`) to it. | Property file of the integration, one per environment |
 | `crm.token` | `${CRM_TOKEN:}` | Bearer token of the CRM API. | Sent as `Authorization: Bearer`. A CRM that issues OAuth tokens needs a token refreshed outside the integration, or a call to its token endpoint added before each call. | Stored configuration in Secret Manager, given to the integration as the environment variable `CRM_TOKEN` |
 | `crm.max-redeliveries` | `3` | Retries of a CRM call that failed for now (429, 5xx, network). | After them, the form gets 503 with `Retry-After: 60`. | Property file of the integration; the default suits most cases |
-| `crm.redelivery-delay` | `1000` | Milliseconds before the first retry, doubled each time. | The form waits during the retries: keep the total under its timeout. | Property file of the integration; the default suits most cases |
+| `crm.redelivery-delay` | `1000` | Milliseconds before the first retry, doubled each time. | The form waits during the retries, so keep the total under its timeout. | Property file of the integration; the default suits most cases |
 
 #### Properties of the project
 
@@ -133,14 +133,14 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
-The template stands between the places leads come from and the CRM: it checks them, refuses those without consent, and keeps sales from getting duplicates of people they already know.
+The template stands between the places leads come from and the CRM. It checks them, refuses those without consent, and keeps sales from getting duplicates of people they already know.
 
 ### Website and landing page forms (B2B software)
 
@@ -178,5 +178,5 @@ Brokers and resellers send prospects through a partner portal. Consent must be p
 
 ### When it does not fit
 
-- Contacts already exist in a database and must be kept in step: see [`contacts-db-to-crm`](/projects/templates/contacts-db-to-crm).
-- The CRM must tell other systems about new leads: see [`crm-webhook-to-kafka`](/projects/templates/crm-webhook-to-kafka).
+- For contacts that already exist in a database and must be kept in step, see [`contacts-db-to-crm`](/projects/templates/contacts-db-to-crm).
+- When the CRM must tell other systems about new leads, see [`crm-webhook-to-kafka`](/projects/templates/crm-webhook-to-kafka).

@@ -140,7 +140,7 @@ Sign in as the user (or ask them) and check:
 - Pages for resources the role does not cover show an **Access denied** panel.
 
 If something is unexpectedly blocked or allowed, see
-[Troubleshooting: Access Manager](/troubleshooting/access-manager).
+[Troubleshooting Access Manager](/troubleshooting/access-manager).
 
 ## Good practices
 

@@ -1,7 +1,7 @@
 ---
 title: "REST API over an HTTPS Backend"
 sidebar_label: "REST API over an HTTPS Backend"
-description: "REST API answered by an HTTPS backend: request validation, circuit breaker with timeout and fallback, JSONata mapping, statuses for every failure."
+description: "REST API answered by an HTTPS backend, with request validation, circuit breaker with timeout and fallback, JSONata mapping and statuses for every failure."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "rest", "api", "https", "circuit-breaker", "jsonata"]
 ---
 
@@ -53,7 +53,7 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | breaker open (too many failures) | `circuitBreaker` short-circuits, no call made | `503`, in milliseconds |
 
 `throwExceptionOnFailure: false` keeps the backend's status in
-`CamelHttpResponseCode`, so a 404 is an answer and not a failure: it does not
+`CamelHttpResponseCode`, so a 404 is an answer and not a failure, and it does not
 count against the breaker. Only 5xx, network errors and timeouts do.
 
 With the defaults, five calls are looked at; if half of them fail the breaker
@@ -85,7 +85,7 @@ and flattens the nested ones:
 ### Things worth knowing
 
 - **Caller headers are not forwarded.** `removeHeaders "*"` (keeping
-  `customerId`) runs before the call: the caller's `Authorization` never reaches
+  `customerId`) runs before the call, so the caller's `Authorization` never reaches
   the backend. Add the backend's own credentials explicitly if it needs them.
 - **`Accept-Encoding: gzip` is set on purpose.** Without it the HTTP client
   offers Brotli, the backend may answer in Brotli, and decoding it needs a
@@ -106,28 +106,28 @@ rather than writing them in `application.properties`.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *REST API over an HTTPS Backend*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `customer-profile-api`, not `rest-to-https` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Compute**: replicas — two or more.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Compute**, set the replicas — two or more.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 7. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -135,7 +135,7 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -158,10 +158,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -204,6 +204,6 @@ Buyers look up supplier details held in an on-premise MDM application, published
 
 ### When it does not fit
 
-- The answer needs several backends at once: see [`price-aggregator-api`](/projects/templates/price-aggregator-api).
-- The backend speaks SOAP: see [`soap-to-rest-facade`](/projects/templates/soap-to-rest-facade).
-- The call writes and must not be lost when the backend is down: put the request on Kafka and deliver it with [`kafka-to-https`](/projects/templates/kafka-to-https).
+- When the answer needs several backends at once, see [`price-aggregator-api`](/projects/templates/price-aggregator-api).
+- For a backend that speaks SOAP, see [`soap-to-rest-facade`](/projects/templates/soap-to-rest-facade).
+- If the call writes and must not be lost when the backend is down, put the request on Kafka and deliver it with [`kafka-to-https`](/projects/templates/kafka-to-https).

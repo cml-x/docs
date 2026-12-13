@@ -95,4 +95,4 @@ What the caller receives tells you which stage refused the request. Start from t
 ## See also
 
 - [Policy tasks](/api-manager/policy-tasks): one page per rule
-- [Tutorial: expose it as an API](/tutorial/expose)
+- [Tutorial on exposing it as an API](/tutorial/expose)

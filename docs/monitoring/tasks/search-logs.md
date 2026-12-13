@@ -35,6 +35,6 @@ Start from the minute of the incident and widen. A search over a day of logs is 
 
 ## See also
 
-- [Monitoring: getting started](/monitoring/getting-start)
+- [Getting started with Monitoring](/monitoring/getting-start)
 - [Follow a request across services](/monitoring/tasks/follow-a-trace)
 - [Logs](/monitoring/logs)

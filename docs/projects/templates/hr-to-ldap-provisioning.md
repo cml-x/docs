@@ -1,11 +1,11 @@
 ---
 title: "HR Joiners, Movers and Leavers to LDAP"
 sidebar_label: "HR Joiners, Movers and Leavers to LDAP"
-description: "HR joiners, movers and leavers applied to LDAP with LDIF: accounts created and changed, leavers taken out of every group and moved, never deleted."
+description: "HR joiners, movers and leavers applied to LDAP with LDIF, accounts created and changed, leavers taken out of every group and moved, never deleted."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "ldap", "ldif", "identity", "hr", "provisioning", "kafka"]
 ---
 
-HR joiners, movers and leavers to LDAP with LDIF: accounts created, changed, and moved out of groups on departure.
+HR joiners, movers and leavers applied to LDAP as LDIF, with accounts created, changed, and moved out of groups on departure.
 
 Template `hr-to-ldap-provisioning` of the [RMIA Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -14,7 +14,7 @@ Template `hr-to-ldap-provisioning` of the [RMIA Template Reference](/projects/te
 The HR system knows who arrives, who changes job and who leaves; the directory
 decides who can log in and what they can reach. The integration turns each HR
 event into the LDIF changes of the directory and applies them. A leaver is the
-case that matters most: the account leaves every group before it is moved out of
+case that matters most. The account leaves every group before it is moved out of
 the people, so that a former employee keeps no access through a group.
 
 `kafka:hr.events` → JSONata `mapping/hr-event.jsonata` (event checked, uid from
@@ -43,12 +43,12 @@ Under `src/main/resources`, one file per route, error handling configuration and
 |---|---|
 | `joiner` | `add` of an `inetOrgPerson` under `ldap.people-base`, with title, department and manager |
 | `mover` | `modify`, `replace` of title, department and manager |
-| `leaver` | for each group: `delete` of the member, or `replace` by `ldap.placeholder-member` when it is the last one; then `moddn` to `ldap.former-people-base` |
+| `leaver` | for each group, `delete` of the member, or `replace` by `ldap.placeholder-member` when it is the last one; then `moddn` to `ldap.former-people-base` |
 
-A `groupOfNames` must have at least one member: removing its last member is
+A `groupOfNames` must have at least one member, so removing its last member is
 refused. Tested that way first, the leaver was moved out of the people but stayed
 in `vpn-users`, the group it was the only member of — a former employee still on
-the VPN. The placeholder member fixes it: the leaver leaves the group, the group
+the VPN. The placeholder member fixes it, since the leaver leaves the group and the group
 stays valid.
 
 ### Error handling
@@ -60,20 +60,20 @@ stays valid.
 | the directory cannot be reached | tried again `ldap.max-redeliveries` times, then parked |
 | the directory restarted | the next event opens and authenticates the connection again |
 
-Tested against OpenLDAP: a joiner, a mover, the same joiner again, an unknown
+Tested against OpenLDAP with a joiner, a mover, the same joiner again, an unknown
 event type, a leaver in two groups — one of which it was the only member of —
 then the directory paused, and the directory restarted.
 
 ### Things worth knowing
 
 - The `ldif` component answers one result per change — `success`, or the error —
-  instead of failing: the route checks each. An `add` refused because the entry
+  instead of failing, so the route checks each. An `add` refused because the entry
   exists comes back with an empty result.
-- It neither connects nor binds: the route opens and authenticates the connection
+- It neither connects nor binds. The route opens and authenticates the connection
   before each use, which also reconnects after a restart of the directory.
-- `camel-quarkus-ldif` does not bring the network layer of the Apache LDAP API:
-  the project adds `api-ldap-net-mina` and `api-ldap-codec-standalone`.
-- In Groovy, `'false' as boolean` is `true`: the TLS flag is read with
+- `camel-quarkus-ldif` does not bring the network layer of the Apache LDAP API,
+  so the project adds `api-ldap-net-mina` and `api-ldap-codec-standalone`.
+- In Groovy, `'false' as boolean` is `true`, which is why the TLS flag is read with
   `.toBoolean()`.
 - The uid is the local part of the e-mail address; a company that builds uids
   otherwise changes it in `hr-event.jsonata`.
@@ -85,39 +85,39 @@ person are applied in order.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *HR Joiners, Movers and Leavers to LDAP*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `hr-account-provisioning`, not `hr-to-ldap-provisioning` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `LDAP_BIND_PASSWORD`, available in the environment.
 - **Kafka topics** — the topics named by `kafka.topic.hr-events`, `kafka.topic.parked`, created on the cluster.
 - **Directory** — a service account allowed to add and modify people, move them and change group members; the branches of people, former people and groups, and the placeholder entry for empty groups.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `LDAP_BIND_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — one: two would apply the events of one person out of order.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `LDAP_BIND_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — one, because two would apply the events of one person out of order.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -150,10 +150,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -203,6 +203,6 @@ A reorganisation moves people between departments and managers in one go.
 
 ### When it does not fit
 
-- The target is a cloud identity provider: provision it with SCIM, over HTTPS.
-- Passwords must be set: an initial password is the identity system's job, not
+- A target that is a cloud identity provider is provisioned with SCIM, over HTTPS.
+- Passwords must be set. An initial password is the identity system's job, not
   an LDIF written from HR data.

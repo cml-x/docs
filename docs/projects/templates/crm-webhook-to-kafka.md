@@ -1,17 +1,17 @@
 ---
 title: "CRM Webhooks to Kafka"
 sidebar_label: "CRM Webhooks to Kafka"
-description: "CRM webhooks to Kafka: shared token, schema, duplicate events answered without republishing, one topic per event family, 503 when Kafka is down."
+description: "CRM webhooks to Kafka with a shared token, a schema, duplicate events answered without republishing, one topic per event family, 503 when Kafka is down."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "crm", "webhook", "kafka", "idempotent-consumer"]
 ---
 
-CRM webhooks to Kafka: shared token, schema, duplicate events and routing by event family.
+CRM webhooks to Kafka with a shared token, a schema, duplicate events and routing by event family.
 
 Template `crm-webhook-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **CRM**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
-A CRM announces its changes by calling a webhook: a contact created, a deal won.
+A CRM announces its changes by calling a webhook, for instance for a contact created or a deal won.
 It sends again when it is not sure the call arrived, and it gives up after a few
 failures. This integration accepts those calls quickly, refuses the ones that do
 not come from the CRM, answers duplicates without publishing them twice, and
@@ -47,13 +47,13 @@ Under `src/main/resources`, one file per route, error handling configuration and
 
 The idempotent repository records an event as received when the route ends
 well. A Kafka failure is handled (the route answers 503), so the route ends
-well: without the `remove`, the CRM's next attempt would be taken for a
-duplicate and the event lost. This was tested by stopping Kafka: 503, resend
-published, the third send answered as a duplicate.
+well. Without the `remove`, the CRM's next attempt would be taken for a
+duplicate and the event lost. Stopping Kafka in a test gave a 503, then the resend was
+published and the third send answered as a duplicate.
 
 #### The memory of received events
 
-`receivedEvents` is a `MemoryIdempotentRepository` of 1000 ids, lost on restart:
+`receivedEvents` is a `MemoryIdempotentRepository` of 1000 ids, lost on restart, so
 an event resent after a restart is published again. Consumers should use
 `eventId` too; for a durable memory, use a JDBC or Redis repository instead.
 
@@ -80,31 +80,31 @@ give the CRM that address and token.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *CRM Webhooks to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `crm-events-ingest`, not `crm-webhook-to-kafka` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `CRM_WEBHOOK_TOKEN`, available in the environment.
 - **Kafka topics** — the topics named by `kafka.topic.contacts`, `kafka.topic.deals`, `kafka.topic.other`, created on the cluster.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `CRM_WEBHOOK_TOKEN=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — two or more; each recognises the duplicates it received.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `CRM_WEBHOOK_TOKEN=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — two or more; each recognises the duplicates it received.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 8. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -112,7 +112,7 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -139,10 +139,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -150,7 +150,7 @@ The template turns the webhooks of a SaaS application into events the whole comp
 
 ### CRM events for the rest of the company (B2B services)
 
-Several systems need to know what happens in the CRM: billing when a deal is won, support when a contact changes, marketing when a lead is qualified. Each used to poll the CRM on its own.
+Several systems need to know what happens in the CRM. Billing needs it when a deal is won, support when a contact changes, marketing when a lead is qualified. Each used to poll the CRM on its own.
 
 | Role | System | Hosting | Protocol |
 |---|---|---|---|
@@ -169,7 +169,7 @@ The payment service provider calls a webhook for each payment authorised, captur
 | Caller | Payment provider webhooks (Stripe, Adyen…) | SaaS | HTTPS, JSON, signed |
 | Target | Kafka `payments.*` | Cloud | Kafka |
 
-- **Adapt** — the signature check: these providers sign the body with an HMAC, which needs a small processor in place of the token comparison.
+- **Adapt** — the signature check, because these providers sign the body with an HMAC, which needs a small processor in place of the token comparison.
 
 ### Field service app events (utilities, maintenance)
 
@@ -184,5 +184,5 @@ Technicians close interventions in a field service SaaS; the ERP and the custome
 
 ### When it does not fit
 
-- The SaaS has no webhooks: poll it with [`timer-http-to-kafka`](/projects/templates/timer-http-to-kafka).
-- One event must trigger calls to other systems: consume the topic with [`deal-won-to-erp`](/projects/templates/deal-won-to-erp) or [`kafka-to-https`](/projects/templates/kafka-to-https).
+- A SaaS that has no webhooks is polled with [`timer-http-to-kafka`](/projects/templates/timer-http-to-kafka).
+- When one event must trigger calls to other systems, consume the topic with [`deal-won-to-erp`](/projects/templates/deal-won-to-erp) or [`kafka-to-https`](/projects/templates/kafka-to-https).

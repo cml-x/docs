@@ -36,5 +36,5 @@ Alert when the threshold is crossed for several minutes. A single slow request s
 
 ## See also
 
-- [Monitoring: getting started](/monitoring/getting-start)
+- [Getting started with Monitoring](/monitoring/getting-start)
 - [Build a dashboard](/monitoring/tasks/build-a-dashboard)

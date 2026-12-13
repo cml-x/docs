@@ -1,7 +1,7 @@
 ---
 title: "CSV Files to PostgreSQL"
 sidebar_label: "CSV Files to PostgreSQL"
-description: "Loads CSV files into PostgreSQL line by line: JSONata typing, Flyway schema, rejected lines set aside, unreadable files moved to .failed."
+description: "Loads CSV files into PostgreSQL line by line, with JSONata typing, Flyway schema, rejected lines set aside and unreadable files moved to .failed."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "csv", "database", "postgresql", "file", "jsonata"]
 ---
 
@@ -13,7 +13,7 @@ Template `csv-to-database` of the [RMIA Template Reference](/projects/template-c
 
 Order exports arrive as CSV files in a directory. Each file is read once, its
 rows become typed order lines, and each line is inserted in the `order_lines`
-table. The database's own constraints decide what is acceptable: a line it
+table. The database's own constraints decide what is acceptable. A line it
 refuses is written to a rejects file, and the rest of the file is still loaded.
 
 ### Files
@@ -44,10 +44,10 @@ unit_price  numeric(12, 2) not null check (unit_price >= 0),
 unique (source_file, order_id, sku)
 ```
 
-The `unique` constraint also makes a file safe to load twice: the second time,
+The `unique` constraint also makes a file safe to load twice, since the second time
 every line is a duplicate and lands in the rejects file.
 
-Lines are inserted one by one, without a transaction around the file: when the
+Lines are inserted one by one, without a transaction around the file, so when the
 database fails half-way, the lines before are kept. Load the file again after
 the fix; the duplicates are rejected, the missing lines are inserted.
 
@@ -59,7 +59,7 @@ SO-4821,Firefly,0406654608,2,34.45
 ```
 
 A sample is in `src/main/resources/data/orders.csv`. It is not what the route
-reads: the `file:` endpoint reads the filesystem, so copy it into
+reads. The `file:` endpoint reads the filesystem, so copy it into
 `csv.input.dir`, or mount a volume there.
 
 ### Configuration
@@ -81,8 +81,8 @@ reads: the `file:` endpoint reads the filesystem, so copy it into
   name kept in a property.
 - **`CamelSplitSize` exists only on the split pieces**, not on the message after
   the split; the summary is logged from inside the split, on the last piece.
-- **`trim: false`** on the `simple` that adds the newline to a rejected line:
-  expressions are trimmed by default, and the lines would run together.
+- **`trim: false`** on the `simple` that adds the newline to a rejected line.
+  Expressions are trimmed by default, and the lines would run together.
 - **`readLock: changed`** waits until a file stops growing before reading it.
 
 ### Deploying on RMIA Platform
@@ -93,46 +93,46 @@ keep the password in Secret Manager, given to the integration as `DB_PASSWORD`.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *CSV Files to PostgreSQL*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `price-list-loader`, not `csv-to-database` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `DB_PASSWORD`, available in the environment.
 - **Storage** — a volume for `csv.input.dir`, where the files are dropped.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Volumes**: mount the volume at `csv.input.dir`.
-7. **Add Capability**, **Compute**: replicas — one: the volume is read by one instance.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Volumes**, mount the volume at `csv.input.dir`.
+7. Under **Add Capability**, **Compute**, set the replicas — one, because the volume is read by one instance.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
 | `csv.input.dir` | `/deployments/data` | Directory the CSV files are read from. | Mount a volume there; a file processed is moved to `.done`, an unreadable one to `.failed`. | Property file of the integration, one per environment |
 | `csv.poll.delay` | `10000` | Milliseconds between two reads of the directory. | — | Property file of the integration; the default suits most cases |
 | `quarkus.datasource.jdbc.url` | `jdbc:postgresql://localhost:5432/orders` | JDBC address of the database. | `jdbc:postgresql://<host>:<port>/<database>`; add `?sslmode=require` for a database that requires TLS. | Property file of the integration, one per environment |
-| `quarkus.datasource.username` | `orders` | Database user. | The user needs the rights the migrations and the queries use: create the tables once, then read and write them. | Property file of the integration, one per environment |
+| `quarkus.datasource.username` | `orders` | Database user. | The user needs the rights the migrations and the queries use, enough to create the tables once, then read and write them. | Property file of the integration, one per environment |
 | `quarkus.datasource.password` | `${DB_PASSWORD:}` | Password of the database user. | Read from the environment, never written in the file. | Stored configuration in Secret Manager, given to the integration as the environment variable `DB_PASSWORD` |
 | `quarkus.flyway.migrate-at-start` | `true` | Applies the migrations of `db/migration` at start-up. | Creates the tables the routes use, and upgrades them when a new migration is added. Set it to `false` only when a DBA applies the migrations. | Property file of the integration; the default suits most cases |
 | `csv.rejected.dir` | `/deployments/data/rejected` | Directory of the rejected lines. | One file per input file, with the lines that could not be loaded and why. | Property file of the integration, one per environment |
@@ -150,10 +150,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -195,5 +195,5 @@ A collection system writes one CSV per substation each hour with the readings of
 
 ### When it does not fit
 
-- The files are in an S3 bucket and must be refused whole when one line is wrong: see [`partner-files-s3`](/projects/templates/partner-files-s3).
-- The files are on a remote SFTP server: fetch them with [`sftp-to-sftp`](/projects/templates/sftp-to-sftp), or change the consumer of this template to `sftp:`.
+- For files that are in an S3 bucket and must be refused whole when one line is wrong, see [`partner-files-s3`](/projects/templates/partner-files-s3).
+- If the files are on a remote SFTP server, fetch them with [`sftp-to-sftp`](/projects/templates/sftp-to-sftp), or change the consumer of this template to `sftp:`.

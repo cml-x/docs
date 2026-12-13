@@ -1,11 +1,11 @@
 ---
 title: "Large XML Product Feed to Kafka"
 sidebar_label: "Large XML Product Feed to Kafka"
-description: "Large BMEcat XML catalogues streamed product by product to Kafka: StAX tokenizer, Jackson XML, JSONata, constant memory, bad products set aside."
+description: "Large BMEcat XML catalogues streamed product by product to Kafka with a StAX tokenizer, Jackson XML, JSONata, constant memory, bad products set aside."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "xml", "bmecat", "streaming", "stax", "jsonata", "kafka"]
 ---
 
-Streaming a large BMEcat XML catalogue to Kafka: StAX tokenizer, Jackson XML, JSONata, constant memory.
+Streaming a large BMEcat XML catalogue to Kafka in constant memory with a StAX tokenizer, Jackson XML and JSONata.
 
 Template `large-xml-feed-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -43,7 +43,7 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | Kafka unreachable | retried `kafka.max-redeliveries` times, then the file stops and moves to `.failed/` |
 | the file is read to the end | it moves to `.done/<date>/` |
 
-A file moved back from `.failed/` is read again from the start: products
+A file moved back from `.failed/` is read again from the start. Products
 published already are published again, under the same key, and a compacted
 topic keeps the last one.
 
@@ -51,24 +51,24 @@ topic keeps the last one.
 
 The split stops on the first failure when `stopOnException` is on — and that
 includes a failure handled by `onException`. A bad product handled that way
-ended the whole file after it: this was seen in the tests. The mapping is in a
+ended the whole file after it, as the tests showed. The mapping is in a
 `doTry` instead; only a Kafka failure, left unhandled, stops the file.
 
 ### Size and speed
 
-Tested with 50,000 products, a 42 MB file, and the heap limited to 128 MB: read
-to the end, no memory error, heap below 25 MB. 10,000 products take about 50 s
+In a test with 50,000 products (a 42 MB file) and the heap limited to 128 MB, the
+file was read to the end with no memory error and the heap stayed below 25 MB. 10,000 products take about 50 s
 against the local test broker, some 190 products per second.
 
 `kafka.linger-ms` is 0 on purpose. Each product is sent and acknowledged before
 the next; the Kafka 4 client waits 5 ms by default before a send, to batch it
 with others, and that wait is spent on every product when there is nothing to
-batch: 10,000 products took 180 s with it, 43 s without.
+batch. 10,000 products took 180 s with it, 43 s without.
 
 ### Things worth knowing
 
 - `readLock: changed` and `feed.read-lock-min-age` wait until a file has stopped
-  growing: a supplier uploading a large file is not read half-way.
+  growing, so that a supplier uploading a large file is not read half-way.
 - Jackson reads repeated elements (two `PRODUCT_PRICE`) as a list and a single
   one as an object; the JSONata paths work with both. The text of an element that
   has attributes (`<INTERNATIONAL_PID type="gtin">`) is under the empty key,
@@ -81,38 +81,38 @@ with the SFTP or the upload that receives the catalogues.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Large XML Product Feed to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `supplier-catalogues`, not `large-xml-feed-to-kafka` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Kafka topics** — the topics named by `kafka.topic`, `kafka.error-topic`, created on the cluster.
 - **Storage** — a volume for `feed.input.dir`, where the catalogues are dropped.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Volumes**: mount the volume at `feed.input.dir`.
-6. **Add Capability**, **Compute**: replicas — one: the directory is read by one instance.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Volumes**, mount the volume at `feed.input.dir`.
+6. Under **Add Capability**, **Compute**, set the replicas — one, because the directory is read by one instance.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ The values in `application.properties` are defaults for running the project loca
 | `kafka.brokers` | `localhost:9092` | Kafka bootstrap servers. | Comma-separated `host:port`. A secured cluster also needs `camel.component.kafka.security-protocol`, `sasl-mechanism` and `sasl-jaas-config` in the same property file, the JAAS configuration from a stored configuration. | Property file of the integration, one per environment |
 | `kafka.topic` | `catalog.products` | Topic of the product events. | Keyed by `SUPPLIER_PID`; a compacted topic keeps the last version of each product. | Property file of the integration, one per environment |
 | `kafka.error-topic` | `catalog.products.rejected` | Topic of the products that could not be read or mapped. | The product XML, with its file, position and reason in headers. | Property file of the integration, one per environment |
-| `kafka.linger-ms` | `0` | Milliseconds the producer waits to batch a record with others. | Keep 0: products are sent one by one and each waits for its acknowledgement; 5, the default of the Kafka 4 client, made the feed four times slower. | Property file of the integration; the default suits most cases |
+| `kafka.linger-ms` | `0` | Milliseconds the producer waits to batch a record with others. | Keep 0, because products are sent one by one and each waits for its acknowledgement; 5, the default of the Kafka 4 client, made the feed four times slower. | Property file of the integration; the default suits most cases |
 | `kafka.max-block-ms` | `30000` | Milliseconds a publication waits for Kafka metadata. | — | Property file of the integration; the default suits most cases |
 | `kafka.request-timeout-ms` | `15000` | Milliseconds a request waits for the broker. | — | Property file of the integration; the default suits most cases |
 | `kafka.delivery-timeout-ms` | `60000` | Milliseconds a record may take to be delivered, retries included. | — | Property file of the integration; the default suits most cases |
@@ -141,10 +141,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -195,6 +195,6 @@ authorities as large XML exports, updated weekly.
 
 ### When it does not fit
 
-- The file is CSV: see [`csv-to-database`](/projects/templates/csv-to-database), or [`partner-files-s3`](/projects/templates/partner-files-s3) for files in a bucket.
-- The XML must be checked as a whole before anything is published: validate the
+- For a CSV file, see [`csv-to-database`](/projects/templates/csv-to-database), or [`partner-files-s3`](/projects/templates/partner-files-s3) for files in a bucket.
+- If the XML must be checked as a whole before anything is published, validate the
   file with `validator` first, which reads it whole.

@@ -1,17 +1,17 @@
 ---
 title: "LDAP Directory Lookup API"
 sidebar_label: "LDAP Directory Lookup API"
-description: "Read-only REST API over an LDAP directory: a person with manager and groups, LDAP filter injection refused, 503 when the directory is down."
+description: "Read-only REST API over an LDAP directory, giving a person with manager and groups, LDAP filter injection refused, 503 when the directory is down."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "ldap", "directory", "api", "identity"]
 ---
 
-REST API over an LDAP directory: person, manager and groups, filter injection refused, 503 when the directory is down.
+REST API over an LDAP directory that returns a person with manager and groups, refuses filter injection and answers 503 when the directory is down.
 
 Template `directory-lookup-api` of the [RMIA Template Reference](/projects/template-catalog), category **Identity and directory**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
-Applications need to know who someone is: name, e-mail, title, manager, groups.
+Applications need to know who someone is, which means name, e-mail, title, manager and groups.
 The directory knows, but speaking LDAP, holding a bind account and parsing
 attributes is not what each application should do. The API answers one
 question — `GET /api/people/{uid}` — in JSON, with a read-only account, and
@@ -51,7 +51,7 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | a uid with characters outside `a-z 0-9 . _ -` (`x)(uid=*`) | 400 `uid.invalid`; the directory is not called |
 | the directory down, slow past `ldap.read-timeout`, or refusing the service account | 503 with `Retry-After: 30`; the reason is logged |
 
-Tested against OpenLDAP: a person with a manager and two groups, a manager, an
+The tests against OpenLDAP covered a person with a manager and two groups, a manager, an
 unknown uid, an injection attempt, the directory paused, and a wrong service
 password.
 
@@ -60,46 +60,46 @@ password.
 - The groups are found by searching `groupOfNames` entries that list the person,
   which works on any directory; `memberOf` needs an overlay that not every
   directory has.
-- The search results are `javax.naming` objects: a short Groovy script in
-  `route-search-results-to-json` turns them into JSON, one list per
+- The search results are `javax.naming` objects, which a short Groovy script in
+  `route-search-results-to-json` turns into JSON, one list per
   multi-valued attribute.
 - In that script, a Groovy `Matcher` used as a condition already moves to its
-  first match: calling `find()` after it looks for a second one and finds none.
+  first match, so calling `find()` after it looks for a second one and finds none.
   The test is written `matcher != null && matcher.find()`.
 - The JNDI connection pool is on (`com.sun.jndi.ldap.connect.pool`).
 
 ### Deploying on RMIA Platform
 
 See [How to use](#how-to-use). Publish the API on a gateway in API Manager, behind
-an authentication policy: the directory holds personal data.
+an authentication policy, because the directory holds personal data.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *LDAP Directory Lookup API*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `people-directory-api`, not `directory-lookup-api` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `LDAP_BIND_PASSWORD`, available in the environment.
 - **Directory** — a read-only service account; for LDAPS, the directory certificate trusted by the runtime.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `LDAP_BIND_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Compute**: replicas — two or more.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `LDAP_BIND_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Compute**, set the replicas — two or more.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 8. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -107,7 +107,7 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -132,10 +132,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -184,6 +184,6 @@ Auditors review who belongs to which group, every quarter.
 
 ### When it does not fit
 
-- The directory must be changed, not read: see [`hr-to-ldap-provisioning`](/projects/templates/hr-to-ldap-provisioning).
-- The directory is a cloud identity provider (Entra ID, Okta): use its REST API,
+- To change the directory instead of reading it, see [`hr-to-ldap-provisioning`](/projects/templates/hr-to-ldap-provisioning).
+- If the directory is a cloud identity provider (Entra ID, Okta), use its REST API,
   as [`rest-to-https`](/projects/templates/rest-to-https) does.

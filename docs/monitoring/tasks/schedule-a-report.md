@@ -31,4 +31,4 @@ A report shows the dashboard as it was when it was sent. For the live state, sha
 
 ## See also
 
-- [Monitoring: getting started](/monitoring/getting-start)
+- [Getting started with Monitoring](/monitoring/getting-start)

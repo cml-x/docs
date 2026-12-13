@@ -38,6 +38,6 @@ When a request is slow or fails and the logs of one service are not enough to sa
 
 ## See also
 
-- [Monitoring: getting started](/monitoring/getting-start)
+- [Getting started with Monitoring](/monitoring/getting-start)
 - [Search the logs](/monitoring/tasks/search-logs)
 - [Traces](/monitoring/traces)

@@ -74,4 +74,4 @@ HTTP/1.1 200 OK
 
 - [Policies](/api-manager/policies): every rule at a glance
 - [Protect an API with JWT](/auth/protect-api-with-jwt)
-- [Templates: API Keys](/config-sources/templates#api-keys)
+- [The API Keys template](/config-sources/templates#api-keys)

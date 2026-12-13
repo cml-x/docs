@@ -46,7 +46,7 @@ opens on what they were looking at, not on your current selection.
 ## What integrations emit
 
 Every integration is instrumented at build time. See
-[Observe: logs, metrics, traces](/tutorial/observe).
+[Observe logs, metrics and traces](/tutorial/observe).
 
 | Signal | Source | Transport |
 |---|---|---|

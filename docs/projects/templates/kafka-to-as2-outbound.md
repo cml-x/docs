@@ -5,7 +5,7 @@ description: "Interchanges sent to a trading partner over AS2, signed and encryp
 keywords: ["apache camel", "camel yaml dsl", "integration template", "as2", "edi", "b2b", "mdn", "kafka"]
 ---
 
-Documents to trading partners over AS2: signed and encrypted, MDN disposition checked, refusals parked.
+Documents sent to trading partners over AS2, signed and encrypted, with the MDN disposition checked and refusals parked.
 
 Template `kafka-to-as2-outbound` of the [RMIA Template Reference](/projects/template-catalog), category **B2B and EDI**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -39,10 +39,10 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | the partner | the integration |
 |---|---|
 | answers MDN `processed` (or `processed/warning`) | delivered, logged with the disposition |
-| answers a negative MDN (`processed/error: decryption-failed`, `authentication-failed`…) | parked at once with the disposition: sending again would get the same answer |
+| answers a negative MDN (`processed/error: decryption-failed`, `authentication-failed`…) | parked at once with the disposition, since sending again would get the same answer |
 | cannot be reached, times out, answers without MDN | tried again `partner.max-redeliveries` times with a doubling delay, then parked with the error |
 
-Tested against OpenAS2 4.5.0: a DESADV delivered with a signed MDN `processed`;
+The tests against OpenAS2 4.5.0 gave a DESADV delivered with a signed MDN `processed`;
 a message encrypted for a certificate the partner has no key for, answered
 `processed/Error:decryption-failed` and parked; OpenAS2 paused, four attempts,
 then parked with the interchange and its key.
@@ -51,14 +51,14 @@ then parked with the interchange and its key.
 
 The AS2 component parses the MDN, but OpenAS2 writes its error modifier as
 `processed/Error:decryption-failed`, without a space after the colon, and the
-parser then reports `processed` with no modifier: a refused message would have
+parser then reports `processed` with no modifier, so a refused message would have
 been counted as delivered. The integration reads the `Disposition:` line of the
 MDN as the partner wrote it, in a few lines of Groovy, and only `processed` or
 `processed/warning` count as success, as RFC 4130 says.
 
 ### Things worth knowing
 
-- One integration per partner: its URL, AS2 id, certificate and topic are
+- There is one integration per partner. Its URL, AS2 id, certificate and topic are
   properties; a new partner is a new deployment of the same repository.
 - The MDN is synchronous here. A partner that only answers asynchronously needs
   `receiptDeliveryOption` and an MDN receiver.
@@ -70,16 +70,16 @@ See [How to use](#how-to-use).
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Documents to Partners over AS2*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `edi-to-partnera`, not `kafka-to-as2-outbound` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
@@ -87,24 +87,24 @@ The repository is a copy: later changes to the template do not reach it.
 - **Kafka topics** — the topics named by `kafka.topic.outbound`, `kafka.topic.parked`, created on the cluster.
 - **File** — the AS2 keystore at `as2.keystore`, as a stored configuration mounted in the integration.
 - **Partner** — the partner AS2 URL, its AS2 id and certificate, and our certificate sent to it; a test message agreed before the first real one.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `AS2_KEYSTORE_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Volumes**: mount the stored configuration that holds the AS2 keystore at `as2.keystore`.
-7. **Add Capability**, **Compute**: replicas — up to the partitions of the outbound topic.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `AS2_KEYSTORE_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Volumes**, mount the stored configuration that holds the AS2 keystore at `as2.keystore`.
+7. Under **Add Capability**, **Compute**, set the replicas — up to the partitions of the outbound topic.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ The values in `application.properties` are defaults for running the project loca
 | `kafka.brokers` | `localhost:9092` | Kafka bootstrap servers. | Comma-separated `host:port`. A secured cluster also needs `camel.component.kafka.security-protocol`, `sasl-mechanism` and `sasl-jaas-config` in the same property file, the JAAS configuration from a stored configuration. | Property file of the integration, one per environment |
 | `kafka.group-id` | `kafka-to-as2-outbound` | Consumer group. | — | Property file of the integration, one per environment |
 | `kafka.topic.outbound` | `edi.outbound.partnera` | Topic of the interchanges to send to this partner. | One integration per partner, each on its own topic. | Property file of the integration, one per environment |
-| `kafka.topic.parked` | `edi.outbound.partnera.parked` | Topic of the interchanges not delivered. | As they were, with `x-parking-reason`: the disposition of a negative MDN, or the last network error. | Property file of the integration, one per environment |
+| `kafka.topic.parked` | `edi.outbound.partnera.parked` | Topic of the interchanges not delivered. | As they were, with `x-parking-reason` holding the disposition of a negative MDN, or the last network error. | Property file of the integration, one per environment |
 | `as2.subject` | `EDI interchange from Firefly Industries` | Subject of the AS2 messages. | — | Property file of the integration, one per environment |
 | `as2.content-type` | `application/EDIFACT` | Content type of the interchange. | `application/EDIFACT`, `application/EDI-X12`, `application/xml` for UBL. | Property file of the integration, one per environment |
 | `partner.connect-timeout` | `10s` | Time to open the connection to the partner. | — | Property file of the integration; the default suits most cases |
@@ -142,10 +142,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -191,5 +191,5 @@ Some authorities and their intermediaries take filings over AS2.
 
 ### When it does not fit
 
-- The partner receives over SFTP or an API: see [`sftp-to-sftp`](/projects/templates/sftp-to-sftp) or [`kafka-to-https`](/projects/templates/kafka-to-https).
-- The partner only answers with asynchronous MDNs: an MDN receiver must be added.
+- For a partner that receives over SFTP or an API, see [`sftp-to-sftp`](/projects/templates/sftp-to-sftp) or [`kafka-to-https`](/projects/templates/kafka-to-https).
+- If the partner only answers with asynchronous MDNs, an MDN receiver must be added.

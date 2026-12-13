@@ -1,11 +1,11 @@
 ---
 title: "Snowflake Scores to Salesforce (Reverse ETL)"
 sidebar_label: "Snowflake Scores to Salesforce (Reverse ETL)"
-description: "Reverse ETL from Snowflake to Salesforce: scores read incrementally, Bulk API 2.0 upsert by external id, position and refused rows kept in Snowflake."
+description: "Reverse ETL from Snowflake to Salesforce with scores read incrementally, Bulk API 2.0 upsert by external id, position and refused rows kept in Snowflake."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "snowflake", "salesforce", "reverse-etl", "bulk-api", "crm"]
 ---
 
-Reverse ETL from Snowflake to Salesforce: scores read incrementally, Bulk API 2.0 upsert, position kept in Snowflake.
+Reverse ETL from Snowflake to Salesforce with scores read incrementally, a Bulk API 2.0 upsert and the position kept in Snowflake.
 
 Template `snowflake-to-salesforce` of the [RMIA Template Reference](/projects/template-catalog), category **Data warehouse**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -13,7 +13,7 @@ Template `snowflake-to-salesforce` of the [RMIA Template Reference](/projects/te
 
 The data team computes churn risk, lifetime value and segments in Snowflake; sales
 works in Salesforce. The integration brings the scores to the accounts every
-morning: it reads what was scored since its last run, sends it in one Bulk API 2.0
+morning. It reads what was scored since its last run, sends it in one Bulk API 2.0
 job, records the rows Salesforce refused next to the data, and moves its position
 only once the job has completed.
 
@@ -44,15 +44,15 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | Snowflake unreachable | the run stops before Salesforce is called, logged `scores.sync_failed`; the position does not move |
 | Salesforce unavailable, the job `Failed` or `Aborted`, still running after `sync.max-polls` checks | the run stops; the position does not move; the next run sends the same scores again, which the upsert makes harmless |
 
-Tested against fakesnow, a Snowflake emulator, and a Bulk API 2.0 mock: three
-scores sent in one job, one refused and kept in `SYNC_ERRORS`, the position moved
-to the last score; the next run sent nothing; fakesnow stopped, the run failed
+In the tests against fakesnow, a Snowflake emulator, and a Bulk API 2.0 mock, three
+scores were sent in one job, one was refused and kept in `SYNC_ERRORS`, and the position
+moved to the last score; the next run sent nothing; with fakesnow stopped, the run failed
 before any Salesforce job was created.
 
 ### The SQL
 
 `db/snowflake/create-tables.sql` creates `SYNC_STATE` and `SYNC_ERRORS`.
-Snowflake has no row comparison, so the position is written out:
+Snowflake has no row comparison, so the position is written out as
 `SCORED_AT > :w or (SCORED_AT = :w and ERP_ID > :id)`, ordered on the same pair.
 Aliases in double quotes keep the case of the Salesforce field names
 (`ERP_ID as "ERP_Id__c"`); without quotes Snowflake returns them in upper case.
@@ -62,7 +62,7 @@ Aliases in double quotes keep the case of the Salesforce field names
 - The same JVM option and JDBC address as [`kafka-to-snowflake`](/projects/templates/kafka-to-snowflake):
   `--add-opens=java.base/java.nio=ALL-UNNAMED`, key-pair authentication,
   `JDBC_QUERY_RESULT_FORMAT=JSON`.
-- Snowflake returns column names in upper case: the JSONPath expressions read
+- Snowflake returns column names in upper case, so the JSONPath expressions read
   `$.WATERMARK`, `$[-1].SCORED_AT`.
 - The scores table can be a view over the data team's model; the integration
   only needs the four columns and `SCORED_AT`.
@@ -75,16 +75,16 @@ See [How to use](#how-to-use). Run a single replica.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Snowflake Scores to Salesforce (Reverse ETL)*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `scores-to-salesforce`, not `snowflake-to-salesforce` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
@@ -93,24 +93,24 @@ The repository is a copy: later changes to the template do not reach it.
 - **Snowflake** — a service user with its RSA public key, a role allowed to read the scores and write `SYNC_STATE` and `SYNC_ERRORS`, created with `db/snowflake/create-tables.sql`.
 - **Salesforce** — the custom fields on Account (`ERP_Id__c` External ID and Unique, `Churn_Risk__c`, `Lifetime_Value__c`, `Segment__c`); a connected app with the client credentials flow.
 - **JVM option** — `--add-opens=java.base/java.nio=ALL-UNNAMED` in the JVM setting.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `SNOWFLAKE_ACCOUNT=secret:<configuration>/<key>`, `SF_CLIENT_ID=secret:<configuration>/<key>`, `SF_CLIENT_SECRET=secret:<configuration>/<key>`.
-6. **Add Capability**, **Volumes**: mount the stored configuration that holds the Snowflake private key at the `private_key_file` of the JDBC address.
-7. **Add Capability**, **Compute**: replicas — one.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `SNOWFLAKE_ACCOUNT=secret:<configuration>/<key>`, `SF_CLIENT_ID=secret:<configuration>/<key>`, `SF_CLIENT_SECRET=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Volumes**, mount the stored configuration that holds the Snowflake private key at the `private_key_file` of the JDBC address.
+7. Under **Add Capability**, **Compute**, set the replicas — one.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ The values in `application.properties` are defaults for running the project loca
 | `sync.cron` | `0 0 6 * * ?` | When a run starts, as a Quartz cron expression. | `0 0 6 * * ?` is every day at 06:00, after the nightly scoring. | Property file of the integration, one per environment |
 | `sync.batch-size` | `50000` | Scores sent per run, in one job. | — | Property file of the integration; the default suits most cases |
 | `sync.poll-delay` | `10000` | Milliseconds between two checks of the Salesforce job. | — | Property file of the integration; the default suits most cases |
-| `sync.max-polls` | `180` | Checks after which the run gives up waiting for the job. | The position does not move: the next run sends the same scores again. | Property file of the integration; the default suits most cases |
+| `sync.max-polls` | `180` | Checks after which the run gives up waiting for the job. | The position does not move, so the next run sends the same scores again. | Property file of the integration; the default suits most cases |
 | `salesforce.object` | `Account` | Salesforce object written. | — | Property file of the integration, one per environment |
 | `salesforce.external-id-field` | `ERP_Id__c` | Field the upsert matches records on. | A custom field marked External ID and Unique. | Property file of the integration, one per environment |
 
@@ -145,10 +145,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -172,7 +172,7 @@ score on the account and call the ones at risk.
 
 ### Product usage for customer success (B2B software)
 
-Product usage is aggregated in Snowflake: active users, features used, last
+Product usage is aggregated in Snowflake as active users, features used and last
 login. Customer success managers need it on the account.
 
 | Role | System | Hosting | Protocol |
@@ -198,6 +198,6 @@ Cloud or Sales Cloud lists.
 
 ### When it does not fit
 
-- The target is the ERP or another database: a SQL route writes there directly.
-- Scores must reach Salesforce within seconds: publish them on Kafka and call the
+- When the target is the ERP or another database, a SQL route writes there directly.
+- If scores must reach Salesforce within seconds, publish them on Kafka and call the
   REST API per record.

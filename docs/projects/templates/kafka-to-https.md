@@ -1,7 +1,7 @@
 ---
 title: "Kafka Records to an HTTPS Service"
 sidebar_label: "Kafka Records to an HTTPS Service"
-description: "Delivers Kafka records to an HTTPS service: refusals parked at once, failures retried with exponential back-off, then a dead letter topic."
+description: "Delivers Kafka records to an HTTPS service, with refusals parked at once and failures retried with exponential back-off, then a dead letter topic."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "kafka", "https", "dead-letter-topic", "retry"]
 ---
 
@@ -11,10 +11,10 @@ Template `kafka-to-https` of the [RMIA Template Reference](/projects/template-ca
 
 ## How it works
 
-Each record of a topic is posted to a service over HTTPS, in order. What the
-service answers decides what happens next: accepted, refused for good, or
-failed for now. A record that cannot be delivered never blocks the ones behind
-it: it is parked on a dead letter topic, intact, with the reason.
+Each record of a topic is posted to a service over HTTPS, in order. Whether the
+service accepted the record, refused it for good or failed for now decides
+what happens next. A record that cannot be delivered never blocks the ones behind
+it, because it is parked on a dead letter topic, intact, with the reason.
 
 ### Files
 
@@ -71,66 +71,66 @@ Two details make that work:
 | `delivery.redelivery-delay` | `2000` | first retry delay, doubled each time |
 | `delivery.max-redelivery-delay` | `60000` | longest delay between two retries |
 
-While a record is being retried, the partition waits: records are delivered in
+While a record is being retried, the partition waits, because records are delivered in
 order. Keep `max-redeliveries × delay` well below the consumer's
 `max.poll.interval.ms` (5 minutes by default).
 
 ### Things worth knowing
 
-- **Kafka headers are `CamelKafka*` in Camel 4**: `CamelKafkaKey`,
+- **Kafka headers are `CamelKafka*` in Camel 4**, namely `CamelKafkaKey`,
   `CamelKafkaPartition`, `CamelKafkaOffset`, `CamelKafkaTopic`.
-- **Nothing from the record reaches the service as an HTTP header**:
+- **Nothing from the record reaches the service as an HTTP header**, because
   `removeHeaders "*"` runs before the call.
-- **`Accept-Encoding: gzip` is set on purpose**: otherwise the HTTP client
+- **`Accept-Encoding: gzip` is set on purpose.** Otherwise the HTTP client
   offers Brotli, which needs a native decoder the runtime may not have.
 
 ### Deploying on RMIA Platform
 
 Create the integration from this template, set the brokers, topics and target
 URL for each environment, and keep the target's credentials in Secret Manager.
-Monitor the dead letter topic: a record there is an order that was not delivered.
+A record on the dead letter topic is an order that was not delivered, so monitor that topic.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *Kafka Records to an HTTPS Service*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `orders-to-wms`, not `kafka-to-https` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Kafka topics** — the topics named by `kafka.topic`, `kafka.dead-letter-topic`, created on the cluster.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Compute**: replicas — up to the partitions of the topic.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Compute**, set the replicas — up to the partitions of the topic.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
 | `kafka.brokers` | `localhost:9092` | Kafka bootstrap servers. | Comma-separated `host:port`. A secured cluster also needs `camel.component.kafka.security-protocol`, `sasl-mechanism` and `sasl-jaas-config` in the same property file, the JAAS configuration from a stored configuration. | Property file of the integration, one per environment |
 | `kafka.topic` | `orders.created` | Topic consumed. | — | Property file of the integration, one per environment |
 | `kafka.group-id` | `orders-to-https` | Consumer group. | Two integrations with the same group share the records; with different groups, each gets all of them. | Property file of the integration, one per environment |
-| `kafka.dead-letter-topic` | `orders.created.dlq` | Topic of the records that could not be delivered. | Watch it: a record there is an order the target never received. | Property file of the integration, one per environment |
+| `kafka.dead-letter-topic` | `orders.created.dlq` | Topic of the records that could not be delivered. | Watch it, because a record there is an order the target never received. | Property file of the integration, one per environment |
 | `target.api.url` | `https://jsonplaceholder.typicode.com/posts` | Address the records are posted to. | — | Property file of the integration, one per environment |
-| `delivery.max-redeliveries` | `3` | Retries of a failed delivery (429, 5xx, network). | A refusal (other 4xx) is not retried: it goes to the dead letter topic at once. | Property file of the integration; the default suits most cases |
+| `delivery.max-redeliveries` | `3` | Retries of a failed delivery (429, 5xx, network). | A refusal (other 4xx) is not retried and goes to the dead letter topic at once. | Property file of the integration; the default suits most cases |
 | `delivery.redelivery-delay` | `2000` | Milliseconds before the first retry, doubled each time. | — | Property file of the integration; the default suits most cases |
 | `delivery.max-redelivery-delay` | `60000` | Longest delay between two retries. | — | Property file of the integration; the default suits most cases |
 
@@ -146,10 +146,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -191,5 +191,5 @@ New claims are captured by a modern front and published on Kafka. The policy adm
 
 ### When it does not fit
 
-- Several calls must be made in order for one event: see [`deal-won-to-erp`](/projects/templates/deal-won-to-erp).
-- The target speaks SOAP: add the envelope of [`soap-to-rest-facade`](/projects/templates/soap-to-rest-facade) before the call.
+- When several calls must be made in order for one event, see [`deal-won-to-erp`](/projects/templates/deal-won-to-erp).
+- If the target speaks SOAP, add the envelope of [`soap-to-rest-facade`](/projects/templates/soap-to-rest-facade) before the call.

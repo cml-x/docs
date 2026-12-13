@@ -34,6 +34,6 @@ Filter panels on a `service_name` variable so that one dashboard serves every in
 
 ## See also
 
-- [Monitoring: getting started](/monitoring/getting-start)
+- [Getting started with Monitoring](/monitoring/getting-start)
 - [Be alerted](/monitoring/tasks/create-an-alert)
 - [Send a report regularly](/monitoring/tasks/schedule-a-report)

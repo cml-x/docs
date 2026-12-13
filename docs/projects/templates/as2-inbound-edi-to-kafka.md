@@ -1,19 +1,19 @@
 ---
 title: "AS2 Inbound EDI Messages to Kafka"
 sidebar_label: "AS2 Inbound EDI Messages to Kafka"
-description: "AS2 server for trading partners: EDIFACT decrypted and signature checked, signed MDN once on Kafka, one topic per message type, duplicates dropped."
+description: "AS2 server for trading partners, with EDIFACT decrypted and signature checked, signed MDN once on Kafka, one topic per message type, duplicates dropped."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "as2", "edi", "edifact", "b2b", "mdn", "kafka"]
 ---
 
-AS2 inbound EDIFACT to Kafka: decryption, signature check, signed MDN, one topic per message type.
+AS2 inbound EDIFACT to Kafka with decryption, signature check, signed MDN and one topic per message type.
 
 Template `as2-inbound-edi-to-kafka` of the [RMIA Template Reference](/projects/template-catalog), category **B2B and EDI**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
 ## How it works
 
-Retailers, carriers and suppliers exchange EDI over AS2: each message is signed
+Retailers, carriers and suppliers exchange EDI over AS2. Each message is signed
 and encrypted, and the receiver proves it received it with a signed receipt, the
-MDN. The integration is the AS2 server of the company: it decrypts what the
+MDN. The integration is the AS2 server of the company. It decrypts what the
 partners send, refuses what does not carry the partner's signature, reads the
 EDIFACT envelope, and publishes the interchange to the topic of its message type.
 The positive MDN only leaves once the interchange is on Kafka.
@@ -45,14 +45,14 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | an EDIFACT type not in `edi.message-types` (PRICAT…) | `processed` | published to the unrouted topic |
 | not EDIFACT (no UNB, no UNH) | `processed` | sent as received to the unreadable topic |
 | signed with a key that is not the partner's | `processed/error: authentication-failed` | nothing published |
-| Kafka cannot take it | none: HTTP 500 | the partner AS2 software sends again; published on the next attempt |
+| Kafka cannot take it | none, HTTP 500 | the partner AS2 software sends again; published on the next attempt |
 
 The MDN says the message was received intact, not that its content is
-accepted: business refusals travel back as EDIFACT CONTRL or APERAK messages,
+accepted. Business refusals travel back as EDIFACT CONTRL or APERAK messages,
 produced by the systems that read the topics.
 
 Tested against OpenAS2 4.5.0 as the partner, signing SHA-256 and encrypting
-AES-128: an ORDERS, a DESADV, the ORDERS again, a PRICAT, a text file, a message
+AES-128, with an ORDERS, a DESADV, the ORDERS again, a PRICAT, a text file, a message
 signed with another key; then Kafka paused — HTTP 500, OpenAS2 put the message
 in its resend queue, resent it once Kafka was back, and it was published and
 acknowledged.
@@ -62,18 +62,18 @@ acknowledged.
 The keystore holds our key with its certificate (`as2.key-alias`) and the
 partner certificate (`as2.partner-alias`). The AS2 component takes them as
 Java objects; `routes/beans.camel.yaml` reads them from the keystore with short
-Groovy scripts. Certificates expire: plan the renewal with each partner, who
+Groovy scripts. Certificates expire, so plan the renewal with each partner, who
 must receive the new certificate before it is used.
 
 ### Things worth knowing
 
 - The AS2 server opens a listener of its own, on `as2.server-port`, apart from
-  the runtime port 8080: the partners must reach that port.
+  the runtime port 8080, and the partners must reach that port.
 - The partner software decides how often it resends after a failure; OpenAS2
   resends from its resend queue, `resend_max_retries` times.
-- The memory of received interchanges is kept in memory, 10,000 entries: a
+- The memory of received interchanges is kept in memory, 10,000 entries. A
   restart forgets it, and consumers should use the key too.
-- The interchange is published as the partner sent it: reading the segments is
+- The interchange is published as the partner sent it. Reading the segments is
   for the consumers, with their EDI tooling.
 
 ### Deploying on RMIA Platform
@@ -82,46 +82,46 @@ See [How to use](#how-to-use).
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *AS2 Inbound EDI Messages to Kafka*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `partner-edi-inbound`, not `as2-inbound-edi-to-kafka` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `AS2_KEYSTORE_PASSWORD`, available in the environment.
 - **File** — the AS2 keystore at `as2.keystore`, as a stored configuration mounted in the integration.
-- **Partner** — the partnership agreed: our AS2 id and URL given to the partner, its AS2 id, its certificate imported in the keystore, ours sent to it.
-- **Exposure** — the AS2 server listens on `as2.server-port`, apart from the runtime port 8080: the partners must reach that port, which is a point to settle when the integration is exposed.
+- **Partner** — the partnership agreed, which means our AS2 id and URL given to the partner, its AS2 id, its certificate imported in the keystore and ours sent to it.
+- **Exposure** — the AS2 server listens on `as2.server-port`, apart from the runtime port 8080. The partners must reach that port, which is a point to settle when the integration is exposed.
 - **Kafka topics** — one per message type, `<kafka.topic-prefix>.<type>`, and the unrouted and unreadable topics.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `AS2_KEYSTORE_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Volumes**: mount the stored configuration that holds the AS2 keystore at `as2.keystore`.
-7. **Add Capability**, **Compute**: replicas — one per AS2 URL; with more, a duplicate sent to two replicas at once may be published twice.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `AS2_KEYSTORE_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Volumes**, mount the stored configuration that holds the AS2 keystore at `as2.keystore`.
+7. Under **Add Capability**, **Compute**, set the replicas — one per AS2 URL; with more, a duplicate sent to two replicas at once may be published twice.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
-| `as2.server-port` | `8090` | Port the AS2 server listens on. | A listener of its own, apart from the runtime port 8080: it has to be exposed for the partners to reach it. | Property file of the integration, one per environment |
+| `as2.server-port` | `8090` | Port the AS2 server listens on. | A listener of its own, apart from the runtime port 8080. It has to be exposed for the partners to reach it. | Property file of the integration, one per environment |
 | `as2.request-uri` | `/as2` | Path the partners post their messages to. | Part of the AS2 URL given to each partner. | Property file of the integration, one per environment |
 | `as2.server-fqdn` | `as2.camelx.example` | Host name written in the message ids of the MDNs. | The public name of the AS2 endpoint. | Property file of the integration, one per environment |
 | `as2.keystore` | `/deployments/as2/as2.p12` | PKCS12 file holding our AS2 key and the partner certificate. | Mount it from a stored configuration; aliases `as2.key-alias` (our key and certificate) and `as2.partner-alias` (the partner certificate). | Property file of the integration, one per environment |
@@ -151,14 +151,14 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
-The template is the AS2 front door of the company: what partners send over AS2
+The template is the AS2 front door of the company. What partners send over AS2
 arrives on Kafka, for every system that needs it.
 
 ### Purchase orders from retailers (consumer goods, food industry)
@@ -199,11 +199,11 @@ receive AS2 directly and feed modern systems.
 | Sender | Existing partners, moved one by one | Partners | AS2 |
 | Target | Kafka, read by the EDI translator and the new applications | Company cluster | Kafka |
 
-- **Adapt** — partners migrated one at a time: each gets the new URL and
-  certificate, the others stay on the old channel.
+- **Adapt** — partners migrated one at a time, so that each gets the new URL and
+  certificate while the others stay on the old channel.
 
 ### When it does not fit
 
-- The partner sends over SFTP: see [`sftp-to-sftp`](/projects/templates/sftp-to-sftp); over a web API: see [`canonical-order-hub`](/projects/templates/canonical-order-hub).
-- The content must be translated into business documents: consume the topic
-  with an EDI translator, the template keeps the interchange as received.
+- For a partner that sends over SFTP, see [`sftp-to-sftp`](/projects/templates/sftp-to-sftp). For one that sends over a web API, see [`canonical-order-hub`](/projects/templates/canonical-order-hub).
+- When the content must be translated into business documents, consume the topic
+  with an EDI translator, because the template keeps the interchange as received.

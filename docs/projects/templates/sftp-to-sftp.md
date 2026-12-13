@@ -38,12 +38,12 @@ Under `src/main/resources`, one file per route, error handling configuration and
 
 Moving a file back from `.failed` to `{{source.directory}}` sends it again.
 
-The temporary name matters on the target side: whoever reads the target
-directory never sees a partial file under its final name.
+The temporary name matters on the target side, because whoever reads the target
+directory then never sees a partial file under its final name.
 
 ### Host keys
 
-`strictHostKeyChecking` is `yes`: both servers' keys must be in
+`strictHostKeyChecking` is `yes`, so both servers' keys must be in
 `sftp.known-hosts-file`, and an unknown or changed key stops the transfer.
 Build the file with `ssh-keyscan`:
 
@@ -87,7 +87,7 @@ or `&` reach the server unchanged.
 - **The upload route has no error handler of its own**, so that the consuming
   route sees the failure, retries it and moves the file to `.failed`.
 
-### Deploying on RMIA
+### Deploying on RMIA Platform
 
 Create the integration from this template, set both servers for each
 environment, keep the two passwords in Secret Manager (given to the integration
@@ -96,39 +96,39 @@ hosts file from a secret at `sftp.known-hosts-file`.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *SFTP to SFTP File Transfer*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `bank-statements-transfer`, not `sftp-to-sftp` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Secrets** — a stored configuration in Secret Manager holding `SOURCE_SFTP_PASSWORD`, `TARGET_SFTP_PASSWORD`, available in the environment.
 - **File** — `known_hosts` at `sftp.known-hosts-file`, as a stored configuration mounted in the integration.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Environment**: one line per secret, read from the stored configuration — `SOURCE_SFTP_PASSWORD=secret:<configuration>/<key>`, `TARGET_SFTP_PASSWORD=secret:<configuration>/<key>`.
-6. **Add Capability**, **Volumes**: mount the stored configuration that holds `known_hosts` at `sftp.known-hosts-file`.
-7. **Add Capability**, **Compute**: replicas — one.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `SOURCE_SFTP_PASSWORD=secret:<configuration>/<key>`, `TARGET_SFTP_PASSWORD=secret:<configuration>/<key>`.
+6. Under **Add Capability**, **Volumes**, mount the stored configuration that holds `known_hosts` at `sftp.known-hosts-file`.
+7. Under **Add Capability**, **Compute**, set the replicas — one.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -154,15 +154,15 @@ Kept as they are; listed so that their role is known.
 | property | value | definition | explanation |
 |---|---|---|---|
 | `camel.main.routes-include-pattern` | `classpath:routes/*.camel.yaml` | Files Camel loads as routes. | Every `routes/*.camel.yaml` file is loaded; a route written elsewhere is ignored. |
-| `sftp.strict-host-key-checking` | `yes` | Refuses a server whose key is not in `known_hosts`. | Keep `yes` outside a test: `no` accepts any server answering at the address. |
+| `sftp.strict-host-key-checking` | `yes` | Refuses a server whose key is not in `known_hosts`. | Keep `yes` outside a test, because `no` accepts any server answering at the address. |
 | `quarkus.otel.metrics.enabled` | `true` | Exports the metrics through OpenTelemetry. | Monitoring reads the route and JVM metrics from there. |
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -178,7 +178,7 @@ The bank puts the account statements of the day (CAMT.053, MT940) on its SFTP se
 | Target | Treasury system inbox | On-premise | SFTP |
 
 - **Adapt** — the two servers, the sorting by type (`.xml` CAMT, `.sta` MT940), the bank's host key in `known_hosts`.
-- **Why this template** — the file is written under a temporary name and renamed: the treasury system never reads half a statement.
+- **Why this template** — the file is written under a temporary name and renamed, so the treasury system never reads half a statement.
 
 ### EDI files with a retail partner (retail, consumer goods)
 
@@ -204,5 +204,5 @@ Each plant's MES writes quality reports to a local SFTP server; they must be cop
 
 ### When it does not fit
 
-- The target is a bucket: write with `aws2-s3` as [`partner-files-s3`](/projects/templates/partner-files-s3) does.
-- The content must be checked or transformed: load it with [`csv-to-database`](/projects/templates/csv-to-database), or add a mapping between the two endpoints.
+- If the target is a bucket, write with `aws2-s3` as [`partner-files-s3`](/projects/templates/partner-files-s3) does.
+- When the content must be checked or transformed, load it with [`csv-to-database`](/projects/templates/csv-to-database), or add a mapping between the two endpoints.

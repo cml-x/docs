@@ -1,11 +1,11 @@
 ---
 title: "REST Facade over a Legacy SOAP Service"
 sidebar_label: "REST Facade over a Legacy SOAP Service"
-description: "REST facade over a legacy SOAP service: envelope template, XSLT 3.0 to JSON, SOAP faults turned into HTTP statuses, timeout."
+description: "REST facade over a legacy SOAP service, with envelope template, XSLT 3.0 to JSON, SOAP faults turned into HTTP statuses and a timeout."
 keywords: ["apache camel", "camel yaml dsl", "integration template", "api", "soap", "xslt", "legacy", "facade"]
 ---
 
-REST facade over a legacy SOAP service: envelope, XSLT 3.0 to JSON, SOAP faults to HTTP statuses.
+REST facade over a legacy SOAP service with an envelope template, XSLT 3.0 to JSON and SOAP faults turned into HTTP statuses.
 
 Template `soap-to-rest-facade` of the [RMIA Template Reference](/projects/template-catalog), category **APIs**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -14,7 +14,7 @@ Template `soap-to-rest-facade` of the [RMIA Template Reference](/projects/templa
 A legacy service that speaks SOAP, that new applications should not have to
 call. The facade exposes a small REST/JSON contract, writes the SOAP envelope,
 reads the answer with XPath and XSLT, and turns every way the legacy service can
-fail into an HTTP status a client can act on. No generated Java classes: the
+fail into an HTTP status a client can act on. There are no generated Java classes, since the
 envelope is a template and the answer a stylesheet.
 
 ### Files
@@ -46,7 +46,7 @@ Under `src/main/resources`, one file per route, error handling configuration and
 
 ### The stylesheet
 
-`xslt/customer-to-json.xsl` is XSLT 3.0, run by Saxon: it builds an XPath map
+`xslt/customer-to-json.xsl` is XSLT 3.0, run by Saxon. It builds an XPath map
 and writes it with `xsl:output method="json"`. Renaming a field, flattening the
 legacy codes (`KEY_ACCOUNT` → `key-account`) or turning a status into a boolean
 happens there, with no Java code.
@@ -64,7 +64,7 @@ happens there, with no Java code.
 - XPath uses `local-name()`, so the facade does not depend on the prefixes the
   legacy service chooses.
 - The id is the only value written into the envelope, and only after it is
-  checked to be digits: nothing else from the caller reaches the legacy service.
+  checked to be digits, so nothing else from the caller reaches the legacy service.
 - The fault text is written as a JSON string through Jackson, so that quotes in a
   legacy message cannot break the answer.
 
@@ -76,28 +76,28 @@ the API on a gateway in API Manager.
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *REST Facade over a Legacy SOAP Service*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `policy-holder-api`, not `soap-to-rest-facade` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Compute**: replicas — two or more.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Compute**, set the replicas — two or more.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 7. To call it from outside the environment, publish it on a gateway in **API Manager**.
 
@@ -105,7 +105,7 @@ A property changed later is applied when the integration restarts; with **Hot Re
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -126,10 +126,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -160,7 +160,7 @@ The core banking system offers SOAP services designed twenty years ago. A mobile
 
 ### Tax and customs services (public sector, trade)
 
-Administrations still publish many services in SOAP: VAT number checks, customs declarations status.
+Administrations still publish many services in SOAP, among them VAT number checks and customs declarations status.
 
 | Role | System | Hosting | Protocol |
 |---|---|---|---|
@@ -171,5 +171,5 @@ Administrations still publish many services in SOAP: VAT number checks, customs 
 
 ### When it does not fit
 
-- The service changes data and must not lose a request: put the request on Kafka first, then call the service as [`kafka-to-https`](/projects/templates/kafka-to-https) does.
-- The service is REST already: see [`rest-to-https`](/projects/templates/rest-to-https).
+- If the service changes data and must not lose a request, put the request on Kafka first, then call the service as [`kafka-to-https`](/projects/templates/kafka-to-https) does.
+- For a service that is REST already, see [`rest-to-https`](/projects/templates/rest-to-https).

@@ -63,6 +63,6 @@ A locked account is unlocked from [Users](/access/users).
 
 ## Related pages
 
-- [Login, password and lockout policies: procedure](/access/tasks/set-sign-in-rules)
+- [Procedure for login, password and lockout policies](/access/tasks/set-sign-in-rules)
 - [MFA policy](/access/mfa-policy)
 - [Access design and reference matrix](/access/access-design), for recommended values

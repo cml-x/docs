@@ -5,7 +5,7 @@ description: "XML documents routed by root namespace to one topic per type (UBL 
 keywords: ["apache camel", "camel yaml dsl", "integration template", "xml", "content-based-router", "xpath", "xslt", "ubl", "kafka"]
 ---
 
-XML content-based router: XPath on root namespace, XSLT conversion of a legacy format, nothing routed by guess.
+XML content-based router with XPath on the root namespace, XSLT conversion of a legacy format and nothing routed by guess.
 
 Template `xml-content-router` of the [RMIA Template Reference](/projects/template-catalog), category **XML and JSONata**. To start a repository from it, see [Create from a template](/projects/tasks/create-from-a-template).
 
@@ -47,28 +47,28 @@ Under `src/main/resources`, one file per route, error handling configuration and
 | anything else | | `kafka.topic.unrouted`, with `x-rejection-reason` |
 
 The key is `<sender endpoint>:<document ID>`, the endpoint id of the seller or
-supplier party: the documents of one sender and one number stay in order. The
+supplier party, so the documents of one sender and one number stay in order. The
 header `x-document-type` gives the root name.
 
-UBL keeps the same namespace from 2.0 to 2.3 (`…:Order-2`): the version is in
+UBL keeps the same namespace from 2.0 to 2.3 (`…:Order-2`). The version is in
 `cbc:UBLVersionID`, and a router that needs it reads that element with XPath.
 
 ### Error handling
 
 | the document | what happens |
 |---|---|
-| is not well-formed | set aside: `not well-formed XML: …` |
-| is of no known type (a UBL Catalogue here) | set aside: `unknown document type: {namespace}name` |
-| is a legacy order with a unit that has no UN/ECE code | the stylesheet stops with `error()`; set aside: `conversion failed: unit ROULEAU has no UN/ECE code` |
-| cannot be published, Kafka unreachable | retried, then left unhandled: with `breakOnFirstError`, the consumer does not commit past it and reads it again |
+| is not well-formed | set aside with the reason `not well-formed XML: …` |
+| is of no known type (a UBL Catalogue here) | set aside with the reason `unknown document type: {namespace}name` |
+| is a legacy order with a unit that has no UN/ECE code | the stylesheet stops with `error()`; set aside with the reason `conversion failed: unit ROULEAU has no UN/ECE code` |
+| cannot be published, Kafka unreachable | retried, then left unhandled, so that with `breakOnFirstError` the consumer does not commit past it and reads it again |
 
-Tested: a UBL Order, a UBL Invoice, a legacy order converted (units `PCE` → `C62`,
+Tested with a UBL Order, a UBL Invoice, a legacy order converted (units `PCE` → `C62`,
 `M` → `MTR`, totals computed), a legacy order with an unknown unit, a UBL
 Catalogue, and a cut document.
 
 ### Things worth knowing
 
-- `breakOnFirstError: true` on the Kafka consumer matters: without it, a record
+- `breakOnFirstError: true` on the Kafka consumer matters, because without it a record
   whose processing failed is committed and skipped.
 - XPath on `local-name()` and `namespace-uri()` does not depend on the prefixes a
   sender chooses.
@@ -82,36 +82,36 @@ See [How to use](#how-to-use).
 
 ## How to use
 
-Every RMIA template is used the same way: a repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
+Every RMIA template is used the same way. A repository is created from it, adapted, then deployed as an integration whose settings — properties, secrets, storage, replicas — are given per environment. Only the values differ, listed below.
 
 ### Create the project
 
 1. In **Integration Fabric**, go to **Integrations**, create a repository and choose **Create routes from template**.
 2. In **Template Selection**, search for *XML Document Router by Type and Version*, or filter on the **RMIA** source, and select it. **What's included** lists what it brings.
 3. In **Repo Configuration**, name the repository after what it will do in your company — `b2b-documents-router`, not `xml-content-router` — then create. The Web IDE opens on it.
-4. Adapt the routes to your systems if needed: the files and their roles are listed on the [Home](#how-it-works) page. Commit.
+4. Adapt the routes to your systems if needed. The files and their roles are listed on the [Home](#how-it-works) page. Commit.
 
-The repository is a copy: later changes to the template do not reach it.
+The repository is a copy, so later changes to the template do not reach it.
 
 ### Before the first deployment
 
 - **Kafka topics** — the topics named by `kafka.topic.inbound`, `kafka.topic.orders`, `kafka.topic.despatch-advices`, `kafka.topic.invoices`, `kafka.topic.unrouted`, created on the cluster.
-- **Network** — the systems the integration calls reachable from the environment: a system inside the company network through a private link.
+- **Network** — the systems the integration calls reachable from the environment, through a private link for a system inside the company network.
 
 ### Deploy it
 
 1. In **Runtime Manager**, go to **Integrations**, choose **Create Integration**, set **Source mode** to **Git** and choose the repository, then a branch in development or a release in test and production.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
-4. **Add Capability**, **Configuration**: add a property file holding the values of the table below for this environment.
-5. **Add Capability**, **Compute**: replicas — up to the partitions of the inbound topic.
+4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
+5. Under **Add Capability**, **Compute**, set the replicas — up to the partitions of the inbound topic.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.
 
 ### Properties
 
-The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration: write there only what differs.
+The values in `application.properties` are defaults for running the project locally. In an environment, each is overridden by the property file of the integration, so write there only what differs.
 
 | property | default | definition | explanation | how to change it |
 |---|---|---|---|---|
@@ -137,10 +137,10 @@ Kept as they are; listed so that their role is known.
 
 ### Changing more than a value
 
-- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build: a property changes a value and leaves the flow as it is.
+- **A system, a path, a mapping** — change the route or the mapping file in the repository, commit, and apply a new build, because a property changes a value and leaves the flow as it is.
 - **A property of your own** — add it to `application.properties` with a default, read it as `{{name}}` in a route, and set it per environment like the others.
 - **A Camel component option** — any `camel.component.<component>.<option>` written in the property file configures that component, without changing the routes.
-- **The error handling** — in the `configuration-*.camel.yaml` files: the exceptions retried, their number and delay, and where a message goes after them.
+- **The error handling** — in the `configuration-*.camel.yaml` files, which set the exceptions retried, their number and delay, and where a message goes after them.
 
 ## Enterprise use cases
 
@@ -150,7 +150,7 @@ documents, in one format.
 ### B2B documents from an EDI translator (retail, consumer goods)
 
 The EDI translator turns the EDIFACT messages of partners into UBL XML and puts
-them all on one queue: orders, despatch advices, invoices.
+them all on one queue, whether orders, despatch advices or invoices.
 
 | Role | System | Hosting | Protocol |
 |---|---|---|---|
@@ -191,5 +191,5 @@ schema and version.
 
 ### When it does not fit
 
-- The documents are JSON: route on a JSONPath expression the same way.
-- The content must be checked and booked: see [`ubl-invoice-to-erp`](/projects/templates/ubl-invoice-to-erp).
+- If the documents are JSON, route on a JSONPath expression the same way.
+- When the content must be checked and booked, see [`ubl-invoice-to-erp`](/projects/templates/ubl-invoice-to-erp).
