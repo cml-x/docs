@@ -18,8 +18,8 @@ Register the domains on the gateway ──► Choose one on an access point ─�
 
 {/* screenshot: domain-add */}
 
-Open **API Manager → API Gateways**, a public gateway, then its **Domains** tab. Add one domain
-per line, in one of two forms:
+Open **API Manager → API Gateways**, a public gateway, then the **Domains** tab of its
+overview. Add one domain per line, in one of two forms:
 
 | Form | Example | What it covers |
 |---|---|---|
