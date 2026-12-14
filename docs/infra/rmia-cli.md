@@ -122,6 +122,7 @@ What these commands follow from the console:
 | `rmia project create <name>` | Creates a project from `--template` or empty, then writes its files in `./<name>`; `--no-fetch` leaves them on the platform |
 | `rmia project fetch <name>` | Writes the files of an existing project in `./<name>` |
 | `rmia project init [<name>]` | Creates a project from Blank Routes and writes its files in the current folder |
+| `rmia route init [<file>]` | Writes a basic route in the YAML DSL, ready to run: from `--from` (a timer by default), it logs each body. `--print` prints it; `rmia integration create <name> --routes <file>` sends it |
 | `rmia project push [<folder>] -m <message>` | Sends the files changed in a folder to its project, in one commit |
 | `rmia project catalog runtimes\|list\|show` | The catalog of the integration editor: Camel components, kamelets and processors, searched as in the editor |
 | `rmia project release <name> --tag <tag>`, `rmia project releases <name>` | Publishes a release of a project on a tag, as the editor does; lists them |
