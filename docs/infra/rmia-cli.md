@@ -82,6 +82,13 @@ state of each, `status` (the detail page of the console, read in one call), `cre
 instead of `set` and `capacity`. An object is named by the name of its application, its alias, or
 the name of its component; `<group>/<component>` reaches one inside a group.
 
+An integration or an API instance lives in an application of its own, or as a component of a
+group's application. `list` shows both, those of a group as `<group>/<component>`. Each is read,
+changed and applied through its own collection or through its group's, so the permission
+checked is the one the console checks. `create --group` adds it to the group; `apply` of one in
+a group runs the group's workflow, or with `--workflow component` the workflow of that
+component; `recycle` is refused for it, since the group is undeployed as a whole.
+
 | Command | Objects | Console app |
 |---|---|---|
 | `rmia integration` | Integrations, with routes inline (`--routes`) or from a project (`--project`, `--ref`) | Runtime |
