@@ -22,11 +22,12 @@ does, what it needs, what it writes, what it prints, whether it can run again, a
 |---|---|
 | `rmia config init --region <region>` | Reads the settings of the region from `https://<region>.platform.rmia.io/api/cli` and writes them in `~/.rmia/config.json`; the install script runs it |
 | `rmia config show` | Prints `~/.rmia/config.json` |
-| `rmia login` | Signs in from the browser (authorization code with PKCE), records the organization, prints who you are |
+| `rmia login` | Signs in from the browser (authorization code with PKCE), records the organization and its business units, then chooses the business unit and the environment as the console does: the only one, or one picked in a list; with no business unit, you name a first one, created in capitals |
 | `rmia logout` | Deletes the session of this workstation |
 | `rmia whoami` | Prints the user, the region, the organization, the business unit and the environment |
-| `rmia set-bu <business unit>` | Records the business unit, by name or id, after checking it belongs to your organization |
-| `rmia set-env <environment>` | Records the environment, by name or alias, that commands act in without `--env` |
+| `rmia set-bu [<business unit>]`, `rmia switch-bu` | Records the business unit, by name or id, after checking it belongs to your organization; without one, a list to choose from |
+| `rmia bu list`, `rmia bu create <name>` | Lists the business units of your organization; creates one, its name in capitals, 12 characters at most |
+| `rmia set-env [<environment>]`, `rmia switch-env` | Records the environment, by name or alias, that commands act in without `--env`; without one, a list to choose from |
 | `rmia version` | Prints the version |
 
 ### Clusters, targets and environments
@@ -285,12 +286,15 @@ files, before anything is created on the platform.
 
 | File | Content | Note |
 |---|---|---|
-| `~/.rmia/config.json` | Region, addresses of the platform, client id and scopes of the CLI, organization, business unit, environment | No secret |
+| `~/.rmia/config.json` | Region, addresses of the platform, client id and scopes of the CLI, organization, its business units, business unit, environment | No secret |
 | `~/.rmia/credentials.json` | Session tokens | Readable by you only; `rmia logout` deletes it |
 | `~/.rmia/clusters/<host>.yaml` | Administrator kubeconfig of a cluster | Full rights on the cluster; keep it as an SSH key |
 | `~/.ssh/known_hosts` | Key of each host accepted | A key that changes afterwards is refused |
 
-`RMIA_HOME` moves the `~/.rmia` folder.
+`RMIA_HOME` moves the `~/.rmia` folder. Many `rmia` may run at once, agents included: the files are
+changed under a lock and replaced whole, and the session is renewed by one of them. Agents that
+do not share a business unit or an environment give `--business-unit` and `--env` on each command,
+or each gets its own `RMIA_HOME`.
 
 ## Regions
 
