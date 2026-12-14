@@ -23,7 +23,7 @@ console account and choose the business unit the next commands act in.
 
 ## Procedure
 
-1. Install the CLI. The latest release is `v0.3.0`. Without `--region`, it talks to
+1. Install the CLI. The latest release is `v0.3.1`. Without `--region`, it talks to
    `https://platform.rmia.io`.
 
    ```sh
@@ -34,12 +34,12 @@ console account and choose the business unit the next commands act in.
    To install this release on every machine, whatever is published later, pin it:
 
    ```sh
-   curl -sfL https://github.com/cml-x/rmia-cli/releases/download/v0.3.0/install.sh | sh -s -- --version v0.3.0
+   curl -sfL https://github.com/cml-x/rmia-cli/releases/download/v0.3.1/install.sh | sh -s -- --version v0.3.1
    ```
 
    The script picks the build of the machine, checks it against the `checksums.txt` of the release
    and places `rmia` in `/usr/local/bin`, with `sudo` if needed; it prints
-   `rmia 0.3.0 installed in /usr/local/bin`. It then asks the platform of the region, at
+   `rmia 0.3.1 installed in /usr/local/bin`. It then asks the platform of the region, at
    `<platform>/api/cli`, where to sign in and where its API is, and writes it in
    `~/.rmia/config.json` for the user who runs it.
 
@@ -72,7 +72,7 @@ console account and choose the business unit the next commands act in.
 ## Install on Windows
 
 Download `rmia_windows_amd64.zip` (or `_arm64`) from the
-[release v0.3.0](https://github.com/cml-x/rmia-cli/releases/tag/v0.3.0), check it against
+[release v0.3.1](https://github.com/cml-x/rmia-cli/releases/tag/v0.3.1), check it against
 `checksums.txt`, place `rmia.exe` in a folder of the
 `PATH`, then write the region:
 
@@ -86,7 +86,7 @@ rmia config init --region eu     # eu.platform.rmia.io
 | Option | Effect |
 |---|---|
 | `--region <name>` | Platform at `https://<name>.platform.rmia.io`, sign-in at `<name>.auth.rmia.io`, API at `<name>.api.rmia.io` |
-| `--version <tag>` | Version to install, such as `v0.3.0`; the latest by default |
+| `--version <tag>` | Version to install, such as `v0.3.1`; the latest by default |
 | `--dir <folder>` | Folder of the binary; `/usr/local/bin` by default |
 
 Running the script again upgrades the binary; `rmia version` prints the one installed. The organization and the business unit already
