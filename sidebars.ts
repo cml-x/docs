@@ -168,6 +168,21 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
+          "label": "Work from the Command Line",
+          "collapsed": true,
+          "items": [
+            "infra/cli-tasks/inspect-the-application-of-an-environment-part",
+            "infra/cli-tasks/create-and-fetch-a-project"
+          ],
+          "link": {
+            "type": "generated-index",
+            "slug": "/infra/cli-tasks",
+            "title": "Work from the Command Line",
+            "description": "Read and build what the console shows, with the rmia CLI."
+          }
+        },
+        {
+          "type": "category",
           "label": "Query Telemetry and Alert",
           "collapsed": true,
           "items": [
