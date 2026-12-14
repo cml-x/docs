@@ -74,6 +74,38 @@ does, what it needs, what it writes, what it prints, whether it can run again, a
 [Inspect the Application Behind a Part of an Environment](/infra/cli-tasks/inspect-the-application-of-an-environment-part)
 walks through them.
 
+### Integrations, APIs, Event Streams and configurations
+
+Each kind below has the same commands, built on the rules of its console page: `list` with the
+state of each, `status` (the detail page of the console, read in one call), `create`, `set`,
+`apply`, `recycle`, `delete --yes`, and `capacity set|reset`. A group has `bind` and `unbind`
+instead of `set` and `capacity`. An object is named by the name of its application, its alias, or
+the name of its component; `<group>/<component>` reaches one inside a group.
+
+| Command | Objects | Console app |
+|---|---|---|
+| `rmia integration` | Integrations, with routes inline (`--routes`) or from a project (`--project`, `--ref`) | Runtime |
+| `rmia group` | Integration groups | Runtime |
+| `rmia api gateway\|upstream\|instance\|auth-gateway\|group` | API gateways, upstreams, API instances, auth gateways, API groups | API Manager |
+| `rmia stream cluster\|user\|topic` | Messaging clusters, users and topics; RMIA Event Streams must be active | RMIA Event Streams |
+| `rmia secret` | Configurations: `templates`, `template`, `list`, `show`, `reveal`, `create`, `set`, `delete`, `distribute`, `distributions`, `undistribute` | Secret Manager |
+
+What these commands follow from the console:
+
+- `create` proposes the name the console proposes, applies its checks with its messages, and adds
+  the policies it adds (security, backend traffic and client traffic for a gateway; security and
+  backend traffic for an API instance).
+- `apply` runs `workflow-<environment>`, started as from the console; `--workflow component` runs
+  the workflow of the component, `--force` applies when nothing changed, `--wait` follows it.
+- `delete` is refused while the object is deployed in an environment: recycle it everywhere
+  first.
+- `capacity set` binds the setting to the deploy step of the environment, as the console does.
+- `status` asks the console app at `<console>/<app>/api/view`, which answers what the detail page
+  shows: state, problems, components, instances, endpoints, and what is specific to the kind, such
+  as the phase, runtime and build of an integration.
+- `secret create` and `secret set` take the values from a JSON file or the standard input, never
+  from the command line. `secret distribute` distributes to every target of the environment.
+
 ### Projects
 
 | Command | What it does |
@@ -82,6 +114,10 @@ walks through them.
 | `rmia project templates` | Lists the templates a project can be made from |
 | `rmia project create <name>` | Creates a project from `--template` or empty, then writes its files in `./<name>`; `--no-fetch` leaves them on the platform |
 | `rmia project fetch <name>` | Writes the files of an existing project in `./<name>` |
+| `rmia project init [<name>]` | Creates a project from Blank Routes and writes its files in the current folder |
+| `rmia project push [<folder>] -m <message>` | Sends the files changed in a folder to its project, in one commit |
+| `rmia project catalog runtimes\|list\|show` | The catalog of the integration editor: Camel components, kamelets and processors, searched as in the editor |
+| `rmia project release <name> --tag <tag>`, `rmia project releases <name>` | Publishes a release of a project on a tag, as the editor does; lists them |
 | `rmia project delete <name> --yes` | Deletes the repository of a project |
 | `rmia project git-source show\|set` | The Git source of the business unit: the Managed Git Provider, or a GitLab, GitHub or Gitea of yours |
 
@@ -100,7 +136,7 @@ walks through them.
 | `--business-unit <id>` | All commands acting in a business unit | Another business unit than the one of `set-bu`, for this command |
 | `--env <environment>` | All commands acting in an environment | Another environment than the one of `set-env`, by name or alias, for this command |
 | `-o json` | Lists, statuses, `capacity`, `app` | The answer of the platform as it is, for scripts and agents |
-| `--wait <duration>` | `service apply`, `link apply`, `policy apply` | Follows the deployment every 10 seconds until it settles, then prints the state |
+| `--wait <duration>` | `service apply`, `link apply`, `policy apply`, every `apply` and `create --apply` | Follows the deployment every 10 seconds until it settles, then prints the state |
 | `--file <file>` | Commands taking settings | JSON file of the settings, as the form of the console writes them |
 | `--set key=value` | Commands taking settings | One setting; a dotted key reaches into an object (`wireguard.port=51830`), a JSON value stays JSON. Repeatable |
 | `--page`, `--page-size` | `app revisions`, `app deployments` | Page from 1, and entries per page (100 at most) |
