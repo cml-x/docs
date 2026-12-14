@@ -145,6 +145,7 @@ What these commands follow from the console:
 | `--business-unit <id>` | All commands acting in a business unit | Another business unit than the one of `set-bu`, for this command |
 | `--env <environment>` | All commands acting in an environment | Another environment than the one of `set-env`, by name or alias, for this command |
 | `-o json` | Lists, statuses, `capacity`, `app` | The answer of the platform as it is, for scripts and agents |
+| `--verbose` | `status` of an integration, a group, an API object or a messaging object | Adds what a diagnosis needs: the conditions one by one, with their reason and message, the build steps, the image, the dependencies and the Camel properties. Without it, a line counts the conditions and their warnings |
 | `--wait <duration>` | `service apply`, `link apply`, `policy apply`, every `apply` and `create --apply` | Follows the deployment every 10 seconds until it settles, then prints the state |
 | `--file <file>` | Commands taking settings | JSON file of the settings, as the form of the console writes them |
 | `--set key=value` | Commands taking settings | One setting; a dotted key reaches into an object (`wireguard.port=51830`), a JSON value stays JSON. Repeatable |
