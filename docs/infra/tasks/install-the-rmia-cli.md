@@ -3,6 +3,9 @@ title: Install the rmia CLI and Sign In
 sidebar_position: 1
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 Install `rmia` on your workstation, point it at the region of your platform, sign in with your
 console account and choose the business unit the next commands act in.
 
@@ -15,33 +18,62 @@ console account and choose the business unit the next commands act in.
 
 ## Prerequisites
 
-- Linux or macOS with `curl`, on amd64 or arm64. On Windows, the archive is installed by hand
-  (see below).
+- Linux or macOS with `curl`, or Windows with PowerShell or Git Bash; on amd64 or arm64.
 - An account on the platform, with rights on the business unit you will work in.
 - The region of your platform, when it is not `platform.rmia.io`. The address of the console
   gives it: `https://eu.platform.rmia.io` is the region `eu`.
 
 ## Procedure
 
-1. Install the CLI. The latest release is `v0.3.1`. Without `--region`, it talks to
-   `https://platform.rmia.io`.
+1. Install the CLI with the line of your system. The latest release is `v0.3.2`. Without the
+   region, it talks to `https://platform.rmia.io`.
 
-   ```sh
-   curl -sfL https://github.com/cml-x/rmia-cli/releases/latest/download/install.sh | sh
-   curl -sfL https://github.com/cml-x/rmia-cli/releases/latest/download/install.sh | sh -s -- --region eu
-   ```
+<Tabs groupId="os">
+<TabItem value="linux" label="Linux" default>
 
-   To install this release on every machine, whatever is published later, pin it:
+```sh
+curl -sfL https://github.com/cml-x/rmia-cli/releases/latest/download/install.sh | sh -s -- --region eu
+```
 
-   ```sh
-   curl -sfL https://github.com/cml-x/rmia-cli/releases/download/v0.3.1/install.sh | sh -s -- --version v0.3.1
-   ```
+`rmia` goes to `/usr/local/bin`, with `sudo` if needed.
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+```sh
+curl -sfL https://github.com/cml-x/rmia-cli/releases/latest/download/install.sh | sh -s -- --region eu
+```
+
+`rmia` goes to `/usr/local/bin`, with `sudo` if needed.
+
+</TabItem>
+<TabItem value="powershell" label="Windows (PowerShell)">
+
+```powershell
+iex "& { $(irm https://github.com/cml-x/rmia-cli/releases/latest/download/install.ps1) } -Region eu"
+```
+
+`rmia.exe` goes to `%LOCALAPPDATA%\Programs\rmia`, added to the `PATH` of the user; no
+administrator rights are needed. Without a region, `irm https://github.com/cml-x/rmia-cli/releases/latest/download/install.ps1 | iex`
+is enough: `irm | iex` passes no option to the script, hence the `& { }` around it.
+
+</TabItem>
+<TabItem value="gitbash" label="Windows (Git Bash)">
+
+```sh
+curl -sfL https://github.com/cml-x/rmia-cli/releases/latest/download/install.sh | sh -s -- --region eu
+```
+
+`rmia.exe` goes to `%LOCALAPPDATA%\Programs\rmia`, added to the `PATH` of the user, the same
+place as with PowerShell.
+
+</TabItem>
+</Tabs>
 
    The script picks the build of the machine, checks it against the `checksums.txt` of the release
-   and places `rmia` in `/usr/local/bin`, with `sudo` if needed; it prints
-   `rmia 0.3.1 installed in /usr/local/bin`. It then asks the platform of the region, at
+   and prints `rmia 0.3.2 installed in <folder>`. It then asks the platform of the region, at
    `<platform>/api/cli`, where to sign in and where its API is, and writes it in
-   `~/.rmia/config.json` for the user who runs it.
+   `~/.rmia/config.json` for the user who runs it. Open a new terminal if `rmia` is not found.
 
 2. Sign in.
 
@@ -69,25 +101,25 @@ console account and choose the business unit the next commands act in.
    rmia whoami
    ```
 
-## Install on Windows
+## Install a given version
 
-Download `rmia_windows_amd64.zip` (or `_arm64`) from the
-[release v0.3.1](https://github.com/cml-x/rmia-cli/releases/tag/v0.3.1), check it against
-`checksums.txt`, place `rmia.exe` in a folder of the
-`PATH`, then write the region:
+`--version` (`-Version` in PowerShell) installs that release, whatever is published later:
 
 ```sh
-rmia config init                 # platform.rmia.io
-rmia config init --region eu     # eu.platform.rmia.io
+curl -sfL https://github.com/cml-x/rmia-cli/releases/download/v0.3.2/install.sh | sh -s -- --version v0.3.2
+```
+
+```powershell
+iex "& { $(irm https://github.com/cml-x/rmia-cli/releases/download/v0.3.2/install.ps1) } -Version v0.3.2"
 ```
 
 ## Options of the install script
 
-| Option | Effect |
+| Option (`install.sh` / `install.ps1`) | Effect |
 |---|---|
-| `--region <name>` | Platform at `https://<name>.platform.rmia.io`, sign-in at `<name>.auth.rmia.io`, API at `<name>.api.rmia.io` |
-| `--version <tag>` | Version to install, such as `v0.3.1`; the latest by default |
-| `--dir <folder>` | Folder of the binary; `/usr/local/bin` by default |
+| `--region <name>` / `-Region` | Platform at `https://<name>.platform.rmia.io`, sign-in at `<name>.auth.rmia.io`, API at `<name>.api.rmia.io` |
+| `--version <tag>` / `-Version` | Version to install, such as `v0.3.2`; the latest by default |
+| `--dir <folder>` / `-Dir` | Folder of the binary; `/usr/local/bin` by default, `%LOCALAPPDATA%\Programs\rmia` on Windows |
 
 Running the script again upgrades the binary; `rmia version` prints the one installed. The organization and the business unit already
 recorded are kept as long as the region stays the same.
