@@ -109,4 +109,4 @@ touching the other clusters. The settings of the service come from the platform.
 - [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node)
 - [Runtime Planes and BYOC](/infra/runtime-planes)
 - [Target Reference](/infra/targets)
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)

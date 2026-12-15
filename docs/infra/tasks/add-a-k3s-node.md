@@ -57,4 +57,4 @@ Nothing changes on the platform side, where the cluster registered earlier now h
 ## Related pages
 
 - [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster)
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)

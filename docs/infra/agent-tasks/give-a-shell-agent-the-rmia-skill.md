@@ -1,5 +1,6 @@
 ---
 title: Give an Agent with a Shell the rmia Skill
+description: Copy the rmia skill where an AI agent with a shell reads its skills, so that it operates RMIA Platform through the rmia CLI.
 sidebar_position: 3
 ---
 
@@ -46,5 +47,5 @@ where the application of the agent reads its skills.
 
 ## Related pages
 
-- [Serve rmia Commands to a Local Agent over MCP](/infra/agent-tasks/serve-rmia-commands-to-a-local-agent)
-- [rmia CLI Reference](/infra/rmia-cli)
+- [Run the Local MCP Server of the rmia CLI in an AI Client](/infra/agent-tasks/serve-rmia-commands-to-a-local-agent)
+- [rmia CLI Command Reference](/infra/rmia-cli)

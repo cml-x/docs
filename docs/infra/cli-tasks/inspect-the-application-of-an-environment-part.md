@@ -40,8 +40,21 @@ the answer of the platform with every field, the labels and signals included.
 | A flow of the logs | `flow/<flow>`, as `rmia log flow list` names it |
 | Any application of the environment | `app/<application>` |
 
-The [rmia CLI Reference](/infra/rmia-cli#parts-of-an-environment-and-their-applications) gives
-the application and the component of each kind.
+Each part lives in an application of the environment:
+
+| Part | Application | Component |
+|---|---|---|
+| `service/integration-engine` | `<environment>-camel` | `<environment>-camel-integration-service` |
+| `service/event-streams` | `<environment>-messaging` | `<environment>-camel-messaging-service` |
+| `service/logging` | `<environment>-logging` | `<environment>-logging` |
+| `service/secret-service` | `<environment>-secret` | `<environment>-secret-service` |
+| `link/<link>` | `<environment>-link-<link>` | `<link>` |
+| `policy/<policy>` | `<environment>-policy-<policy>` | `<policy>` |
+| `destination/<destination>`, `flow/<flow>` | the application of the Log Exporter | `<destination>` or `<flow>` |
+
+A part made before each had an application of its own can still sit in the application named after
+the environment, or in `<environment>-network`. `rmia app` says so, and what it shows then covers
+the other parts of that application too.
 
 ## Procedure
 
@@ -145,6 +158,6 @@ the whole application.
 
 ## Related pages
 
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)
 - [Private Links](/infra/private-links)
 - [Network Policies](/infra/network)

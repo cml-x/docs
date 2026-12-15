@@ -70,5 +70,5 @@ before creating anything. The files are those of the repository, without its Git
 
 ## Related pages
 
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)
 - [Inspect the Application Behind a Part of an Environment](/infra/cli-tasks/inspect-the-application-of-an-environment-part)

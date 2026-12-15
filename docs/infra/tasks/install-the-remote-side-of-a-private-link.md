@@ -62,4 +62,4 @@ and prints the values to enter back in the link.
 ## Related pages
 
 - [Private Link Reference](/infra/private-links)
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)

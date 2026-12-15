@@ -50,7 +50,8 @@ const sidebars: SidebarsConfig = {
             "description": "One example taken from an inline route to a secured, observed API in production."
           }
         },
-        "projects/create-first-integration"
+        "projects/create-first-integration",
+        "infra/cli-tutorial/deploy-a-first-integration-with-the-rmia-cli"
       ]
     },
     {
@@ -154,7 +155,6 @@ const sidebars: SidebarsConfig = {
           "label": "Run Your Own k3s Cluster",
           "collapsed": true,
           "items": [
-            "infra/tasks/install-the-rmia-cli",
             "infra/tasks/register-a-k3s-cluster",
             "infra/tasks/add-a-k3s-node",
             "infra/tasks/install-the-remote-side-of-a-private-link"
@@ -171,6 +171,7 @@ const sidebars: SidebarsConfig = {
           "label": "Work from the Command Line",
           "collapsed": true,
           "items": [
+            "infra/tasks/install-the-rmia-cli",
             "infra/cli-tasks/inspect-the-application-of-an-environment-part",
             "infra/cli-tasks/create-and-fetch-a-project"
           ],

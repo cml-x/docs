@@ -1,83 +1,145 @@
 ---
-title: Connect an AI Agent to the Hosted MCP Server
+title: Add the Hosted MCP Server of RMIA Platform to an AI Client
+description: Add the hosted MCP server of RMIA Platform to an AI agent, sign in with your console account and check that it reads your business units.
 sidebar_position: 1
 ---
 
-Add the hosted MCP server of RMIA Platform to the application of an AI agent, sign in with your
-console account, and check that the agent reads your business units. Nothing is installed on your
-machine, since the application talks to `https://platform.rmia.io/mcp` and acts with your rights.
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Add the hosted MCP server of RMIA Platform to an AI client, sign in with your console account, and
+check that the agent reads your business units. Nothing is installed on your machine: the client
+talks to `https://platform.rmia.io/mcp` and the agent acts with your rights.
 
 ## Use cases
 
 - Let an agent read the state of your environments and explain why a service is not ready.
-- Let an agent create, change and deploy integrations, API objects and messaging objects in an
-  environment, with you confirming what it takes down or deletes.
-- Give an agent that runs outside your workstation, such as a hosted assistant, access to the
-  platform without a command line.
+- Let an agent create, change and deploy integrations, API objects and messaging objects, with you
+  confirming what it takes down or deletes.
+- Give an agent that runs outside your workstation access to the platform without a command line.
 
 ## Prerequisites
 
 - An account on the platform, the one you sign in to the console with, and rights on the business
   units the agent will work in.
-- An application of an agent that accepts a remote MCP server by its address (Streamable HTTP) and
-  signs in with OAuth. Most applications call this adding a connector or a remote server.
+- One of the clients below. The client registers with the server on its own, so there is no client
+  id, secret or key to enter.
 
-## Procedure
+## Add the server to the client
 
-1. Open `https://platform.rmia.io/mcp` in a browser if you want to check the address first. The
-   page shows the address to add to an application and a link to the console.
+The procedures follow the documentation of each client; its menus and plans can change, and the
+link under each tab leads to the current version.
 
-2. In the application of the agent, add a remote MCP server with this address:
+<Tabs groupId="ai-client">
+<TabItem value="claude-code" label="Claude Code" default>
 
-   ```text
-   https://platform.rmia.io/mcp
-   ```
+```sh
+claude mcp add --transport http rmia https://platform.rmia.io/mcp
+```
 
-   No token or key is asked. The application discovers on its own where to sign in, registers
-   with the server and opens a page of the platform.
+Then type `/mcp` in Claude Code, pick `rmia` and sign in from the browser that opens. On a machine
+without a browser, such as a host reached over SSH, `claude mcp login rmia` gives the address to
+open elsewhere; then paste back the address the browser ends on. `--scope project` writes the server in the `.mcp.json` of the project instead of
+your own settings.
 
-3. Read the page that opens. It names the application and where the request comes from, either a
-   site by its host or an application on this computer. Continue if you started the request;
-   cancel otherwise.
+[Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
-4. Sign in with your console account. The sign-in page is the one of the console. The browser
-   then goes back to the application, which keeps the session and renews it on its own.
+</TabItem>
+<TabItem value="claude" label="Claude (web and desktop)">
 
-5. Ask the agent who it acts as. It calls `whoami`, which answers with your user, the region and
-   your organization:
+On Pro and Max plans:
 
-   ```text
-   User           ada@example.com
-   Region         default (https://platform.rmia.io)
-   Organization   example (100000000000000001)
-   Business unit  none, give business_unit on each call
-   Environment    none, give env on each call
-   ```
+1. Open the connectors of your account, at `claude.ai/customize/connectors`.
+2. Choose **Add**, then **Add custom connector**.
+3. Enter `https://platform.rmia.io/mcp` and continue.
+4. Choose OAuth to sign in, with **Automatic registration (DCR)**, then **Add**.
 
-6. Ask it to list your business units, then the environments of one of them. It calls `bu_list`,
-   then `env_list` with `business_unit`. From then on it gives `business_unit` on every call, and
-   `env` on every call that acts in an environment.
+On Team and Enterprise plans, an owner adds it once for the organization, from **Organization
+settings** > **Connectors**: **Add**, then **Custom** and **Web**, with the same address. Each member
+then chooses **Connect**.
+
+The connector belongs to the account, which is why the desktop application has it too.
+
+[Claude: custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+
+</TabItem>
+<TabItem value="chatgpt" label="ChatGPT">
+
+Custom MCP servers are available on ChatGPT Business and Enterprise/Edu, on the web. On Business,
+only administrators and owners create them. On Enterprise and Edu, an administrator grants the
+permission **Create plugins with MCPs** through the roles.
+
+1. Open the plugins of ChatGPT and choose **+**, then **Add custom MCP server**.
+2. Give it a name and the endpoint `https://platform.rmia.io/mcp`.
+3. Choose OAuth as authentication, read the warning, then **Create as a plugin**.
+
+[ChatGPT: developer mode and MCP connectors](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt)
+
+</TabItem>
+<TabItem value="codex" label="Codex">
+
+```sh
+codex mcp add rmia --url https://platform.rmia.io/mcp
+```
+
+The command writes the server in `~/.codex/config.toml`, shared by the Codex CLI, its IDE extension
+and its desktop application. Its documentation shows this form with a client id only. The platform
+needs none, but whether Codex registers on its own has not been checked; its documentation
+describes the sign-in.
+
+[Codex: MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+</TabItem>
+<TabItem value="cursor" label="Cursor">
+
+Cursor, whose documentation now lives under Grok Build, reads the servers from
+`~/.cursor/mcp.json` for all your projects, or from `.cursor/mcp.json` in one project:
+
+```json
+{ "mcpServers": { "rmia": { "url": "https://platform.rmia.io/mcp" } } }
+```
+
+The sign-in page of the platform opens the first time the server is used.
+
+[Cursor: MCP](https://docs.grok.com/build/agents-window/mcp)
+
+</TabItem>
+<TabItem value="vscode" label="VS Code">
+
+Add the server to the `.mcp.json` file at the root of the workspace, or to
+`~/.copilot/mcp-config.json` for all your workspaces:
+
+```json
+{ "mcpServers": { "rmia": { "type": "http", "url": "https://platform.rmia.io/mcp" } } }
+```
+
+The command **MCP: Add Server** of the Command Palette writes the same entry from a form. VS Code
+opens the browser to sign in on the first connection. Your organization may restrict which MCP
+servers Copilot can use.
+
+[VS Code: MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+
+</TabItem>
+</Tabs>
+
+## Sign in
+
+On the first connection a page of the platform opens in the browser. It names the client, and
+where the request comes from, be it a site or an application on this computer. Continue only if
+you started it. Next comes the sign-in with your console account, after which the browser returns to
+the client. No second sign-in is needed later, since the client renews its access by itself.
 
 ## Check the result
 
-Ask the agent for the state of an environment you know. It calls `env_status` with
-`business_unit` and `env`, and answers with the state of the environment and of each of its
-services, with the signals of the console. The same environment, opened in the console, shows the
-same states.
+1. Ask the agent who it acts as: your user and your organization come back.
+2. Have it list your business units, then the environments of one of them.
+3. Pick an environment you know and ask for its state. Each service is listed with its signal,
+   exactly as on the environment page of the console.
 
-## Behavior and limits
-
-- The server keeps nothing between two calls, so every call that works in a business unit carries
-  `business_unit`, even right after another one did.
-- Your rights are those of the console, and the agent can do nothing you cannot.
-- The tools that take something down or delete it are marked as destructive. Whether the
-  application asks you before such a call depends on the application and on its settings.
-- Signing in, the commands over SSH, the files of a project on a machine and the values of
-  configurations stay out of reach of the agent.
-  [How the MCP Server of RMIA Platform Serves Agents](/infra/rmia-mcp-server) lists them.
+Between two requests the hosted server keeps no context. An agent that has listed your business
+units names the right one, and the environment, in every request without being told.
 
 ## Related pages
 
-- [How the MCP Server of RMIA Platform Serves Agents](/infra/rmia-mcp-server)
-- [Serve rmia Commands to a Local Agent over MCP](/infra/agent-tasks/serve-rmia-commands-to-a-local-agent)
-- [rmia CLI Reference](/infra/rmia-cli)
+- [How AI Agents Reach RMIA Platform over MCP](/infra/rmia-mcp-server)
+- [Run the Local MCP Server of the rmia CLI in an AI Client](/infra/agent-tasks/serve-rmia-commands-to-a-local-agent)

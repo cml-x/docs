@@ -95,4 +95,4 @@ running on the cluster are not removed by the disconnection.
 - [Targets](/infra/targets)
 - [Environments](/infra/environments)
 - [Private Links](/infra/private-links)
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)

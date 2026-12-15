@@ -1,5 +1,6 @@
 ---
 title: Install the rmia CLI and Sign In
+description: Install the rmia CLI on Linux, macOS or Windows in one line, sign in and choose the business unit its commands act in.
 sidebar_position: 1
 ---
 
@@ -150,6 +151,6 @@ and neither changes what `set-bu` recorded.
 
 ## Related pages
 
-- [rmia CLI Reference](/infra/rmia-cli)
+- [rmia CLI Command Reference](/infra/rmia-cli)
 - [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster)
 - [Organization and Business Units](/access/organization-and-business-units)
