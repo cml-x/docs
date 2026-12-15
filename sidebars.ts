@@ -183,6 +183,22 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
+          "label": "Connect AI Agents",
+          "collapsed": true,
+          "items": [
+            "infra/agent-tasks/connect-an-agent-to-the-hosted-mcp-server",
+            "infra/agent-tasks/serve-rmia-commands-to-a-local-agent",
+            "infra/agent-tasks/give-a-shell-agent-the-rmia-skill"
+          ],
+          "link": {
+            "type": "generated-index",
+            "slug": "/infra/agent-tasks",
+            "title": "Connect AI Agents",
+            "description": "Let an AI agent read and change the platform with your rights, through MCP or the rmia CLI."
+          }
+        },
+        {
+          "type": "category",
           "label": "Query Telemetry and Alert",
           "collapsed": true,
           "items": [
@@ -355,7 +371,8 @@ const sidebars: SidebarsConfig = {
           "items": [
             "infra/getting-start",
             "infra/runtime-planes",
-            "infra/environments"
+            "infra/environments",
+            "infra/rmia-mcp-server"
           ],
           "link": {
             "type": "generated-index",

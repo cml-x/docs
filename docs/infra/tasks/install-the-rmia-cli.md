@@ -25,8 +25,9 @@ console account and choose the business unit the next commands act in.
 
 ## Procedure
 
-1. Install the CLI with the line of your system. The latest release is `v0.3.2`. Without the
-   region, it talks to `https://platform.rmia.io`.
+1. Install the CLI with the line of your system. The
+   [releases of rmia](https://github.com/cml-x/rmia-cli/releases) list the versions and what each
+   changes. Without the region, the CLI talks to `https://platform.rmia.io`.
 
 <Tabs groupId="os">
 <TabItem value="linux" label="Linux" default>
@@ -71,7 +72,7 @@ place as with PowerShell.
 </Tabs>
 
    The script picks the build of the machine, checks it against the `checksums.txt` of the release
-   and prints `rmia 0.3.2 installed in <folder>`. It then asks the platform of the region, at
+   and prints `rmia <version> installed in <folder>`. It then asks the platform of the region, at
    `<platform>/api/cli`, where to sign in and where its API is, and writes it in
    `~/.rmia/config.json` for the user who runs it. Open a new terminal if `rmia` is not found.
 

@@ -14,6 +14,10 @@ k3s and the remote side of private links over SSH. Source and releases are in
 Every command has a help written for people and for agents: `rmia <command> --help` gives what it
 does, what it needs, what it writes, what it prints, whether it can run again, and what comes next.
 
+An AI agent reaches the same commands as MCP tools, from the hosted server of the platform or from
+`rmia mcp serve`. [How the MCP Server of RMIA Platform Serves Agents](/infra/rmia-mcp-server)
+explains both.
+
 ## Commands
 
 ### Session and context
@@ -314,3 +318,5 @@ The CLI only needs the region: the console of the region gives the rest at `/api
 - [Install the Remote Side of a Private Link with rmia](/infra/tasks/install-the-remote-side-of-a-private-link)
 - [Inspect the Application Behind a Part of an Environment](/infra/cli-tasks/inspect-the-application-of-an-environment-part)
 - [Create a Project from a Template and Fetch Its Files](/infra/cli-tasks/create-and-fetch-a-project)
+- [How the MCP Server of RMIA Platform Serves Agents](/infra/rmia-mcp-server)
+- [Serve rmia Commands to a Local Agent over MCP](/infra/agent-tasks/serve-rmia-commands-to-a-local-agent)
