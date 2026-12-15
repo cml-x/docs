@@ -60,7 +60,8 @@ const config: Config = {
         publisher: {
           '@type': 'Organization',
           '@id': 'https://www.rmia.io/#organization',
-          name: 'Camel eXchange LLC',
+          name: 'RMIA Platform',
+          legalName: 'Camel eXchange LLC',
           url: 'https://www.rmia.io/',
           logo: 'https://www.rmia.io/icon-512.png',
         },
