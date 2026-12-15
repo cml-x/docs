@@ -97,6 +97,20 @@ components, the instances and the problems if there are any. A green signal and 
 `Running` mean the route runs. A blue signal means the deployment is still under way; run the
 command again a little later.
 
+## Change it
+
+Open `routes.yaml` and change the greeting, or the period of the timer in its `uri`. A change is
+written first and reaches the environment only when you apply it:
+
+```sh
+rmia integration set hello --routes routes.yaml
+rmia integration apply hello --wait 5m
+rmia integration status hello
+```
+
+`set` records the new route without deploying it; until `apply`, the integration keeps running the
+previous one. `apply` deploys a new revision, and `status` shows it once the deployment has settled.
+
 ## Remove the integration
 
 An integration still deployed cannot be deleted, so take it down first, then delete it.

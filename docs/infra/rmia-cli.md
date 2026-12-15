@@ -10,7 +10,16 @@ page lists the commands by what they are for, then the options, states and files
 and releases are in [cml-x/rmia-cli](https://github.com/cml-x/rmia-cli).
 
 For the details of one command, ask it: `rmia <command> --help` says what the command needs, what
-it changes, what it prints, whether it can run again, and which command usually comes next.
+it changes, what it prints, whether it can run again, and which command usually comes next. The
+help of `rmia route init` ends with these lines:
+
+```text
+Needs:    nothing: the platform is not called.
+Writes:   the file, or nothing with --print.
+Prints:   the file written, or the route with --print.
+Again:    refused: the file exists.
+Next:     change the route, then rmia integration create <name> --routes <file> --apply.
+```
 
 ## Sign-in and context
 
