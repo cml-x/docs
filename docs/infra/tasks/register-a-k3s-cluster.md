@@ -52,8 +52,9 @@ workstation; the hub does it when the cluster is registered.
    On the server, `rmia` then
    - checks the system, the architecture, the CPUs, the memory and the free disk;
    - writes `/etc/rancher/k3s/config.yaml` with the public address in the certificate of the API
-     (`tls-san`), Traefik disabled so that the gateways of the platform get ports 80 and 443, and the
-     labels of `--node-label`;
+     (`tls-san`) and the labels of `--node-label`. The Traefik of k3s is kept: it publishes the
+     gateways of the platform on ports 80 and 443. `--traefik=false` leaves it out, and a public
+     gateway then has no way in;
    - downloads `https://get.k3s.io`, prints its sha256 and runs it as a server, at
      `--k3s-version` or `--channel`, the stable channel otherwise;
    - allows the hub on 6443 with `ufw`, when `ufw` is installed;
