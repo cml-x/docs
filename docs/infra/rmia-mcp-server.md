@@ -11,7 +11,8 @@ to integrations, APIs, messaging objects, configurations and projects.
 
 ## Two ways to connect
 
-The tools are the same on both.
+The tools are the same on both, except those that reach your own servers over SSH, which only the
+local server offers.
 
 At `https://platform.rmia.io/mcp` answers the **hosted server**. Your client registers with it on
 its own and you sign in in the browser with your console account, with nothing to install. Choose it
@@ -57,10 +58,14 @@ Taking it down first is a second step you see go by.
 
 ## What an agent cannot do
 
-Signing in and choosing the context, installing servers over SSH, writing the files of a project
-on a machine, publishing a release, searching the catalog of the integration editor, and reading or
+Signing in and choosing the context, writing the files of a project on a machine, publishing a release, searching the catalog of the integration editor, and reading or
 setting the values of configurations are not served to agents. They stay with a person in a terminal, or with an agent that has a shell and the
 [rmia skill](/infra/agent-tasks/give-a-shell-agent-the-rmia-skill).
+
+The commands that reach your servers over SSH (`rmia remote`: install k3s, add a server, install a
+private link, run `kubectl` on a server) and the registration of a cluster from a kubeconfig of
+your workstation are served by the local server only. The hosted server never reaches a machine of
+yours. Accepting the key of a server seen for the first time stays with a person, in a terminal.
 
 ## Related pages
 

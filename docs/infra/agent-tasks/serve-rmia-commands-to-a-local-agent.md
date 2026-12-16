@@ -136,8 +136,11 @@ holds its own session, signed in with `RMIA_HOME=<folder> rmia login`, and its o
 
 - After an upgrade of rmia, restart the MCP servers of the client: a server already started keeps
   the version it was started with.
-- The agent cannot sign in, change the default context, reach a server over SSH, write the files of
-  a project or read the values of a configuration. Those stay in the terminal.
+- The agent cannot sign in, change the default context, write the files of a project or read the
+  values of a configuration. Those stay in the terminal.
+- The agent can reach your servers over SSH through the commands of `rmia remote`, on the current
+  server or on the one it names. A server not yet in `~/.ssh/known_hosts` is refused: check its key
+  and accept it in a terminal with `--accept-new-host`.
 - An agent with a shell can also run `rmia` directly.
   [Give an Agent with a Shell the rmia Skill](/infra/agent-tasks/give-a-shell-agent-the-rmia-skill)
   explains how.
