@@ -3,7 +3,7 @@ title: Add a k3s Agent Node over WireGuard
 sidebar_position: 3
 ---
 
-Add a second server to a k3s cluster installed with `rmia install k3s`, as an agent node. The two
+Add a second server to a k3s cluster installed with `rmia remote cluster init`, as an agent node. The two
 servers may be at different providers, since the traffic between their pods is encrypted with WireGuard.
 
 ## Use cases
@@ -14,7 +14,7 @@ servers may be at different providers, since the traffic between their pods is e
 
 ## Prerequisites
 
-- A cluster installed with [rmia install k3s](/infra/tasks/register-a-k3s-cluster).
+- A cluster installed with [rmia remote cluster init](/infra/tasks/register-a-k3s-cluster).
 - A second Linux server with systemd and a public IP address, reached with the same SSH user and
   key as the first. Its host name must differ from the one of the first server.
 - These ports open between the two servers in the firewall of the provider. `rmia` opens them in
@@ -29,9 +29,12 @@ servers may be at different providers, since the traffic between their pods is e
 ## Procedure
 
 ```sh
-rmia add node --server-host 198.51.100.7 --host 198.51.100.8 \
-  --user ubuntu --ssh-key ~/.ssh/server.pem --node-label zone=b
+rmia remote server add --host 198.51.100.8 --node-label zone=b
 ```
+
+The first server is the current one, the server `rmia remote cluster init` installed last, or the
+one of `rmia remote use`; another one is given with `--server-host`. The new host is reached with
+the user and key of the first server, unless `--user` and `--ssh-key` say otherwise.
 
 In order, `rmia`
 

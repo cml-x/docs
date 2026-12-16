@@ -95,7 +95,7 @@ place as with PowerShell.
    ```
 
    `rmia` checks that the business unit belongs to your organization before recording it.
-   `create cluster`, `enable` and `disable` then act in it.
+   `cluster create`, `enable` and `disable` then act in it.
 
 4. Check the context.
 

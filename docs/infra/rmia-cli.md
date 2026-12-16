@@ -115,17 +115,23 @@ walks through them.
 | Command | What it does |
 |---|---|
 | `rmia cluster list` | Lists the clusters the business unit can use, with their state |
-| `rmia install k3s` | Installs a k3s server on a host over SSH and writes its kubeconfig |
-| `rmia add node` | Joins another host to that server as an agent node, over WireGuard |
-| `rmia create cluster` | Registers a cluster with the platform: a k3s installed with `rmia`, or an existing Kubernetes with `--kubeconfig` |
+| `rmia remote init` | Makes the SSH key of `rmia` when there is none and prints its public key, to add to your servers |
+| `rmia remote cluster init` | Installs a k3s server on a host over SSH and writes its kubeconfig |
+| `rmia remote server add` | Joins another host to that server as an agent node, over WireGuard |
+| `rmia remote use <host>` | Chooses the current server, the one the `rmia remote` commands act on without `--host`; `remote cluster init` does it for the server it installs |
+| `rmia remote list` | Lists the servers known on this workstation, with their user and key, the current one marked `*` |
+| `rmia remote kubectl <arguments>` | Runs `kubectl` on the current server, or on the one of `--host`, over SSH, such as `rmia remote kubectl get node` |
+| `rmia cluster create` | Registers a cluster with the platform: a k3s installed with `rmia`, or an existing Kubernetes with `--kubeconfig` |
+| `rmia cluster delete` | Removes a cluster from the platform, with `--yes`; k3s and what runs on it stay on the servers |
 | `rmia enable <addon>`, `rmia disable <addon>` | Adds the cluster to a service of the platform, such as `otel`, or removes it |
 | `rmia target list`, `create`, `delete` | The targets, the namespaces environments deploy to |
-| `rmia install private-link` | Installs the remote side of a private link on a host of yours |
+| `rmia remote private-link create` | Installs the remote side of a private link on a host of yours |
 
-The commands that reach a host take `--host` and `--user`, and connect with an SSH key only, never
-a password. A host that is not yet in `~/.ssh/known_hosts` is refused until you check its key and
+The commands that reach a host act on the one of `--host` or, without it, on the current server.
+The user and the key of a server are recorded the first time, so `--user` and `--ssh-key` are given
+once per server. They connect with an SSH key only, never a password. A host that is not yet in `~/.ssh/known_hosts` is refused until you check its key and
 add `--accept-new-host`; a host whose key changed is refused. A user other than `root` needs `sudo`
-without a password. `install k3s` and `add node` can be run again on the same host.
+without a password. `remote cluster init` and `remote server add` can be run again on the same host.
 
 A cluster, and the addons it is added to, belong to the business unit of `set-bu`, to another one
 with `--business-unit`, or to the whole organization with `--org`.

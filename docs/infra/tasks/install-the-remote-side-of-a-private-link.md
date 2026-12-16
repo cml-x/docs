@@ -29,7 +29,7 @@ and prints the values to enter back in the link.
 1. Install the remote side.
 
    ```sh
-   rmia install private-link --host 192.0.2.20 --user admin --ssh-key ~/.ssh/gateway \
+   rmia remote private-link create --host 192.0.2.20 --user admin --ssh-key ~/.ssh/gateway \
      --file prod-partner-dc-wireguard.conf
    ```
 

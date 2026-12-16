@@ -20,7 +20,9 @@ be created on it.
   [Install the rmia CLI and Sign In](/infra/tasks/install-the-rmia-cli).
 - A Linux server with systemd (Ubuntu, Debian, RHEL and derivatives) and a public IP address.
 - SSH access by key, as `root` or as a user with `sudo` without password. On EC2, `ubuntu` or
-  `ec2-user` with the key pair of the instance.
+  `ec2-user` with the key pair of the instance. Without a key of your own, `rmia remote init` makes
+  one and prints the public key to add to `~/.ssh/authorized_keys` on the server; the commands of
+  `rmia remote` then use it when `--ssh-key` is not given.
 - The address of the hub of the platform, given by the platform team, to allow on port 6443.
 - These ports open in the firewall of the provider (security group, VPS firewall). `rmia` only
   sets `ufw` on the server itself.
@@ -39,7 +41,7 @@ workstation; the hub does it when the cluster is registered.
 1. Install k3s.
 
    ```sh
-   rmia install k3s --host 198.51.100.7 --user ubuntu --ssh-key ~/.ssh/server.pem \
+   rmia remote cluster init --host 198.51.100.7 --user ubuntu --ssh-key ~/.ssh/server.pem \
      --hub-cidr 203.0.113.10/32
    ```
 
@@ -58,12 +60,18 @@ workstation; the hub does it when the cluster is registered.
    - waits for the node to be `Ready`, five minutes at most (`--wait`).
 
    It finally writes the kubeconfig of the cluster, on the public address, to
-   `~/.rmia/clusters/198.51.100.7.yaml`.
+   `~/.rmia/clusters/198.51.100.7.yaml` on your workstation, and makes the server the current one:
+   the next `rmia remote` commands act on it without `--host`. The API of the cluster is open to
+   the hub only, so `kubectl` runs on the server, over SSH:
+
+   ```sh
+   rmia remote kubectl get node
+   ```
 
 2. Register the cluster.
 
    ```sh
-   rmia create cluster --name paris-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml \
+   rmia cluster create --name paris-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml \
      --provider ovh --region eu-west
    ```
 
@@ -77,7 +85,7 @@ workstation; the hub does it when the cluster is registered.
 ## Register for the whole organization
 
 ```sh
-rmia create cluster --name shared-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml --org <organization id>
+rmia cluster create --name shared-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml --org <organization id>
 ```
 
 The cluster is offered to every business unit of the organization. This needs the rights of an
@@ -96,10 +104,10 @@ touching the other clusters. The settings of the service come from the platform.
 
 ## Behavior and limits
 
-- Every command can be run again, and what is in place is kept. Running `install k3s` again with
+- Every command can be run again, and what is in place is kept. Running `remote cluster init` again with
   other options rewrites `config.yaml` and runs the k3s script again, which restarts k3s.
-- Without `--kubeconfig`, `create cluster` reads the kubeconfig from the server over SSH (`--host`,
-  `--user`, `--ssh-key`).
+- `cluster create` takes the kubeconfig only and never reaches the server: run it where the
+  kubeconfig is, the machine that ran `remote cluster init` or one you copied it to.
 - A cluster shared by every organization is declared by the platform only, never from the CLI.
 - The kubeconfig in `~/.rmia/clusters/` gives full rights on the cluster. Keep it as you keep an
   SSH key.
