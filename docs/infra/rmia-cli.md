@@ -196,6 +196,12 @@ written to a file or a pipe, it follows the label, as in `Running (green)`.
 | `~/.rmia/config.json` | The region, the organization, the business unit and the environment; no secret |
 | `~/.rmia/credentials.json` | The session, readable by you only; `rmia logout` deletes it |
 | `~/.rmia/clusters/<host>.yaml` | The administrator kubeconfig of a cluster installed with `rmia`; keep it as you keep an SSH key |
+| `~/.rmia/ssh/id_ed25519` | The SSH key of `rmia remote init`, readable by you only; `.pub` beside it |
+| `~/.rmia/remote/servers.json` | The servers `rmia remote` reached, with their user and key, and the current one; no secret |
+| `~/.rmia/addons/addons.json` | The addons enabled and the program `rmia` runs for each |
+
+`rmia config init`, which the install script runs, writes `config.json` only: the servers and the
+addons stay as they are.
 
 The environment variable `RMIA_HOME` moves the `~/.rmia` folder, which gives a second session and
 context on the same machine. Several `rmia` can run at once and share one folder safely.
