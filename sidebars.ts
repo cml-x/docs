@@ -173,7 +173,8 @@ const sidebars: SidebarsConfig = {
           "items": [
             "infra/tasks/install-the-rmia-cli",
             "infra/cli-tasks/inspect-the-application-of-an-environment-part",
-            "infra/cli-tasks/create-and-fetch-a-project"
+            "infra/cli-tasks/create-and-fetch-a-project",
+            "infra/cli-tasks/run-camel-routes-locally-with-the-camel-addon"
           ],
           "link": {
             "type": "generated-index",

@@ -158,6 +158,9 @@ Once `camel` is enabled, its commands are commands of `rmia`: `rmia init hello.y
 commands of Camel are refused, with the command that enables it. `rmia` ends with the exit status
 of the tool.
 
+[Run Apache Camel Routes on the Workstation with the camel Addon](/infra/cli-tasks/run-camel-routes-locally-with-the-camel-addon)
+goes through it step by step.
+
 ## MCP server
 
 `rmia mcp serve` serves the commands of the CLI as tools to an AI client on the same workstation,
