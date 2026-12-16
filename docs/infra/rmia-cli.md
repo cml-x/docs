@@ -123,7 +123,7 @@ walks through them.
 | `rmia remote kubectl <arguments>` | Runs `kubectl` on the current server, or on the one of `--host`, over SSH, such as `rmia remote kubectl get node` |
 | `rmia cluster create` | Registers a cluster with the platform: a k3s installed with `rmia`, or an existing Kubernetes with `--kubeconfig` |
 | `rmia cluster delete` | Removes a cluster from the platform, with `--yes`; k3s and what runs on it stay on the servers |
-| `rmia enable <addon>`, `rmia disable <addon>` | Adds the cluster to a service of the platform, such as `otel`, or removes it |
+| `rmia cluster enable <addon>`, `rmia cluster disable <addon>` | Adds the cluster to a service of the platform, such as `otel`, or removes it |
 | `rmia target list`, `create`, `delete` | The targets, the namespaces environments deploy to |
 | `rmia remote private-link create` | Installs the remote side of a private link on a host of yours |
 
@@ -138,6 +138,25 @@ with `--business-unit`, or to the whole organization with `--org`.
 
 [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster)
 and [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node) give their options in context.
+
+## Addons of command-line tools
+
+An addon is a command-line tool that `rmia` installs with the official script of its project and
+whose commands it passes on. The first one is `camel`, the Camel CLI (Camel JBang), which writes
+and runs Apache Camel routes on the workstation. It needs Java 21 or later.
+
+| Command | What it does |
+|---|---|
+| `rmia addon list` | Lists the addons, whether each is enabled on this workstation, and the program `rmia` runs for it |
+| `rmia addon enable <addon>` | Installs the tool with its script, at the version the platform runs (4.22 for `camel`, the latest release of that line); `--version` installs another, such as `4.22.2` |
+| `rmia addon disable <addon>` | Stops passing on its commands; the tool stays installed, and the command to remove it is printed |
+
+Once `camel` is enabled, its commands are commands of `rmia`: `rmia init hello.yaml`,
+`rmia run hello.yaml --dev`, `rmia ps`, `rmia export`. The commands `rmia` has too (`log`, `version`,
+`config`, `completion`, `mcp`) stay those of `rmia`; give them the name of the addon,
+`rmia camel log`, as any other command of the tool. Without the addon, `rmia init` and the other
+commands of Camel are refused, with the command that enables it. `rmia` ends with the exit status
+of the tool.
 
 ## MCP server
 

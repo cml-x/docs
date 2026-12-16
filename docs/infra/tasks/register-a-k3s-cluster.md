@@ -94,12 +94,12 @@ administrator of the organization.
 ## Turn on a service of the platform on the cluster
 
 ```sh
-rmia enable otel --cluster paris-1
-rmia disable otel --cluster paris-1
+rmia cluster enable otel --cluster paris-1
+rmia cluster disable otel --cluster paris-1
 ```
 
 A service such as the sending of metrics and traces (`otel`) is set up once by the platform.
-`enable` adds the cluster to the clusters it is deployed on, and `disable` removes it without
+`cluster enable` adds the cluster to the clusters it is deployed on, and `cluster disable` removes it without
 touching the other clusters. The settings of the service come from the platform.
 
 ## Behavior and limits
