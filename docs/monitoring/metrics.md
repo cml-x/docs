@@ -18,15 +18,15 @@ These series describe what the routes do, namely how many exchanges, how many at
 | `camel_routes_running` | Gauge | `camelcontext` |
 | `camel_exchanges_total` | Counter | `routeid` |
 | `camel_exchanges_inflight` | Gauge | `routeid` |
-| `camel_route_policy_sum`, `camel_route_policy_count` | Timer (seconds and count) | `routeid` |
+| `camel_route_policy_sum`, `camel_route_policy_count` | Timer (milliseconds and count) | `routeid` |
 
 ```promql title="Exchange rate per route"
 sum(rate(camel_exchanges_total{service_name="orders-api"}[5m])) by (routeid)
 ```
 
 ```promql title="Mean processing time per route, in milliseconds"
-(sum(rate(camel_route_policy_sum{service_name="orders-api"}[5m])) by (routeid)
- / sum(rate(camel_route_policy_count{service_name="orders-api"}[5m])) by (routeid)) * 1000
+sum(rate(camel_route_policy_sum{service_name="orders-api"}[5m])) by (routeid)
+ / sum(rate(camel_route_policy_count{service_name="orders-api"}[5m])) by (routeid)
 ```
 
 ## JVM and process metrics
@@ -41,8 +41,8 @@ These series describe the health of the process that runs the routes. Look here 
 | `process_cpu_usage` | Gauge, 0 to 1 | — |
 
 ```promql title="Mean GC pause, in milliseconds"
-(sum(rate(jvm_gc_pause_sum{service_name="orders-api"}[5m])) by (gc)
- / sum(rate(jvm_gc_pause_count{service_name="orders-api"}[5m])) by (gc)) * 1000
+sum(rate(jvm_gc_pause_sum{service_name="orders-api"}[5m])) by (gc)
+ / sum(rate(jvm_gc_pause_count{service_name="orders-api"}[5m])) by (gc)
 ```
 
 ## Gateway metrics (Envoy)

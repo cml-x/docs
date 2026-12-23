@@ -66,8 +66,8 @@ sum(camel_routes_running{service_name="orders-api"}) by (camelcontext)
 ```
 
 ```promql title="Mean processing time per route, in milliseconds"
-(sum(rate(camel_route_policy_sum{service_name="orders-api"}[5m])) by (routeid)
- / sum(rate(camel_route_policy_count{service_name="orders-api"}[5m])) by (routeid)) * 1000
+sum(rate(camel_route_policy_sum{service_name="orders-api"}[5m])) by (routeid)
+ / sum(rate(camel_route_policy_count{service_name="orders-api"}[5m])) by (routeid)
 ```
 
 ```promql title="JVM and process"
