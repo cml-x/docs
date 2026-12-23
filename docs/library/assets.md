@@ -18,6 +18,10 @@ Nothing is published by hand in the common case. Three things make something an 
 
 So the catalog reflects what teams actually released, not a list someone maintains.
 
+A change made in the console or through the API shows in the catalog within seconds. One made directly
+in the Git provider, with a push of `.camel.json` or a release created there, shows within six hours.
+This holds for every provider, and there is no webhook to configure.
+
 ## Search indexes
 
 An index is a collection the search runs over. The selector chooses one or several.
