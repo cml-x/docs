@@ -18,7 +18,7 @@ Open the environment, go to **Event Streams**, then **Activate Event Streams**.
 
 | Field | What it is | Default |
 |---|---|---|
-| **Version** | The line of versions of the service, written `x.y.*`. One line is offered today, and every environment runs it. | `0.3.*` |
+| **Version** | The line of versions of the service, written `x.y.*`. One line is offered today, and every environment runs it. | `0.4.*` |
 
 Saving opens **Apply**, as the **Apply** button of the environment does. Choose **All** to apply every service of the environment, or this service alone. The page shows whether the service is healthy.
 
