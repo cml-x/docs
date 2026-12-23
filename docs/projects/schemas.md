@@ -17,7 +17,7 @@ artifact and version.
 | Level | What it is | Constraint |
 |---|---|---|
 | **Group** | The contracts of one business unit | Set by the console to the identifier of the unit |
-| **Artifact** | One contract, in one format | Its **Artifact ID** can never be changed |
+| **Artifact** | One contract, in one format | Its **Identifier** can never be changed |
 | **Version** | One state of the content | Earlier versions stay readable |
 
 ## Permissions on schemas
@@ -29,15 +29,15 @@ import of the integration editor. The schemas of another business unit are never
 | Permission | Allows |
 |---|---|
 | **View** | Listing schemas, reading their versions and content, importing an OpenAPI document |
-| **Edit** | Creating a schema or a version, changing descriptions and labels, publishing a draft |
+| **Edit** | Creating a schema or a draft, changing descriptions and labels, publishing, commenting, setting the rules |
 | **Delete** | Deleting a version, or a schema with all its versions |
 
 To change what a role allows, see [Create and manage roles](/access/create-and-manage-roles).
 
 ## Schema Formats
 
-The format is chosen when the artifact is created and tells the editor how to validate and
-display the content.
+The format is chosen when the schema is created. It decides how the content is checked, compared
+and documented.
 
 | Format | Describes | Typical use |
 |---|---|---|
@@ -45,6 +45,7 @@ display the content.
 | **AsyncAPI 2.x** | The channels, messages and bindings of an event-driven API | Topics and queues shared between integrations |
 | **JSON Schema** | The structure of a JSON document | Validating a payload in a route |
 | **Avro** | A record, for compact binary serialization | Kafka records with schema evolution |
+| **Protobuf**, **GraphQL**, **XSD**, **WSDL** | A gRPC, GraphQL, XML or SOAP contract | Written as text, shown as source |
 
 ## Artifact metadata
 
@@ -54,14 +55,37 @@ without a version number in it, since versions are a separate level.
 
 | Field | Rule |
 |---|---|
-| **Artifact ID** | Starts with a letter or a digit; letters, digits, dots, dashes and underscores. Immutable |
+| **Identifier** | Starts with a letter or a digit; letters, digits, dots, dashes and underscores. Immutable |
 | **Name** | 200 characters at most |
 | **Description**, **Labels** | Free |
 
+## Version states
+
+| State | Meaning |
+|---|---|
+| **Draft** | The content can still change. No rule is checked |
+| **Published** | The content is fixed and offered to consumers |
+| **Deprecated** | Still readable, but no longer recommended. It can be published again |
+| **Disabled** | Kept in the registry without being offered |
+
+## Rules checked at publication
+
+Two rules can refuse the publication of a draft. The **Rules** button of the list sets them for the
+business unit; the **Rules** tab of a schema replaces them for that schema. Without any rule, every
+version is accepted.
+
+| Rule | Checks | Levels |
+|---|---|---|
+| **Validity** | The content against its format | No check, writing only, complete |
+| **Compatibility** | The content against the published versions | No check, consumers first, producers first, both ways; against the previous version or all of them |
+
+With **Consumers first**, whoever reads with the new version understands the data written with the
+previous one. **Producers first** is the reverse. Compatibility is checked for OpenAPI, JSON Schema,
+Avro and Protobuf; the versions of the other formats are not compared.
+
 ## Compatibility between versions
 
-The registry stores every version you publish; it does not stop you from publishing a breaking
-one. Compatibility is a discipline of whoever owns the contract:
+Whatever the rules, some changes are safe and others are not:
 
 - **Adding an optional field** is safe, because consumers that do not know it ignore it.
 - **Removing or renaming a field, or changing a type** breaks consumers. Publish it as a new

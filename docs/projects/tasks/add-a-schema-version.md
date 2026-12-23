@@ -16,27 +16,30 @@ A breaking change needs a plan for each consumer; the registry only keeps both v
 ## Prerequisites
 
 - A schema. See [Create a schema](/projects/tasks/create-a-schema).
+- The **Edit** permission on [the schemas of the business unit](/projects/schemas#permissions-on-schemas).
 
 ## Procedure
 
 {/* screenshot: projects-tasks-add-a-schema-version */}
 
-1. In **Integration Fabric**, go to **Schemas** and open the artifact.
-2. Add a version.
-3. Give the version, its name, and describe what changed.
-4. Give the new content, then save.
+1. In **Integration Fabric**, go to **Schemas** and open the schema.
+2. Select **New draft**. It starts from the content of the latest version; to start from another one, use the menu of that version in the **Versions** tab.
+3. Give the version number, describe what changes, then select **Create the draft**.
+4. Change the content in the editor.
+5. To check your changes, select **Compare versions** in the **Actions** menu.
+6. Select **Publish**.
 
 ## Parameters
 
 | Field | What it is | Default |
 |---|---|---|
-| **Version** | Its number. | — |
-| **Name** | A readable name for this version. | — |
-| **Description** | What changed in this version. | — |
+| **Version number** | The number of the new version. | The latest version, its last number increased by one |
+| **What changes in this version** | Shown in the list of the versions. | — |
 
 ## Behavior and limits
 
 - Adding a field that is optional keeps existing consumers working. Removing or renaming a field breaks them, so publish it as a new major version.
+- When a rule refuses the draft, the page lists what it refuses and the draft stays as it is. See [Rules checked at publication](/projects/schemas#rules-checked-at-publication).
 - Earlier versions stay readable, and a consumer moves to the new one when it is ready.
 
 ## See also
