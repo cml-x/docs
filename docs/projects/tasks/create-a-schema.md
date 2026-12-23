@@ -15,16 +15,15 @@ It cannot be changed after creation. Choose a stable, lowercase identifier witho
 
 ## Prerequisites
 
-- A business unit in which you may create schemas.
+- The **Edit** permission on [the schemas of the business unit](/projects/schemas#permissions-on-schemas).
 
 ## Procedure
 
 {/* screenshot: projects-tasks-create-a-schema */}
 
 1. In **Integration Fabric**, go to **Schemas**.
-2. Open a group, or create one to gather related schemas.
-3. Create an artifact and select its format.
-4. Give its ID, its name and its content.
+2. Create an artifact and select its format.
+3. Give its ID, its name and its content.
 
 ## Parameters
 
@@ -38,7 +37,6 @@ It cannot be changed after creation. Choose a stable, lowercase identifier witho
 ## Behavior and limits
 
 - Schemas are versioned on their own, so a contract can stay stable while the code behind it changes.
-- Group schemas by domain (orders, billing) rather than by team.
 
 ## See also
 

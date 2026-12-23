@@ -10,20 +10,29 @@ Rationale: [Why contracts are kept apart from repositories](/projects/getting-st
 
 ## Data model
 
-The registry has three levels. A **group** is a folder for related contracts; an **artifact**
+The registry has three levels. A **group** holds the contracts of one business unit; an **artifact**
 is one contract; a **version** is one state of its content. You address a contract by group,
 artifact and version.
 
 | Level | What it is | Constraint |
 |---|---|---|
-| **Group** | A namespace, typically a business domain such as `orders` | — |
+| **Group** | The contracts of one business unit | Set by the console to the identifier of the unit |
 | **Artifact** | One contract, in one format | Its **Artifact ID** can never be changed |
 | **Version** | One state of the content | Earlier versions stay readable |
 
-:::tip[Group by domain, not by team]
-Teams are reorganized; domains last. `orders`, `billing`, `shipping` stay meaningful when the
-team that owns them changes.
-:::
+## Permissions on schemas
+
+A role of the business unit gives access to its schemas through the **Artifact (registry)**
+permissions, in the **Project Manager** category. They apply in the console and to the OpenAPI
+import of the integration editor. The schemas of another business unit are never listed.
+
+| Permission | Allows |
+|---|---|
+| **View** | Listing schemas, reading their versions and content, importing an OpenAPI document |
+| **Edit** | Creating a schema or a version, changing descriptions and labels, publishing a draft |
+| **Delete** | Deleting a version, or a schema with all its versions |
+
+To change what a role allows, see [Create and manage roles](/access/create-and-manage-roles).
 
 ## Schema Formats
 
