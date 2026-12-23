@@ -68,6 +68,26 @@ without a version number in it, since versions are a separate level.
 | **Deprecated** | Still readable, but no longer recommended. It can be published again |
 | **Disabled** | Kept in the registry without being offered |
 
+## Draft editor
+
+**Open in the editor** opens a draft in the console, with up to four tabs.
+
+| Tab | Formats | What it does |
+|---|---|---|
+| **Visual** | OpenAPI 2.0 and 3.0, AsyncAPI 2 | Forms for the paths or channels, the operations and the data types |
+| **Source** | All | The text itself, in JSON, YAML or the language of the format |
+| **Preview** | OpenAPI, AsyncAPI, JSON Schema, Avro | The documentation that consumers will read |
+| **Changes** | All | The lines that differ from the last saved content |
+
+OpenAPI 3.1 and AsyncAPI 3 documents are edited in **Source**.
+
+A change made in **Visual** rewrites the document. The order of the keys is kept. In YAML, the comments
+are removed and the anchors are replaced by what they stand for. Integers above 2^53 are rounded. The
+editor warns when a document contains any of these.
+
+Nothing is saved until you select **Save** (or press Ctrl+S). When someone else saved the same draft in
+the meantime, your content is not saved over theirs: compare the two, then take theirs or keep yours.
+
 ## Rules checked at publication
 
 Two rules can refuse the publication of a draft. The **Rules** button of the list sets them for the

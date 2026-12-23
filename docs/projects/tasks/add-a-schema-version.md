@@ -25,8 +25,8 @@ A breaking change needs a plan for each consumer; the registry only keeps both v
 1. In **Integration Fabric**, go to **Schemas** and open the schema.
 2. Select **New draft**. It starts from the content of the latest version; to start from another one, use the menu of that version in the **Versions** tab.
 3. Give the version number, describe what changes, then select **Create the draft**.
-4. Change the content in the editor.
-5. To check your changes, select **Compare versions** in the **Actions** menu.
+4. Change the content in the [draft editor](/projects/schemas#draft-editor), then select **Save**.
+5. Check the **Changes** tab. To compare with another version, use **Compare versions** in the **Actions** menu of the schema.
 6. Select **Publish**.
 
 ## Parameters
