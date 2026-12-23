@@ -13,29 +13,27 @@ and what each action does.
 
 The page of a repository is its control panel. It shows what the repository is, lists its
 releases, and gives access to the editor and to the actions below. It does not show the files
-themselves; those are read and edited in the Web IDE.
+themselves; those are read and edited in the Web IDE. **Overview**, **Changes** and **Deployments**
+are opened from the side menu.
 
 | Element | What you find there |
 |---|---|
-| **Details** | Description, topics, default branch, visibility |
-| **Releases** | The releases of the repository, newest first. **Draft** marks a release not yet published, **Pre** a pre-release |
+| **Overview** | The releases of the repository, newest first, beside its details: default branch, size, topics and dates. **Draft** marks a release not yet published, **Pre** a pre-release |
+| **Changes** | The commit history, searchable by message or author. Use it to check that a change is committed before releasing |
+| **Deployments** | Kamelet repositories only. Lists where the Kamelet is applied, per environment, and lets you deploy it. Routes are deployed through an integration in Runtime Manager |
 | **Edit in Web IDE** | Opens the repository in the route designer of the platform |
 | **Apply** | Applies the Kamelet to an environment, for Kamelet repositories only |
 | **Actions** | The menu described in the next section |
 
 ## Actions menu
 
-The **Actions** menu gathers what is done occasionally. Two of its entries only appear for
-Kamelet repositories, because only a Kamelet is deployed straight from its repository; routes
-are deployed through an integration in Runtime Manager.
+The **Actions** menu gathers what is done occasionally.
 
 | Action | What it does |
 |---|---|
-| **Changes** | Shows the commit history, searchable by message or author. Use it to check that a change is committed before releasing |
-| **Deployments** | Kamelet repositories only. Lists where the Kamelet is applied, per environment, and lets you deploy it |
 | **Edit metadata** | Changes the description and the topics |
 | **Set as template** | Makes the repository a [template](/projects/create-template) others can start from |
-| **Delete** | Deletes the repository |
+| **Delete project** | Deletes the repository, once `delete` is typed to confirm |
 
 :::danger[Deleting a repository is irreversible]
 The code, the issues and every release are deleted. An integration already built from it keeps

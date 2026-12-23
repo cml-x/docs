@@ -54,8 +54,8 @@ other.
 ## What a release contains
 
 A release tags the repository **as committed at that moment** on its default branch. A change
-that is still open in the Web IDE and not committed is not part of it. Before releasing, check
-**Actions**, **Changes** for the commit you expect.
+that is still open in the Web IDE and not committed is not part of it. Before releasing, open
+**Changes** in the side menu and look for the commit you expect.
 
 ## Deleting a release
 
