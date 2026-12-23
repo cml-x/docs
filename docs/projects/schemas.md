@@ -98,6 +98,21 @@ The **Documentation** tab of a schema shows one version, as documentation or as 
 | **JSON Schema** | Properties with their types and constraints, beside a generated example |
 | Other formats | Source only |
 
+## Published schemas in the asset catalog
+
+A schema with a published version appears in [Assets Explorer](/library/assets) under its latest one.
+The catalog holds its name, description, format, version and labels; its content stays in the registry.
+
+| Action | In the catalog |
+|---|---|
+| Publishing a version | The schema appears, or shows the new version |
+| Changing the name, the description or the labels | The entry changes with them |
+| Deprecating, disabling or deleting a version | The previous published version takes its place. Without one, the schema leaves the catalog |
+| Deleting the schema | The schema leaves the catalog |
+
+Drafts are never listed. The catalog usually follows within a few seconds. If it cannot be reached, the action still
+succeeds and the entry is updated later.
+
 ## Rules checked at publication
 
 Two rules can refuse the publication of a draft. The **Rules** button of the list sets them for the

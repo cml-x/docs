@@ -10,10 +10,11 @@ Rationale: [Why search before building](/library/asset-catalog-model#why-search-
 
 ## What is indexed
 
-Nothing is published by hand in the common case. Two things make something an asset:
+Nothing is published by hand in the common case. Three things make something an asset:
 
 - a repository is **set as template**. See [Repository templates](/projects/create-template);
-- a **release** is created on a repository. See [Releases](/projects/create-release).
+- a **release** is created on a repository. See [Releases](/projects/create-release);
+- a version of a **schema** is published. See [Schema Registry Reference](/projects/schemas#published-schemas-in-the-asset-catalog).
 
 So the catalog reflects what teams actually released, not a list someone maintains.
 
@@ -23,7 +24,7 @@ An index is a collection the search runs over. The selector chooses one or sever
 
 | Index | Content | Use it to find |
 |---|---|---|
-| **My Org** | Repositories, templates and releases of the business unit | What your colleagues built |
+| **My Org** | Repositories, templates, releases and published schemas of the business unit | What your colleagues built |
 | **Apache Camel** | The Apache Camel catalog | A component or a Kamelet of the project |
 | **RMIA** | The catalog published by the platform | Ready-made templates |
 
@@ -34,8 +35,8 @@ offers values that exist.
 
 | Facet | Values | Typical use |
 |---|---|---|
-| Type | `release`, `template` | `template` for "Something I can start from" |
-| Topics | The topics of the repositories | topic `sap` for "Anything about SAP" |
+| Type | `release`, `template`, `schema` | `template` for "Something I can start from" |
+| Topics | The topics of the repositories, the labels of the schemas | topic `sap` for "Anything about SAP" |
 | Visibility | Public or private | — |
 | Owner | The organization that owns the asset | "What team X published" |
 
@@ -44,7 +45,8 @@ Search matches names, descriptions and topics. An asset named `flow-12` with no 
 invisible. Add topics for the system, the protocol and the pattern when you publish.
 :::
 
-The **Templates** entry of the menu is this search with the type facet set to `template`.
+The **Templates** and **Schemas** entries of the menu are this search with the type facet set to
+`template` or to `schema`.
 
 ## Asset page
 
@@ -59,6 +61,10 @@ reuse it before opening its repository.
 | **Topics** | Add or remove topics |
 | **Version Manager** | The versions of the asset |
 | Documentation | The documentation of the asset, rendered from its repository |
+
+A schema has a page of its own: the documentation of a published version, or its source, with its format,
+description and labels. **Open in Integration Fabric** leads to its drafts, rules and older versions.
+Opening it takes the **View** right on schemas ([permissions](/projects/schemas#permissions-on-schemas)).
 
 :::info[Read the documentation and the dates]
 An asset last updated two years ago for a system that has since changed may cost more to adapt
