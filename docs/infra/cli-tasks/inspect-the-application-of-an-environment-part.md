@@ -38,7 +38,7 @@ the answer of the platform with every field, the labels and signals included.
 | A network policy | `policy/<policy>` |
 | A destination of the logs | `destination/<destination>`, as `rmia log destination list` names it |
 | A flow of the logs | `flow/<flow>`, as `rmia log flow list` names it |
-| Any application of the environment | `app/<application>` |
+| Any application of the environment, such as an integration or a topic | `app/<application>`, by its name or its alias |
 
 Each part lives in an application of the environment:
 

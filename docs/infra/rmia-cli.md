@@ -44,7 +44,7 @@ the way the console does; `set-bu` and `set-env` change them afterwards.
 | `rmia env list`, `rmia env status` | Lists the environments, or shows one with the state of each service, link and policy |
 | `rmia env create --alias --target`, `rmia env delete` | Creates an environment on targets, or deletes an empty one |
 | `rmia service <action> <service>` | Activates, configures, deploys, takes down or removes a service: `integration-engine`, `event-streams`, `logging`, `secret-service` |
-| `rmia capacity <action> <kind>/<name>` | Lists, shows, enables or disables the capacities of a part of the environment |
+| `rmia capacity <action> <kind>/<name>` | Lists, shows, enables or disables the capacities of a part of the environment. `list` and `show` also take an object, such as `integration/<name>` or `stream-cluster/<name>` |
 | `rmia link <action>` | Private links, and the file their remote side is installed from |
 | `rmia policy <action>` | Network policies and their rules |
 | `rmia log destination <action>`, `rmia log flow <action>` | Where the Log Exporter sends logs, and which logs go there |
@@ -70,8 +70,9 @@ in the console.
 | `apply <name>` | Deploys it in the environment; `--wait` follows the deployment until it settles |
 | `recycle <name>` | Takes it down from the environment |
 | `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere |
-| `capacity set`, `capacity reset` | Sets a capacity for the environment, or takes the setting back |
-| `bind`, `unbind` | For groups, instead of `set` and `capacity`: brings a group into an environment, or takes it out |
+| `fields` | Lists the settings the kind accepts, with their types, their defaults and the values of a choice |
+| `capacity set`, `capacity reset` | Sets a capacity for the environment, or takes the setting back. A capacity that does not exist for the object is refused, with the list of those that do |
+| `bind`, `unbind` | For groups, instead of `set`, `fields` and `capacity`: brings a group into an environment, or takes it out |
 
 An object inside a group is named `<group>/<component>`. It is deployed with its group, and taken
 down with the group as a whole.
@@ -193,7 +194,7 @@ with the session of `rmia login`.
 | `--business-unit <id>` | Acts in another business unit, for this command only |
 | `--env <environment>` | Acts in another environment, by name or alias, for this command only |
 | `-o json` | Prints the answer of the platform as it is, for scripts |
-| `--wait <duration>` | After a deployment, follows it until it settles, for at most this long, then shows the state |
+| `--wait <duration>` | After a deployment, follows it until it settles, for at most this long, then shows the state of that deployment. A tool of the MCP server waits three minutes at most, and the deployment goes on after that |
 | `--file <file>` | Reads settings from a JSON file, as the form of the console writes them |
 | `--set key=value` | Gives one setting; a dotted key reaches into an object, such as `wireguard.port=51830`. Repeatable |
 | `--yes` | Confirms a deletion that cannot be undone |
