@@ -160,6 +160,24 @@ These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `a
 | `group_bind` | Binds a group to the environment | Changes |
 | `group_unbind` | Takes a group out of the environment, with what it runs there | Takes down or deletes |
 
+### Logs, metrics and traces
+
+These tools read what RMIA Observe keeps of one object, over the last 24 hours unless `since` says
+otherwise, 7 days at most. They take a `kind`: `integration`, `api-gateway` or `stream-cluster`; the
+traces exist for the first two only. Passwords, tokens and keys found in a line are replaced by
+`***`. On the hosted server, a user has 60 of these readings a minute.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `health_check` | Sums up an object: state, instances, errors, usage, likely cause and the tool to call next | Reads |
+| `logs_errors` | Groups the errors of the logs, with their number, their first and last time and a stack | Reads |
+| `logs_read` | Reads the lines of the logs, filtered by level, text or instance, or those around a time | Reads |
+| `metrics_list` | Lists the metrics kept of a kind of object | Reads |
+| `metrics_query` | Gives one metric over a period, with its minimum, maximum, mean and last value | Reads |
+| `camel_routes` | Lists the Camel routes of a running integration, with their messages, failures and mean time | Reads |
+| `traces_search` | Finds the traces of the calls handled, such as the slow ones or those in error | Reads |
+| `trace_show` | Gives the steps of a trace | Reads |
+
 ### Capacities of the environment parts
 
 | Tool | What it does | Effect |

@@ -71,6 +71,11 @@ in the console.
 | `rollback <name> <revision>` | Puts it back to one of its revisions, and deploys it |
 | `recycle <name>` | Takes it down from the environment; when other objects depend on it, their list is given and `--yes` is needed |
 | `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere |
+| `health <name>` | Sums up an integration, an API gateway or a Kafka cluster: state, errors, usage and likely cause |
+| `logs <name>`, `errors <name>` | Reads the logs of the same three kinds, or groups their errors; the last 24 hours unless `--since` says otherwise, 7 days at most |
+| `metric list`, `metric show <name>` | Lists their metrics, and reads one over a period |
+| `routes <name>` | Lists the Camel routes of a running integration, with their messages, failures and mean time |
+| `traces <name>` | Finds the traces of the calls an integration or an API gateway handled; `rmia trace show <trace>` gives the steps of one |
 | `fields` | Lists the settings the kind accepts, with their types, their defaults and the values of a choice |
 | `capacity set`, `capacity reset` | Sets a capacity for the environment, or takes the setting back. A capacity that does not exist for the object is refused, with the list of those that do |
 | `bind`, `unbind` | For groups, instead of `set`, `fields` and `capacity`: brings a group into an environment, or takes it out |
@@ -164,22 +169,20 @@ and [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node) give thei
 
 ## Addons of command-line tools
 
-An addon is a command-line tool that `rmia` installs with the official script of its project and
-whose commands it passes on. The first one is `camel`, the Camel CLI (Camel JBang), which writes
-and runs Apache Camel routes on the workstation. It needs Java 21 or later.
+An addon is a command-line tool that `rmia` installs with the official script of its project. The
+first one is `camel`, the Camel CLI (Camel JBang), which writes and runs Apache Camel routes on the
+workstation. It needs Java 21 or later.
 
 | Command | What it does |
 |---|---|
 | `rmia addon list` | Lists the addons, whether each is enabled on this workstation, and the program `rmia` runs for it |
 | `rmia addon enable <addon>` | Installs the tool with its script, at the version the platform runs (4.22 for `camel`, the latest release of that line); `--version` installs another, such as `4.22.2` |
-| `rmia addon disable <addon>` | Stops passing on its commands; the tool stays installed, and the command to remove it is printed |
+| `rmia addon disable <addon>` | Stops using the tool from `rmia`; the tool stays installed, and the command to remove it is printed |
 
-Once `camel` is enabled, its commands are commands of `rmia`: `rmia init hello.yaml`,
-`rmia run hello.yaml --dev`, `rmia ps`, `rmia export`. The commands `rmia` has too (`log`, `version`,
-`config`, `completion`, `mcp`) stay those of `rmia`; give them the name of the addon,
-`rmia camel log`, as any other command of the tool. Without the addon, `rmia init` and the other
-commands of Camel are refused, with the command that enables it. `rmia` ends with the exit status
-of the tool.
+Once `camel` is enabled, `rmia init hello.yaml` writes a first route, as `camel init hello.yaml`
+does. It is the only command of Camel that `rmia` runs; the others are run with the tool itself, such
+as `camel run hello.yaml --dev`. Without the addon, `rmia init` is refused, with the command that
+enables it. It ends with the exit status of Camel.
 
 [Run Apache Camel Routes on the Workstation with the camel Addon](/infra/cli-tasks/run-camel-routes-locally-with-the-camel-addon)
 goes through it step by step.

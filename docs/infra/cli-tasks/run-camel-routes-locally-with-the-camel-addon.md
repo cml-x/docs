@@ -3,15 +3,15 @@ title: Run Apache Camel Routes on the Workstation with the camel Addon
 sidebar_position: 3
 ---
 
-Enable the `camel` addon of the rmia CLI to write a Camel route, run it and follow it on your
+Enable the `camel` addon of the rmia CLI to write a Camel route, then run it and follow it on your
 workstation before it goes to an environment. The addon installs the Camel CLI (Camel JBang) at the
-version the platform runs, 4.22, and its commands become commands of `rmia`.
+version the platform runs, 4.22. `rmia init` writes the route, and the `camel` command runs it.
 
 ## Use cases
 
 - Try a route in a few seconds, with the version of Camel the Integration Engine runs.
 - Change a route in a fetched project and see each change reloaded with `--dev`.
-- Give an agent one tool, `rmia`, for the platform and for the routes it writes.
+- Let an agent try the routes it writes before it creates the integration with `rmia`.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ version the platform runs, 4.22, and its commands become commands of `rmia`.
 
    ```text
    NAME    STATE     PROGRAM                                  WHAT IT IS
-   camel   enabled   /home/dev/.local/share/camel-cli/camel   Camel CLI (Camel JBang): write, run and follow Apache Camel routes on this machine
+   camel   enabled   /home/dev/.local/share/camel-cli/camel   Camel CLI (Camel JBang): write and run Apache Camel routes on this machine
    ```
 
 2. Write a route.
@@ -57,33 +57,26 @@ version the platform runs, 4.22, and its commands become commands of `rmia`.
 3. Run it.
 
    ```bash
-   rmia run hello.yaml --dev
+   camel run hello.yaml --dev
    ```
 
+   If the terminal does not find `camel`, open a new one, or use the path `rmia addon list` gives.
    With `--dev`, the route reloads each time the file is saved. A script or an agent adds
    `--max-seconds=30` to stop it after 30 seconds; otherwise, stop it with `Ctrl+C`.
 
 4. Follow the routes that run, from another terminal.
 
    ```bash
-   rmia ps
-   rmia get
-   rmia stop hello
+   camel ps
+   camel get
+   camel stop hello
    ```
 
    The first lists them, the second gives their state and how many messages each handled, and
    the third stops one by name.
 
-Every command of Camel goes through the same way, such as `rmia export`, `rmia catalog` or
-`rmia doc kafka`. Five names belong to `rmia` as well (`log`, `version`, `config`, `completion`
-and `mcp`) and stay its own. For the Camel ones, put the name of the addon before them.
-
-```bash
-rmia camel version
-rmia camel log hello
-```
-
-The exit status is the one of Camel, so a script or a CI job sees a route that fails.
+`init` is the only command of Camel that `rmia` runs. `rmia log` and `rmia version`, for instance,
+are commands of the platform; `camel log hello` and `camel version` are those of Camel.
 
 ## Disable the addon
 
@@ -91,8 +84,8 @@ The exit status is the one of Camel, so a script or a CI job sees a route that f
 rmia addon disable camel
 ```
 
-The commands of Camel are refused again, with the command that enables the addon. The tool stays
-installed, and the output gives the command that removes it.
+`rmia init` is refused again, with the command that enables the addon. The tool stays installed and
+keeps working on its own, and the output gives the command that removes it.
 
 The enabled addons are kept in `~/.rmia/addons/addons.json`, apart from the context of the
 platform, so neither `rmia config init` nor a new install of the CLI changes them.
