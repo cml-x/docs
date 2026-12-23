@@ -76,7 +76,7 @@ without a version number in it, since versions are a separate level.
 |---|---|---|
 | **Visual** | OpenAPI 2.0 and 3.0, AsyncAPI 2 | Forms for the paths or channels, the operations and the data types |
 | **Source** | All | The text itself, in JSON, YAML or the language of the format |
-| **Preview** | OpenAPI, AsyncAPI, JSON Schema, Avro | The documentation that consumers will read |
+| **Preview** | OpenAPI, JSON Schema | The documentation that consumers will read |
 | **Changes** | All | The lines that differ from the last saved content |
 
 OpenAPI 3.1 and AsyncAPI 3 documents are edited in **Source**.
@@ -87,6 +87,16 @@ editor warns when a document contains any of these.
 
 Nothing is saved until you select **Save** (or press Ctrl+S). When someone else saved the same draft in
 the meantime, your content is not saved over theirs: compare the two, then take theirs or keep yours.
+
+## Documentation viewers
+
+The **Documentation** tab of a schema shows one version, as documentation or as source.
+
+| Format | Viewer |
+|---|---|
+| **OpenAPI** | Redoc: operations, parameters, payloads and samples, with a search |
+| **JSON Schema** | Properties with their types and constraints, beside a generated example |
+| Other formats | Source only |
 
 ## Rules checked at publication
 
