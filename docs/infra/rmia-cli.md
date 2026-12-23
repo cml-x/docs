@@ -67,8 +67,9 @@ in the console.
 | `status <name>` | Shows what the detail page of the console shows; `--verbose` adds what a diagnosis needs |
 | `create <name>` | Creates the object with the checks and the default policies of the console; `--apply` deploys it at once |
 | `set <name>` | Changes its settings; the keys given replace those it has |
-| `apply <name>` | Deploys it in the environment; `--wait` follows the deployment until it settles |
-| `recycle <name>` | Takes it down from the environment |
+| `apply <name>` | Deploys it in the environment; `--wait` follows the deployment until it settles. For an integration, `--last-build` starts the last image built again, without building |
+| `rollback <name> <revision>` | Puts it back to one of its revisions, and deploys it |
+| `recycle <name>` | Takes it down from the environment; when other objects depend on it, their list is given and `--yes` is needed |
 | `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere |
 | `fields` | Lists the settings the kind accepts, with their types, their defaults and the values of a choice |
 | `capacity set`, `capacity reset` | Sets a capacity for the environment, or takes the setting back. A capacity that does not exist for the object is refused, with the list of those that do |
@@ -94,6 +95,8 @@ never from the command line, so that they do not end up in the history of the sh
 | `rmia project fetch <name>` | Writes the files of an existing project in `./<name>`; `--ref` picks a branch, tag or commit |
 | `rmia project init [<name>]` | Creates a project from Blank Routes in the current folder |
 | `rmia project push -m <message>` | Sends the changed files of a project folder, in one commit |
+| `rmia project files <name>`, `rmia project read <name> <path>` | Lists the files of a project in its repository, or gives the text of one; `--ref` picks a branch, tag or commit |
+| `rmia project write <name> -m <message>` | Writes, moves or removes files in the repository without a local copy, in one commit |
 | `rmia project release <name> --tag <tag>`, `rmia project releases <name>` | Publishes a release on a tag, or lists them |
 | `rmia project catalog` | Searches the Camel components, kamelets and processors of the integration editor |
 | `rmia project git-source show`, `set` | Shows or changes where the projects of the business unit are kept |

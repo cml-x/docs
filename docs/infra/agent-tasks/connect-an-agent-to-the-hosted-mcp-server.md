@@ -27,8 +27,9 @@ talks to `https://platform.rmia.io/mcp` and the agent acts with your rights.
 
 ## Add the server to the client
 
-The procedures follow the documentation of each client; its menus and plans can change, and the
-link under each tab leads to the current version.
+The menus, commands and file formats of Claude, ChatGPT, Cursor and VS Code were checked against the
+documentation of each client on 23 December 2026. They can change, and the link under each tab leads to
+the current version.
 
 <Tabs groupId="ai-client">
 <TabItem value="claude-code" label="Claude Code" default>
@@ -39,41 +40,64 @@ claude mcp add --transport http rmia https://platform.rmia.io/mcp
 
 Then type `/mcp` in Claude Code, pick `rmia` and sign in from the browser that opens. On a machine
 without a browser, such as a host reached over SSH, `claude mcp login rmia` gives the address to
-open elsewhere; then paste back the address the browser ends on. `--scope project` writes the server in the `.mcp.json` of the project instead of
-your own settings.
+open elsewhere; then paste back the address the browser ends on. `--scope project` writes the server
+in the `.mcp.json` of the project instead of your own settings.
 
 [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
 </TabItem>
 <TabItem value="claude" label="Claude (web and desktop)">
 
-On Pro and Max plans:
+On Free, Pro, Max and Ultra plans, you add the connector to your own account. The Free plan allows one
+custom connector.
 
-1. Open the connectors of your account, at `claude.ai/customize/connectors`.
-2. Choose **Add**, then **Add custom connector**.
-3. Enter `https://platform.rmia.io/mcp` and continue.
-4. Choose OAuth to sign in, with **Automatic registration (DCR)**, then **Add**.
+1. Open the [connectors](https://claude.ai/customize/connectors) of your account.
+2. Select **Add**, then **Add custom connector**.
+3. Enter `https://platform.rmia.io/mcp` and click **Continue**.
+4. Name it `rmia`. For the sign-in, keep the option marked **Detected**, which is OAuth, with
+   **Automatic registration (DCR)** (**Register automatically** in some forms of the dialog). The
+   platform needs no client id and no secret.
+5. Click **Add**, then **Connect** if the connector shows it, and [sign in](#sign-in).
 
-On Team and Enterprise plans, an owner adds it once for the organization, from **Organization
-settings** > **Connectors**: **Add**, then **Custom** and **Web**, with the same address. Each member
-then chooses **Connect**.
+On Team and Enterprise plans, an Owner adds it once for the organization:
 
-The connector belongs to the account, which is why the desktop application has it too.
+1. Go to [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors).
+2. Select **Add** or **Add connector**, then the custom connector, of type **Web**.
+3. Enter the same address and the same sign-in option, then click **Add**.
+4. Each member opens [their connectors](https://claude.ai/customize/connectors/yours), finds `rmia` and
+   clicks **Connect**.
 
-[Claude: custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+In a conversation, click **+** and turn the connector on under **Connectors**. Claude asks before it
+calls a tool. Keep **Always allow** for the tools that only read. On the page of the connector, a tool
+you never want called can be set to **Blocked**.
+
+Claude reaches the platform from the infrastructure of Anthropic, on the web as in the desktop
+application, so a proxy on your workstation plays no part in this connection.
+
+[Claude: add a connector that isn't in the directory](https://claude.com/docs/connectors/custom/remote-mcp)
 
 </TabItem>
 <TabItem value="chatgpt" label="ChatGPT">
 
-Custom MCP servers are available on ChatGPT Business and Enterprise/Edu, on the web. On Business,
-only administrators and owners create them. On Enterprise and Edu, an administrator grants the
-permission **Create plugins with MCPs** through the roles.
+The help center of ChatGPT gives custom MCP servers for Business and Enterprise/Edu workspaces, on the
+web only. On Business, administrators and owners create them. On Enterprise and Edu, an
+administrator grants the permission **Create plugins with MCPs** through the roles.
 
-1. Open the plugins of ChatGPT and choose **+**, then **Add custom MCP server**.
-2. Give it a name and the endpoint `https://platform.rmia.io/mcp`.
-3. Choose OAuth as authentication, read the warning, then **Create as a plugin**.
+1. Open **Plugins** in ChatGPT, click **+**, then **Add custom MCP server**.
+2. Name it `rmia`. Under **Connection**, enter `https://platform.rmia.io/mcp` as the server URL.
+3. Choose **OAuth** as authentication, with Dynamic Client Registration (DCR). The platform needs no
+   client id and no secret.
+4. Read the risk warning, accept it, then select **Create as a plugin**. ChatGPT lists the tools it
+   found.
+5. Install the plugin and [sign in](#sign-in).
+6. In a new conversation, type `@` and select `rmia`, then write your request.
 
-[ChatGPT: developer mode and MCP connectors](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt)
+ChatGPT asks for a confirmation before the tools that change something. Read the business unit, the
+environment and the name in the call before you approve it. An administrator publishes the plugin
+to the workspace once it has been tested, and chooses there which groups and which tools are allowed.
+
+[ChatGPT: developer mode and MCP connectors](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors),
+[ChatGPT developer mode](https://developers.openai.com/api/docs/guides/developer-mode)
 
 </TabItem>
 <TabItem value="codex" label="Codex">
@@ -92,54 +116,78 @@ describes the sign-in.
 </TabItem>
 <TabItem value="cursor" label="Cursor">
 
-Cursor, whose documentation now lives under Grok Build, reads the servers from
-`~/.cursor/mcp.json` for all your projects, or from `.cursor/mcp.json` in one project:
+The documentation of Cursor now lives under Grok Build, which is also the name its menus carry. The
+files keep the name of Cursor.
 
-```json
-{ "mcpServers": { "rmia": { "url": "https://platform.rmia.io/mcp" } } }
-```
+1. Create `~/.cursor/mcp.json` for all your projects, or `.cursor/mcp.json` in one project to share the
+   server with its team:
 
-The sign-in page of the platform opens the first time the server is used.
+   ```json
+   {
+     "mcpServers": {
+       "rmia": {
+         "url": "https://platform.rmia.io/mcp"
+       }
+     }
+   }
+   ```
 
-[Cursor: MCP](https://docs.grok.com/build/agents-window/mcp)
+2. Save the file and restart the application.
+3. Open **Customize** in the sidebar, then **MCPs**, and check that `rmia` is there with its toggle on.
+4. [Sign in](#sign-in) from the page the application opens. It registers on its own, so the file needs
+   neither `headers` nor `auth`.
+
+The agent asks for your approval before it calls an MCP tool, unless the run mode or an allowlist says
+otherwise. Click the arrow beside the name of the tool to read its arguments, then choose
+**Run tool** or **Skip**.
+
+If the server does not connect, open the Output panel (`Ctrl+Shift+U`, or `Cmd+Shift+U` on macOS) and
+select **MCP Logs**, then turn the server off and on in **Customize** > **MCPs**. In an enterprise
+workspace, administrators can limit the servers with the MCP allowlist of the dashboard.
+
+[Cursor: MCP](https://docs.grok.com/build/agents-window/mcp),
+[MCP integrations](https://docs.grok.com/build/agents-window/help/customization/mcp)
 
 </TabItem>
 <TabItem value="vscode" label="VS Code">
 
-Add the server to the `.mcp.json` file at the root of the workspace, or to
-`~/.copilot/mcp-config.json` for all your workspaces:
+Run **MCP: Add Server** from the Command Palette, or declare the server in the `.mcp.json` file at the
+root of the workspace:
 
 ```json
 { "mcpServers": { "rmia": { "type": "http", "url": "https://platform.rmia.io/mcp" } } }
 ```
 
-The command **MCP: Add Server** of the Command Palette writes the same entry from a form. VS Code
-opens the browser to sign in on the first connection. Your organization may restrict which MCP
-servers Copilot can use.
-
-[VS Code: MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+[Connect Visual Studio Code to the Hosted MCP Server](/infra/agent-tasks/connect-visual-studio-code-to-the-hosted-mcp-server)
+gives the whole procedure, from the Copilot prerequisites to the troubleshooting.
 
 </TabItem>
 </Tabs>
 
 ## Sign in
 
-On the first connection a page of the platform opens in the browser. It names the client, and
-where the request comes from, be it a site or an application on this computer. Continue only if
-you started it. Next comes the sign-in with your console account, after which the browser returns to
-the client. No second sign-in is needed later, since the client renews its access by itself.
+On the first connection a page of `platform.rmia.io` opens in the browser, headed **Connect**
+*application* **to RMIA Platform**. It says where the request comes from, be it a site or an application
+on this computer. Click **Continue** only if you started it, and **Cancel** otherwise. Next comes the
+sign-in with your console account, after which the browser returns to the client. The client then
+renews its access by itself.
 
 ## Check the result
 
-1. Ask the agent who it acts as: your user and your organization come back.
-2. Have it list your business units, then the environments of one of them.
-3. Pick an environment you know and ask for its state. Each service is listed with its signal,
-   exactly as on the environment page of the console.
+| Request | Tool called | Expected answer |
+|---|---|---|
+| "Who am I on RMIA Platform?" | `whoami` | Your e-mail address, the region and your organization, without a business unit or an environment |
+| "List my business units." | `bu_list` | The name and the identifier of each business unit |
+| "Give the state of the environment sandbox in the business unit PAYMENTS." | `env_status` | The state of the environment, then each service, private link and network policy with its label and its signal, as on the environment page of the console |
+
+Replace `sandbox` and `PAYMENTS` with names of yours.
 
 Between two requests the hosted server keeps no context. An agent that has listed your business
 units names the right one, and the environment, in every request without being told.
 
 ## Related pages
 
-- [How AI Agents Reach RMIA Platform over MCP](/infra/rmia-mcp-server)
+- [How AI Agents Reach RMIA Platform over MCP](/infra/rmia-mcp-server), with the
+  [tools of the server](/infra/rmia-mcp-server#tools-of-the-server)
+- [Connect Visual Studio Code to the Hosted MCP Server of RMIA Platform](/infra/agent-tasks/connect-visual-studio-code-to-the-hosted-mcp-server)
 - [Run the Local MCP Server of the rmia CLI in an AI Client](/infra/agent-tasks/serve-rmia-commands-to-a-local-agent)

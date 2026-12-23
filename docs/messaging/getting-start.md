@@ -55,14 +55,24 @@ the console offers to activate it instead of creating a cluster there.
 
 1. **Activate the service.** Open the environment, go to **Event Streams**, then **Activate Event
    Streams**, and **Apply**.
-2. **Create a cluster.** In **Event Streams › Clusters**, click **Create cluster**, choose **Local
-   memory**, give it a name, and create it.
-3. **Apply changes** on the page of the cluster. Its **Service** block shows the bootstrap address
-   once the broker runs.
+2. **Create a cluster.** In **Event Streams › Clusters**, click **Create cluster**, choose **Local**,
+   give it a name and leave **Keep messages across restarts** off. In the access step, choose a
+   gateway with a TLS access point and the certificate of the brokers, then create it.
+3. **Apply changes** on the page of the cluster. Its **Service** block shows the **Connection
+   address** once the broker runs.
 4. **Create a topic** on its **Topics** tab, then **Apply changes** on the page of the topic.
 
-A client of the environment then connects to the bootstrap address, in clear text and without
-authentication. Add [TLS and SCRAM](/messaging/clusters#security) before anything else than a trial.
+A client then connects to that address over TLS, without signing in, because a local storage not kept
+across restarts has no accounts. For anything else than a trial, create a cluster on another storage
+and turn on [SCRAM](/messaging/clusters#security).
+
+## Integrations that read and write topics
+
+The template catalog holds complete integrations for Kafka, such as
+[Scheduled HTTPS Poll to Kafka](/projects/templates/timer-http-to-kafka),
+[Kafka Records to an HTTPS Service](/projects/templates/kafka-to-https) and
+[PostgreSQL Change Data Capture to Kafka](/projects/templates/cdc-postgres-to-kafka). Each page lists
+the Kafka properties to set for a cluster with TLS and sign-in.
 
 ## See also
 

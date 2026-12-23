@@ -70,7 +70,13 @@ a setting, read by the route through a placeholder. The same release then runs e
 
 An integration is **bound** to an environment before it can be deployed there. Each **Apply
 changes** that changes something creates a **revision** in that environment. Rolling back
-returns the integration to an earlier revision, reusing the image that was built for it.
+returns the integration to an earlier revision. Inline routes find the image built for them again; an
+integration that follows a branch of a project is built from what the branch holds now.
+
+When the build succeeded and the deployment did not, for a missing configuration for example, there is
+no need to build again. Fix the cause, open **Apply changes** and choose **Redeploy the last build**, or
+run `rmia integration apply <name> --last-build`. The same image starts with the current settings, in
+this environment only. The next ordinary **Apply changes** builds from the source again.
 
 **Undeploy** removes the integration from the selected environment and keeps its definition.
 **Delete** removes the integration itself.

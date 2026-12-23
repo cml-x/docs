@@ -25,7 +25,7 @@ state that does not work.
 
 | Situation | Choice | Why |
 |---|---|---|
-| Routes released on their own schedule | One integration each | A group would force them to be released together |
+| Integrations released on their own schedule | One integration each | A group would force them to be released together |
 | An importer and an exporter that share a message format | One group | A new format must reach both at once |
 | A route and the volume it writes to | One group | The storage is created and removed with the route |
 

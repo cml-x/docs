@@ -37,7 +37,8 @@ Each application category is a collapsible section. Click a title anywhere to ex
 what the role should grant, for example:
 
 - API Manager → **Create and manage Gateway** and **Apply changes on Gateway**
-- Applications Manager → **Create and manage Capsule** and **Apply changes on Capsule**
+- Applications Manager → the permission to create and manage integration groups, and the one to
+  apply changes on them
 
 The checkbox next to a category title selects or clears **all** of its permissions. The badge shows
 how many are selected. Categories you do not touch grant nothing.
@@ -96,6 +97,8 @@ looks like this:
   ]
 }
 ```
+
+In the names of the scopes, `capsule` is the identifier of an integration group.
 
 Use it to keep a role under version control, move a role between business units, or review it in a
 pull request. To load it, open **Create Role** and click **Import permissions from JSON** on step 1:

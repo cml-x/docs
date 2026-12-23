@@ -134,14 +134,14 @@ const config: Config = {
     navbar: {
       title: 'Docs',
       logo: {
-        alt: 'RMIA',
+        alt: '',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
         width: 90,
         height: 32,
       },
       items: [
-        {href: sites.app, label: 'Get started', position: 'right', className: 'navbar-cta', target: '_self'},
+        {href: sites.app, label: 'Open the console', position: 'right', className: 'navbar-cta', target: '_self'},
       ],
     },
     prism: {

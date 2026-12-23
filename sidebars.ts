@@ -52,7 +52,13 @@ const sidebars: SidebarsConfig = {
         },
         "projects/create-first-integration",
         "infra/cli-tutorial/deploy-a-first-integration-with-the-rmia-cli"
-      ]
+      ],
+      "link": {
+        "type": "generated-index",
+        "slug": "/tutorials",
+        "title": "Tutorials",
+        "description": "Lessons that take a first integration from its source to a running, exposed service."
+      }
     },
     {
       "type": "category",
@@ -144,14 +150,6 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
-          "label": "Run Kafka Messaging",
-          "collapsed": true,
-          "items": [
-            "messaging/create-cluster"
-          ]
-        },
-        {
-          "type": "category",
           "label": "Run Your Own k3s Cluster",
           "collapsed": true,
           "items": [
@@ -185,17 +183,18 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
-          "label": "Connect AI Agents",
+          "label": "Connect AI Agents over MCP",
           "collapsed": true,
           "items": [
             "infra/agent-tasks/connect-an-agent-to-the-hosted-mcp-server",
+            "infra/agent-tasks/connect-visual-studio-code-to-the-hosted-mcp-server",
             "infra/agent-tasks/serve-rmia-commands-to-a-local-agent",
             "infra/agent-tasks/give-a-shell-agent-the-rmia-skill"
           ],
           "link": {
             "type": "generated-index",
             "slug": "/infra/agent-tasks",
-            "title": "Connect AI Agents",
+            "title": "Connect AI Agents over MCP",
             "description": "Let an AI agent read and change the platform with your rights, through MCP or the rmia CLI."
           }
         },
@@ -383,37 +382,15 @@ const sidebars: SidebarsConfig = {
             "description": "Runtime planes, targets and environments, on any cluster."
           }
         },
-        {
-          "type": "category",
-          "label": "Kafka Messaging",
-          "collapsed": true,
-          "items": [
-            "messaging/getting-start",
-            "messaging/throughput"
-          ],
-          "link": {
-            "type": "generated-index",
-            "slug": "/messaging",
-            "title": "Kafka Messaging",
-            "description": "How diskless Kafka clusters, their users and their topics are run in an environment."
-          }
-        },
-        {
-          "type": "category",
-          "label": "Configuration and Telemetry",
-          "collapsed": true,
-          "items": [
-            "config-sources/getting-start",
-            "monitoring/getting-start"
-          ],
-          "link": {
-            "type": "generated-index",
-            "slug": "/config-sources",
-            "title": "Configuration and Telemetry",
-            "description": "How configuration is distributed and how telemetry is collected."
-          }
-        }
-      ]
+        "config-sources/getting-start",
+        "monitoring/getting-start"
+      ],
+      "link": {
+        "type": "generated-index",
+        "slug": "/concepts",
+        "title": "Concepts",
+        "description": "Models, architecture and trade-offs behind integrations, APIs, environments, configuration and telemetry."
+      }
     },
     {
       "type": "category",
@@ -577,22 +554,11 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
-          "label": "Kafka Clusters",
-          "collapsed": true,
-          "items": [
-            "messaging/clusters",
-            "messaging/users",
-            "messaging/topics"
-          ]
-        },
-        {
-          "type": "category",
           "label": "Environment Services",
           "collapsed": true,
           "items": [
             "infra/targets",
             "infra/integration-engine",
-            "infra/event-streams",
             {
               "type": "category",
               "label": "Log Exporter",
@@ -617,13 +583,20 @@ const sidebars: SidebarsConfig = {
         },
         {
           "type": "category",
-          "label": "Secrets and Configuration",
+          "label": "Secret Manager",
           "collapsed": true,
           "items": [
             "config-sources/secrets",
             "config-sources/configs",
-            "config-sources/templates"
-          ]
+            "config-sources/templates",
+            "infra/secret-service"
+          ],
+          "link": {
+            "type": "generated-index",
+            "slug": "/config-sources",
+            "title": "Secret Manager",
+            "description": "Secrets, property files and certificates of a business unit, their templates and the environments they are distributed to."
+          }
         },
         {
           "type": "category",
@@ -676,7 +649,48 @@ const sidebars: SidebarsConfig = {
             "description": "The screens of Access Manager."
           }
         }
-      ]
+      ],
+      "link": {
+        "type": "generated-index",
+        "slug": "/reference",
+        "title": "Reference",
+        "description": "Parameters, defaults, limits and states of every object of the platform."
+      }
+    },
+    {
+      "type": "category",
+      "label": "Event Streams",
+      "collapsed": true,
+      "items": [
+        "messaging/getting-start",
+        "messaging/create-cluster",
+        "messaging/throughput",
+        "messaging/clusters",
+        "messaging/users",
+        "messaging/topics",
+        "infra/event-streams"
+      ],
+      "link": {
+        "type": "generated-index",
+        "slug": "/messaging",
+        "title": "RMIA Event Streams",
+        "description": "Kafka clusters in an environment, with their users and their topics: how they work, how to create one, and every setting."
+      }
+    },
+    {
+      "type": "category",
+      "label": "Migration from MuleSoft",
+      "collapsed": true,
+      "items": [
+        "migration/migrate-a-mule-flow-to-a-camel-integration",
+        "migration/api-led-layers-and-rmia-roles"
+      ],
+      "link": {
+        "type": "generated-index",
+        "slug": "/migration",
+        "title": "Migration from MuleSoft",
+        "description": "Move Mule flows to Apache Camel integrations, and translate the layers of an API-led estate."
+      }
     }
   ],
 };

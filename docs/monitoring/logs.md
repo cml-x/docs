@@ -20,7 +20,8 @@ left out.
 |---|---|---|
 | `_timestamp` | Time the line was written, in microseconds | Every entry |
 | `service_name` | Name of the integration | Every entry |
-| `service_namespace` | Name of the integration group | `run` |
+| `service_namespace` | Alias of the environment, as the metrics and the traces give it | Every entry |
+| `application` | Name of the integration group | `run` |
 | `environment` | Alias of the environment, in lower case | Every entry |
 | `stage` | `build`, `deploy` or `run` | Every entry of an integration |
 | `level` | `DEBUG`, `INFO`, `WARN` or `ERROR` | Lines that give a level |

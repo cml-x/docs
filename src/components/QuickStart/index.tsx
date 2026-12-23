@@ -12,7 +12,7 @@ type QuickStartItem = {
 const QuickStartList: QuickStartItem[] = [
   {
     title: 'Deploy your first integration',
-    description: 'New to RMIA Platform? Start by deploying your first capsule.',
+    description: 'New to RMIA Platform? Start with an integration typed in the console.',
     href: '/runtime/getting-start',
   },
   {
@@ -29,6 +29,26 @@ const QuickStartList: QuickStartItem[] = [
     title: 'Watch it run',
     description: 'Explore dashboards, logs, metrics and traces for your services.',
     href: '/monitoring/getting-start',
+  },
+  {
+    title: 'Run Kafka clusters',
+    description: 'RMIA Event Streams: diskless clusters, their users and their topics.',
+    href: '/messaging',
+  },
+  {
+    title: 'Migrate from MuleSoft',
+    description: 'Move Mule flows to Camel integrations and translate API-led layers.',
+    href: '/migration',
+  },
+  {
+    title: 'Connect an AI agent',
+    description: 'Give Claude, ChatGPT or Cursor the MCP server of the platform.',
+    href: '/infra/agent-tasks',
+  },
+  {
+    title: 'Work from VS Code',
+    description: 'Read and deploy integrations from the agent of your editor.',
+    href: '/infra/agent-tasks/connect-visual-studio-code-to-the-hosted-mcp-server',
   },
 ];
 

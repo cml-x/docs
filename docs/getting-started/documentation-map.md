@@ -21,7 +21,7 @@ Each kind answers a different question. Knowing which question you have tells yo
 | **Reference** | "What exactly is the default of Y?" | Every parameter, default and limit | [Backend Traffic Policy](/api-manager/reference/backend-traffic-policy) |
 
 :::tip[Pick by situation, not by product area]
-Stuck on a `503` in production? Go to **How-to guides → Troubleshooting**. Deciding whether to
+Stuck on a `503` in production? Go to **How-to Guides → Troubleshoot by Area**. Deciding whether to
 group two integrations? **Concepts**. Looking for the default retry interval? **Reference**.
 :::
 
@@ -35,6 +35,28 @@ Take JWT authentication on an API:
 | Add it to your API now | How-to guide | [JWT authentication](/api-manager/policy-tasks/jwt) |
 | Understand what the gateway verifies and what it does not | Concept | [Authn and Authz](/security/authentication-vs-authorization) |
 | Look up `checkAudience` and its default | Reference | [Security Policy](/api-manager/reference/security-policy#jwt-authentication) |
+
+## Sections by subject
+
+Two subjects have a section of their own, which gathers all their kinds of pages:
+
+| Section | What it holds |
+|---|---|
+| [Event Streams](/messaging) | Kafka clusters, their users and their topics, with the messaging model, the creation procedure, sizing and every setting |
+| [Migration from MuleSoft](/migration) | The procedure to move a Mule flow, and the translation of API-led layers |
+
+AI agents and editors such as VS Code connect through [MCP](/infra/agent-tasks), under
+**How-to Guides**.
+
+## Vocabulary of the deployed unit
+
+| Term | Meaning |
+|---|---|
+| **Integration** | The unit you deploy, version and roll back, made of Camel routes with their dependencies and settings |
+| **Route** | A Camel route, from one source through its steps. An integration runs one or several of them |
+| **Integration group** | Integrations, and the storage they share, deployed together with one revision history |
+
+On a gateway, *route* also has the meaning of the Kubernetes Gateway API, as in `HTTPRoute`.
 
 ## Documentation Conventions
 
@@ -61,5 +83,5 @@ Something irreversible or that removes a protection.
 ## If you are new
 
 1. Read [Platform Architecture](/getting-started/overview), about five minutes.
-2. Do the [Quick Start](/getting-started/quick-start), which deploys and exposes a route.
+2. Do the [Quick Start](/getting-started/quick-start), which deploys and exposes an integration.
 3. Follow the [Learning Path](/getting-started/your-first-integration) at your own pace.

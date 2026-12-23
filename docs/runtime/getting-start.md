@@ -14,6 +14,10 @@ An integration is the **deployable unit**, a set of Camel routes plus everything
 them (dependencies, properties, files, memory, replicas). It is not a file and not an image, since the
 platform builds the image from it each time its source or dependencies change.
 
+A **route** is what an integration runs: a Camel route, which reads from one source and takes each
+message through its steps. An integration holds one route or several, and they are built, deployed
+and rolled back together.
+
 Two properties of this model explain most of what you will do in Runtime Manager.
 
 - **Source and settings are separate.** The routes say what the integration does; its settings

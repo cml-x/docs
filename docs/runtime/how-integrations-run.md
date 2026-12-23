@@ -117,6 +117,7 @@ Start from what the page of the integration shows, then look where the table say
 | What you see | Where to look | Usual cause |
 |---|---|---|
 | The build fails | The build log, on the page of the integration | A dependency that cannot be found, a route that does not compile |
+| The build succeeds and the deployment fails | The deployment workflow, then the logs | A configuration missing in the environment; once it is there, [redeploy the last build](/runtime/integrations#bindings-revisions-and-rollback) |
 | The integration never becomes ready | Its logs | A property or a file it expects is missing; a system it calls at startup is unreachable |
 | It restarts in a loop | Its instances, then its logs | Not enough memory; an error at startup |
 | It runs but calls fail | Its logs and traces | The network rules of the environment; a certificate it does not trust |

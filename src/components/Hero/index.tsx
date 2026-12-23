@@ -16,7 +16,7 @@ export default function Hero(): ReactNode {
             yours. This documentation takes you from a first route to an API in production.
           </p>
           <Link className={`button button--primary button--lg ${styles.heroCta}`} to="/getting-started/quick-start">
-            Deploy Your First Route
+            Deploy Your First Integration
           </Link>
         </div>
         <div className={styles.heroImage}>

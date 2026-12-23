@@ -1,5 +1,5 @@
 {
-  "label": "Secrets & Configuration",
+  "label": "Secret Manager",
   "position": 10,
   "link": {
     "type": "generated-index",

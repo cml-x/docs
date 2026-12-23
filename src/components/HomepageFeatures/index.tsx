@@ -19,7 +19,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Integration Runtime',
-    description: 'Capsules, cross-capsule integrations, storage.',
+    description: 'Integrations, integration groups, storage.',
     href: '/runtime',
     img: '/img/sections/runtime.svg',
   },
@@ -54,8 +54,8 @@ const FeatureList: FeatureItem[] = [
     img: '/img/sections/access.svg',
   },
   {
-    title: 'Secrets & Configuration',
-    description: 'Encrypted secrets, config maps, reusable templates.',
+    title: 'Secret Manager',
+    description: 'Secrets, property files, certificates, and their distribution to environments.',
     href: '/config-sources',
     img: '/img/sections/config-sources.svg',
   },

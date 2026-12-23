@@ -18,7 +18,7 @@ existing group.
 | Deployed | By itself | With the other members of the group |
 | Revisions | Its own | One history for the group |
 | Rollback | That integration only | Every member of the group |
-| Use for | Routes released on their own schedule | Routes that are always released together, with the storage they share |
+| Use for | Integrations released on their own schedule | Integrations that are always released together, with the storage they share |
 
 :::tip[Default to "on its own"]
 A group couples release cycles. Group integrations only when deploying one without the others

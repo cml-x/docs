@@ -47,8 +47,8 @@ of the console, which makes it easy to check.
 ## Taking down and deleting stay under your control
 
 Tools that take something down or delete it are marked as destructive, so your client can ask you
-before calling them. Deleting also needs an explicit confirmation. An object still deployed cannot be deleted at all;
-the platform answers with a refusal that names the environment it runs in:
+before calling them. Deleting also needs an explicit confirmation. An object still deployed cannot be
+deleted at all; the platform answers with a refusal that names the environment it runs in:
 
 ```text
 the platform answered 409: <application> is deployed in <environment>. Recycle it from all environments first
@@ -58,14 +58,175 @@ Taking it down first is a second step you see go by.
 
 ## What an agent cannot do
 
-Signing in and choosing the context, writing the files of a project on a machine, publishing a release, searching the catalog of the integration editor, and reading or
-setting the values of configurations are not served to agents. They stay with a person in a terminal, or with an agent that has a shell and the
+Signing in and choosing the context, copying a project to a folder of a machine, searching the
+catalog of the integration editor, and reading or setting the values of configurations are not
+served to agents. They stay with a person in a terminal, or with an agent that has a shell and the
 [rmia skill](/infra/agent-tasks/give-a-shell-agent-the-rmia-skill).
 
 The commands that reach your servers over SSH (`rmia remote`: install k3s, add a server, install a
 private link, run `kubectl` on a server) and the registration of a cluster from a kubeconfig of
 your workstation are served by the local server only. The hosted server never reaches a machine of
 yours. Accepting the key of a server seen for the first time stays with a person, in a terminal.
+
+## Tools of the server
+
+Each tool runs the command of the rmia CLI it is named after: `service_status` is
+`rmia service status`. The `resource_` tools stand for the commands that integrations, API objects and
+messaging objects share. The last column says how the tool is announced to your client, which can ask
+you before a call that takes something down or deletes it.
+
+### Session and business units
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `whoami` | Gives the signed-in user, the region, the organization, the business unit and the environment | Reads |
+| `bu_list` | Lists the business units of the organization | Reads |
+| `bu_create` | Creates a business unit | Changes |
+
+### Clusters and targets
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `cluster_list` | Lists the clusters the business unit can use, with their state | Reads |
+| `cluster_delete` | Deletes a cluster from the platform | Takes down or deletes |
+| `target_list` | Lists the targets, with the state of their cluster | Reads |
+| `target_create` | Creates a target on a healthy cluster | Changes |
+| `target_delete` | Deletes a target no environment uses | Takes down or deletes |
+
+### Environments and their services
+
+The services are `integration-engine`, `event-streams`, `logging` and `secret-service`.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `env_list` | Lists the environments of the business unit | Reads |
+| `env_status` | Gives the state of an environment, then of each service, private link and network policy | Reads |
+| `env_create` | Creates an environment on a target | Changes |
+| `env_delete` | Deletes an environment once nothing is left in it | Takes down or deletes |
+| `service_list` | Lists the services of the environment and where each stands | Reads |
+| `service_status` | Gives the state of a service, as its page in the console | Reads |
+| `service_activate` | Activates a service | Changes |
+| `service_set` | Changes the settings of a service | Changes |
+| `service_apply` | Deploys a service | Changes |
+| `service_recycle` | Takes down what a service deployed and keeps its settings | Takes down or deletes |
+| `service_delete` | Deletes a service of the environment | Takes down or deletes |
+
+### Private links and network policies
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `link_list` | Lists the private links of the environment | Reads |
+| `link_status` | Gives the state of a private link | Reads |
+| `link_create` | Creates a private link | Changes |
+| `link_apply` | Deploys a private link | Changes |
+| `link_delete` | Deletes a private link | Takes down or deletes |
+| `policy_list` | Lists the network policies of the environment | Reads |
+| `policy_status` | Gives the state of a network policy | Reads |
+| `policy_create` | Creates a network policy, with no rule yet | Changes |
+| `policy_rules` | Writes the rules of a network policy in one direction | Changes |
+| `policy_apply` | Deploys a network policy | Changes |
+| `policy_delete` | Deletes a network policy | Takes down or deletes |
+
+### Log destinations and flows
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `log_destination_list` | Lists the destinations of the logs, with their state | Reads |
+| `log_destination_create` | Adds a destination | Changes |
+| `log_destination_delete` | Removes a destination | Takes down or deletes |
+| `log_flow_list` | Lists the log flows, with their destinations and state | Reads |
+| `log_flow_create` | Adds a flow that sends logs to destinations | Changes |
+| `log_flow_delete` | Removes a log flow | Takes down or deletes |
+
+### Integrations, API objects and messaging objects
+
+These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `api-upstream`,
+`api-instance`, `api-auth-gateway`, `api-group`, `stream-cluster`, `stream-user` or `stream-topic`.
+`resource_set`, `resource_fields` and the two capacity tools do not take the two kinds of groups;
+`group_bind` and `group_unbind` take only those.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `resource_list` | Lists the objects of one kind in the environment, with their state | Reads |
+| `resource_status` | Gives the state of an object, its problems, its last revision, its components, instances and endpoints | Reads |
+| `resource_fields` | Lists the settings a kind accepts, with their types, defaults and choices | Reads |
+| `resource_create` | Creates an object, and deploys it when `apply` is true | Changes |
+| `resource_set` | Changes the settings of an object | Changes |
+| `resource_apply` | Deploys an object, and follows the deployment with `wait`; `last_build` starts the last image built for an integration, without building | Changes |
+| `resource_rollback` | Puts an object back to one of its revisions, and deploys it | Takes down or deletes |
+| `resource_capacity_set` | Enables a capacity of an object in the environment, or changes its settings | Changes |
+| `resource_capacity_reset` | Takes back the setting of a capacity made for the environment | Takes down or deletes |
+| `resource_recycle` | Undeploys an object and keeps its settings; when others depend on it, their list is given first and `yes` is needed | Takes down or deletes |
+| `resource_delete` | Deletes an object with its settings; refused while it is deployed | Takes down or deletes |
+| `group_bind` | Binds a group to the environment | Changes |
+| `group_unbind` | Takes a group out of the environment, with what it runs there | Takes down or deletes |
+
+### Capacities of the environment parts
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `capacity_list` | Lists the capacities of a part of the environment or of an object, enabled or not | Reads |
+| `capacity_show` | Gives a capacity with the fields of its form | Reads |
+| `capacity_enable` | Enables a capacity of a part of the environment, or changes its settings | Changes |
+| `capacity_disable` | Disables a capacity and removes its settings | Takes down or deletes |
+
+### Deployments in detail
+
+The `part` names what to look at, such as `service/logging`, `link/<name>` or `app/<name>`.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `app_show` | Gives the application behind a part and where it stands | Reads |
+| `app_workflow` | Gives the run of the deployment workflow under way, or the last one, step by step | Reads |
+| `app_instances` | Lists the instances (pods) of the application | Reads |
+| `app_endpoints` | Lists the addresses the application answers on | Reads |
+| `app_revisions` | Lists the revisions of the application, newest first | Reads |
+| `app_deployments` | Lists its deployments, with their result | Reads |
+| `app_deployment` | Gives one deployment, step by step | Reads |
+
+### Projects and routes
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `project_list` | Lists the projects of the business unit | Reads |
+| `project_templates` | Lists the templates a project can be made from | Reads |
+| `project_create` | Creates a project in the Git source of the business unit, from a template or empty | Changes |
+| `project_files` | Lists the files of a project, on a branch, a tag or a commit | Reads |
+| `project_read` | Gives the text of a file of a project | Reads |
+| `project_write` | Writes, moves or removes files of a project, in one commit | Changes |
+| `project_releases` | Lists the releases of a project | Reads |
+| `project_release` | Publishes a release of a project on a tag | Changes |
+| `project_delete` | Deletes a project and everything in its repository | Takes down or deletes |
+| `route_init` | Gives the text of a basic route in the YAML DSL, ready to run | Reads |
+
+### Configurations of Secret Manager
+
+None of these tools gives the values of a configuration.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `secret_templates` | Lists the templates of configurations | Reads |
+| `secret_template` | Gives the values a template holds | Reads |
+| `secret_list` | Lists the configurations of the business unit | Reads |
+| `secret_show` | Gives a configuration and where it is distributed, without its values | Reads |
+| `secret_distributions` | Lists the distributions, of one configuration or of all | Reads |
+| `secret_distribute` | Makes a configuration available in the environment | Changes |
+| `secret_undistribute` | Takes a configuration out of the environment | Takes down or deletes |
+| `secret_delete` | Deletes a configuration | Takes down or deletes |
+
+### Servers reached over SSH, local server only
+
+`rmia mcp serve` adds these tools, which act on your own servers or read a file of the workstation.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `cluster_create` | Registers a cluster with the platform, from its kubeconfig | Changes |
+| `remote_init` | Makes the SSH key of `rmia` when there is none, and gives its public key | Changes |
+| `remote_list` | Lists the servers known on the workstation | Reads |
+| `remote_cluster_init` | Installs a k3s cluster on a server | Changes |
+| `remote_server_add` | Adds a server to a k3s cluster | Changes |
+| `remote_private-link_create` | Installs your side of a private link on a server | Changes |
+| `remote_kubectl` | Runs `kubectl` on a k3s server | Takes down or deletes |
 
 ## Related pages
 

@@ -28,10 +28,12 @@ export function footerColumns({www, model, app}: FooterSites): FooterColumn[] {
     {
       title: 'Documentation',
       links: [
-        {label: 'Tutorials', href: '/getting-started/quick-start', internal: true},
+        {label: 'Tutorials', href: '/tutorials', internal: true},
         {label: 'How-to guides', href: '/guides', internal: true},
-        {label: 'Concepts', href: '/projects/getting-start', internal: true},
-        {label: 'Reference', href: '/projects/repos', internal: true},
+        {label: 'Concepts', href: '/concepts', internal: true},
+        {label: 'Reference', href: '/reference', internal: true},
+        {label: 'Event Streams', href: '/messaging', internal: true},
+        {label: 'Migration from MuleSoft', href: '/migration', internal: true},
       ],
     },
     {
@@ -39,7 +41,7 @@ export function footerColumns({www, model, app}: FooterSites): FooterColumn[] {
       links: [
         {label: 'Platform', href: site('/platform')},
         {label: 'RMIA reference model', href: model},
-        {label: 'Get started', href: app},
+        {label: 'Open the console', href: app},
       ],
     },
     {

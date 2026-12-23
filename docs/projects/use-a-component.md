@@ -71,8 +71,8 @@ Maven settings of the environment, not on each integration.
 
 A Kamelet is used like a component, with the `kamelet:` scheme. Unlike a component, it is not a
 library fetched at build time. It is an object that must exist in the environment the
-integration runs in. Apply it there from the page of its repository before deploying a route
-that uses it.
+integration runs in. Apply it there from the page of its repository before deploying an
+integration that uses it.
 
 ```yaml
 - to: kamelet:log-sink
