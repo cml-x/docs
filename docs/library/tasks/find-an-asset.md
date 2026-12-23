@@ -28,7 +28,7 @@ Clear the facets and try the name of the system rather than the name you would h
 
 ## Behavior and limits
 
-- **Templates** and **Schemas** in the menu show that kind of asset only.
+- **Templates**, **Schemas** and **Releases** in the menu show that kind of asset only.
 - Topics are how assets are found, so search the system (`sap`, `kafka`), the protocol (`sftp`) or the pattern.
 - Nothing appears when a filter is too narrow. Clear the filters before concluding it does not exist.
 

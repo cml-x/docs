@@ -49,8 +49,9 @@ Search matches names, descriptions and topics. An asset named `flow-12` with no 
 invisible. Add topics for the system, the protocol and the pattern when you publish.
 :::
 
-The **Templates** and **Schemas** entries of the menu are this search with the type facet set to
-`template` or to `schema`.
+The **Templates**, **Schemas** and **Releases** entries of the menu are this search with the type facet
+set to `template`, `schema` or `release`. **Components** opens it with no filter: it shows the Kamelets,
+the components and the published schemas.
 
 ## Asset page
 
