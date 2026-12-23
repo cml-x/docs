@@ -41,9 +41,13 @@ document that carries the identifier from the path:
       steps:
         - setHeader:
             name: Content-Type
-            constant: application/json
+            expression:
+              constant:
+                expression: application/json
         - setBody:
-            simple: '{"id":"${header.id}","status":"shipped"}'
+            expression:
+              simple:
+                expression: '{"id":"${header.id}","status":"shipped"}'
         - log:
             message: "order ${header.id} served"
 ```
@@ -72,7 +76,9 @@ Endpoint** off for it.
         period: 10000
       steps:
         - setBody:
-            simple: "heartbeat ${date:now:HH:mm:ss}"
+            expression:
+              simple:
+                expression: "heartbeat ${date:now:HH:mm:ss}"
         - log:
             message: "${body}"
 ```

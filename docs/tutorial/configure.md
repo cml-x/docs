@@ -143,10 +143,14 @@ region from a variable. The highlighted line is the one that changed since
       steps:
         - setHeader:
             name: Content-Type
-            constant: application/json
+            expression:
+              constant:
+                expression: application/json
         - setBody:
-            # highlight-next-line
-            simple: '{"greeting":"{{orders.greeting}}","region":"${env:ORDERS_REGION}"}'
+            expression:
+              simple:
+                # highlight-next-line
+                expression: '{"greeting":"{{orders.greeting}}","region":"${env:ORDERS_REGION}"}'
 ```
 
 ```json title="Answer"

@@ -32,9 +32,13 @@ In **Runtime Manager**, go to **Integrations**, then **Create Integration**.
       steps:
         - setHeader:
             name: Content-Type
-            constant: application/json
+            expression:
+              constant:
+                expression: application/json
         - setBody:
-            constant: '{"service":"orders","status":"ok"}'
+            expression:
+              constant:
+                expression: '{"service":"orders","status":"ok"}'
 ```
 
 5. Leave **Expose HTTP Endpoint** on, then create.

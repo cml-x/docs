@@ -33,7 +33,9 @@ Add the file `routes/orders.camel.yaml` and commit it.
         httpMethodRestrict: GET
       steps:
         - setBody:
-            constant: '{"service":"orders","status":"ok"}'
+            expression:
+              constant:
+                expression: '{"service":"orders","status":"ok"}'
 ```
 
 Back on the page of the repository, **Actions**, **Changes** lists the commit. Nothing is

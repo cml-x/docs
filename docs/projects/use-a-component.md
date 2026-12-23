@@ -18,7 +18,8 @@ URI is added to the build. You write the URI; the dependency follows.
     from:
       uri: kafka:orders-in                          # camel-kafka is added
       steps:
-        - to: https://partner.example.com/orders    # camel-http is added
+        - to:
+            uri: https://partner.example.com/orders  # camel-http is added
 ```
 
 This covers most routes. You do not maintain a `pom.xml`.

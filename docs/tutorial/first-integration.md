@@ -44,9 +44,13 @@ YAML.
       steps:
         - setHeader:
             name: Content-Type
-            constant: application/json
+            expression:
+              constant:
+                expression: application/json
         - setBody:
-            constant: '{"service":"orders","status":"ok"}'
+            expression:
+              constant:
+                expression: '{"service":"orders","status":"ok"}'
 ```
 
 </TabItem>

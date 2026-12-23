@@ -54,10 +54,13 @@ restarts:
         move: ../done
       steps:
         - idempotentConsumer:
-            header: CamelFileName
+            expression:
+              header:
+                expression: CamelFileName
             idempotentRepository: processedOrders
             steps:
-              - log: "Importing ${header.CamelFileName}"
+              - log:
+                  message: "Importing ${header.CamelFileName}"
 ```
 
 ## Replicas and access modes
