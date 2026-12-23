@@ -78,7 +78,7 @@ How the integrations of this environment are built. Each build runs in a pod of 
 
 | Field | What it is | Default |
 |---|---|---|
-| **Build Order** | In which order waiting builds run. The choices are one after the other, by dependencies, or first in first out. | One after the other |
+| **Build Order** | In which order waiting builds run. The choices are one after the other, by dependencies, or first in first out. | By dependencies |
 | **CPU Request**, **Memory Request** | What a build asks for. | 200m, 512Mi |
 | **CPU Limit**, **Memory Limit** | The most a build may use. | 1000m, 1Gi |
 | **Build Timeout** | The longest a build may take, such as `10m`. | — |
