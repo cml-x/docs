@@ -101,6 +101,25 @@ never from the command line, so that they do not end up in the history of the sh
 `project create` and `project fetch` refuse a folder that already holds files, before anything is
 created on the platform.
 
+### Update pom.xml when pushing
+
+A route that uses a new component needs its dependency in `pom.xml`. The Web IDE adds it while you
+edit; for a project changed on your machine, `rmia project push` does it with `--regenerate-pom`:
+
+```bash
+rmia project push -m "Read the CSV files" --regenerate-pom --dry-run
+rmia project push -m "Read the CSV files" --regenerate-pom
+```
+
+The command reads the routes under `src/main/resources`, the code under `src/main/java` and the
+dependencies of `.camel.json`. It adds to `pom.xml` those that are missing, writes the file in the
+folder, then sends it with the other changes. The rest of the file stays as you wrote it, and a
+project without a `pom.xml` gets one.
+
+Camel components that no route and no declaration names are listed and kept, because Java code or
+the option of an endpoint may still need them. Add `--prune-pom` to remove them. A project whose
+`.camel.json` says `"generatePom": false` keeps its `pom.xml` by hand, and the option is refused.
+
 ## Deployments in detail
 
 `rmia app` reads what a part of an environment deployed, as the detail pages of the console do:
