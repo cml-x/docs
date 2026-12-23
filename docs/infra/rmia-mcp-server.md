@@ -58,9 +58,8 @@ Taking it down first is a second step you see go by.
 
 ## What an agent cannot do
 
-Signing in and choosing the context, copying a project to a folder of a machine, searching the
-catalog of the integration editor, and reading or setting the values of configurations are not
-served to agents. They stay with a person in a terminal, or with an agent that has a shell and the
+Signing in and choosing the context, copying a project to a folder of a machine, and reading or
+setting the values of configurations are not served to agents. They stay with a person in a terminal, or with an agent that has a shell and the
 [rmia skill](/infra/agent-tasks/give-a-shell-agent-the-rmia-skill).
 
 The commands that reach your servers over SSH (`rmia remote`: install k3s, add a server, install a
@@ -196,6 +195,8 @@ The `part` names what to look at, such as `service/logging`, `link/<name>` or `a
 | `project_write` | Writes, moves or removes files of a project, in one commit | Changes |
 | `project_releases` | Lists the releases of a project | Reads |
 | `project_release` | Publishes a release of a project on a tag | Changes |
+| `project_catalog_list` | Searches the Camel components, kamelets and processors of the integration editor | Reads |
+| `project_catalog_show` | Gives the options of a component, a kamelet or a processor | Reads |
 | `project_delete` | Deletes a project and everything in its repository | Takes down or deletes |
 | `route_init` | Gives the text of a basic route in the YAML DSL, ready to run | Reads |
 
