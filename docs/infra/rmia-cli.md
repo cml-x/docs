@@ -43,7 +43,7 @@ the way the console does; `set-bu` and `set-env` change them afterwards.
 |---|---|
 | `rmia env list`, `rmia env status` | Lists the environments, or shows one with the state of each service, link and policy |
 | `rmia env events`, `rmia env usage` | What happened lately to the instances of the environment (`--warnings` keeps the problems), and the CPU and memory reserved and used by each object |
-| `rmia env create --alias --target`, `rmia env delete` | Creates an environment on targets, or deletes an empty one |
+| `rmia env create --alias --target`, `rmia env delete --yes` | Creates an environment on targets, or deletes an empty one |
 | `rmia service <action> <service>` | Activates, configures, deploys, takes down or removes a service: `integration-engine`, `event-streams`, `logging`, `secret-service` |
 | `rmia capacity <action> <kind>/<name>` | Lists, shows, enables or disables the capacities of a part of the environment. `list` and `show` also take an object, such as `integration/<name>` or `stream-cluster/<name>` |
 | `rmia link <action>` | Private links, and the file their remote side is installed from |
@@ -142,7 +142,7 @@ the option of an endpoint may still need them. Add `--prune-pom` to remove them.
 `rmia app` reads what a part of an environment deployed, as the detail pages of the console do:
 `show`, `components`, `resources`, `resource`, `instances`, `instance`, `endpoints`, `revisions`,
 `workflow`, `deployments` and `deployment`. The part is named `<kind>/<name>`, such as
-`service/integration-engine` or `link/partner`.
+`service/integration-engine`, `link/partner` or `integration/orders`.
 [Inspect the Application Behind a Part of an Environment](/infra/cli-tasks/inspect-the-application-of-an-environment-part)
 walks through them.
 
@@ -211,7 +211,7 @@ with the session of `rmia login`.
 | `--wait <duration>` | After a deployment, follows it until it settles, for at most this long, then shows the state of that deployment. A tool of the MCP server waits three minutes at most, and the deployment goes on after that |
 | `--file <file>` | Reads settings from a JSON file, as the form of the console writes them |
 | `--set key=value` | Gives one setting; a dotted key reaches into an object, such as `wireguard.port=51830`. Repeatable |
-| `--yes` | Confirms a deletion that cannot be undone |
+| `--yes` | Confirms a deletion, a `recycle` or `capacity disable`, which do nothing without it. `rmia link recycle` and `rmia policy recycle` do not ask for it |
 
 ## States
 

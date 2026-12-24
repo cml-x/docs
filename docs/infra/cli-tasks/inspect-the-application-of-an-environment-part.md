@@ -38,7 +38,12 @@ the answer of the platform with every field, the labels and signals included.
 | A network policy | `policy/<policy>` |
 | A destination of the logs | `destination/<destination>`, as `rmia log destination list` names it |
 | A flow of the logs | `flow/<flow>`, as `rmia log flow list` names it |
-| Any application of the environment, such as an integration or a topic | `app/<application>`, by its name or its alias |
+| An integration or a group of integrations | `integration/<name>`, `integration-group/<name>` |
+| An object of API Manager | `api-gateway/<name>`, `api-upstream/<name>`, `api-instance/<name>`, `api-auth-gateway/<name>`, `api-group/<name>` |
+| An object of RMIA Event Streams | `stream-cluster/<name>`, `stream-user/<name>`, `stream-topic/<name>` |
+| Any application of the environment | `app/<application>`, by its name or its alias |
+
+An object that belongs to a group is read with the application of its group.
 
 Each part lives in an application of the environment:
 

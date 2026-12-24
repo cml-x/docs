@@ -95,6 +95,9 @@ Each tool runs the command of the rmia CLI it is named after: `service_status` i
 messaging objects share. The last column says how the tool is announced to your client, which can ask
 you before a call that takes something down or deletes it.
 
+The tools whose name ends in `_delete` or `_recycle`, and `capacity_disable`, do nothing without `yes`,
+which stands for your agreement.
+
 ### Session and business units
 
 | Tool | What it does | Effect |
@@ -130,7 +133,7 @@ The services are `integration-engine`, `event-streams`, `logging` and `secret-se
 | `service_activate` | Activates a service | Changes |
 | `service_set` | Changes the settings of a service | Changes |
 | `service_apply` | Deploys a service | Changes |
-| `service_recycle` | Takes down what a service deployed and keeps its settings | Takes down or deletes |
+| `service_recycle` | Takes down what a service deployed and keeps its settings; without `yes`, nothing stops | Takes down or deletes |
 | `service_delete` | Deletes a service of the environment | Takes down or deletes |
 
 ### Private links and network policies
@@ -229,7 +232,8 @@ traces exist for the first two only. Passwords, tokens and keys found in a line 
 
 ### Deployments in detail
 
-The `part` names what to look at, such as `service/logging`, `link/<name>` or `app/<name>`.
+The `part` names what to look at, such as `service/logging`, `link/<name>` or
+`integration/<name>`. An object that is part of a group is read with the application of its group.
 
 | Tool | What it does | Effect |
 |---|---|---|
