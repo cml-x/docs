@@ -40,6 +40,7 @@ The table lists the templates by who consumes the configuration; the sections be
 | [Issued Certificate](#issued-certificate) | A request for a certificate, issued by the platform's Vault in each environment | What reads a `kubernetes.io/tls` Secret by its name |
 | [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
 | [Username and Password](#username-and-password) | A user name and its password | Log destinations, PostgreSQL storage of messaging clusters |
+| [Kafka Connection](#kafka-connection) | The address of a Kafka cluster, an account and the certificate authority | Kafka clients |
 | [API Keys](#api-keys) | Keys, one per client | API key policy |
 | [Basic Auth Users](#basic-auth-users) | Users and passwords | User name and password policy |
 | [Client Credentials](#client-credentials) | A client ID and its secret | Sign-in policy |
@@ -228,6 +229,16 @@ Used for:
 Configurations made with the former templates **Logging Basic Auth** and **Kafka SASL
 Credentials** hold the same keys. They are still shown and changed in Secret Manager, but
 selectors offer them again only once they carry the `username-password` label.
+
+### Kafka Connection
+
+What a Kafka client needs to connect to a cluster over SCRAM, namely its address, the security
+protocol, the sign-in method, a user name, a password and the certificate authority to trust.
+
+The Secret holds `bootstrap.servers`, `security.protocol`, `sasl.mechanism`, `sasl.jaas.config`,
+`username`, `password` and `ca.crt`, the keys of the Secret an
+[Event Streams user](/messaging/users#connection-secret) gets. `sasl.jaas.config` is built from the
+user name and the password, so a new password is entered once.
 
 ### API Keys
 
