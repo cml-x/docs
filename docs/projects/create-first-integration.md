@@ -76,7 +76,7 @@ branch in development and a release in production. That is what keeps the two ap
 3. In `production`, point the source at `1.1.0` and **Apply changes**.
 
 Each deployment is a revision of the integration. If `1.1.0` misbehaves in production, roll back
-to the previous revision. The image of `1.0.0` runs again without a rebuild.
+to the previous revision: `1.0.0` is built again from its tag, then replaces `1.1.0`.
 
 ## What you learned
 

@@ -54,6 +54,9 @@ that are released on different schedules are easier to manage in separate reposi
 The head of a **branch** follows its last commit, whereas a **release** is a tag, such as
 `v1.2.0`, fixed on one commit.
 
+An integration built from a branch takes its last commit when it is applied, and its overview shows
+the branch and the commit built. A later commit runs only after the next deployment.
+
 Build from a branch in development, where you want every commit to be testable at once. Build
 from a release everywhere else, so that what was tested is exactly what runs in production and
 can be rebuilt identically later. [Releases](/projects/create-release) explains the versioning
@@ -83,9 +86,9 @@ platform provides are listed in the [RMIA template reference](/projects/template
 ## Why deploy releases and not branches
 
 A branch changes with every commit. If production builds from a branch, two deployments a week
-apart can produce two different integrations without anyone deciding it, and a rollback cannot
-say precisely what it returns to. A release removes that uncertainty, since `1.4.0` is the same
-source today and in a year.
+apart can produce two different integrations without anyone deciding it. A rollback returns to the
+commit of the revision, which has no version number to be recognised by. A release removes that
+uncertainty, since `1.4.0` is the same source today and in a year.
 
 ## Why contracts are kept apart from repositories
 
