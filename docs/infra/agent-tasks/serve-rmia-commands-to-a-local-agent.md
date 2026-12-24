@@ -139,9 +139,8 @@ holds its own session, signed in with `RMIA_HOME=<folder> rmia login`, and its o
 - The agent cannot sign in, change the default context or read the values of a configuration. Those
   stay in the terminal. It reads and writes the files of a project in its repository, without a copy
   on your machine.
-- The agent can reach your servers over SSH through the commands of `rmia remote`, on the current
-  server or on the one it names. A server not yet in `~/.ssh/known_hosts` is refused: check its key
-  and accept it in a terminal with `--accept-new-host`.
+- The commands of `rmia remote`, which reach your servers over SSH, and `rmia cluster create` are not
+  served to the agent. Run them yourself in a terminal.
 - An agent with a shell can also run `rmia` directly.
   [Give an Agent with a Shell the rmia Skill](/infra/agent-tasks/give-a-shell-agent-the-rmia-skill)
   explains how.

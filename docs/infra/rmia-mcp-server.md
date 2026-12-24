@@ -11,8 +11,7 @@ to integrations, APIs, messaging objects, configurations and projects.
 
 ## Two ways to connect
 
-The tools are the same on both, except those that reach your own servers over SSH, which only the
-local server offers.
+The tools are the same on both.
 
 At `https://platform.rmia.io/mcp` answers the **hosted server**. Your client registers with it on
 its own and you sign in in the browser with your console account, with nothing to install. Choose it
@@ -64,8 +63,30 @@ setting the values of configurations are not served to agents. They stay with a 
 
 The commands that reach your servers over SSH (`rmia remote`: install k3s, add a server, install a
 private link, run `kubectl` on a server) and the registration of a cluster from a kubeconfig of
-your workstation are served by the local server only. The hosted server never reaches a machine of
-yours. Accepting the key of a server seen for the first time stays with a person, in a terminal.
+your workstation are not served either, by the hosted server or by the local one. Run them yourself
+in a terminal.
+
+## Choosing the tools announced
+
+An agent chooses better among fewer tools, and each one takes room in its context. The address of the
+hosted server says which to announce:
+
+| Address | Tools announced |
+|---|---|
+| `https://platform.rmia.io/mcp` | All of them |
+| `…/mcp?toolsets=projects` | The code of the projects, their releases and the schemas they use |
+| `…/mcp?toolsets=operations` | What runs in an environment, its logs, metrics and traces, and the configurations |
+| `…/mcp?toolsets=infra` | Environments, their services and capacities, clusters, network, log routing |
+| `…/mcp?readonly=true` | Only the tools that read |
+| `…/mcp?discovery=true` | Seven tools for the context and the state, with `tool_search` and `tool_call` |
+
+The parameters combine, as in `?toolsets=projects,operations&readonly=true`. `whoami`, `bu_list` and
+`env_list` are always announced. An address gives no right: the platform checks yours on every call.
+
+With `discovery=true`, the agent describes what it wants to do to `tool_search`, which gives the tools
+for it with their arguments, then runs one with `tool_call`. Choose it when your client is connected
+to many servers, or refuses a long list of tools. Your client then sees one tool, `tool_call`, for
+every change: do not let it run that one without asking you, unless the connection only reads.
 
 ## Tools of the server
 
@@ -254,20 +275,6 @@ None of these tools gives the values of a configuration.
 | `secret_distribute` | Makes a configuration available in the environment | Changes |
 | `secret_undistribute` | Takes a configuration out of the environment | Takes down or deletes |
 | `secret_delete` | Deletes a configuration | Takes down or deletes |
-
-### Servers reached over SSH, local server only
-
-`rmia mcp serve` adds these tools, which act on your own servers or read a file of the workstation.
-
-| Tool | What it does | Effect |
-|---|---|---|
-| `cluster_create` | Registers a cluster with the platform, from its kubeconfig | Changes |
-| `remote_init` | Makes the SSH key of `rmia` when there is none, and gives its public key | Changes |
-| `remote_list` | Lists the servers known on the workstation | Reads |
-| `remote_cluster_init` | Installs a k3s cluster on a server | Changes |
-| `remote_server_add` | Adds a server to a k3s cluster | Changes |
-| `remote_private-link_create` | Installs your side of a private link on a server | Changes |
-| `remote_kubectl` | Runs `kubectl` on a k3s server | Takes down or deletes |
 
 ## Related pages
 
