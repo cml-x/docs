@@ -164,8 +164,8 @@ when it is on.
 |---|---|---|
 | **Replicas** | The number of brokers, while autoscaling is off | `1` |
 | **Autoscaling** | Whether the autoscaler sets the number of brokers | Off |
-| **Fewest servers** | `minReplicas` | `2` |
-| **Most servers** | `maxReplicas` | `5` |
+| **Minimum replicas** | `minReplicas` | `2` |
+| **Maximum replicas** | `maxReplicas` | `5` |
 | **CPU target** | Average CPU utilization, as a share of the reserved CPU, from 50% to 90%, or no target | `80%` |
 | **Memory target** | Average memory utilization, as a share of the reserved memory, from 50% to 90%, or no target | `80%` |
 

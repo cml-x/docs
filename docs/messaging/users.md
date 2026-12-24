@@ -44,9 +44,12 @@ Applications read the **Connection configuration**, whose name never changes.
 ## Change the Password
 
 **Save as secret**, next to the **Password configuration**, copies the password to Secret Manager
-as a [Username and Password](/config-sources/templates#username-and-password) configuration of the
-same name, then applies the user again so that it follows that configuration. The password itself does
+as a [Kafka User Password](/config-sources/templates#kafka-user-password) configuration of the
+same name, then distributes that configuration to the environment of the user. The password itself does
 not change at that moment.
+
+An icon then replaces the link and opens the configuration, whose **Distributions** list the
+environment of the user.
 
 From then on, the password is changed by editing the configuration in Secret Manager.
 
@@ -58,8 +61,8 @@ An application that reads its Secret only when it starts must be restarted to si
 password. The user name of the configuration has no effect, since the account keeps
 the name of the user.
 
-The user does not need the configuration to be distributed. Deleting the user leaves the
-configuration in Secret Manager.
+Removing the distribution leaves the user with its last password, which no longer follows Secret
+Manager. Deleting the user leaves the configuration and its distribution in Secret Manager.
 
 ## Status
 

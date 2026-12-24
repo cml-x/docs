@@ -40,6 +40,7 @@ The table lists the templates by who consumes the configuration; the sections be
 | [Issued Certificate](#issued-certificate) | A request for a certificate, issued by the platform's Vault in each environment | What reads a `kubernetes.io/tls` Secret by its name |
 | [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
 | [Username and Password](#username-and-password) | A user name and its password | Log destinations, PostgreSQL storage of messaging clusters |
+| [Kafka User Password](#kafka-user-password) | The password of an Event Streams user | Event Streams users |
 | [Kafka Connection](#kafka-connection) | The address of a Kafka cluster, an account and the certificate authority | Kafka clients |
 | [API Keys](#api-keys) | Keys, one per client | API key policy |
 | [Basic Auth Users](#basic-auth-users) | Users and passwords | User name and password policy |
@@ -229,6 +230,16 @@ Used for:
 Configurations made with the former templates **Logging Basic Auth** and **Kafka SASL
 Credentials** hold the same keys. They are still shown and changed in Secret Manager, but
 selectors offer them again only once they carry the `username-password` label.
+
+### Kafka User Password
+
+The user name and password of an [Event Streams user](/messaging/users#change-the-password), created
+by **Save as secret** on the page of that user.
+
+The Secret already exists in the environment, where the operator of the cluster creates it with the
+user. This configuration has the same name and changes only the content of that Secret, so it has an
+effect only in the environment of the user. For a client running elsewhere, use
+[Kafka Connection](#kafka-connection).
 
 ### Kafka Connection
 
