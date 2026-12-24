@@ -329,6 +329,7 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
+| `infra-target-preparation` | Target page | The panel of a target on a cluster of the business unit, with the Preparation part and its six lines ready | Environment Manager > Targets > a target | to do |
 | `infra-create-target` | Create a target | The Create target screen: identity filled, a healthy cluster selected with its region | Environment Manager > Targets > Create target | to do |
 
 ### `docs/library/assets.md`

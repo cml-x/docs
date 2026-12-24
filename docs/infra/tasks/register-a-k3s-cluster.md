@@ -4,15 +4,15 @@ sidebar_position: 2
 ---
 
 Install a single-node k3s on a server you rent or own, then register it with the platform as a
-[runtime plane](/infra/runtime-planes) of your business unit, so that targets and environments can
-be created on it.
+[runtime plane](/infra/runtime-planes) of your organization, so that its business units can create
+targets and environments on it.
 
 ## Use cases
 
 - Run environments on a VPS, an EC2 instance or a VM of your data center, with the same console as
   the managed runtime planes.
 - Keep the data and the traffic of an environment in a jurisdiction or a network of your choice.
-- Give every business unit of the organization a shared cluster.
+- Give every business unit of the organization the same cluster.
 
 ## Prerequisites
 
@@ -80,28 +80,30 @@ workstation; the hub does it when the cluster is registered.
    `rmia.io/business-unit` itself, and the hub joins the cluster on port 6443. If the port is
    closed to the hub, the error shows here.
 
-3. In the console, open **Targets › Create target**. The cluster is listed among the runtime
-   planes of the business unit once it is healthy.
+3. Wait for the base of the cluster, the components its environments rely on. The platform installs
+   it by itself, in a few minutes.
 
-## Register for the whole organization
+   ```sh
+   rmia cluster status paris-1
+   ```
+
+   The cluster is ready when the line `Base of paris-1` says `ready`.
+   [Check, Upgrade or Remove a Registered Cluster](/infra/tasks/check-upgrade-or-remove-a-cluster)
+   lists what is installed and what to do after a failure.
+
+4. In the console, open **Targets › Create target**. The cluster is listed among the runtime
+   planes of every business unit of the organization once it is healthy.
+
+## Register as an administrator of the organization
 
 ```sh
 rmia cluster create --name shared-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml --org <organization id>
 ```
 
-The cluster is offered to every business unit of the organization. This needs the rights of an
-administrator of the organization.
-
-## Turn on a service of the platform on the cluster
-
-```sh
-rmia cluster enable otel --cluster paris-1
-rmia cluster disable otel --cluster paris-1
-```
-
-A service such as the sending of metrics and traces (`otel`) is set up once by the platform.
-`cluster enable` adds the cluster to the clusters it is deployed on, and `cluster disable` removes it without
-touching the other clusters. The settings of the service come from the platform.
+Every business unit of the organization can create targets on a registered cluster, with or without
+`--org`. What changes is who manages it: the business unit that registered it, or with `--org` the
+administrators of the organization, whose rights the command then needs. Managing covers its state,
+the upgrade of its base and its removal.
 
 ## Behavior and limits
 
@@ -115,6 +117,7 @@ touching the other clusters. The settings of the service come from the platform.
 
 ## Related pages
 
+- [Check, Upgrade or Remove a Registered Cluster](/infra/tasks/check-upgrade-or-remove-a-cluster)
 - [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node)
 - [Runtime Planes and BYOC](/infra/runtime-planes)
 - [Target Reference](/infra/targets)

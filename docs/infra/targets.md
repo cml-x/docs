@@ -33,12 +33,15 @@ In **Environment Manager**, go to **Targets**, then **Create target**.
 
 ## Target page
 
+{/* screenshot: infra-target-preparation */}
+
 The page of a target shows which cluster and which region it is in. Use it to confirm where an environment really runs.
 
 | Element | Content |
 |---|---|
 | **Identity** | Name, alias, business unit, creation and update dates |
 | **Cluster** | Name, type, **Region**, **API Server** |
+| **Preparation** | On a cluster of your own, whether it can run environments, with the state of each part. See [Check, Upgrade or Remove a Registered Cluster](/infra/tasks/check-upgrade-or-remove-a-cluster) |
 | **Physical location** | The region of the runtime plane |
 
 ## Targets across clusters and regions
@@ -54,6 +57,8 @@ A business unit creates as many targets as it needs, on any mix of runtime plane
 
 ## Behavior and limits
 
+- A target is created on a managed cluster, open to every organization, or on any cluster
+  of its organization, whichever business unit registered it. A request that names any other cluster is refused.
 - A target belongs to one runtime plane and cannot be moved. Create a new target and rebind the
   environment.
 - By default a target backs one environment. See

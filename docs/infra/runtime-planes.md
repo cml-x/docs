@@ -59,8 +59,10 @@ BYOC lets you run environments on a cluster that you own and operate, while mana
 ### What connecting a cluster does
 
 A cluster is connected with a name and its **kubeconfig**. The platform registers it as a runtime
-plane, checks its health, and from then on deploys into the namespaces of the targets you create
-on it. Nothing is installed in a namespace until an environment bound to it activates a service.
+plane, checks its health and installs its base: Flux, Envoy Gateway, the CRDs of Camel K, and the
+operators of the configurations and of the logs. From then on it deploys into the namespaces of the
+targets you create on it. Nothing runs in the namespace of a target until an environment bound to it
+activates a service.
 
 On a server of your own (VPS, EC2 instance, VM), the [rmia CLI](/infra/rmia-cli) installs k3s
 over SSH and registers the cluster in two commands. See
@@ -69,8 +71,10 @@ over SSH and registers the cluster in two commands. See
 ### Requirements
 
 - A Kubernetes API reachable from the control plane.
-- A kubeconfig whose identity may create namespaces and the resources of the environment
-  services.
+- A kubeconfig whose identity may create namespaces, CRDs and cluster-wide roles, which the base
+  needs, and the resources of the environment services.
+- Outbound HTTPS access from the cluster to the platform, to read the configurations and to send
+  the logs, metrics and traces.
 - Outbound access from the cluster to the container registry and the Maven repositories the
   [RMIA Integration Engine](/infra/integration-engine) is configured with.
 - For gateways exposed in **Public** or **Private** mode, a load balancer implementation on the
@@ -87,8 +91,10 @@ over SSH and registers the cluster in two commands. See
 
 ### Removing a runtime plane
 
-**Delete cluster** disconnects it. Delete its environments and targets first, because workloads already
-running on the cluster are not removed by the disconnection.
+`rmia cluster delete` disconnects it. The platform refuses while the cluster still holds targets, and
+nothing is removed from your servers.
+[Check, Upgrade or Remove a Registered Cluster](/infra/tasks/check-upgrade-or-remove-a-cluster) gives
+the order to follow and how to clean the server.
 
 ## Related pages
 

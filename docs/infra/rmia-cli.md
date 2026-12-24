@@ -158,6 +158,8 @@ walks through them.
 | `rmia remote list` | Lists the servers known on this workstation, with their user and key, the current one marked `*` |
 | `rmia remote kubectl <arguments>` | Runs `kubectl` on the current server, or on the one of `--host`, over SSH, such as `rmia remote kubectl get node` |
 | `rmia cluster create` | Registers a cluster with the platform: a k3s installed with `rmia`, or an existing Kubernetes with `--kubeconfig` |
+| `rmia cluster status <name>` | Tells whether the cluster has what it needs to run environments, component by component |
+| `rmia cluster upgrade <name>` | Installs the base of the cluster, brings it to the versions of the platform, or tries again after a failure |
 | `rmia cluster delete` | Removes a cluster from the platform, with `--yes`; k3s and what runs on it stay on the servers |
 | `rmia cluster enable <addon>`, `rmia cluster disable <addon>` | Adds the cluster to a service of the platform, such as `otel`, or removes it |
 | `rmia target list`, `create`, `delete` | The targets, the namespaces environments deploy to |
@@ -169,8 +171,9 @@ once per server. They connect with an SSH key only, never a password. A host tha
 add `--accept-new-host`; a host whose key changed is refused. A user other than `root` needs `sudo`
 without a password. `remote cluster init` and `remote server add` can be run again on the same host.
 
-A cluster, and the addons it is added to, belong to the business unit of `set-bu`, to another one
-with `--business-unit`, or to the whole organization with `--org`.
+A cluster is open to every business unit of its organization. It is managed, addons included, from
+the business unit of `set-bu`, from another one with `--business-unit`, or by the administrators of
+the organization with `--org`.
 
 [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster)
 and [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node) give their options in context.

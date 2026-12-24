@@ -155,6 +155,7 @@ const sidebars: SidebarsConfig = {
           "items": [
             "infra/tasks/register-a-k3s-cluster",
             "infra/tasks/add-a-k3s-node",
+            "infra/tasks/check-upgrade-or-remove-a-cluster",
             "infra/tasks/install-the-remote-side-of-a-private-link"
           ],
           "link": {
