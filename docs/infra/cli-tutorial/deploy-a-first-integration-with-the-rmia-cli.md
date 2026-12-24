@@ -116,12 +116,12 @@ previous one. `apply` deploys a new revision, and `status` shows it once the dep
 An integration still deployed cannot be deleted, so take it down first, then delete it.
 
 ```sh
-rmia integration recycle hello
+rmia integration recycle hello --yes
 rmia integration delete hello --yes
 ```
 
-`recycle` undeploys it from the environment. `delete` removes it with its settings, and `--yes`
-confirms a deletion that cannot be undone. `routes.yaml` stays on your workstation for a next try.
+`recycle` undeploys it from the environment and keeps its settings. `delete` removes it for good.
+Both do nothing without `--yes`. `routes.yaml` stays on your workstation for a next try.
 
 ## What you did
 

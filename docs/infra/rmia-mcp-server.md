@@ -183,7 +183,7 @@ These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `a
 | `resource_capacity_list` | Lists the capacities an object can have, with their settings; with `capacity`, the fields of one | Reads |
 | `resource_capacity_set` | Enables a capacity of an object in the environment, or changes its settings | Changes |
 | `resource_capacity_reset` | Takes back the setting of a capacity made for the environment | Takes down or deletes |
-| `resource_recycle` | Undeploys an object and keeps its settings; when others depend on it, their list is given first and `yes` is needed | Takes down or deletes |
+| `resource_recycle` | Undeploys an object and keeps its settings; without `yes`, nothing stops and the objects that depend on it are listed | Takes down or deletes |
 | `resource_delete` | Deletes an object with its settings; refused while it is deployed | Takes down or deletes |
 | `group_bind` | Binds a group to the environment | Changes |
 | `group_unbind` | Takes a group out of the environment, with what it runs there | Takes down or deletes |

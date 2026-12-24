@@ -70,7 +70,7 @@ in the console.
 | `set <name>` | Changes its settings; the keys given replace those it has |
 | `apply <name>` | Deploys it in the environment; `--wait` follows the deployment until it settles. For an integration, `--last-build` starts the last image built again, without building |
 | `rollback <name> <revision>` | Puts it back to one of its revisions, and deploys it |
-| `recycle <name>` | Takes it down from the environment; when other objects depend on it, their list is given and `--yes` is needed |
+| `recycle <name> --yes` | Takes it down from the environment. Without `--yes`, nothing stops and the objects that depend on it are listed |
 | `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere |
 | `health <name>` | Sums up an integration, an API gateway or a Kafka cluster: state, errors, usage and likely cause |
 | `logs <name>`, `errors <name>` | Reads the logs of the same three kinds, or groups their errors; the last 24 hours unless `--since` says otherwise, 7 days at most |
