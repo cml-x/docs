@@ -103,10 +103,17 @@ never from the command line, so that they do not end up in the history of the sh
 | `rmia project push -m <message>` | Sends the changed files of a project folder, in one commit |
 | `rmia project files <name>`, `rmia project read <name> <path>` | Lists the files of a project in its repository, or gives the text of one; `--ref` picks a branch, tag or commit |
 | `rmia project write <name> -m <message>` | Writes, moves or removes files in the repository without a local copy, in one commit |
+| `rmia project validate <name>` | Checks the files of a project without deploying it, and gives each problem with its file and its line |
+| `rmia project history <name>` | Lists the last commits, with their author; `--path` keeps those that changed a file |
+| `rmia project diff <name> <from> [<to>]` | Shows what changed between two branches, tags or commits; `--summary` leaves the lines out |
 | `rmia project release <name> --tag <tag>`, `rmia project releases <name>` | Publishes a release on a tag, or lists them |
 | `rmia project catalog` | Searches the Camel components, kamelets and processors of the integration editor |
 | `rmia project git-source show`, `set` | Shows or changes where the projects of the business unit are kept |
 | `rmia project delete <name> --yes` | Deletes the repository of a project |
+
+`project validate` tells an error, which keeps the project from being built or started, from a
+warning, which is to be looked at. It reads the routes written in YAML, and leaves the options of
+the components to the build.
 
 `project create` and `project fetch` refuse a folder that already holds files, before anything is
 created on the platform.

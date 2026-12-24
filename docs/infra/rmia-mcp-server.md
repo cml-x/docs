@@ -230,6 +230,9 @@ The `part` names what to look at, such as `service/logging`, `link/<name>` or `a
 | `project_files` | Lists the files of a project, on a branch, a tag or a commit | Reads |
 | `project_read` | Gives the text of a file of a project | Reads |
 | `project_write` | Writes, moves or removes files of a project, in one commit | Changes |
+| `project_validate` | Checks the files of a project without deploying it, and gives each problem with its file and its line | Reads |
+| `project_history` | Lists the last commits of a project | Reads |
+| `project_diff` | Shows what changed in a project between two branches, tags or commits | Reads |
 | `project_releases` | Lists the releases of a project | Reads |
 | `project_release` | Publishes a release of a project on a tag | Changes |
 | `project_catalog_list` | Searches the Camel components, kamelets and processors of the integration editor | Reads |
