@@ -171,9 +171,9 @@ once per server. They connect with an SSH key only, never a password. A host tha
 add `--accept-new-host`; a host whose key changed is refused. A user other than `root` needs `sudo`
 without a password. `remote cluster init` and `remote server add` can be run again on the same host.
 
-A cluster is open to every business unit of its organization. It is managed, addons included, from
-the business unit of `set-bu`, from another one with `--business-unit`, or by the administrators of
-the organization with `--org`.
+A cluster, and the addons it is added to, belong to the business unit of `set-bu`, to another one
+with `--business-unit`, or to the whole organization with `--org`. Only the last one is open to
+every business unit.
 
 [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster)
 and [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node) give their options in context.

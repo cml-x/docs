@@ -138,7 +138,7 @@ code. The session is the same as with the browser.
 ## Override the business unit for one command
 
 `--business-unit <id>` acts in another business unit for one command, and `--org <id>` acts for
-the organization itself, such as a cluster its administrators manage. The two cannot be combined,
+the whole organization (a cluster every business unit of it can use). The two cannot be combined,
 and neither changes what `set-bu` recorded.
 
 ## Behavior and limits

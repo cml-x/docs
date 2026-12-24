@@ -57,8 +57,9 @@ A business unit creates as many targets as it needs, on any mix of runtime plane
 
 ## Behavior and limits
 
-- A target is created on a managed cluster, open to every organization, or on any cluster
-  of its organization, whichever business unit registered it. A request that names any other cluster is refused.
+- A target is created on a managed cluster, open to every organization, or on a cluster
+  registered for its business unit or for its whole organization. A request that names any other cluster is refused.
+- Labels that start with `rmia.io/` are reserved for the platform: adding one to a target is refused.
 - A target belongs to one runtime plane and cannot be moved. Create a new target and rebind the
   environment.
 - By default a target backs one environment. See

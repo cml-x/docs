@@ -4,8 +4,8 @@ sidebar_position: 2
 ---
 
 Install a single-node k3s on a server you rent or own, then register it with the platform as a
-[runtime plane](/infra/runtime-planes) of your organization, so that its business units can create
-targets and environments on it.
+[runtime plane](/infra/runtime-planes) of your business unit, or of your whole organization, so
+that targets and environments can be created on it.
 
 ## Use cases
 
@@ -92,18 +92,17 @@ workstation; the hub does it when the cluster is registered.
    lists what is installed and what to do after a failure.
 
 4. In the console, open **Targets › Create target**. The cluster is listed among the runtime
-   planes of every business unit of the organization once it is healthy.
+   planes of the business unit once it is healthy. The other business units do not see it.
 
-## Register as an administrator of the organization
+## Register for the whole organization
 
 ```sh
 rmia cluster create --name shared-1 --kubeconfig ~/.rmia/clusters/198.51.100.7.yaml --org <organization id>
 ```
 
-Every business unit of the organization can create targets on a registered cluster, with or without
-`--org`. What changes is who manages it: the business unit that registered it, or with `--org` the
-administrators of the organization, whose rights the command then needs. Managing covers its state,
-the upgrade of its base and its removal.
+The cluster then carries the label `rmia.io/org` without `rmia.io/business-unit`, and every business
+unit of the organization can create targets on it. This needs the rights of an administrator of the
+organization, who also upgrades its base and removes it.
 
 ## Behavior and limits
 
