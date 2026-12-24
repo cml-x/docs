@@ -42,6 +42,7 @@ the way the console does; `set-bu` and `set-env` change them afterwards.
 | Command | What it does |
 |---|---|
 | `rmia env list`, `rmia env status` | Lists the environments, or shows one with the state of each service, link and policy |
+| `rmia env events`, `rmia env usage` | What happened lately to the instances of the environment (`--warnings` keeps the problems), and the CPU and memory reserved and used by each object |
 | `rmia env create --alias --target`, `rmia env delete` | Creates an environment on targets, or deletes an empty one |
 | `rmia service <action> <service>` | Activates, configures, deploys, takes down or removes a service: `integration-engine`, `event-streams`, `logging`, `secret-service` |
 | `rmia capacity <action> <kind>/<name>` | Lists, shows, enables or disables the capacities of a part of the environment. `list` and `show` also take an object, such as `integration/<name>` or `stream-cluster/<name>` |

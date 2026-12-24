@@ -100,6 +100,8 @@ The services are `integration-engine`, `event-streams`, `logging` and `secret-se
 |---|---|---|
 | `env_list` | Lists the environments of the business unit | Reads |
 | `env_status` | Gives the state of an environment, then of each service, private link and network policy | Reads |
+| `env_events` | Lists what happened lately to the instances: restarts, out of memory, waiting for capacity, image not found. The cluster keeps an event for about an hour | Reads |
+| `env_usage` | Adds up the CPU and the memory reserved, allowed and used, by object. What is still free is not given | Reads |
 | `env_create` | Creates an environment on a target | Changes |
 | `env_delete` | Deletes an environment once nothing is left in it | Takes down or deletes |
 | `service_list` | Lists the services of the environment and where each stands | Reads |
@@ -141,7 +143,9 @@ The services are `integration-engine`, `event-streams`, `logging` and `secret-se
 
 These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `api-upstream`,
 `api-instance`, `api-auth-gateway`, `api-group`, `stream-cluster`, `stream-user` or `stream-topic`.
-`resource_set`, `resource_fields` and the two capacity tools do not take the two kinds of groups;
+`resource_set`, `resource_fields` and the three capacity tools do not take the two kinds of groups;
+`resource_scale` takes `integration`, `api-gateway`, `api-auth-gateway` and `stream-cluster`, and
+`resource_source` takes `integration`;
 `group_bind` and `group_unbind` take only those.
 
 | Tool | What it does | Effect |
@@ -149,16 +153,31 @@ These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `a
 | `resource_list` | Lists the objects of one kind in the environment, with their state | Reads |
 | `resource_status` | Gives the state of an object, its problems, its last revision, its components, instances and endpoints | Reads |
 | `resource_fields` | Lists the settings a kind accepts, with their types, defaults and choices | Reads |
+| `resource_source` | Gives the routes an integration was deployed from: its files, or its project with the tag, or the branch and commit | Reads |
 | `resource_create` | Creates an object, and deploys it when `apply` is true | Changes |
 | `resource_set` | Changes the settings of an object | Changes |
 | `resource_apply` | Deploys an object, and follows the deployment with `wait`; `last_build` starts the last image built for an integration, without building | Changes |
 | `resource_rollback` | Puts an object back to one of its revisions, and deploys it | Takes down or deletes |
+| `resource_scale` | Changes the number of instances of an object, or their CPU and memory. Refused for the instances when an autoscaling sets their number | Changes |
+| `resource_capacity_list` | Lists the capacities an object can have, with their settings; with `capacity`, the fields of one | Reads |
 | `resource_capacity_set` | Enables a capacity of an object in the environment, or changes its settings | Changes |
 | `resource_capacity_reset` | Takes back the setting of a capacity made for the environment | Takes down or deletes |
 | `resource_recycle` | Undeploys an object and keeps its settings; when others depend on it, their list is given first and `yes` is needed | Takes down or deletes |
 | `resource_delete` | Deletes an object with its settings; refused while it is deployed | Takes down or deletes |
 | `group_bind` | Binds a group to the environment | Changes |
 | `group_unbind` | Takes a group out of the environment, with what it runs there | Takes down or deletes |
+
+### Builds of the integrations
+
+RMIA Integration Engine builds an image from the routes before it runs them.
+
+| Tool | What it does | Effect |
+|---|---|---|
+| `build_queue` | Lists the builds running and waiting in the environment, with their position and why they wait | Reads |
+| `build_logs` | Gives the phase of the last build of an integration, its error, its steps and the last lines it wrote | Reads |
+
+The position is the order of the requests. The engine can start a later build first when an earlier
+one waits for another build to finish.
 
 ### Logs, metrics and traces
 
