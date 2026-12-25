@@ -74,10 +74,9 @@ least one replica for an integration that serves requests; reserve scale to zero
 queues and topics.
 :::
 
-## Scaling on CPU and availability during maintenance (Scaling)
+## Scaling on CPU and memory use (Scaling)
 
-The **Scaling** tab adds and removes replicas on their CPU and memory use, without KEDA. It can
-also keep a node drain from taking all of them at once. See
+The **Scaling** tab adds and removes replicas on their CPU and memory use, without KEDA. See
 [Set the number of instances](/runtime/settings/scaling). To spread the replicas
 across nodes, see [Affinity](/runtime/settings/affinity).
 

@@ -25,7 +25,7 @@ Production must be reproducible, which means you should be able to say exactly w
 - Certificates and keys are stored configurations too, so they are replaced without touching the
   integration.
 
-## Replicas, resources and disruption budget
+## Replicas and resources
 
 Development defaults are sized for one person testing. Production needs room for load and for the loss of an instance.
 
@@ -33,7 +33,6 @@ Development defaults are sized for one person testing. Production needs room for
 |---|---|---|
 | **Replicas** | 1 | 2 or more |
 | **Memory Limit** | The default | Measured under load, with margin |
-| **Keep instances up during maintenance** | Off | On for routes written in the console; off for an integration built from a project ([limits](/runtime/settings/scaling#behavior-and-limits)) |
 
 On the gateway, **Autoscaling** adds instances when traffic rises; keep at least two.
 
@@ -93,7 +92,7 @@ rollback has been tried, nothing shows that it works.
 
 - [ ] The integration is built from a release.
 - [ ] No secret in the source or in clear variables.
-- [ ] Two instances or more, and a disruption budget.
+- [ ] Two instances or more.
 - [ ] Memory limit measured under load.
 - [ ] HTTPS only, with a certificate that is renewed before it expires.
 - [ ] Tokens, audience check on, one client per calling application.

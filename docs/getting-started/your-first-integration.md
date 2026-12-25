@@ -32,7 +32,7 @@ Once the integration works, size it for its load and decide where it keeps what 
 
 | Concept | Page |
 |---|---|
-| Replicas, requests and limits, heap sizing, KEDA autoscaling, disruption budget | [5. Scale](/tutorial/scale) |
+| Replicas, requests and limits, heap sizing, KEDA autoscaling | [5. Scale](/tutorial/scale) |
 | EmptyDir, persistent volumes, access modes | [6. Persistent volume](/tutorial/storage) |
 
 ## Source control

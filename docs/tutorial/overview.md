@@ -32,7 +32,7 @@ Each step is one page and adds one capability to the same integration.
 | [2. Deploy](/tutorial/deploy) | Bind to an environment and apply | Image build, rollout, phases, revisions |
 | [3. Externalize configuration](/tutorial/configure) | Add properties, variables and a mounted file | Property placeholders, stored configurations, restart without rebuild |
 | [4. Private CA in the JVM truststore](/tutorial/trust) | Trust a partner signed by a private CA | JVM setting, PEM bundle, truststore build |
-| [5. Scale](/tutorial/scale) | Size the integration and autoscale it | Requests and limits, heap sizing, KEDA triggers, disruption budget |
+| [5. Scale](/tutorial/scale) | Size the integration and autoscale it | Requests and limits, heap sizing, KEDA triggers |
 | [6. Persistent volume](/tutorial/storage) | Mount storage that survives restarts | EmptyDir, persistent volumes, access modes |
 | [7. Build from a Git repository](/tutorial/from-git) | Build the same integration from a repository | Git source mode, branch and release builds |
 | [8. Expose the integration](/tutorial/expose) | Create a gateway and an API instance | Listeners, TLS termination, host names, HTTP routes |

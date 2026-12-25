@@ -44,8 +44,7 @@ refuses its callers meanwhile.
 
 - Stop every instance first when two versions must not work at the same time, as with an integration that
   reads files from a directory or keeps its state on a volume only one instance may use.
-- The setting acts on your deployments. The maintenance of the cluster follows the disruption budget of
-  [Scaling](/runtime/settings/scaling).
+- The setting acts on your deployments, and has no effect on the maintenance of the cluster.
 - An integration last deployed before this setting existed must be deployed once more, progressively, before
   its instances can be stopped first. Otherwise the deployment is refused with
   `may not be specified when strategy type is 'Recreate'`.
