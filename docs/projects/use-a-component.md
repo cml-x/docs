@@ -45,14 +45,17 @@ integration that built fine means a dependency to declare here.
 
 ## Dependencies that are always present
 
-Three dependencies are part of every integration and cannot be removed. They are what produces
+Four dependencies are part of every integration and cannot be removed. They are what produces
 its metrics and traces without any change to the routes:
 
 ```text
 camel:opentelemetry2
 camel:micrometer
 mvn:io.quarkus:quarkus-micrometer-opentelemetry
+camel:observability-services
 ```
+
+The last one answers the [health probes](/runtime/settings/health-probes).
 
 ## Where artifacts are downloaded from
 

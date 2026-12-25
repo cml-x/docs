@@ -13,6 +13,25 @@ Three probes tell the platform about an instance. **Startup**: has it finished s
 A generous startup probe gives a slow integration time to start without weakening the detection of a hang later.
 :::
 
+The platform turns the probes on for an [inline integration](/runtime/integrations). For a project, turn them on with this capability once its image answers them. They use port 9876, which is kept apart from the port of the routes and which no gateway publishes.
+
+## What a project needs
+
+The image of a project answers them when its `pom.xml` has this dependency, which the project templates include:
+
+```xml
+<dependency>
+  <groupId>org.apache.camel.quarkus</groupId>
+  <artifactId>camel-quarkus-observability-services</artifactId>
+</dependency>
+```
+
+For a project whose `pom.xml` is generated, add `camel:observability-services` to the `dependencies` of `.camel.json`, then generate the `pom.xml` again.
+
+:::warning[No probes without the dependency]
+An image that does not have it cannot answer. With the probes on, it is restarted in a loop.
+:::
+
 ## Prerequisites
 
 - An [integration](/runtime/integrations), created and bound to an environment.
@@ -32,16 +51,22 @@ A generous startup probe gives a slow integration time to start without weakenin
 |---|---|---|
 | **Liveness** | Is the integration still working? If not, it is restarted. | On |
 | **Readiness** | May the integration receive requests? If not, none is sent to it. | On |
-| **Startup** | Has the integration finished starting? The two others wait for it. | Off |
-| **Initial Delay** | How long to wait before the first check. | — |
-| **Period** | How often the check runs. | — |
-| **Timeout** | How long a check may take. | — |
-| **Failure Threshold** | How many failed checks in a row count as a failure. | — |
+| **Startup** | Has the integration finished starting? The two others wait for it. | On for a project, once its probes are on |
+
+| Check | Path | Period | Timeout | Failures in a row |
+|---|---|---|---|---|
+| Startup | `/observe/health/live` | 5 s | 5 s | 24, which leaves 120 s to start |
+| Readiness | `/observe/health/ready` | 10 s | 5 s | 3 |
+| Liveness | `/observe/health/live` | 10 s | 5 s | 6 |
+
+An inline integration has no startup check: its liveness check begins 120 s after the start.
 
 ## Behavior and limits
 
 - Applying this setting restarts the integration; it does not rebuild its image.
 - An integration that is slow to start and gets restarted before it is ready needs a **startup** check, or a longer initial delay.
+- The liveness check asks whether the Camel context is running. It catches a process that no longer answers. Routes that all wait for a slow backend leave it green, so give every outgoing call a timeout.
+- A Kafka broker out of reach does not restart the integration: only its readiness check fails, and it receives no request until the broker is back.
 - Each of the three checks has its own delays and thresholds.
 
 ## See also
