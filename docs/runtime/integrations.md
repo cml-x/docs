@@ -56,6 +56,7 @@ runs, and each has [a page of its own](/runtime/settings). The ones used most:
 | **Environment** | Environment variables | [Environment variables](/runtime/settings/environment) |
 | **Compute** | CPU and memory of each instance | [Compute resources](/runtime/settings/compute) |
 | **Scaling** | A fixed number of instances, or autoscaling | [Number of instances](/runtime/settings/scaling) |
+| **Deployment** | How instances are replaced at a deployment | [Deployment strategy](/runtime/settings/deployment) |
 | **JVM** | JVM flags, debugging, trusted certificate authorities | [JVM options](/runtime/settings/jvm) |
 | **Storage** | Persistent and volatile storages, created with the integration | [Volumes](/runtime/settings/volumes) |
 

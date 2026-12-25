@@ -82,6 +82,7 @@ const sidebars: SidebarsConfig = {
             "runtime/settings/build",
             "runtime/settings/health-probes",
             "runtime/settings/scaling",
+            "runtime/settings/deployment",
             "runtime/settings/affinity",
             "runtime/settings/volumes",
             "runtime/settings/container"

@@ -537,6 +537,12 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `runtime-settings-scaling` | Procedure | The Scaling tab, with autoscaling on | Runtime Manager > Integrations > an integration > Overview > Scaling | to do |
 
+### `docs/runtime/settings/deployment.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `runtime-settings-deployment` | Procedure | The Deployment tab | Runtime Manager > Integrations > an integration > Overview > Deployment | to do |
+
 ### `docs/runtime/settings/environment.md`
 
 | ID | After | Screen | How to reach it | Status |

@@ -75,6 +75,7 @@ export const DIAGRAM_BY_PAGE: Readonly<Record<string, CardDiagram>> = {
   'runtime/settings/container': 'nested',
   'runtime/settings/cron': 'calendar',
   'runtime/settings/scaling': 'minAvailable',
+  'runtime/settings/deployment': 'versions',
   'runtime/settings/environment': 'keyValues',
   'runtime/settings/health-probes': 'heartbeat',
   'runtime/settings/jvm': 'heap',
