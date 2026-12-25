@@ -531,11 +531,11 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `runtime-settings-cron` | Procedure | The Cron Schedule setting, with a schedule | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
 
-### `docs/runtime/settings/disruption-budget.md`
+### `docs/runtime/settings/scaling.md`
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `runtime-settings-disruption-budget` | Procedure | The Disruption Budget setting | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
+| `runtime-settings-scaling` | Procedure | The Scaling tab, with autoscaling on | Runtime Manager > Integrations > an integration > Overview > Scaling | to do |
 
 ### `docs/runtime/settings/environment.md`
 
@@ -547,7 +547,7 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `runtime-settings-health-probes` | Procedure | The Health Probes setting | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
+| `runtime-settings-health-probes` | Procedure | The Health Probes setting | Runtime Manager > Integrations > an integration > Overview > Health | to do |
 
 ### `docs/runtime/settings/jvm.md`
 

@@ -81,7 +81,7 @@ const sidebars: SidebarsConfig = {
             "runtime/settings/jvm",
             "runtime/settings/build",
             "runtime/settings/health-probes",
-            "runtime/settings/disruption-budget",
+            "runtime/settings/scaling",
             "runtime/settings/affinity",
             "runtime/settings/volumes",
             "runtime/settings/container"

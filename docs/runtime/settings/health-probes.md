@@ -37,9 +37,9 @@ An image that does not have it cannot answer: a new deployment never becomes rea
 {/* screenshot: runtime-settings-health-probes */}
 
 1. In **Runtime Manager**, go to **Integrations** and open the integration.
-2. Choose **Add Capability**, then **Health Probes**.
+2. In its **Overview**, open the **Health** tab.
 3. Turn **Health Checks** on or off.
-4. Choose **Apply changes**.
+4. Choose **Save changes**, then apply the integration when **Apply** opens.
 
 ## Parameters
 

@@ -30,7 +30,7 @@ With one replica, every restart (a deployment, a node drain) is an interruption.
 
 | Field | What it is | Default |
 |---|---|---|
-| **Replicas** | The number of instances. | 1 |
+| **Replicas** | The number of instances. Not used when [autoscaling](/runtime/settings/scaling) is on. | 1 |
 | **CPU Request** | The CPU each instance is guaranteed. | 125m |
 | **Memory Request** | The memory each instance is guaranteed. | 128Mi |
 | **CPU Limit** | The most CPU an instance may use. | 500m |
@@ -46,4 +46,4 @@ With one replica, every restart (a deployment, a node drain) is an interruption.
 ## See also
 
 - [Integrations](/runtime/integrations): every setting at a glance
-- [Keep instances up during maintenance](/runtime/settings/disruption-budget)
+- [Scale an integration on its load](/runtime/settings/scaling)

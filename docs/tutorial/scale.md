@@ -73,10 +73,11 @@ least one replica for an integration that serves requests; reserve scale to zero
 queues and topics.
 :::
 
-## Availability during node maintenance (Disruption Budget)
+## Scaling on CPU and availability during maintenance (Scaling)
 
-With two replicas or more, add **Disruption Budget** so that a node drain never takes all of them
-at once. See [Pod Disruption Budget](/runtime/settings/disruption-budget). To spread the replicas
+The **Scaling** tab adds and removes replicas on their CPU and memory use, without KEDA. With two
+replicas or more, it also keeps a node drain from taking all of them at once. See
+[Scale an integration](/runtime/settings/scaling). To spread the replicas
 across nodes, see [Affinity](/runtime/settings/affinity).
 
 ## Verification
