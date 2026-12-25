@@ -188,8 +188,15 @@ These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `a
 | `resource_capacity_reset` | Takes back the setting of a capacity made for the environment | Takes down or deletes |
 | `resource_recycle` | Undeploys an object and keeps its settings; without `yes`, nothing stops and the objects that depend on it are listed | Takes down or deletes |
 | `resource_delete` | Deletes an object with its settings; refused while it is deployed | Takes down or deletes |
+| `gateway_listener_list` | Lists the access points of an API gateway, and how an API instance reaches each | Reads |
+| `gateway_listener_options` | Lists the domains and the certificates an access point can use, and whether each certificate is available in the environment | Reads |
+| `gateway_listener_add` | Adds an access point to an API gateway, beside those it has | Changes |
 | `group_bind` | Binds a group to the environment | Changes |
 | `group_unbind` | Takes a group out of the environment, with what it runs there | Takes down or deletes |
+
+An API gateway and an auth gateway get a generated name, so the agent gives an alias. To open a gateway
+over HTTPS, it reads `gateway_listener_options`, calls `secret_distribute` when the certificate is not
+available, then `gateway_listener_add` and `resource_apply`.
 
 ### Builds of the integrations
 

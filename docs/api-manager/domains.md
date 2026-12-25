@@ -43,7 +43,8 @@ points**, and choose the filter among:
 - **No domain filter**: the access point accepts every host name;
 - the **internal** host of the gateway, `<gateway>.<namespace>`, offered on every gateway, for an
   access point reached only by workloads of the platform;
-- each domain registered on the gateway, as it was registered.
+- each domain registered on the gateway, as it was registered;
+- the **Platform** domains of a public gateway that runs on a shared cluster.
 
 | Filter chosen | Addresses of the APIs |
 |---|---|
@@ -52,6 +53,25 @@ points**, and choose the filter among:
 
 An access point serves one domain. To serve two domains, add one access point per domain. Apply
 the gateway for the change to take effect.
+
+### Platform domains on a shared cluster
+
+A shared cluster is open to every organization, and the platform has a domain for it. A public
+gateway of that cluster can use two names without registering any or touching a DNS:
+
+| Domain | Addresses of the APIs |
+|---|---|
+| `<gateway>.<cluster>.rmia.app` | One address, one path per API and environment |
+| `*.<cluster>.rmia.app` | One host name per API and environment |
+
+Prefer the first. The wildcard is common to every gateway of the cluster, and only one of them can
+answer for it.
+
+The certificate of the platform covers both. It is offered beside those of the business unit, with
+the mark **Platform**; choose **Make available** the first time it is used in an environment. Its
+content is not shown, and it cannot be changed from a business unit.
+
+A cluster of your own has no platform domain. Register yours on the gateway instead.
 
 ### Bring your own certificate for HTTPS on a custom domain
 

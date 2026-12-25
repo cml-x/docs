@@ -60,6 +60,7 @@ in the console.
 | `rmia integration` | Integrations, from a route file (`--routes`) or from a project (`--project`, `--ref`) |
 | `rmia group` | Integration groups, deployed together |
 | `rmia api gateway`, `upstream`, `instance`, `auth-gateway`, `group` | The objects of API Manager |
+| `rmia api gateway listener` | The access points of a gateway: `list`, `options` for the domains and certificates it can use, `add` |
 | `rmia stream cluster`, `user`, `topic` | Kafka clusters, users and topics, once RMIA Event Streams is active |
 
 | Action | What it does |

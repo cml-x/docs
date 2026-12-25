@@ -13,7 +13,8 @@ Rationale: [What a gateway is for](/api-manager/getting-start#what-a-gateway-is-
 
 ## Create a gateway
 
-Open **API Manager**, go to **Gateways**, then create one. Two things are asked for.
+Open **API Manager**, go to **Gateways**, then create one. Its name is generated and cannot be
+changed; the alias is the name you give it. Two more things are asked for.
 
 ### Exposure mode
 
@@ -94,6 +95,10 @@ was registered, a full name or a wildcard:
 |---|---|
 | `*.example.com` | One host name per API and environment, such as `orders-dev.example.com` |
 | `api.example.com` | One address, one path per API and environment, such as `api.example.com/dev/orders` |
+
+On a shared cluster, a public gateway is also offered the
+[domains of the platform](/api-manager/domains#platform-domains-on-a-shared-cluster), marked
+**Platform**.
 
 One more choice is always offered, marked **internal**, which is the address of the gateway inside the
 platform, `<gateway>.<namespace>`. It is what to choose for an access point reached only from
