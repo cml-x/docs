@@ -22,7 +22,7 @@ A breaking change needs a plan for each consumer; the registry only keeps both v
 
 {/* screenshot: projects-tasks-add-a-schema-version */}
 
-1. In **Integration Fabric**, go to **Schemas** and open the schema.
+1. In **Integration Fabric**, go to **Schema Registry** and open the schema.
 2. Select **New draft**. It starts from the content of the latest version; to start from another one, use the menu of that version in the **Versions** tab.
 3. Give the version number, describe what changes, then select **Create the draft**.
 4. Change the content in the [draft editor](/projects/schemas#draft-editor), then select **Save**.

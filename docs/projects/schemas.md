@@ -5,7 +5,7 @@ sidebar_position: 3
 
 **RMIA Schema Registry** keeps the **contracts** of your APIs and messages, such as the OpenAPI document
 of a REST API, the Avro schema of the records on a Kafka topic or the JSON Schema of a payload. It opens
-from **Schemas**, in the menu of **Integration Fabric**, and comes with every business unit: there is
+from **Schema Registry**, in the menu of **Integration Fabric**, and comes with every business unit: there is
 nothing to activate.
 
 Rationale: [Why contracts are kept apart from repositories](/projects/getting-start#why-contracts-are-kept-apart-from-repositories).

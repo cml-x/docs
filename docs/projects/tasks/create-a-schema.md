@@ -21,7 +21,7 @@ It cannot be changed after creation. Choose a stable, lowercase identifier witho
 
 {/* screenshot: projects-tasks-create-a-schema */}
 
-1. In **Integration Fabric**, go to **Schemas** and select **New schema**.
+1. In **Integration Fabric**, go to **Schema Registry** and select **New schema**.
 2. Choose what you want to describe. The format follows from this choice.
 3. Choose the starting content: empty, an example, or a file from your computer.
 4. Give the name, the identifier and the first version, then select **Create the schema**.

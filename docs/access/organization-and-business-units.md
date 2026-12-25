@@ -108,7 +108,7 @@ Organization page opens, each application of the console is asked what the unit 
 | Environments | The **Environments** page | The environments you created. The one the platform gives every business unit is not counted |
 | Targets | The **Targets** page | The targets you created. The platform's own target is not counted |
 | Repositories | The **Repositories** page | Every repository of the business unit |
-| Schemas | The **Schemas** page | Every schema of the registry group of the business unit |
+| Schemas | The **Schema Registry** page | Every schema of the registry group of the business unit |
 
 While one of them remains:
 
