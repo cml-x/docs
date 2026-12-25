@@ -13,7 +13,7 @@ Three probes tell the platform about an instance. **Startup**: has it finished s
 A generous startup probe gives a slow integration time to start without weakening the detection of a hang later.
 :::
 
-The platform turns the probes on for an [inline integration](/runtime/integrations). For a project, turn them on with this capability once its image answers them. They use port 9876, which is kept apart from the port of the routes and which no gateway publishes.
+The platform sets the probes on every [integration](/runtime/integrations), with the values below. This capability changes a value or turns the probes off. They use port 9876, which is kept apart from the port of the routes and which no gateway publishes.
 
 ## What a project needs
 
@@ -28,8 +28,8 @@ The image of a project answers them when its `pom.xml` has this dependency, whic
 
 For a project whose `pom.xml` is generated, add `camel:observability-services` to the `dependencies` of `.camel.json`, then generate the `pom.xml` again.
 
-:::warning[No probes without the dependency]
-An image that does not have it cannot answer. With the probes on, it is restarted in a loop.
+:::warning[The deployment fails without the dependency]
+An image that does not have it cannot answer: a new deployment never becomes ready and its instance is restarted in a loop. Add the dependency, or turn the probes off with this capability.
 :::
 
 ## Prerequisites
@@ -51,7 +51,7 @@ An image that does not have it cannot answer. With the probes on, it is restarte
 |---|---|---|
 | **Liveness** | Is the integration still working? If not, it is restarted. | On |
 | **Readiness** | May the integration receive requests? If not, none is sent to it. | On |
-| **Startup** | Has the integration finished starting? The two others wait for it. | On for a project, once its probes are on |
+| **Startup** | Has the integration finished starting? The two others wait for it. | On for a project |
 
 | Check | Path | Period | Timeout | Failures in a row |
 |---|---|---|---|---|
