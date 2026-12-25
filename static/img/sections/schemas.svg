@@ -1,0 +1,21 @@
+<svg width="480" height="360" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="480" height="360" fill="#EDF5FF"/>
+
+  <!-- earlier versions -->
+  <path d="M214 62 H338 L370 94 V250 H214 Z" fill="#A6C8FF"/>
+  <path d="M182 82 H306 L338 114 V270 H182 Z" fill="#4589FF"/>
+
+  <!-- current contract -->
+  <path d="M150 102 H274 L306 134 V290 H150 Z" fill="#161616"/>
+  <path d="M274 102 V134 H306 Z" fill="#525252"/>
+
+  <!-- the message, between braces -->
+  <path d="M206 166 H190 V242 H206 M190 204 H174" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M250 166 H266 V242 H250 M266 204 H282" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+  <rect x="219" y="195" width="18" height="18" fill="#0F62FE"/>
+
+  <!-- readers -->
+  <line x1="306" y1="204" x2="392" y2="204" stroke="#0F62FE" stroke-width="5"/>
+  <rect x="392" y="182" width="44" height="44" fill="#0F62FE"/>
+  <rect x="406" y="196" width="16" height="16" fill="#FFFFFF"/>
+</svg>

@@ -38,7 +38,7 @@ repository contains and how it is used; it is stored as a topic on the repositor
 | **Routes** | Camel routes in YAML, Java or XML DSL | Built and run as an [integration](/runtime/integrations) |
 | **Kamelet** | A Kamelet, which is a parameterized route template | Applied to an environment, then used in routes as `kamelet:<name>` |
 | **Pipe** | A Pipe, which binds a source Kamelet to a sink | Deployed in an environment |
-| **API specification** | An OpenAPI document | Kept in the [schema registry](/projects/schemas) |
+| **API specification** | An OpenAPI document | Kept in [RMIA Schema Registry](/projects/schemas) |
 
 If you write integrations, you want **Routes**. Choose **Kamelet** when several teams need the
 same connector logic and you want to publish it once; choose **Pipe** when a flow is only "read
@@ -81,7 +81,7 @@ platform provides are listed in the [RMIA template reference](/projects/template
 | Create the repository of a project | [Create a repository](/projects/tasks/create-a-repository) |
 | Understand what the repository page offers | [Repositories](/projects/repos) |
 | Follow one project from an empty repository to production | [Repository to release](/projects/create-first-integration) |
-| Version an API or message contract | [Schema registry](/projects/schemas) |
+| Version an API or message contract | [RMIA Schema Registry](/projects/schemas) |
 
 ## Why deploy releases and not branches
 
@@ -94,6 +94,6 @@ uncertainty, since `1.4.0` is the same source today and in a year.
 
 A contract is shared by a producer and its consumers, which usually live in different
 repositories and are released at different times. Keeping it in the repository of one of them
-makes the others depend on that repository's history. In the registry, a contract has its own
+makes the others depend on that repository's history. In RMIA Schema Registry, a contract has its own
 identity and its own versions, so every party refers to `orders/order-created`, version 3,
 whatever the state of the code.

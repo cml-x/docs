@@ -7,7 +7,7 @@ Store the contract of an API or of a message (its fields and their types) so tha
 
 ## How it works
 
-An artifact is one contract (an OpenAPI document, an Avro schema) stored under a stable identifier and versioned on its own. Producers and consumers refer to it instead of exchanging files.
+Contracts are kept in RMIA Schema Registry. An artifact is one contract (an OpenAPI document, an Avro schema) stored under a stable identifier and versioned on its own. Producers and consumers refer to it instead of exchanging files.
 
 :::danger[The identifier is permanent]
 It cannot be changed after creation. Choose a stable, lowercase identifier without a version number in it.

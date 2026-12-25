@@ -14,11 +14,11 @@ named **Integration Fabric**. It is made of four parts that work on the same pro
 | Part | What it does | What it keeps |
 |---|---|---|
 | **Online designer** | Builds routes in the browser, visually or as code, with no local installation | Nothing, since it commits to the repository of the project |
-| **Schema designer** | Edits the contracts of your APIs and messages in the browser | Nothing, because it saves to the schema registry |
+| **Schema designer** | Edits the contracts of your APIs and messages in the browser | Nothing, because it saves to RMIA Schema Registry |
 | **Git provider** | Holds one repository per project, its branches and its releases | The source and its history |
-| **Schema registry** | Stores every contract and each of its versions | OpenAPI, JSON Schema and Avro documents |
+| **RMIA Schema Registry** | Stores every contract and each of its versions | OpenAPI, AsyncAPI, JSON Schema, Avro, Protobuf, GraphQL, XSD and WSDL documents |
 
-The two designers are editors; the Git provider and the schema registry are where the work is
+The two designers are editors; the Git provider and RMIA Schema Registry are where the work is
 stored. Nothing is kept in the designers themselves, so a project can be opened by anyone who
 may access it, from any browser.
 
@@ -55,7 +55,7 @@ Git client. [Repository Reference](/projects/repos) describes the screens.
 
 ## Schema designer and schema registry
 
-A contract is designed in the schema designer and saved to the schema registry, where each
+A contract is designed in the schema designer and saved to RMIA Schema Registry, where each
 change is a new version. [Schema Registry Reference](/projects/schemas) lists the formats.
 
 ## Publication to Assets Explorer

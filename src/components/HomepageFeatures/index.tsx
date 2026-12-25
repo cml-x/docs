@@ -13,9 +13,15 @@ type FeatureItem = {
 const FeatureList: FeatureItem[] = [
   {
     title: 'Integration Projects',
-    description: 'Git-backed integration projects, schemas, team access.',
+    description: 'Git-backed integration projects, releases, team access.',
     href: '/projects',
     img: '/img/sections/projects.svg',
+  },
+  {
+    title: 'RMIA Schema Registry',
+    description: 'Contracts of APIs and messages, their versions, compatibility rules.',
+    href: '/projects/schemas',
+    img: '/img/sections/schemas.svg',
   },
   {
     title: 'Integration Runtime',

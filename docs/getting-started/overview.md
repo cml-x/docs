@@ -43,7 +43,8 @@ deployed, exposed, secured, observed.
 
 | Application | The question it answers | Its objects |
 |---|---|---|
-| [Project Manager](/projects/getting-start) | Where is the source, and which version? | Repositories, releases, schemas |
+| [Project Manager](/projects/getting-start) | Where is the source, and which version? | Repositories, releases |
+| [RMIA Schema Registry](/projects/schemas) | What shape do APIs and messages have? | Schemas, their versions, compatibility rules |
 | [Environment Manager](/infra/getting-start) | Where does it run? | Runtime planes, targets, environments |
 | [Runtime Manager](/runtime/getting-start) | What is deployed, and how is it configured? | Integrations, integration groups, storages |
 | [Secret Manager](/config-sources/getting-start) | Where do credentials and settings come from? | Configurations, distributed to environments |
@@ -91,6 +92,7 @@ The [Quick Start](/getting-started/quick-start) does steps 4 and 5 with an inlin
 | You want to | Go to |
 |---|---|
 | Write or change routes, create a release | Project Manager |
+| Describe an API or a message, publish a new version of it | RMIA Schema Registry |
 | Deploy, configure, scale or roll back an integration | Runtime Manager |
 | Publish an API, add a policy, issue tokens to callers | API Manager |
 | Store a credential, a certificate, a property file | Secret Manager |
