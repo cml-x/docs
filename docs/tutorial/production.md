@@ -34,7 +34,7 @@ Development defaults are sized for one person testing. Production needs room for
 | **Replicas** | 1 | 2 or more |
 | **Memory Limit** | The default | Measured under load, with margin |
 | **Disruption Budget** | — | Keep at least one instance up during maintenance |
-| **Health Probes** | The defaults | Adjusted when the integration is slow to start |
+| **Health Probes** | On | On |
 
 On the gateway, **Autoscaling** adds instances when traffic rises; keep at least two.
 

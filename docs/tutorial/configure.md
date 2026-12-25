@@ -199,7 +199,7 @@ This step used four settings. The others follow the same pattern, which is to ad
 |---|---|
 | **Build** | Build-time properties, and the CPU and memory of the build |
 | **JVM** | JVM flags, debugging, trusted certificate authorities ([next step](/tutorial/trust)) |
-| **Health Probes** | When the integration is considered alive and ready |
+| **Health Probes** | Whether the platform checks that the integration is alive and ready |
 | **Storage** | Storage that survives restarts, and temporary directories |
 | **Disruption Budget** | How many instances must stay up during maintenance |
 
