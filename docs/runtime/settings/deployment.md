@@ -38,7 +38,7 @@ refuses its callers meanwhile.
 | Field | What it is | Default |
 |---|---|---|
 | **Replacement of the Instances** | `strategy`: `RollingUpdate`, progressively, or `Recreate`, every instance stopped first. | Progressively |
-| **Time to Start** | `progressDeadlineSeconds`: the seconds the deployment may go without progress before it is declared failed. | 60 |
+| **Time to Start** | `progressDeadlineSeconds`: the time the deployment may go without progress before it is declared failed, in seconds. | 60 s |
 
 ## Behavior and limits
 
