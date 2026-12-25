@@ -118,7 +118,7 @@ The repository is a copy, so later changes to the template do not reach it.
 4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
 5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`.
 6. Under **Add Capability**, **Volumes**, mount the volume at `csv.input.dir`.
-7. Under **Add Capability**, **Compute**, set the replicas — one, because the volume is read by one instance.
+7. In **Overview**, open the **Scaling** tab and set the replicas — one, because the volume is read by one instance.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.

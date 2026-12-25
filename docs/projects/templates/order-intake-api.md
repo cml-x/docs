@@ -102,7 +102,7 @@ The repository is a copy, so later changes to the template do not reach it.
 3. Choose **Bind to environment**.
 4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
 5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `DB_PASSWORD=secret:<configuration>/<key>`.
-6. Under **Add Capability**, **Compute**, set the replicas — one, or more if consumers accept the rare duplicate event.
+6. In **Overview**, open the **Scaling** tab and set the replicas — one, or more if consumers accept the rare duplicate event.
 7. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 8. To call it from outside the environment, publish it on a gateway in **API Manager**.
 

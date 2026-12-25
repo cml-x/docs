@@ -6,17 +6,18 @@ sidebar_position: 6
 One instance with the default requests is enough to develop. This step sizes `orders-api`, runs
 several replicas, and scales them on load.
 
-## Replicas, requests and limits (Compute)
+## Requests and limits (Compute)
 
 On `orders-api`, choose **Add Capability**, then **Compute**.
 
 | Field | Default | Value for this step |
 |---|---|---|
-| **Replicas** | 1 | 2 |
-| **CPU Request** / **CPU Limit** | 125m / 500m | 250m / 1000m |
-| **Memory Request** / **Memory Limit** | 128Mi / 512Mi | 256Mi / 768Mi |
+| **CPU Request** / **CPU Limit** | 125m / 1 | 250m / 1000m |
+| **Memory Request** / **Memory Limit** | 256Mi / 512Mi | 256Mi / 768Mi |
 
-**Apply changes** restarts the integration without rebuilding its image.
+Then open the **Scaling** tab of the overview and set **Replicas** to 2.
+
+**Apply changes** restarts the integration with both, without rebuilding its image.
 
 ## JVM heap against the memory limit
 
@@ -75,9 +76,9 @@ queues and topics.
 
 ## Scaling on CPU and availability during maintenance (Scaling)
 
-The **Scaling** tab adds and removes replicas on their CPU and memory use, without KEDA. With two
-replicas or more, it also keeps a node drain from taking all of them at once. See
-[Scale an integration](/runtime/settings/scaling). To spread the replicas
+The **Scaling** tab adds and removes replicas on their CPU and memory use, without KEDA. It can
+also keep a node drain from taking all of them at once. See
+[Set the number of instances](/runtime/settings/scaling). To spread the replicas
 across nodes, see [Affinity](/runtime/settings/affinity).
 
 ## Verification

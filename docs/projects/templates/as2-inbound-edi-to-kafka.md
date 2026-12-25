@@ -110,7 +110,7 @@ The repository is a copy, so later changes to the template do not reach it.
 4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
 5. Under **Add Capability**, **Environment**, add one line per secret, read from the stored configuration — `AS2_KEYSTORE_PASSWORD=secret:<configuration>/<key>`.
 6. Under **Add Capability**, **Volumes**, mount the stored configuration that holds the AS2 keystore at `as2.keystore`.
-7. Under **Add Capability**, **Compute**, set the replicas — one per AS2 URL; with more, a duplicate sent to two replicas at once may be published twice.
+7. In **Overview**, open the **Scaling** tab and set the replicas — one per AS2 URL; with more, a duplicate sent to two replicas at once may be published twice.
 8. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.

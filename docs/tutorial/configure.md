@@ -15,7 +15,8 @@ four.
 | Sensitive values, such as a password | **Configuration** | A *Secure Properties* configuration |
 | One or two values that differ by environment | **Environment** | The setting itself |
 | A file | **Resources** | A *Resources File* configuration |
-| More CPU, memory or instances | **Compute** | The setting itself |
+| More CPU or memory | **Compute** | The setting itself |
+| More instances | **Scaling** | The setting itself |
 
 ## Why externalize
 
@@ -163,15 +164,15 @@ region from a variable. The highlighted line is the one that changed since
 | `${env:ORDERS_REGION}` | `ORDERS_REGION=eu-west` | The **Environment** setting |
 | `/etc/orders/catalog.json` | `orders-catalog` | The **Resources** setting |
 
-## Replicas, CPU and memory (Compute)
+## CPU, memory and replicas (Compute, Scaling)
 
-Add the setting **Compute**.
+The CPU and the memory are in the setting **Compute**, the number of instances in **Scaling**.
 
 | Field | Default | When to change it |
 |---|---|---|
+| **CPU Request**, **Memory Request** | 125m, 256Mi | What each instance is guaranteed |
+| **CPU Limit**, **Memory Limit** | 1, 512Mi | The most it may use. Raise the memory when the integration is stopped for using too much |
 | **Replicas** | 1 | Two or more so that the integration keeps answering while one instance restarts |
-| **CPU Request**, **Memory Request** | 125m, 128Mi | What the integration is guaranteed |
-| **CPU Limit**, **Memory Limit** | 500m, 512Mi | The most it may use. Raise the memory when the integration is stopped for using too much |
 
 ## Rollout without an image rebuild
 
@@ -193,15 +194,13 @@ environment only.
 
 ## Other integration settings
 
-This step used four settings. The others follow the same pattern, which is to add the capability, fill it in, apply.
+This step used five settings. The others follow the same pattern, which is to add the capability, fill it in, apply.
 
 | Setting | What it does |
 |---|---|
 | **Build** | Build-time properties, and the CPU and memory of the build |
 | **JVM** | JVM flags, debugging, trusted certificate authorities ([next step](/tutorial/trust)) |
-| **Health Probes** | Whether the platform checks that the integration is alive and ready |
 | **Storage** | Storage that survives restarts, and temporary directories |
-| **Disruption Budget** | How many instances must stay up during maintenance |
 
 Several settings can mount files into the same integration, and what each one mounts is added to what
 the others mount.

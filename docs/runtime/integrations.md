@@ -54,7 +54,8 @@ runs, and each has [a page of its own](/runtime/settings). The ones used most:
 | **Configuration** | Property files, read with placeholders | [Property files](/runtime/settings/configuration) |
 | **Resources** | Files mounted at a path you choose | [Mounted files](/runtime/settings/resources) |
 | **Environment** | Environment variables | [Environment variables](/runtime/settings/environment) |
-| **Compute** | Replicas, CPU and memory | [Compute resources](/runtime/settings/compute) |
+| **Compute** | CPU and memory of each instance | [Compute resources](/runtime/settings/compute) |
+| **Scaling** | A fixed number of instances, or autoscaling | [Number of instances](/runtime/settings/scaling) |
 | **JVM** | JVM flags, debugging, trusted certificate authorities | [JVM options](/runtime/settings/jvm) |
 | **Storage** | Persistent and volatile storages, created with the integration | [Volumes](/runtime/settings/volumes) |
 

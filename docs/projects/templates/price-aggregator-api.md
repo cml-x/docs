@@ -110,7 +110,7 @@ The repository is a copy, so later changes to the template do not reach it.
 2. Keep **Expose HTTP Endpoint** on, then create.
 3. Choose **Bind to environment**.
 4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
-5. Under **Add Capability**, **Compute**, set the replicas — two or more.
+5. In **Overview**, open the **Scaling** tab and set the replicas — two or more.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 7. To call it from outside the environment, publish it on a gateway in **API Manager**.
 

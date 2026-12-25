@@ -115,7 +115,7 @@ The repository is a copy, so later changes to the template do not reach it.
 2. Turn **Expose HTTP Endpoint** off — this integration answers no HTTP call except its health checks — then create.
 3. Choose **Bind to environment**.
 4. Under **Add Capability**, **Configuration**, add a property file holding the values of the table below for this environment.
-5. Under **Add Capability**, **Compute**, set the replicas — one, because each replica would poll on its own.
+5. In **Overview**, open the **Scaling** tab and set the replicas — one, because each replica would poll on its own.
 6. Choose **Apply changes**. The environment builds the image from the repository and starts the integration.
 
 A property changed later is applied when the integration restarts; with **Hot Reload** on, a change of the property file restarts it.

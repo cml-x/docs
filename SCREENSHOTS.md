@@ -543,12 +543,6 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `runtime-settings-environment` | Procedure | The Environment setting, with two variables | Runtime Manager > Integrations > an integration > Add Capability > the setting | to do |
 
-### `docs/runtime/settings/health-probes.md`
-
-| ID | After | Screen | How to reach it | Status |
-|---|---|---|---|---|
-| `runtime-settings-health-probes` | Procedure | The Health Probes setting | Runtime Manager > Integrations > an integration > Overview > Health | to do |
-
 ### `docs/runtime/settings/jvm.md`
 
 | ID | After | Screen | How to reach it | Status |

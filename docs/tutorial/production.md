@@ -33,8 +33,7 @@ Development defaults are sized for one person testing. Production needs room for
 |---|---|---|
 | **Replicas** | 1 | 2 or more |
 | **Memory Limit** | The default | Measured under load, with margin |
-| **Disruption Budget** | — | Keep at least one instance up during maintenance |
-| **Health Probes** | On | On |
+| **Keep instances up during maintenance** | Off | On for routes written in the console; off for an integration built from a project ([limits](/runtime/settings/scaling#behavior-and-limits)) |
 
 On the gateway, **Autoscaling** adds instances when traffic rises; keep at least two.
 

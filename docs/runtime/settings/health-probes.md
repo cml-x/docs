@@ -1,19 +1,19 @@
 ---
-title: Configure Health Probes
+title: Make a Project Answer the Health Probes
 sidebar_position: 8
 ---
 
-Turn on or off the checks that say whether an integration is alive, whether it is ready to receive requests, and whether it has finished starting.
+Give the image of a project what it needs to answer the checks of the platform. An integration whose routes are written in the console answers them without any change.
 
 ## How it works
 
 Three probes tell the platform about an instance. **Startup**: has it finished starting? **Readiness**: may it receive traffic? **Liveness**: is it stuck and to be restarted? The readiness and liveness checks wait for the startup check, so a slow start does not count against them.
 
-The platform sets the probes on every [integration](/runtime/integrations), with the values below. This capability only turns them off, or on again. They use port 9876, which is kept apart from the port of the routes and which no gateway publishes.
+The platform sets the probes on every [integration](/runtime/integrations), with the same values for all: there is nothing to set. They use port 9876, which is kept apart from the port of the routes and which no gateway publishes.
 
-## What a project needs
+## Add the dependency
 
-The image of a project answers them when its `pom.xml` has this dependency, which the project templates include:
+The image of a project answers the probes when its `pom.xml` has this dependency, which the project templates include:
 
 ```xml
 <dependency>
@@ -25,29 +25,10 @@ The image of a project answers them when its `pom.xml` has this dependency, whic
 For a project whose `pom.xml` is generated, add `camel:observability-services` to the `dependencies` of `.camel.json`, then generate the `pom.xml` again.
 
 :::warning[The deployment fails without the dependency]
-An image that does not have it cannot answer: a new deployment never becomes ready and its instance is restarted in a loop. Add the dependency, or turn the probes off with this capability.
+An image that does not have it cannot answer: a new deployment never becomes ready and its instance is restarted in a loop. Add the dependency, then deploy again.
 :::
 
-## Prerequisites
-
-- An [integration](/runtime/integrations), created and bound to an environment.
-
-## Procedure
-
-{/* screenshot: runtime-settings-health-probes */}
-
-1. In **Runtime Manager**, go to **Integrations** and open the integration.
-2. In its **Overview**, open the **Health** tab.
-3. Turn **Health Checks** on or off.
-4. Choose **Save changes**, then apply the integration when **Apply** opens.
-
-## Parameters
-
-| Field | What it is | Default |
-|---|---|---|
-| **Health Checks** | Check the integration: restart it when it no longer answers, and send it requests only when it is ready. | On |
-
-The values of the checks are those of the platform:
+## Values of the probes
 
 | Check | Path | Period | Timeout | Failures in a row |
 |---|---|---|---|---|
@@ -57,9 +38,8 @@ The values of the checks are those of the platform:
 
 ## Behavior and limits
 
-- Applying this setting restarts the integration; it does not rebuild its image.
-- An integration has 120 s to start. One that needs longer is restarted before it is ready: turn the checks off for it.
-- With the checks off, an instance that hangs is not restarted, and a new deployment receives requests before it is ready.
+- An integration has 120 s to start. One that needs longer is restarted before it is ready. Raise its [CPU limit](/runtime/settings/compute), or move the long work out of the start.
+- An integration deployed before the platform set the probes has none until it is applied again.
 - The liveness check asks whether the Camel context is running. It catches a process that no longer answers. Routes that all wait for a slow backend leave it green, so give every outgoing call a timeout.
 - A Kafka broker out of reach does not restart the integration: only its readiness check fails, and it receives no request until the broker is back.
 
