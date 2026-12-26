@@ -40,8 +40,8 @@ the first environment of the cluster is opened.
 rmia cluster status paris-1
 ```
 
-In the console, open **Targets** and select a target placed on the cluster. The **Preparation**
-part of the panel gives the same state. It is not shown for a managed runtime plane, which the
+In the console, open **Targets** and select the cluster. The **Preparation** part of its page gives
+the same state, also shown on the page of each of its targets. It is not shown for a managed runtime plane, which the
 platform prepares itself.
 
 | CLI | Console | Meaning |

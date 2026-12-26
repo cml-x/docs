@@ -15,7 +15,8 @@ Rationale: [Why targets exist](/infra/getting-start#why-targets-exist).
 
 {/* screenshot: infra-create-target */}
 
-In **Environment Manager**, go to **Targets**, then **Create target**.
+In **Environment Manager**, go to **Targets**, then **Create target**. The same button on the page of a
+cluster opens the form with that cluster selected.
 
 1. **Identity**: an alias and a description. Mention the region, the kind of workloads and the
    constraints of the target.
@@ -31,6 +32,21 @@ In **Environment Manager**, go to **Targets**, then **Create target**.
 | **Cluster** | The runtime plane that hosts the target, managed or your own cluster |
 | **Namespace** | The namespace on that cluster. Left empty, one is created for the target |
 
+## Clusters and targets page
+
+**Targets** opens on two galleries, searched together.
+
+| Gallery | Content |
+|---|---|
+| **Clusters** | The runtime planes the business unit can use, eight per page, with their status, region and number of targets. A cluster opens its page: its details, its preparation, and its targets |
+| **Targets of all clusters** | The targets of the business unit, whatever their cluster. The star of a target marks it as a favorite: favorites come first, and the **Favorites** filter shows them alone |
+
+Favorites are kept in the browser, one list per business unit. Another browser, or another user, has its own.
+
+**Add a cluster** opens a guide that writes the `rmia` commands with your own values, for a new server or for
+a Kubernetes cluster that already runs. The full procedure is in
+[Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster).
+
 ## Target page
 
 {/* screenshot: infra-target-preparation */}
@@ -39,10 +55,12 @@ The page of a target shows which cluster and which region it is in. Use it to co
 
 | Element | Content |
 |---|---|
-| **Identity** | Name, alias, business unit, creation and update dates |
-| **Cluster** | Name, type, **Region**, **API Server** |
+| **Details** | Name, type, business unit, creation and update dates |
+| **Cluster** | Name, status, **Region**, provider, and a link to the page of the cluster |
 | **Preparation** | On a cluster of your own, whether it can run environments, with the state of each part. See [Check, Upgrade or Remove a Registered Cluster](/infra/tasks/check-upgrade-or-remove-a-cluster) |
-| **Physical location** | The region of the runtime plane |
+| **Labels** | Adding a label to the target |
+
+**Delete target** is in the header of the page.
 
 ## Targets across clusters and regions
 
