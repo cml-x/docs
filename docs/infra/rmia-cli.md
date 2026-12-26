@@ -108,6 +108,9 @@ never from the command line, so that they do not end up in the history of the sh
 | `rmia project history <name>` | Lists the last commits, with their author; `--path` keeps those that changed a file |
 | `rmia project diff <name> <from> [<to>]` | Shows what changed between two branches, tags or commits; `--summary` leaves the lines out |
 | `rmia project release <name> --tag <tag>`, `rmia project releases <name>` | Publishes a release on a tag, or lists them |
+| `rmia project wiki list <project>`, `rmia project wiki read <project> <page>` | Lists the pages of the wiki of a project, or prints the Markdown of one |
+| `rmia project wiki write <project> <page> --file <file>` | Creates a page of the wiki, or replaces its content; `--if-revision` writes only when nobody changed the page since you read it |
+| `rmia project wiki delete <project> <page> --yes` | Deletes a page of the wiki |
 | `rmia project catalog` | Searches the Camel components, kamelets and processors of the integration editor |
 | `rmia project git-source show`, `set` | Shows or changes where the projects of the business unit are kept |
 | `rmia project delete <name> --yes` | Deletes the repository of a project |

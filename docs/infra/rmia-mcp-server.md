@@ -267,6 +267,10 @@ The `part` names what to look at, such as `service/logging`, `link/<name>` or
 | `project_diff` | Shows what changed in a project between two branches, tags or commits | Reads |
 | `project_releases` | Lists the releases of a project | Reads |
 | `project_release` | Publishes a release of a project on a tag | Changes |
+| `project_wiki_list` | Lists the pages of the wiki of a project | Reads |
+| `project_wiki_read` | Gives the Markdown of a page of the wiki, with its revision | Reads |
+| `project_wiki_write` | Creates a page of the wiki, or replaces its content | Changes |
+| `project_wiki_delete` | Deletes a page of the wiki | Takes down or deletes |
 | `project_catalog_list` | Searches the Camel components, kamelets and processors of the integration editor | Reads |
 | `project_catalog_show` | Gives the options of a component, a kamelet or a processor | Reads |
 | `project_delete` | Deletes a project and everything in its repository | Takes down or deletes |
