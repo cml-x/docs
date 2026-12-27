@@ -30,7 +30,7 @@ Anypoint connector used inside a system API corresponds to an Apache Camel compo
 | Entry for files or partners | An integration that reads the files or receives the partner protocol, such as [AS2](/projects/templates/as2-inbound-edi-to-kafka) |
 | Business flow | An integration, reached from inside the environment or fed by topics |
 | Connector | An integration that alone holds the credentials of its system, stored in [Secret Manager](/config-sources/getting-start) |
-| Event bus | A Kafka cluster of [RMIA Event Streams](/messaging/getting-start), or one you already run |
+| Event bus | A Kafka broker of [RMIA Event Streams](/messaging/getting-start), or one you already run |
 
 A role is a responsibility and does not fix the number of deployments. Integrations that must be
 released together go in an [integration group](/runtime/integration-groups).

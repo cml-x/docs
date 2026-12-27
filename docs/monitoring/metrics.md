@@ -4,7 +4,7 @@ sidebar_position: 4
 ---
 
 **Metrics** queries the metric streams of the environment with PromQL. Every series carries
-`service_name`, the integration, the gateway or the messaging cluster, and `service_namespace`,
+`service_name`, the integration, the gateway or the messaging broker, and `service_namespace`,
 the environment.
 
 Rationale: [What metrics are for](/monitoring/getting-start#what-metrics-are-for).
@@ -64,9 +64,9 @@ sum(rate(listener_http_downstream_rq_xx{envoy_response_code_class="5"}[5m]))
  / sum(rate(listener_http_downstream_rq_xx[5m]))
 ```
 
-## Messaging cluster metrics
+## Messaging broker metrics
 
-A cluster of RMIA Event Streams reports what its servers receive and answer, the messages
+A broker of RMIA Event Streams reports what its servers receive and answer, the messages
 of each topic, and how long its storage takes. The **Dashboard** tab of the cluster charts twelve of
 them, every five minutes averaged, in three groups:
 
@@ -85,7 +85,7 @@ them, every five minutes averaged, in three groups:
 | Performance | Storage Write Duration (avg) | Time to store the messages of a produce request, in milliseconds |
 | Performance | Storage Query Duration (avg) | Time of a query to the storage of the cluster, in milliseconds |
 
-The series carry the name of the cluster in `service_name`. The Kafka request is in the label
+The series carry the name of the broker in `service_name`. The Kafka request is in the label
 `api_key`, which is `0` for produce and `1` for fetch.
 
 The request rates count requests, not messages. A producer batches its records, so a single

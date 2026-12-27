@@ -57,9 +57,9 @@ exposure, not once per API.
 
 {/* screenshot: tutorial-create-api-instance */}
 
-Go to **API Instances** and create `orders`.
+Open `public-gateway`, then its **API Instances** menu, and create `orders`.
 
-**Gateway & Access Point**: choose `public-gateway`, then its access point `https`. The address of
+**Access Point**: choose `https`, the access point of `public-gateway`. The address of
 the API follows from it and is shown below as `https://orders-dev.example.com`, the name of the API
 instance and its environment under the domain. The route of the integration is reached at
 `https://orders-dev.example.com/orders`.

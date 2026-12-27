@@ -27,7 +27,7 @@ When a service slows down under load and makes things worse by receiving more.
 
 {/* screenshot: api-manager-policy-tasks-circuit-breaker */}
 
-1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Backend traffic** policies and add the rule **circuit breaker**.
 3. Lower the caps that fit your service, among connections, waiting requests, parallel requests and parallel retries.
 4. Deploy.

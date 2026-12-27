@@ -5,7 +5,7 @@ sidebar_position: 2
 
 A **Kafka** destination publishes the logs of the environment to a topic, one message per log entry.
 Any Kafka cluster that the environment reaches can receive them; this page also gives the settings of
-an [Event Streams cluster](/messaging/clusters) and of its receiving topic. The options it shares with other
+an [Event Streams broker](/messaging/clusters) and of its receiving topic. The options it shares with other
 destinations are in [Options Shared by Log Destinations](/infra/log-destinations/options).
 
 ## Destination Fields
@@ -38,16 +38,16 @@ Messages carry no key, so the client spreads them over the partitions of the top
 Keep **Required Acknowledgements** at `-1`. With `0`, a message the cluster refuses is lost without a
 retry.
 
-## Send Logs to an Event Streams Cluster
+## Send Logs to an Event Streams Broker
 
-An Event Streams cluster accepts TLS only, at the address of its [access](/messaging/clusters#access).
+An Event Streams broker accepts TLS only, at the address of its [access](/messaging/clusters#access).
 
 | Destination setting | Value |
 |---|---|
-| **Brokers** | The address the status of the cluster gives in `bootstrapServers`, `<cluster>-<environment>.<domain>:443` |
+| **Brokers** | The address the status of the broker gives in `bootstrapServers`, `<cluster>-<environment>.<domain>:443` |
 | **Topic** | The name of the receiving topic, created beforehand |
-| **TLS**, **Certificate authority** | The configuration of the certificate the cluster presents, its **Certificate** field, made available to the environment of the exporter |
-| **Authentication**, **Credentials Secret** | When the cluster has **Clients sign in** on, the **Password configuration** of a [user](/messaging/users) of the cluster |
+| **TLS**, **Certificate authority** | The configuration of the certificate the broker presents, its **Certificate** field, made available to the environment of the exporter |
+| **Authentication**, **Credentials Secret** | When the broker has **Clients sign in** on, the **Password configuration** of a [user](/messaging/users) of the broker |
 | **Authentication**, **SCRAM Mechanism** | The **Sign-in method** of that user, `SCRAM-SHA-512` by default |
 | **Buffer**, **Batch Size** | At most the **Largest batch of messages** of the topic |
 
@@ -75,15 +75,15 @@ lowering **Batch Size**, lets them through; the logs held meanwhile are sent the
 | An environment that writes many logs | `30s` to `1m` | 8 MB | 8 MB |
 | Logs consumed by several readers at once | As above | As above | As above, with one partition per reader |
 
-On an Event Streams cluster, every batch costs about a quarter of a second, whatever its size, so fewer, larger
+On an Event Streams broker, every batch costs about a quarter of a second, whatever its size, so fewer, larger
 batches carry more logs per second. The measurements are in
-[Throughput, Partitions and Brokers](/messaging/throughput).
+[Throughput, Partitions and Servers](/messaging/throughput).
 
 ## Troubleshooting
 
 | What the exporter reports | Cause | Fix |
 |---|---|---|
-| `Could not connect to any of the seed brokers`, `ETIMEDOUT` | No **TLS** option on a cluster that accepts TLS only, or an address the environment does not reach | Add the **TLS** option; check **Brokers** |
+| `Could not connect to any of the seed brokers`, `ETIMEDOUT` | No **TLS** option on a broker that accepts TLS only, or an address the environment does not reach | Add the **TLS** option; check **Brokers** |
 | `MessageSizeTooLarge` | A batch larger than the topic accepts | Raise **Largest batch of messages** of the topic, or lower **Batch Size** |
 
 The logs of the aggregator say which destination fails. Each line names it after `output:`.
@@ -93,4 +93,4 @@ The logs of the aggregator say which destination fails. Each line names it after
 - [Options Shared by Log Destinations](/infra/log-destinations/options)
 - [Event Streams Topic Reference](/messaging/topics)
 - [Event Streams User Reference](/messaging/users)
-- [Throughput, Partitions and Brokers of an Event Streams Cluster](/messaging/throughput)
+- [Throughput, Partitions and Servers of an Event Streams Broker](/messaging/throughput)

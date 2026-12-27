@@ -36,10 +36,10 @@ The table lists the templates by who consumes the configuration; the sections be
 | [Git Repository Credentials](#git-repository-credentials) | Access to a private Git repository | Integrations built from a private repository |
 | [Image Registry](#image-registry) | Access to a container registry | RMIA Integration Engine |
 | [Maven Settings](#maven-settings) | Maven `settings.xml` | RMIA Integration Engine |
-| [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging clusters, the Kafka log destination |
+| [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging brokers, the Kafka log destination |
 | [Issued Certificate](#issued-certificate) | A request for a certificate, issued by the platform's Vault in each environment | What reads a `kubernetes.io/tls` Secret by its name |
-| [S3 Credentials](#s3-credentials) | An AWS access key | Messaging clusters on S3 |
-| [Username and Password](#username-and-password) | A user name and its password | Log destinations, PostgreSQL storage of messaging clusters |
+| [S3 Credentials](#s3-credentials) | An AWS access key | Messaging brokers on S3 |
+| [Username and Password](#username-and-password) | A user name and its password | Log destinations, PostgreSQL storage of messaging brokers |
 | [Kafka User Password](#kafka-user-password) | The password of an Event Streams user | Event Streams users |
 | [Kafka Connection](#kafka-connection) | The address of a Kafka cluster, an account and the certificate authority | Kafka clients |
 | [API Keys](#api-keys) | Keys, one per client | API key policy |
@@ -179,7 +179,7 @@ Used for, as is an [Issued Certificate](#issued-certificate):
 - the **HTTPS access points** of a [gateway](/api-manager/gateway);
 - the certificate a gateway presents to a backend that requires one;
 - the certificate authority of the registry of an environment;
-- the certificate of the brokers of a [messaging cluster](/messaging/clusters#security);
+- the certificate of the servers of a [messaging broker](/messaging/clusters#security);
 - the authority and the client certificate of a Kafka [log destination](/infra/log-exporter#log-destinations).
 
 ### Issued Certificate
@@ -214,7 +214,7 @@ What differs from [TLS Certificate](#tls-certificate):
 
 An AWS access key, made of an **Access key ID** and a **Secret access key**, stored under `AWS_ACCESS_KEY_ID` and
 `AWS_SECRET_ACCESS_KEY`. Chosen as the **Access key** of a
-[messaging cluster on S3](/messaging/clusters#storage).
+[messaging broker on S3](/messaging/clusters#storage).
 
 ### Username and Password
 
@@ -225,7 +225,7 @@ Used for:
 
 - the authentication of a [log destination](/infra/log-exporter#log-destinations), which can be Elasticsearch,
   OpenSearch, Loki, an HTTP endpoint or Kafka over SASL, whose mechanism is set on the destination;
-- the **Credentials** of a [messaging cluster on PostgreSQL](/messaging/clusters#storage).
+- the **Credentials** of a [messaging broker on PostgreSQL](/messaging/clusters#storage).
 
 Configurations made with the former templates **Logging Basic Auth** and **Kafka SASL
 Credentials** hold the same keys. They are still shown and changed in Secret Manager, but

@@ -1,27 +1,27 @@
 ---
-title: Throughput, Partitions and Brokers of an Event Streams Cluster
+title: Throughput, Partitions and Servers of an Event Streams Broker
 sidebar_position: 2
 ---
 
-What sets the write and read rates of an [Event Streams cluster](/messaging/clusters) on S3, how to size a
-cluster and configure its topics, producers and consumers for a goal, and the measurements these
+What sets the write and read rates of an [Event Streams broker](/messaging/clusters) on S3, how to size a
+broker and configure its topics, producers and consumers for a goal, and the measurements these
 recommendations come from. The measurements are given with their inputs, so that a test of another
-cluster can be compared with them.
+broker can be compared with them.
 
-## One Broker as Seen by Clients
+## One Kafka Broker as Seen by Clients
 
-Every broker of a cluster answers with the same broker id and announces the same address, the one
+Every server of a broker answers with the same broker id and announces the same address, the one
 of its [access](/messaging/clusters#access). A Metadata request therefore lists one broker, leader
-of every partition, with a replication factor of 1, whatever the number of brokers.
+of every partition, with a replication factor of 1, whatever the number of servers.
 
-This is not a lack of redundancy, since no broker keeps data and any broker serves any partition from the
-shared store (see [Diskless Brokers](/messaging/getting-start#diskless-brokers)). The gateway
-spreads the connections of the clients among the brokers, and keeps each connection on the broker
+This is not a lack of redundancy, since no server keeps data and any server serves any partition from the
+shared store (see [Diskless Servers](/messaging/getting-start#diskless-servers)). The gateway
+spreads the connections of the clients among the servers, and keeps each connection on the server
 it reached.
 
 ## What Limits Writes
 
-A write is accepted once its batch is in the store. For every batch, the broker makes two writes to
+A write is accepted once its batch is in the store. For every batch, the server makes two writes to
 the bucket, one after the other. The first is a conditional update of the position of the partition, which gives
 the batch its offsets, and the second is the object that holds the batch. A batch therefore has a fixed cost of
 about a quarter of a second, whatever its size, and three facts follow from it:
@@ -39,18 +39,18 @@ about a quarter of a second, whatever its size, and three facts follow from it:
 A batch is at most the `max.message.bytes` of its topic, which is 1 MiB plus 12 bytes by default, as in
 Kafka. Larger batches need the topic to accept them.
 
-The broker itself is not the limit, since under every load measured a broker used less than a tenth of a
+The server itself is not the limit, since under every load measured a server used less than a tenth of a
 CPU. The gateway adds less than 5 ms to a request, once its connection is open.
 
-## What More Brokers Change
+## What More Servers Change
 
-| Clients | Effect of a second broker |
+| Clients | Effect of a second server |
 |---|---|
-| One producer or one consumer | None on its rate, because its connection stays on one broker |
-| Many clients at once | Their connections are spread, so the work of each broker is shared by fewer clients |
-| Any | A broker that stops leaves the others answering, with nothing to recover |
+| One producer or one consumer | None on its rate, because its connection stays on one server |
+| Many clients at once | Their connections are spread, so the work of each server is shared by fewer clients |
+| Any | A server that stops leaves the others answering, with nothing to recover |
 
-Add brokers for availability and for many clients at once, or let
+Add servers for availability and for many clients at once, or let
 [autoscaling](/messaging/clusters#autoscaling) do it on CPU and memory. To raise the rate of a
 topic, enlarge its batches.
 
@@ -75,13 +75,13 @@ field of its creation panel, and of its **Edit** panel afterwards ([Event Stream
 
 - **Raise `batch.size` and `max.message.bytes` together.** A batch larger than the topic accepts is
   refused with `MESSAGE_TOO_LARGE`.
-- **Do not raise `max.request.size` alone.** It lets a request carry more batches, which the broker
+- **Do not raise `max.request.size` alone.** It lets a request carry more batches, which the server
   writes one after the other. In the measurements, the rate went down and the delay doubled.
 - **Expect seconds, not milliseconds, under load.** A batch waits for the two writes of the batch
-  before it, so a producer that sends faster than the cluster writes fills its buffer. In the
+  before it, so a producer that sends faster than the broker writes fills its buffer. In the
   measurements, the delay of a message was 5 to 10 seconds under full load.
 - **Use several producer instances for a rate above one connection's.** A producer has one
-  connection to the cluster, and its batches go one after the other.
+  connection to the broker, and its batches go one after the other.
 - **Send with keys to fill every partition.** Without keys, the Kafka client fills one partition at a
   time; in a test, 2 of 6 partitions stayed empty.
 
@@ -94,23 +94,23 @@ field of its creation panel, and of its **Edit** panel afterwards ([Event Stream
 
 - **Read with as many members as partitions** for the highest rate, because a partition is read by one
   member of a group at a time, and a member beyond the number of partitions waits.
-- **Let `max.partition.fetch.bytes` hold a whole batch.** The broker sends whole batches, and every
+- **Let `max.partition.fetch.bytes` hold a whole batch.** The server sends whole batches, and every
   object read from the bucket takes about 50 ms.
 - **Commit after processing, or process idempotently.** A member stopped abruptly does not commit
   its last offsets, and the member that takes its partition over reads them again (see
-  [Consumer Groups Across Brokers](#consumer-groups-across-brokers)).
+  [Consumer Groups Across Servers](#consumer-groups-across-servers)).
 
-## Size a Cluster
+## Size a Broker
 
 | Need | Settings to start from | Rate measured |
 |---|---|---|
-| Up to 1,000 messages per second, low delay | 2 brokers, default topic settings, batches of 1 MiB | 89 messages per second for one producer with defaults, 739 with batches of 1 MiB |
-| Up to 6,000 messages per second | 2 brokers, batches of 1 MiB, 4 producer connections or more | 5,854 to 7,229 messages per second |
-| Up to 15,000 messages per second | 2 brokers, `max.message.bytes` and `batch.size` of 4 to 8 MiB, 4 producer connections | 13,333 to 16,000 messages per second |
+| Up to 1,000 messages per second, low delay | 2 servers, default topic settings, batches of 1 MiB | 89 messages per second for one producer with defaults, 739 with batches of 1 MiB |
+| Up to 6,000 messages per second | 2 servers, batches of 1 MiB, 4 producer connections or more | 5,854 to 7,229 messages per second |
+| Up to 15,000 messages per second | 2 servers, `max.message.bytes` and `batch.size` of 4 to 8 MiB, 4 producer connections | 13,333 to 16,000 messages per second |
 | Above | Not measured. Add producer connections and partitions, and measure | — |
 
 The rates are for messages of 1 KiB; with larger messages the rate in messages goes down and the
-rate in bytes stays about the same. They depend on how far the bucket is from the brokers, since every
+rate in bytes stays about the same. They depend on how far the bucket is from the servers, since every
 batch pays two writes to it.
 
 ## Measurements
@@ -119,7 +119,7 @@ batch pays two writes to it.
 
 | | |
 |---|---|
-| Cluster | 2 brokers, no CPU or memory reservation, S3 storage, TLS without sign-in, public gateway |
+| Broker | 2 servers, no CPU or memory reservation, S3 storage, TLS without sign-in, public gateway |
 | Store | One bucket; a write took 56 ms on average at rest and 65 to 73 ms under load |
 | Producers | `kafka-producer-perf-test` (Kafka 3.9.1), run as pods of the same Kubernetes cluster, through the public gateway; one connection each |
 | Messages | 1 KiB, no key, no compression, `acks=all` |
@@ -140,7 +140,7 @@ Batches of 1 MiB (`batch.size=1048576`, `linger.ms=100`), requests of 1 MiB:
 
 4 producers, 400,000 messages each run:
 
-| Topic | Producer settings | Rate | Delay (avg) | Request at the broker |
+| Topic | Producer settings | Rate | Delay (avg) | Request at the server |
 |---|---|---|---|---|
 | 10 partitions | `batch.size` 1 MiB, `max.request.size` 1 MiB | 7,018 messages/s (6.9 MiB/s) | 7.9 s | 0.9 MiB in 263 ms |
 | 10 partitions | `batch.size` 1 MiB, `max.request.size` 8 MiB | 5,970 messages/s (5.8 MiB/s) | 17.6 s | 2.7 MiB in 711 ms |
@@ -159,10 +159,10 @@ Batches of 1 MiB (`batch.size=1048576`, `linger.ms=100`), requests of 1 MiB:
 
 The rates of one run can differ by half from those of another, so compare runs made the same day.
 
-## Consumer Groups Across Brokers
+## Consumer Groups Across Servers
 
-The members of a group may reach different brokers and still form one group. Tested with six
-consumers of one group on a 6-partition topic, four of them reading through one broker and two
+The members of a group may reach different servers and still form one group. Tested with six
+consumers of one group on a 6-partition topic, four of them reading through one server and two
 through the other:
 
 - each member received its own partitions;
@@ -177,18 +177,18 @@ idempotently, is not affected.
 
 ## Message Metrics
 
-Each broker counts the records and bytes it writes and sends, per topic, from its start. The counters
-are those of one broker, and start again at zero when it restarts. The
-[Messages charts](/monitoring/metrics#messaging-cluster-metrics) show their rate over five minutes,
-summed over the brokers, so a test of a few seconds shows as a short, low peak.
+Each server counts the records and bytes it writes and sends, per topic, from its start. The counters
+are those of one server, and start again at zero when it restarts. The
+[Messages charts](/monitoring/metrics#messaging-broker-metrics) show their rate over five minutes,
+summed over the servers, so a test of a few seconds shows as a short, low peak.
 
-A broker puts the counters of a topic at zero when it starts, when the topic is created, and when a
+A server puts the counters of a topic at zero when it starts, when the topic is created, and when a
 client asks for its metadata. A topic created and written to within one export interval (one minute)
 may still miss its first batch in the charts.
 
 ## See also
 
 - [Kafka Messaging Model](/messaging/getting-start)
-- [Event Streams Cluster Reference](/messaging/clusters)
+- [Event Streams Broker Reference](/messaging/clusters)
 - [Event Streams Topic Reference](/messaging/topics)
 - [Troubleshoot Telemetry](/troubleshooting/monitoring)

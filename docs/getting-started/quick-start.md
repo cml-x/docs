@@ -72,7 +72,7 @@ curl http://orders-api/orders
    make it available to the environment.
 2. In **API Manager**, go to **API Gateways** and create `public-gateway` with exposure **Public** and
    one **HTTPS** access point on port 443 with the certificate.
-3. Go to **API Instances** and create `orders` with the gateway and its HTTPS access point, the host
+3. Open the gateway, then its **API Instances** menu, and create `orders` with its HTTPS access point, the host
    name `orders.example.com`, and `orders-api` as backend.
 
 ```bash title="From anywhere"

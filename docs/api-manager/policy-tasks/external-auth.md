@@ -28,7 +28,7 @@ When the decision follows rules of your own that no other rule expresses, for ex
 
 {/* screenshot: api-manager-policy-tasks-external-auth */}
 
-1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Security** policies and add the rule **external authentication**.
 3. In **Protocol**, choose **HTTP** or **gRPC**, as your service speaks.
 4. In **Authentication Service**, choose the service. Its port comes with it.

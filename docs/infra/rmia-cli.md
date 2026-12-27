@@ -61,7 +61,7 @@ in the console.
 | `rmia group` | Integration groups, deployed together |
 | `rmia api gateway`, `upstream`, `instance`, `auth-gateway`, `group` | The objects of API Manager |
 | `rmia api gateway listener` | The access points of a gateway: `list`, `options` for the domains and certificates it can use, `add` |
-| `rmia stream cluster`, `user`, `topic` | Kafka clusters, users and topics, once RMIA Event Streams is active |
+| `rmia stream cluster`, `user`, `topic` | Kafka brokers, users and topics, once RMIA Event Streams is active |
 
 | Action | What it does |
 |---|---|
@@ -73,7 +73,7 @@ in the console.
 | `rollback <name> <revision>` | Puts it back to one of its revisions, and deploys it |
 | `recycle <name> --yes` | Takes it down from the environment. Without `--yes`, nothing stops and the objects that depend on it are listed |
 | `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere |
-| `health <name>` | Sums up an integration, an API gateway or a Kafka cluster: state, errors, usage and likely cause |
+| `health <name>` | Sums up an integration, an API gateway or a Kafka broker: state, errors, usage and likely cause |
 | `logs <name>`, `errors <name>` | Reads the logs of the same three kinds, or groups their errors; the last 24 hours unless `--since` says otherwise, 7 days at most |
 | `metric list`, `metric show <name>` | Lists their metrics, and reads one over a period |
 | `routes <name>` | Lists the Camel routes of a running integration, with their messages, failures and mean time |

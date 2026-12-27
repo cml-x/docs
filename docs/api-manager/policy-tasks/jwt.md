@@ -28,7 +28,7 @@ For APIs called by applications. A token expires and names the API it is for, wh
 
 {/* screenshot: api-manager-policy-tasks-jwt */}
 
-1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Security** policies and add the rule **token verification (JWT)**.
 3. In **Tokens issued by**, choose **An auth gateway**, then the auth gateway. For your own provider, choose **Another identity provider** and fill **Provider Name**, **Issuer** and **JWKS URI**.
 4. Turn **Check the audience** on. **Audience of this API** is filled in for you.

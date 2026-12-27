@@ -28,7 +28,7 @@ For a small number of known applications, when a key in a header is enough. For 
 
 {/* screenshot: api-manager-policy-tasks-api-key */}
 
-1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Security** policies and add the rule **API keys**.
 3. In **API Keys**, choose the list of keys, or **New secret** to create one. Add one entry per client and copy each key, because it is shown once.
 4. Say where callers send the key. Fill **Extract from Header** with `x-api-key`, or use a query parameter or a cookie.

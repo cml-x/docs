@@ -24,7 +24,7 @@ Until a security policy is added, anyone who can reach the gateway can call the 
 1. In **API Manager**, **API Gateways**, create a gateway or reuse one. Choose its exposure,
    **Public**, **Private** or **Internal**, and add an access point, HTTPS on 443 with the
    certificate.
-2. In **API Instances**, create the API. Choose the gateway and the access point, the host name,
+2. Open the gateway, then its **API Instances** menu, and create the API. Choose the access point, the host name,
    then the backend service and its port.
 3. Add policies as needed: [authentication](/guides/secure-an-api),
    [rate limiting](/api-manager/policy-tasks/rate-limit),

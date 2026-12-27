@@ -5,10 +5,10 @@ sidebar_position: 6
 
 **RMIA Event Streams** sets an [environment](/infra/environments) up for Kafka messaging.
 It gives the environment an operator of its own, which runs the
-[clusters](/messaging/clusters), [users](/messaging/users) and [topics](/messaging/topics) deployed
+[brokers](/messaging/clusters), [users](/messaging/users) and [topics](/messaging/topics) deployed
 there.
 
-An environment cannot run a cluster until this service is activated.
+An environment cannot run a broker until this service is activated.
 
 ## Service Activation
 
@@ -42,11 +42,11 @@ only, and it has a `Role` there rather than cluster-wide rights.
 | `Installing the operator` | The release is being installed |
 | `The operator is not ready: …` | The release failed, with its reason |
 | `Applying your changes to the operator` | A new version is being rolled out |
-| `Operator ready` | Clusters can be created in the environment |
+| `Operator ready` | Brokers can be created in the environment |
 
 ## Service Removal
 
-Recycle or remove the service only once the environment holds no cluster, user or topic, because the
+Recycle or remove the service only once the environment holds no broker, user or topic, because the
 operator is what releases them when they are deleted.
 
 ## See also

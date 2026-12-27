@@ -28,7 +28,7 @@ For an internal tool or a test environment. The password travels with every requ
 
 {/* screenshot: api-manager-policy-tasks-basic-auth */}
 
-1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Security** policies and add the rule **user name and password**.
 3. In **Users**, choose the list of users, or **New secret** to create one.
 4. Optionally fill **Forward Username Header** to pass the verified user name to your service.

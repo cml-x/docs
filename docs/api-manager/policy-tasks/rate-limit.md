@@ -27,7 +27,7 @@ To protect a service from overload, from a client that loops, or from an unexpec
 
 {/* screenshot: api-manager-policy-tasks-rate-limit */}
 
-1. In **API Manager**, go to **API Instances** and open the API. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
 2. Open its **Backend traffic** policies and add the rule **rate limit**.
 3. In **Max Requests**, give the number of requests allowed.
 4. In **Time Unit**, choose second, minute or hour as the window.
