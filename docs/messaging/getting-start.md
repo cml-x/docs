@@ -55,7 +55,7 @@ the console offers to activate it instead of creating a cluster there.
 
 1. **Activate the service.** Open the environment, go to **Event Streams**, then **Activate Event
    Streams**, and **Apply**.
-2. **Create a cluster.** In **Event Streams › Clusters**, click **Create cluster**, choose **Local**,
+2. **Create a cluster.** In **Event Streams › Brokers**, click **Create broker**, choose **Local**,
    give it a name and leave **Keep messages across restarts** off. In the access step, choose a
    gateway with a TLS access point and the certificate of the brokers, then create it.
 3. **Apply changes** on the page of the cluster. Its **Service** block shows the **Connection

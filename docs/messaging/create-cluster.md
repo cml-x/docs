@@ -29,10 +29,10 @@ point with TLS and SCRAM, then a user and a topic for a first client.
 
 {/* screenshot: cms-create-storage */}
 
-1. Choose the environment at the top of the page, then open **Event Streams › Clusters** and
-   click **Create cluster**. The creation page goes step by step; **Back** returns to the previous
+1. Choose the environment at the top of the page, then open **Event Streams › Brokers** and
+   click **Create broker**. The creation page goes step by step; **Back** returns to the previous
    step without losing what was typed.
-2. **Cluster type.** Choose **S3**, **PostgreSQL** or **Local**, then **Continue**. The storage of a
+2. **Broker type.** Choose **S3**, **PostgreSQL** or **Local**, then **Continue**. The storage of a
    cluster cannot be changed afterwards, and it decides the steps that follow.
 3. **General.** Give the name of the cluster. Its alias, its description and **Clients create
    topics** are under **Advanced options**.
@@ -46,7 +46,7 @@ point with TLS and SCRAM, then a user and a topic for a first client.
    connects to. Below, turn on **Clients sign in**; a local storage not kept across restarts has no
    sign-in, and the step then asks the access only.
 6. **Deletion.** What deleting the cluster does to its messages, its users and its topics.
-7. Click **Create cluster**. The page of the cluster opens, and says that it was created.
+7. Click **Create broker**. The page of the cluster opens, and says that it was created.
 8. Click **Apply changes** to deploy it in the environment.
 9. On the **Users** tab, **Create user**, then **Apply changes** on the page of the user.
 10. On the **Topics** tab, **Create topic**, then **Apply changes** on the page of the topic.

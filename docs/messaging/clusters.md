@@ -7,6 +7,9 @@ A **cluster** is a set of Event Streams brokers behind one Kafka bootstrap addre
 [environment](/infra/environments). It is deployed as a `Cluster` resource of `cms.camelx.io/v1alpha1`,
 run by the [operator of the environment](/infra/event-streams).
 
+The console lists clusters under **Event Streams › Brokers**, as cards, with the topics changed
+last under them, and calls a cluster a broker in its screens.
+
 Procedure: [Create a Kafka Cluster](/messaging/create-cluster).
 
 {/* screenshot: cms-cluster-overview */}
