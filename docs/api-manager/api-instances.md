@@ -12,13 +12,20 @@ Rationale: [What an API instance decides](/api-manager/getting-start#what-an-api
 
 ## Create an API instance
 
-Open **API Manager**, go to **API Instances**, then create one. Two things are asked for.
+Open **API Manager**, go to **Gateways**, open the gateway the API is published on, then its
+**API Instances** menu, and create one. The gateway is already chosen, so only its access point
+is asked for. From the **API Instances** page of the menu, the same creation asks for the gateway
+too.
+
+An API instance created before the gateways had this menu is still published on its gateway, but
+is missing from the list. The gateway says how many are in that case, and **List them here** adds
+them.
 
 ### Gateway and access point
 
 {/* screenshot: api-instance-gateway-select */}
 
-Choose the gateway, then one of its access points. The kind of the access point decides the kind
+Choose the gateway, unless the creation was opened from one, then one of its access points. The kind of the access point decides the kind
 of route. An HTTP or HTTPS access point gives an HTTP API, a TLS access point a TLS route, a TCP
 access point a TCP route.
 

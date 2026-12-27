@@ -13,8 +13,12 @@ Rationale: [What a gateway is for](/api-manager/getting-start#what-a-gateway-is-
 
 ## Create a gateway
 
-Open **API Manager**, go to **Gateways**, then create one. Its name is generated and cannot be
-changed; the alias is the name you give it. Two more things are asked for.
+Open **API Manager**, go to **Gateways**. The page shows the gateways of the environment as
+cards, each with its state, and under them the API instances changed last. A card opens the page
+of its gateway.
+
+Create a gateway from the last card. Its name is generated and cannot be changed; the alias is
+the name you give it. Two more things are asked for.
 
 ### Exposure mode
 
@@ -128,7 +132,9 @@ Once created, a gateway is tuned through its settings.
 
 ## Routes attached to a gateway
 
-- [API Instances](/api-manager/api-instances): your APIs, each on an access point.
+- [API Instances](/api-manager/api-instances): your APIs, each on an access point. The
+  **API Instances** menu of a gateway lists the ones published on it, with a search, and creates
+  new ones on that gateway.
 - [Auth Gateways](/auth/auth-gateway): the identity provider of the environment (OpenID Connect, JWT), on an HTTPS access
   point.
 
