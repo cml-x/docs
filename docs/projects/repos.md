@@ -13,13 +13,14 @@ and what each action does.
 
 The page of a repository is its control panel. It shows what the repository is, lists its
 releases, and gives access to the editor and to the actions below. It does not show the files
-themselves; those are read and edited in the Web IDE. **Overview**, **Changes** and **Deployments**
-are opened from the side menu.
+themselves; those are read and edited in the Web IDE. **Overview**, **Changes**, **Documentation**
+and **Deployments** are opened from the side menu.
 
 | Element | What you find there |
 |---|---|
 | **Overview** | The releases of the repository, newest first, beside its details: default branch, size, topics and dates. **Draft** marks a release not yet published, **Pre** a pre-release |
 | **Changes** | The commit history, searchable by message or author. Use it to check that a change is committed before releasing |
+| **Documentation** | The wiki of the repository: its pages in Markdown, read and edited in place. A repository without a wiki offers **Create the documentation**, which adds a first page named `Home`. Someone who can only read the repository reads the pages and cannot change them |
 | **Deployments** | Kamelet repositories only. Lists where the Kamelet is applied, per environment, and lets you deploy it. Routes are deployed through an integration in Runtime Manager |
 | **Edit in Web IDE** | Opens the repository in the route designer of the platform |
 | **Apply** | Applies the Kamelet to an environment, for Kamelet repositories only |
