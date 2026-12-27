@@ -15,20 +15,20 @@ Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway)
 
 | Tab | What it holds |
 |---|---|
-| **Overview** | The address, the state, who may call, and a request to copy |
+| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Resources** tab sets the CPU, the memory and the number of instances, its **Autoscaling** tab their lowest and highest number |
 | **Models** | The [models](/agent-router/models) of the gateway |
 | **Tools** | Its [tool servers](/agent-router/tool-servers) |
 | **Access** | The token asked, and the [models each scope opens](/agent-router/access) |
 | **Dashboard** | Charts of the [requests, the models and the tools](/agent-router/metrics) |
 | **Endpoints** | Access points and domains |
-| **Settings** | **Resources**, with the CPU, the memory and the number of instances, and **Autoscaling** |
 
 ## Settings of a gateway
 
 | Field | What it does | Default |
 |---|---|---|
 | **Exposure Mode** | **Public**, reachable from the internet, or **Internal**, from inside the platform only | Public |
-| **Cloud Provider** | The provider whose load balancer exposes a public gateway. A cluster without load balancers, such as k3s, ignores it | DigitalOcean |
+| **Load balancer** | An advanced option of a public gateway: a load balancer of its own at a cloud provider. Without it, the platform publishes the gateway through its own entry point | Off on k3s, on elsewhere |
+| **Cloud Provider** | The provider of that load balancer, asked only when it is on | DigitalOcean |
 | **Who may call this gateway?** | Anyone, or the holders of a token. See [Tokens and Rights](/agent-router/access) | None, a choice is required |
 
 The exposure works as on an [API gateway](/api-manager/gateway#exposure-mode), Traefik in front of
@@ -59,7 +59,8 @@ The HTTP access point on port 80 stays the first of the list and cannot be remov
 
 Each instance also runs the process that reads the requests and counts the tokens, with the same
 reservation and the same limits, which cannot be changed. The number of instances, their resources
-and [autoscaling](/api-manager/gateway-settings/autoscaling) are set in the **Settings** tab.
+and [autoscaling](/api-manager/gateway-settings/autoscaling) are set in the **Resources** and **Autoscaling**
+tabs of the overview.
 
 ## Limits
 
