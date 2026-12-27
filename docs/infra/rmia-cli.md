@@ -45,15 +45,15 @@ the way the console does; `set-bu` and `set-env` change them afterwards.
 | `rmia env events`, `rmia env usage` | What happened lately to the instances of the environment (`--warnings` keeps the problems), and the CPU and memory reserved and used by each object |
 | `rmia env create --alias --target`, `rmia env delete --yes` | Creates an environment on targets, or deletes an empty one |
 | `rmia service <action> <service>` | Activates, configures, deploys, takes down or removes a service: `integration-engine`, `event-streams`, `logging`, `secret-service` |
-| `rmia capacity <action> <kind>/<name>` | Lists, shows, enables or disables the capacities of a part of the environment. `list` and `show` also take an object, such as `integration/<name>` or `stream-cluster/<name>` |
+| `rmia capacity <action> <kind>/<name>` | Lists, shows, enables or disables the capacities of a part of the environment. `list` and `show` also take an object, such as `integration/<name>`, `ai-gateway/<name>` or `stream-cluster/<name>` |
 | `rmia link <action>` | Private links, and the file their remote side is installed from |
 | `rmia policy <action>` | Network policies and their rules |
 | `rmia log destination <action>`, `rmia log flow <action>` | Where the Log Exporter sends logs, and which logs go there |
 
-## Integrations, APIs and messaging
+## Integrations, APIs, messaging and AI
 
-Integrations, API objects and messaging objects share one set of actions, the ones of their pages
-in the console.
+Integrations and the objects of API Manager, RMIA Event Streams and RMIA Agent Router share one set
+of actions, the ones of their pages in the console.
 
 | Command | Objects |
 |---|---|
@@ -62,22 +62,24 @@ in the console.
 | `rmia api gateway`, `upstream`, `instance`, `auth-gateway`, `group` | The objects of API Manager |
 | `rmia api gateway listener` | The access points of a gateway: `list`, `options` for the domains and certificates it can use, `add` |
 | `rmia stream cluster`, `user`, `topic` | Kafka brokers, users and topics, once RMIA Event Streams is active |
+| `rmia ai gateway`, `provider`, `model`, `tool` | The objects of [RMIA Agent Router](/agent-router/getting-start): AI gateways, the providers of models, the models applications call and the tool servers agents use |
+| `rmia ai gateway listener` | The access points of an AI gateway, with the same actions |
 
 | Action | What it does |
 |---|---|
-| `list` | Lists the objects of the environment with their state |
+| `list` | Lists the objects of the environment with their state; `--gateway` keeps the models or the tool servers of one AI gateway |
 | `status <name>` | Shows what the detail page of the console shows; `--verbose` adds what a diagnosis needs |
 | `create <name>` | Creates the object with the checks and the default policies of the console; `--apply` deploys it at once |
 | `set <name>` | Changes its settings; the keys given replace those it has |
 | `apply <name>` | Deploys it in the environment; `--wait` follows the deployment until it settles. For an integration, `--last-build` starts the last image built again, without building |
 | `rollback <name> <revision>` | Puts it back to one of its revisions, and deploys it |
-| `recycle <name> --yes` | Takes it down from the environment. Without `--yes`, nothing stops and the objects that depend on it are listed |
-| `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere |
-| `health <name>` | Sums up an integration, an API gateway or a Kafka broker: state, errors, usage and likely cause |
-| `logs <name>`, `errors <name>` | Reads the logs of the same three kinds, or groups their errors; the last 24 hours unless `--since` says otherwise, 7 days at most |
+| `recycle <name> --yes` | Takes it down from the environment. Without `--yes`, nothing stops and the objects that depend on it are listed. The instances of an AI gateway can take up to six minutes to go |
+| `delete <name> --yes` | Deletes it; refused while it is still deployed somewhere. The models that name a deleted provider stay deployed and answer with an error: they are listed |
+| `health <name>` | Sums up an integration, an API gateway, an AI gateway or a Kafka broker: state, errors, usage and likely cause |
+| `logs <name>`, `errors <name>` | Reads the logs of the same four kinds, or groups their errors; the last 24 hours unless `--since` says otherwise, 7 days at most |
 | `metric list`, `metric show <name>` | Lists their metrics, and reads one over a period |
 | `routes <name>` | Lists the Camel routes of a running integration, with their messages, failures and mean time |
-| `traces <name>` | Finds the traces of the calls an integration or an API gateway handled; `rmia trace show <trace>` gives the steps of one |
+| `traces <name>` | Finds the traces of the calls an integration, an API gateway or an AI gateway handled; `rmia trace show <trace>` gives the steps of one |
 | `fields` | Lists the settings the kind accepts, with their types, their defaults and the values of a choice |
 | `capacity set`, `capacity reset` | Sets a capacity for the environment, or takes the setting back. A capacity that does not exist for the object is refused, with the list of those that do |
 | `bind`, `unbind` | For groups, instead of `set`, `fields` and `capacity`: brings a group into an environment, or takes it out |

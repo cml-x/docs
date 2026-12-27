@@ -41,6 +41,7 @@ the answer of the platform with every field, the labels and signals included.
 | An integration or a group of integrations | `integration/<name>`, `integration-group/<name>` |
 | An object of API Manager | `api-gateway/<name>`, `api-upstream/<name>`, `api-instance/<name>`, `api-auth-gateway/<name>`, `api-group/<name>` |
 | An object of RMIA Event Streams | `stream-cluster/<name>`, `stream-user/<name>`, `stream-topic/<name>` |
+| An object of RMIA Agent Router | `ai-gateway/<name>`, `ai-provider/<name>`, `ai-model/<name>`, `ai-tool/<name>` |
 | Any application of the environment | `app/<application>`, by its name or its alias |
 
 An object that belongs to a group is read with the application of its group.

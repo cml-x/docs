@@ -7,7 +7,7 @@ sidebar_position: 5.5
 AI agents reach RMIA Platform through the Model Context Protocol (MCP), which their client uses to
 find tools and call them. Each tool is a command of the rmia CLI. An agent therefore reads and
 changes what a person handles in a terminal or in the console, from environments and their services
-to integrations, APIs, messaging objects, configurations and projects.
+to integrations, APIs, messaging objects, AI gateways, configurations and projects.
 
 ## Two ways to connect
 
@@ -91,8 +91,8 @@ every change: do not let it run that one without asking you, unless the connecti
 ## Tools of the server
 
 Each tool runs the command of the rmia CLI it is named after: `service_status` is
-`rmia service status`. The `resource_` tools stand for the commands that integrations, API objects and
-messaging objects share. The last column says how the tool is announced to your client, which can ask
+`rmia service status`. The `resource_` tools stand for the commands that integrations, API objects,
+messaging objects and the objects of RMIA Agent Router share. The last column says how the tool is announced to your client, which can ask
 you before a call that takes something down or deletes it.
 
 The tools whose name ends in `_delete` or `_recycle`, and `capacity_disable`, do nothing without `yes`,
@@ -163,12 +163,14 @@ The services are `integration-engine`, `event-streams`, `logging` and `secret-se
 | `log_flow_create` | Adds a flow that sends logs to destinations | Changes |
 | `log_flow_delete` | Removes a log flow | Takes down or deletes |
 
-### Integrations, API objects and messaging objects
+### Integrations, API objects, messaging objects and AI gateways
 
 These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `api-upstream`,
-`api-instance`, `api-auth-gateway`, `api-group`, `stream-cluster`, `stream-user` or `stream-topic`.
+`api-instance`, `api-auth-gateway`, `api-group`, `stream-cluster`, `stream-user`,
+`stream-topic`, `ai-gateway`, `ai-provider`, `ai-model` or `ai-tool`. An `ai-tool` is an MCP server behind
+an AI gateway of [RMIA Agent Router](/agent-router/tool-servers), and not one of the tools listed here.
 `resource_set`, `resource_fields` and the three capacity tools do not take the two kinds of groups;
-`resource_scale` takes `integration`, `api-gateway`, `api-auth-gateway` and `stream-cluster`, and
+`resource_scale` takes `integration`, `api-gateway`, `api-auth-gateway`, `stream-cluster` and `ai-gateway`, and
 `resource_source` takes `integration`;
 `group_bind` and `group_unbind` take only those.
 
@@ -188,15 +190,20 @@ These tools take a `kind`: `integration`, `integration-group`, `api-gateway`, `a
 | `resource_capacity_reset` | Takes back the setting of a capacity made for the environment | Takes down or deletes |
 | `resource_recycle` | Undeploys an object and keeps its settings; without `yes`, nothing stops and the objects that depend on it are listed | Takes down or deletes |
 | `resource_delete` | Deletes an object with its settings; refused while it is deployed | Takes down or deletes |
-| `gateway_listener_list` | Lists the access points of an API gateway, and how an API instance reaches each | Reads |
+| `gateway_listener_list` | Lists the access points of a gateway; for an API gateway, also how an API instance reaches each | Reads |
 | `gateway_listener_options` | Lists the domains and the certificates an access point can use, and whether each certificate is available in the environment | Reads |
-| `gateway_listener_add` | Adds an access point to an API gateway, beside those it has | Changes |
+| `gateway_listener_add` | Adds an access point to a gateway, beside those it has | Changes |
 | `group_bind` | Binds a group to the environment | Changes |
 | `group_unbind` | Takes a group out of the environment, with what it runs there | Takes down or deletes |
 
 An API gateway and an auth gateway get a generated name, so the agent gives an alias. To open a gateway
 over HTTPS, it reads `gateway_listener_options`, calls `secret_distribute` when the certificate is not
-available, then `gateway_listener_add` and `resource_apply`.
+available, then `gateway_listener_add` and `resource_apply`. These three tools act on an API gateway;
+with `kind` set to `ai-gateway`, they act on an AI gateway.
+
+The key of an AI provider never passes through the agent. You create it in Secret Manager from the
+template `ai-provider-key`, and the agent finds its name with `secret_list`, makes it available with
+`secret_distribute`, then gives that name in the settings of the `ai-provider`.
 
 ### Builds of the integrations
 
@@ -213,8 +220,9 @@ one waits for another build to finish.
 ### Logs, metrics and traces
 
 These tools read what RMIA Observe keeps of one object, over the last 24 hours unless `since` says
-otherwise, 7 days at most. They take a `kind`: `integration`, `api-gateway` or `stream-cluster`; the
-traces exist for the first two only. Passwords, tokens and keys found in a line are replaced by
+otherwise, 7 days at most. They take a `kind`: `integration`, `api-gateway`, `ai-gateway` or
+`stream-cluster`; a messaging cluster has no traces. The lines of an AI gateway give the model, the provider
+that answered and the tokens, or the tool server and its tool, never the question nor the answer. Passwords, tokens and keys found in a line are replaced by
 `***`. On the hosted server, a user has 60 of these readings a minute.
 
 | Tool | What it does | Effect |
