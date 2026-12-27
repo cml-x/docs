@@ -1,0 +1,99 @@
+---
+title: AI Gateway Reference
+sidebar_position: 6
+---
+
+An **AI gateway** is an address of an [environment](/infra/environments) where applications ask for
+models and agents reach MCP servers. The console lists the gateways under **Agent Router › AI
+Gateways**, as cards, with the models of the environment under them.
+
+Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway).
+
+{/* screenshot: ai-gateway-overview */}
+
+## Tabs of a gateway
+
+| Tab | What it holds |
+|---|---|
+| **Overview** | The address, the state, who may call, and a request to copy |
+| **Models** | The [models](/agent-router/models) of the gateway |
+| **Tools** | Its [tool servers](/agent-router/tool-servers) |
+| **Access** | The token asked, and the [models each scope opens](/agent-router/access) |
+| **Dashboard** | Charts of the [requests, the models and the tools](/agent-router/metrics) |
+| **Endpoints** | Access points and domains |
+| **Settings** | **Resources**, with the CPU, the memory and the number of instances, and **Autoscaling** |
+
+## Settings of a gateway
+
+| Field | What it does | Default |
+|---|---|---|
+| **Exposure Mode** | **Public**, reachable from the internet, or **Internal**, from inside the platform only | Public |
+| **Cloud Provider** | The provider whose load balancer exposes a public gateway. A cluster without load balancers, such as k3s, ignores it | DigitalOcean |
+| **Who may call this gateway?** | Anyone, or the holders of a token. See [Tokens and Rights](/agent-router/access) | None, a choice is required |
+
+The exposure works as on an [API gateway](/api-manager/gateway#exposure-mode), Traefik in front of
+a k3s cluster included.
+
+## Paths served
+
+| Path | What it serves | Format |
+|---|---|---|
+| `/v1/chat/completions` | Models of every type of provider except Anthropic | OpenAI |
+| `/v1/models` | The list of the models of the gateway | OpenAI |
+| `/anthropic/v1/messages` | Models of a provider of type Anthropic | Anthropic |
+| `/mcp/<tool server>` | The tools of one [tool server](/agent-router/tool-servers) | MCP |
+
+## Access points
+
+A gateway starts with one access point, HTTP on port 80. Others are added in its **Endpoints** tab,
+such as HTTPS on 443 with a domain and a [certificate](/config-sources/templates#tls-certificate).
+The HTTP access point on port 80 stays the first of the list and cannot be removed.
+
+## Instances
+
+| | Default |
+|---|---|
+| Instances | 2 |
+| CPU of each instance | 100m reserved, 500m at most |
+| Memory of each instance | 128Mi reserved, 256Mi at most |
+
+Each instance also runs the process that reads the requests and counts the tokens, with the same
+reservation and the same limits, which cannot be changed. The number of instances, their resources
+and [autoscaling](/api-manager/gateway-settings/autoscaling) are set in the **Settings** tab.
+
+## Limits
+
+| | |
+|---|---|
+| Size of a request | 50 MiB, conversation and images included |
+| Limit in tokens consumed | None. Tokens are counted, and nothing stops a caller at a given number |
+| Destinations | The services of its own environment and public addresses. The private addresses of a network are refused |
+| Policies | The gateway takes the [token of its Access tab](/agent-router/access). The security policies of API gateways are not offered on it |
+
+## States
+
+| State | What it means | What to do |
+|---|---|---|
+| **Healthy** | The gateway takes requests | — |
+| **In progress** | A deployment is under way | Wait for it to settle |
+| **Unhealthy**, **Failed** | The gateway does not work, for example because an access point is refused | Read the cause, shown when you point at the state, and correct it |
+| **Not deployed** | It exists in the console and not in this environment | Click **Apply changes** |
+
+A gateway may be healthy and have no model. It then answers every request with an error.
+
+## What restarts a gateway
+
+Adding the first model or tool server, and removing the last one, restart the instances. The calls in progress
+are cut, so an application should send them again. The following models and tool servers are added
+and changed without a restart.
+
+## Deletion
+
+**Delete AI gateway**, under **Actions**, is available once the gateway is recycled from every
+environment. Models and tool servers name their gateway. The confirmation lists those that depend on the gateway,
+and they stop answering once it is deleted. They are not deleted with it.
+
+## See also
+
+- [How an AI Gateway Serves Models and MCP Tools](/agent-router/getting-start)
+- [AI Gateway Metrics and Access Log](/agent-router/metrics)

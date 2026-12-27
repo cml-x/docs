@@ -38,11 +38,12 @@ Take JWT authentication on an API:
 
 ## Sections by subject
 
-Two subjects have a section of their own, which gathers all their kinds of pages:
+Three subjects have a section of their own, which gathers all their kinds of pages:
 
 | Section | What it holds |
 |---|---|
 | [Event Streams](/messaging) | Kafka brokers, their users and their topics, with the messaging model, the creation procedure, sizing and every setting |
+| [Agent Router](/agent-router) | AI gateways, with their providers, their models, their MCP tool servers and the tokens they ask for |
 | [Migration from MuleSoft](/migration) | The procedure to move a Mule flow, and the translation of API-led layers |
 
 AI agents and editors such as VS Code connect through [MCP](/infra/agent-tasks), under

@@ -101,6 +101,20 @@ batch that starts before the offset asked for counts its earlier records too.
 The **Overview** tab of a topic charts the same four metrics for that topic alone, in its
 **Metrics** block, with its own time range.
 
+## AI gateway metrics
+
+A gateway of RMIA Agent Router counts the tokens read and written by each model, and times the
+requests to models and to MCP servers. The gateway is in the label `service_name`, the model in
+`gen_ai_original_model` and the provider that answered in `gen_ai_backend`.
+
+| Metric | What it measures |
+|---|---|
+| `gen_ai_client_token_usage_sum` | Tokens consumed, `input` or `output` in `gen_ai_token_type` |
+| `gen_ai_server_request_duration_sum`, `_count` | Time to answer the requests to models, in seconds, and their number |
+| `mcp_method_count` | Calls to tool servers, with their `status` |
+
+The whole list is in [AI Gateway Metrics and Access Log](/agent-router/metrics).
+
 ## Chart controls on a dashboard
 
 Every chart of a **Dashboard** tab, and of the metrics panel, has two buttons beside its title.

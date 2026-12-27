@@ -73,6 +73,7 @@ While a deployment is in progress, the page follows it and shows when it has set
 - [Integrations](/runtime/integrations) run in an environment.
 - [Gateways](/api-manager/gateway), [API instances](/api-manager/api-instances) and
   [auth gateways](/auth/auth-gateway) belong to one.
+- [AI gateways](/agent-router/gateways) and [providers](/agent-router/providers) belong to one.
 - [Configurations](/config-sources/templates) are made available to the environments that need
   them.
 

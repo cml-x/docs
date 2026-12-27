@@ -1,0 +1,9 @@
+{
+  "label": "Agent Router",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "Give applications and agents one address for AI models and MCP servers.",
+    "slug": "/agent-router"
+  }
+}

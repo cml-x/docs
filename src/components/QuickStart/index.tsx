@@ -36,6 +36,11 @@ const QuickStartList: QuickStartItem[] = [
     href: '/messaging',
   },
   {
+    title: 'Put AI models behind one address',
+    description: 'RMIA Agent Router: providers, models and MCP servers behind a gateway.',
+    href: '/agent-router',
+  },
+  {
     title: 'Migrate from MuleSoft',
     description: 'Move Mule flows to Camel integrations and translate API-led layers.',
     href: '/migration',

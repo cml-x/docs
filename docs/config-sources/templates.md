@@ -47,6 +47,7 @@ The table lists the templates by who consumes the configuration; the sections be
 | [Client Credentials](#client-credentials) | A client ID and its secret | Sign-in policy |
 | [Lua Script](#lua-script) | A script | Custom policies |
 | [Auth Gateway Clients](#auth-gateway-clients) | Applications allowed to obtain tokens | Auth gateways |
+| [AI Provider Key](#ai-provider-key) | The key of a provider of AI models or of an MCP server | AI providers and tool servers |
 | [Logging API Key](#logging-api-key) | One API key | Log destinations |
 | [Logging Splunk HEC Token](#logging-splunk-hec-token) | A Splunk token | Splunk log destination |
 | [Private Link Shared Key](#private-link-shared-key) | A key shared with a remote network | IPsec private links |
@@ -283,6 +284,17 @@ A script stored once and used in any number of
 A list of the applications allowed to obtain tokens from an
 [auth gateway](/auth/auth-gateway). A list is created empty and filled in on its page. See
 [Lists of Clients](/auth/client-lists).
+
+## For AI gateways
+
+### AI Provider Key
+
+The key given by a provider of AI models, such as OpenAI or Anthropic, or by an MCP server. It is
+stored under `apiKey`, and cannot be read back once saved.
+
+Chosen as the **Key** of a [provider](/agent-router/providers) or of a
+[tool server](/agent-router/tool-servers). The AI gateway presents it, and the applications never
+receive it.
 
 ## For log destinations
 

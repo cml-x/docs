@@ -144,6 +144,18 @@ export const DIAGRAM_BY_PAGE: Readonly<Record<string, CardDiagram>> = {
   'messaging/topics': 'logLines',
   'messaging/throughput': 'gauges',
 
+  'agent-router/getting-start': 'map',
+  'agent-router/create-a-gateway': 'gateway',
+  'agent-router/require-a-token': 'token',
+  'agent-router/add-a-fallback-provider': 'breaker',
+  'agent-router/publish-an-mcp-server': 'plug',
+  'agent-router/gateways': 'gateway',
+  'agent-router/providers': 'store',
+  'agent-router/models': 'robot',
+  'agent-router/tool-servers': 'catalog',
+  'agent-router/access': 'matrix',
+  'agent-router/metrics': 'gauges',
+
   'migration/migrate-a-mule-flow-to-a-camel-integration': 'flow',
   'migration/api-led-layers-and-rmia-roles': 'nested',
 

@@ -92,6 +92,61 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `access-tasks-set-sign-in-rules` | Procedure | The Settings page: authentication methods, password rules, lockout policy | Access Manager > Settings | to do |
 
+### `docs/agent-router/add-a-fallback-provider.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-model-providers` | Procedure | The edit form of a model with two providers in order, their model names and the arrows | Agent Router > AI Gateways > a gateway > Models > a model | to do |
+
+### `docs/agent-router/create-a-gateway.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-gateway-create-access` | Procedure, step 2 | The Access step of the creation, a token from an auth gateway chosen | Agent Router > AI Gateways > New AI gateway > Access | to do |
+| `ai-gateway-try-it` | Verification | The overview of a gateway in service with its address and the Try it request | Agent Router > AI Gateways > a gateway | to do |
+
+### `docs/agent-router/gateways.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-gateway-overview` | introduction | The overview of a gateway that runs, with its tabs | Agent Router > AI Gateways > a gateway | to do |
+
+### `docs/agent-router/metrics.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-gateway-dashboard` | introduction | The Dashboard tab with Tokens by Model, Answer Time (avg) and Tool Calls | Agent Router > AI Gateways > a gateway > Dashboard | to do |
+
+### `docs/agent-router/models.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-gateway-models` | introduction | The Models tab with two models, their providers in order and their status | Agent Router > AI Gateways > a gateway > Models | to do |
+
+### `docs/agent-router/providers.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-providers` | introduction | The list of the providers of an environment, of two types | Agent Router > Providers | to do |
+
+### `docs/agent-router/publish-an-mcp-server.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-tool-server-create` | Procedure | The creation form of a tool server with a service of the environment and one allowed tool | Agent Router > AI Gateways > a gateway > Tools | to do |
+
+### `docs/agent-router/require-a-token.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-gateway-access` | Ask for a token | The Access tab with an auth gateway, an audience and two rights on models | Agent Router > AI Gateways > a gateway > Access | to do |
+
+### `docs/agent-router/tool-servers.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `ai-gateway-tools` | introduction | The Tools tab with one tool server and its status | Agent Router > AI Gateways > a gateway > Tools | to do |
+
 ### `docs/api-manager/api-groups.md`
 
 | ID | After | Screen | How to reach it | Status |

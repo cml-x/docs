@@ -33,6 +33,7 @@ export function footerColumns({www, model, app}: FooterSites): FooterColumn[] {
         {label: 'Concepts', href: '/concepts', internal: true},
         {label: 'Reference', href: '/reference', internal: true},
         {label: 'Event Streams', href: '/messaging', internal: true},
+        {label: 'Agent Router', href: '/agent-router', internal: true},
         {label: 'Migration from MuleSoft', href: '/migration', internal: true},
       ],
     },

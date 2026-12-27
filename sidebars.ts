@@ -681,6 +681,30 @@ const sidebars: SidebarsConfig = {
     },
     {
       "type": "category",
+      "label": "Agent Router",
+      "collapsed": true,
+      "items": [
+        "agent-router/getting-start",
+        "agent-router/create-a-gateway",
+        "agent-router/require-a-token",
+        "agent-router/add-a-fallback-provider",
+        "agent-router/publish-an-mcp-server",
+        "agent-router/gateways",
+        "agent-router/providers",
+        "agent-router/models",
+        "agent-router/tool-servers",
+        "agent-router/access",
+        "agent-router/metrics"
+      ],
+      "link": {
+        "type": "generated-index",
+        "slug": "/agent-router",
+        "title": "RMIA Agent Router",
+        "description": "One address for AI models and MCP servers in an environment: how it works, how to put a gateway into service, and every setting."
+      }
+    },
+    {
+      "type": "category",
       "label": "Migration from MuleSoft",
       "collapsed": true,
       "items": [

@@ -1,0 +1,110 @@
+---
+title: Put a First AI Gateway into Service
+sidebar_position: 2
+---
+
+Create an [AI gateway](/agent-router/gateways) with a provider and a model, then send it a first
+request in the OpenAI format.
+
+## Use cases
+
+- Give several applications of an environment the same models without handing each of them the key.
+- Change the model or the provider behind an application without deploying it again.
+- Keep a model hosted in the environment and a public one behind one address.
+
+## Prerequisites
+
+- An [environment](/infra/environments) whose cluster has Agent Router installed and a telemetry
+  collector running. Without the collector, the gateway is refused.
+- The [Secret Service](/infra/secret-service) active in that environment.
+- The key of a provider, such as OpenAI. It can be typed during the procedure. A model served in the
+  environment without a key needs none.
+- To protect the gateway from the start, an [auth gateway](/auth/auth-gateway) with a
+  [list of clients](/auth/client-lists).
+
+## Procedure
+
+1. Choose the environment at the top of the page, open **Agent Router › AI Gateways** and click
+   **New AI gateway**.
+2. **Gateway.** Give the name of the gateway, which cannot be changed later, and its **Exposure Mode**.
+   A public gateway also asks for the **Cloud Provider** of the cluster.
+
+{/* screenshot: ai-gateway-create-access */}
+
+3. **Access.** Choose who may call the gateway. For a public gateway, choose **Callers with a token
+   from an auth gateway** or **Callers with a token from another identity provider**.
+4. **Provider.** Choose **Use a provider of this environment** or **Create a provider**, with its
+   **Provider key**.
+   **New secret** creates the configuration that holds the key, and **Make available** opens an existing one
+   to the environment.
+5. **First model.** In **Model name**, type the name your applications will send, such as
+   `assistant`. Fill **Name at the provider** when the provider knows the model under another name,
+   such as `gpt-4o-mini`.
+6. **Review.** Check the summary, then click **Create and deploy**.
+
+**Provider** and **First model** can be skipped. A provider is then added from **Providers**, and a
+model from the **Models** tab of the gateway.
+
+Each object is created, then deployed, in that order. If one of them fails, **Try again** resumes from
+there without creating the others twice.
+
+## Verification
+
+{/* screenshot: ai-gateway-try-it */}
+
+The **Overview** of the gateway shows its address, which takes a few minutes to appear, and **Try it**
+gives a request to copy. A model that was just created can answer an error for a moment. For a gateway that
+asks for a token, [obtain one](/auth/client-lists#token-request-client-credentials-grant) first, then
+send the request:
+
+```bash
+curl https://ai.example.com/v1/chat/completions \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "assistant", "messages": [{"role": "user", "content": "Say hello"}]}'
+```
+
+For a provider of type Anthropic, the request goes to `/anthropic/v1/messages` in the Anthropic
+format:
+
+```bash
+curl https://ai.example.com/anthropic/v1/messages \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "writer", "max_tokens": 100, "messages": [{"role": "user", "content": "Say hello"}]}'
+```
+
+`GET /v1/models` lists the names of the models of the gateway.
+
+## Connect an application
+
+A library made for OpenAI needs two settings, its base URL and its key. Give it the address of the
+gateway followed by `/v1`, and the token in place of the key:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="https://ai.example.com/v1", api_key=token)
+answer = client.chat.completions.create(
+    model="assistant",
+    messages=[{"role": "user", "content": "Say hello"}],
+)
+```
+
+A token expires, so the application asks for a new one before the end of its validity.
+
+## Behavior and limits
+
+- A gateway starts with one access point, HTTP on port 80. Add an HTTPS access point with a domain
+  and a certificate in its **Endpoints** tab before sending tokens to it from outside the platform.
+- The first model or tool server of a gateway, and the removal of the last one, restart it. Calls in
+  progress are cut.
+- A gateway without a model answers with an error.
+- An answer, streaming included, is given 60 seconds. A longer time is set on the
+  [model](/agent-router/models#time-limits).
+
+## See also
+
+- [Require a Token on an AI Gateway](/agent-router/require-a-token)
+- [Add a Fallback Provider to a Model](/agent-router/add-a-fallback-provider)
+- [AI Gateway Reference](/agent-router/gateways)

@@ -139,6 +139,8 @@ catalog and cannot invent new permissions.
 | Category | Covers |
 |---|---|
 | API Manager | Gateways, API instances, auth gateways, upstreams, policies, cloud resources |
+| RMIA Event Streams | Clusters, with their users and their topics |
+| Agent Router | AI gateways, providers, models, tool servers |
 | Applications Manager | Integrations, integration groups, storage, policies |
 | Environments Manager | Environments, targets, environment configs |
 | Environment Services | The Integration Engine, Logging and Network services of an environment |
@@ -171,9 +173,9 @@ obviously see them. That is why you will not find a standalone "View" checkbox f
 
 ## Role scope over all or selected environments
 
-Three categories (**API Manager, Applications Manager and Environment Services**) hold
-resources that live *inside* an environment (gateways, integration groups, integrations, the
-services of the environment…). For these, every permission can
+Five categories (**API Manager, RMIA Event Streams, Agent Router, Applications Manager and
+Environment Services**) hold resources that live *inside* an environment (gateways, Kafka clusters,
+AI models, integration groups, integrations, the services of the environment…). For these, every permission can
 be granted in one of two scopes:
 
 - **Business-unit-wide** (default): the permission applies in every environment, including
