@@ -43,7 +43,7 @@ cluster opens the form with that cluster selected.
 
 Favorites are kept in the browser, one list per business unit. Another browser, or another user, has its own.
 
-**Add a cluster** opens a guide that writes the `rmia` commands with your own values, for a new server or for
+**Add a cluster**, the last card of the gallery, opens a guide with the `rmia` commands to run, for a new server or for
 a Kubernetes cluster that already runs. The full procedure is in
 [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster).
 

@@ -22,7 +22,7 @@ Filter panels on a `service_name` variable so that one dashboard serves every in
 
 {/* screenshot: monitoring-tasks-build-a-dashboard */}
 
-1. In **Observe**, go to **Dashboards**.
+1. In **Observe**, open **Getting Started**, then **Dashboards**.
 2. Create a dashboard, or start from a ready-made template.
 3. Add a panel and choose what it shows and how, as a line, a number or a table.
 4. Arrange the panels and save.
