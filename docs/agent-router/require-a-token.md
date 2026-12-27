@@ -23,7 +23,7 @@ Refuse the requests that carry no valid token, then decide which models each cal
 
 {/* screenshot: ai-gateway-access */}
 
-1. Open **Agent Router › AI Gateways**, then the gateway, then its **Access** tab.
+1. Open **Agent Router › AI Gateways**, then the gateway, then the **Access** tab of its overview.
 2. Under **Who may call this gateway?**, choose **Callers with a token from an auth gateway** and the auth gateway. For your own provider,
    choose **Callers with a token from another identity provider** and give its **Issuer** and the
    **Address of its keys**.

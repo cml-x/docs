@@ -139,7 +139,7 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `ai-gateway-access` | Ask for a token | The Access tab with an auth gateway, an audience and two rights on models | Agent Router > AI Gateways > a gateway > Access | to do |
+| `ai-gateway-access` | Ask for a token | The Access tab with an auth gateway, an audience and two rights on models | Agent Router > AI Gateways > a gateway > Overview > Access | to do |
 
 ### `docs/agent-router/tool-servers.md`
 

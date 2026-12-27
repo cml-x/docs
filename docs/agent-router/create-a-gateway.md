@@ -97,7 +97,7 @@ A token expires, so the application asks for a new one before the end of its val
 ## Behavior and limits
 
 - A gateway starts with one access point, HTTP on port 80. Add an HTTPS access point with a domain
-  and a certificate in its **Endpoints** tab before sending tokens to it from outside the platform.
+  and a certificate in its **Access Points** tab before sending tokens to it from outside the platform.
 - The first model or tool server of a gateway, and the removal of the last one, restart it. Calls in
   progress are cut.
 - A gateway without a model answers with an error.

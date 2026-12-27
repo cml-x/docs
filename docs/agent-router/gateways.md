@@ -15,12 +15,11 @@ Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway)
 
 | Tab | What it holds |
 |---|---|
-| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Resources** tab sets the CPU, the memory and the number of instances, its **Autoscaling** tab their lowest and highest number |
+| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Access** tab holds the token asked and the [models each scope opens](/agent-router/access), its **Resources** tab sets the CPU, the memory and the number of instances, its **Autoscaling** tab their lowest and highest number |
 | **Models** | The [models](/agent-router/models) of the gateway |
 | **Tools** | Its [tool servers](/agent-router/tool-servers) |
-| **Access** | The token asked, and the [models each scope opens](/agent-router/access) |
 | **Dashboard** | Charts of the [requests, the models and the tools](/agent-router/metrics) |
-| **Endpoints** | Access points and domains |
+| **Access Points** | The ports, the domains and the certificates the gateway answers on |
 
 ## Settings of a gateway
 
@@ -45,7 +44,7 @@ a k3s cluster included.
 
 ## Access points
 
-A gateway starts with one access point, HTTP on port 80. Others are added in its **Endpoints** tab,
+A gateway starts with one access point, HTTP on port 80. Others are added in its **Access Points** tab,
 such as HTTPS on 443 with a domain and a [certificate](/config-sources/templates#tls-certificate).
 The HTTP access point on port 80 stays the first of the list and cannot be removed.
 
