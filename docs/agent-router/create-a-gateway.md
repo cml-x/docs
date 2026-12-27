@@ -37,9 +37,10 @@ request in the OpenAI format.
    **Provider key**.
    **New secret** creates the configuration that holds the key, and **Make available** opens an existing one
    to the environment.
-5. **First model.** In **Model name**, type the name your applications will send, such as
-   `assistant`. Fill **Name at the provider** when the provider knows the model under another name,
-   such as `gpt-4o-mini`.
+5. **First model.** In **Name used by your applications**, type the name they will send, such as
+   `assistant`. Fill **Model at the provider** when the provider knows the model under another name,
+   such as `gpt-4o-mini`. In the lists of the console, the model takes the first name, with a number
+   when it is already in use.
 6. **Review.** Check the summary, then click **Create and deploy**.
 
 **Provider** and **First model** can be skipped. A provider is then added from **Providers**, and a

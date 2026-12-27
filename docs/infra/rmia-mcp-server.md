@@ -222,8 +222,9 @@ one waits for another build to finish.
 These tools read what RMIA Observe keeps of one object, over the last 24 hours unless `since` says
 otherwise, 7 days at most. They take a `kind`: `integration`, `api-gateway`, `ai-gateway` or
 `stream-cluster`; a messaging cluster has no traces. The lines of an AI gateway give the model, the provider
-that answered and the tokens, or the tool server and its tool, never the question nor the answer. Passwords, tokens and keys found in a line are replaced by
-`***`. On the hosted server, a user has 60 of these readings a minute.
+that answered and the tokens, or the tool server and its tool, never the question nor the answer. A call
+that failed names no provider. Passwords, tokens and keys found in a line are replaced by `***`. On the
+hosted server, a user has 60 of these readings a minute.
 
 | Tool | What it does | Effect |
 |---|---|---|

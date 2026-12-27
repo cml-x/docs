@@ -57,7 +57,7 @@ lowercase, and `service_name` holds the name of the gateway. Beside the usual fi
 |---|---|
 | `gen_ai_request_model` | The model asked for |
 | `gen_ai_response_model` | The model the provider says it used |
-| `gen_ai_backend` | The provider that answered |
+| `gen_ai_backend` | The provider that answered, or `-` when the call failed |
 | `gen_ai_usage_input_tokens`, `gen_ai_usage_output_tokens`, `gen_ai_usage_total_tokens` | The tokens of the request |
 
 ## Prompts and Answers
