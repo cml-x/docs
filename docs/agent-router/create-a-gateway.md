@@ -26,7 +26,8 @@ request in the OpenAI format.
 
 1. Choose the environment at the top of the page, open **Agent Router › AI Gateways** and click
    **New AI gateway**.
-2. **Gateway.** Give the name of the gateway, which cannot be changed later, and its **Exposure Mode**.
+2. **Gateway.** Give an **Alias**, the name shown in the console, and the **Exposure Mode**. The name of the
+   gateway, such as `ai-gateway-4f7k2q`, is generated and cannot be changed. The metrics, the logs and the CLI use it.
    A public gateway also asks for the **Cloud Provider** of the cluster.
 
 {/* screenshot: ai-gateway-create-access */}

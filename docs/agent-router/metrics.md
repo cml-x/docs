@@ -40,7 +40,7 @@ Tokens per model and per type over a day:
 
 ```promql
 sum by (gen_ai_original_model, gen_ai_token_type) (
-  increase(gen_ai_client_token_usage_sum{service_name="ai"}[1d])
+  increase(gen_ai_client_token_usage_sum{service_name="ai-gateway-4f7k2q"}[1d])
 )
 ```
 
