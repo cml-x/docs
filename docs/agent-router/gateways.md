@@ -15,7 +15,7 @@ Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway)
 
 | Tab | What it holds |
 |---|---|
-| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Access** tab holds the token asked and the [models each scope opens](/agent-router/access), its **Resources** tab sets the CPU, the memory and the number of instances, its **Autoscaling** tab their lowest and highest number |
+| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Access** tab holds the token asked and the [models each scope opens](/agent-router/access), its **Domains** tab, on a public gateway, the domains it answers on, its **Resources** tab sets the CPU, the memory and the number of instances, its **Autoscaling** tab their lowest and highest number |
 | **Models** | The [models](/agent-router/models) of the gateway |
 | **Tools** | Its [tool servers](/agent-router/tool-servers) |
 | **Dashboard** | Charts of the [requests, the models and the tools](/agent-router/metrics) |
@@ -47,6 +47,10 @@ a k3s cluster included.
 A gateway starts with one access point, HTTP on port 80. Others are added in its **Access Points** tab,
 such as HTTPS on 443 with a domain and a [certificate](/config-sources/templates#tls-certificate).
 The HTTP access point on port 80 stays the first of the list and cannot be removed.
+
+A domain is first registered in the **Domains** tab of the overview, on a public gateway, and is then offered
+to its access points. The tab gives the DNS record to create at the registrar, with the public address
+of the gateway. The [rules on domains](/api-manager/domains#limits-and-constraints) are those of an API gateway.
 
 ## Instances
 
