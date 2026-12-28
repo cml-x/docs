@@ -113,6 +113,16 @@ Tested against OpenLDAP.
 Both were tested with the Snowflake JDBC driver against fakesnow, an emulator that runs the
 Snowflake SQL dialect on DuckDB, not against a Snowflake account.
 
+## AI and agents
+
+| Template | What it does | Patterns | Systems | In practice |
+|---|---|---|---|---|
+| [MCP Tool Server over an HTTPS Backend](/projects/templates/mcp-tools-over-https)<br/>`mcp-tools-over-https` | Gives AI agents tools that read a system over HTTPS | one route per tool with typed arguments, argument check before the call, JSONata model made for the agent | MCP, HTTPS backend | [Use cases](/projects/templates/mcp-tools-over-https#enterprise-use-cases) |
+| [Assistant API over an AI Gateway with MCP Tools](/projects/templates/assistant-api-with-mcp-tools)<br/>`assistant-api-with-mcp-tools` | Answers a question with a model that reads your systems through tools | question validated before the model, tool rounds run by the model call, bounded tokens and rounds, failures answered as one status | AI gateway, MCP | [Use cases](/projects/templates/assistant-api-with-mcp-tools#enterprise-use-cases) |
+
+The two work together: the first serves the tools the second gives to its model. The assistant
+was tested against a model simulator, not against a hosted model.
+
 ## What a template expects
 
 | Template | Secrets, given to the integration as | Storage | Replicas |
@@ -135,6 +145,8 @@ Snowflake SQL dialect on DuckDB, not against a Snowflake account.
 | `hr-to-ldap-provisioning` | `LDAP_BIND_PASSWORD` | — | one |
 | `kafka-to-snowflake` | the Snowflake private key, as a mounted file | — | up to the partitions |
 | `snowflake-to-salesforce` | the Snowflake private key, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` | — | one |
+| `mcp-tools-over-https` | — | — | one |
+| `assistant-api-with-mcp-tools` | `MODEL_KEY` | — | two or more |
 
 The other templates need no secret of their own; the credentials of their target systems, when
 there are some, are stored in Secret Manager and read as properties. Addresses, topics, buckets

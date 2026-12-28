@@ -503,6 +503,15 @@ const sidebars: SidebarsConfig = {
                     "projects/templates/kafka-to-snowflake",
                     "projects/templates/snowflake-to-salesforce"
                   ]
+                },
+                {
+                  "type": "category",
+                  "label": "AI and agents",
+                  "collapsed": true,
+                  "items": [
+                    "projects/templates/mcp-tools-over-https",
+                    "projects/templates/assistant-api-with-mcp-tools"
+                  ]
                 }
               ]
             }
