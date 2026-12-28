@@ -14,7 +14,7 @@ Rationale: [What an API instance decides](/api-manager/getting-start#what-an-api
 
 Open **API Manager**, go to **Gateways**, open the gateway the API is published on, then its
 **API Instances** menu, and create one. The gateway is already chosen, so only its access point
-is asked for. The **Gateways** page also lists the API instances of every gateway, under the gallery.
+is asked for.
 
 An API instance created before the gateways had this menu is still published on its gateway, but
 is missing from the list. The gateway says how many are in that case, and **List them here** adds

@@ -27,7 +27,7 @@ For requests that are safe to repeat. These are reads, and writes that your serv
 
 {/* screenshot: api-manager-policy-tasks-retry */}
 
-1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways**, open the gateway, then the API in its **API Instances** menu. To cover everything published on the gateway instead, stay on the gateway.
 2. Open its **Backend traffic** policies and add the rule **retry**.
 3. In **Max Retries**, give how many times a failed request is sent again.
 4. In **Retry On**, list what triggers a retry, such as `5xx`, `gateway-error`, `reset`, `connect-failure`.

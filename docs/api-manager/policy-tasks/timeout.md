@@ -27,7 +27,7 @@ Always, on an API in production. Without a timeout, a slow service holds connect
 
 {/* screenshot: api-manager-policy-tasks-timeout */}
 
-1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways**, open the gateway, then the API in its **API Instances** menu. To cover everything published on the gateway instead, stay on the gateway.
 2. Open its **Backend traffic** policies and add the rule **timeout**.
 3. In **Request Timeout**, give the longest a whole request may take, such as `30s`.
 4. Optionally give a **Connect Timeout** and an **Idle Timeout**.

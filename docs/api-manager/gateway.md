@@ -14,8 +14,8 @@ Rationale: [What a gateway is for](/api-manager/getting-start#what-a-gateway-is-
 ## Create a gateway
 
 Open **API Manager**, go to **Gateways**. The page shows the gateways of the environment as
-cards, each with its state, and under them the list of the API instances. A card opens the page
-of its gateway.
+cards, each with its state. A card opens the page of its gateway, where the **API Instances** menu
+lists what is published on it.
 
 Create a gateway from the last card. Its name is generated and cannot be changed; the alias is
 the name you give it. Two more things are asked for.

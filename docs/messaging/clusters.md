@@ -7,8 +7,8 @@ A **broker** is a set of Event Streams servers behind one Kafka bootstrap addres
 [environment](/infra/environments). It is deployed as a `Cluster` resource of `cms.camelx.io/v1alpha1`,
 run by the [operator of the environment](/infra/event-streams).
 
-The console lists brokers under **Event Streams › Brokers**, as cards, with the topics of the
-environment listed under them.
+The console lists brokers under **Event Streams › Brokers**, as cards. The topics of a
+broker are in its **Topics** tab.
 
 Procedure: [Create a Kafka Broker](/messaging/create-cluster).
 

@@ -28,7 +28,7 @@ When instances are not interchangeable (a session kept in memory) or when reques
 
 {/* screenshot: api-manager-policy-tasks-load-balancing */}
 
-1. In **API Manager**, go to **API Gateways** and open the API in the list of API instances. To cover everything published on a gateway instead, open the gateway.
+1. In **API Manager**, go to **API Gateways**, open the gateway, then the API in its **API Instances** menu. To cover everything published on the gateway instead, stay on the gateway.
 2. Open its **Backend traffic** policies and add the rule **load balancing**.
 3. In **Algorithm**, choose how requests are spread.
 4. Turn **Session Persistence** on to keep a client on the same instance.

@@ -5,7 +5,7 @@ sidebar_position: 6
 
 An **AI gateway** is an address of an [environment](/infra/environments) where applications ask for
 models and agents reach MCP servers. The console lists the gateways under **Agent Router › AI
-Gateways**, as cards, with the models of the environment under them.
+Gateways**, as cards. The models of a gateway are in its **Models** tab.
 
 Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway).
 
