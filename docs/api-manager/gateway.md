@@ -130,6 +130,20 @@ Once created, a gateway is tuned through its settings.
 | [**Autoscaling**](/api-manager/gateway-settings/autoscaling) | Add instances when CPU use rises above a target, and remove them when it falls. | 2 to 10 instances, at 80% CPU |
 | **Shutdown** | How long an instance waits for the connections in progress before stopping. | — |
 
+## When a gateway has no room to start
+
+A gateway shows **Update waiting for room** when its environment has reached its limits and refuses the instances
+of the last update. The previous version keeps answering. Undeploy what is no longer used in the environment,
+or ask for more room, and the update goes on by itself. **Waiting for room** means that some instances, or all
+of them, could not start for the same reason. **Usage and limits**, on the page of the environment, shows what is
+used and the limits.
+
+**Update not finished**, **Not started** and **Instances missing** mean that instances could not start for another
+reason. Apply the changes again, then contact support if the state stays.
+
+In the list of gateways, a gateway with no instance at all reads **Unhealthy** or **In progress**. Its overview gives
+the cause.
+
 ## Routes attached to a gateway
 
 - [API Instances](/api-manager/api-instances): your APIs, each on an access point. The

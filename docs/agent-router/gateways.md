@@ -82,7 +82,13 @@ tabs of the overview.
 | **Healthy** | The gateway takes requests | — |
 | **In progress** | A deployment is under way | Wait for it to settle |
 | **Unhealthy**, **Failed** | The gateway does not work, for example because an access point is refused | Read the cause, shown when you point at the state, and correct it |
+| **Update waiting for room** | The environment has reached its limits and refuses the new instances. The previous version keeps answering | Undeploy what is no longer used there, or ask for more room. The update then goes on by itself |
+| **Waiting for room** | Some instances, or all of them, have no room to start | The same |
+| **Update not finished**, **Not started**, **Instances missing** | Instances could not start, for another reason than room | Apply the changes again, then contact support if the state stays |
 | **Not deployed** | It exists in the console and not in this environment | Click **Apply changes** |
+
+In the list of gateways, a gateway with no instance at all reads **Unhealthy** or **In progress**. Its overview gives
+the cause.
 
 A gateway may be healthy and have no model. It then answers every request with an error.
 
