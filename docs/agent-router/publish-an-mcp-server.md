@@ -70,7 +70,9 @@ refused.
 - As soon as one right exists, a tool named in none of them is refused.
 - A tool server and a provider of the same environment cannot have the same name. The second one
   stays blocked.
-- The first tool server of a gateway that has no model yet restarts the gateway.
+- The name of a gateway followed by `-base`, such as `ai-base` for the gateway `ai`, is kept for the platform.
+  A tool server with that name is not deployed.
+- A tool server just created can answer `500` for a few seconds. Try again before you look for a cause.
 
 ## See also
 

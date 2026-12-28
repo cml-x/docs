@@ -104,9 +104,11 @@ Deletion stays on the page of the object.
 
 ## What restarts a gateway
 
-Adding the first model or tool server, and removing the last one, restart the instances. The calls in progress
-are cut, so an application should send them again. The following models and tool servers are added
-and changed without a restart.
+Changing the CPU or the memory of the gateway, or recycling it, replaces its instances. Models and tool servers
+are added, changed and removed without a restart, the first and the last included.
+
+A gateway last applied before December 29, 2026 may still restart when it receives its first model or tool server, or
+loses its last one, and the calls in progress are cut. It stops doing so once it is applied again.
 
 ## Deletion
 

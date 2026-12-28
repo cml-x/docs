@@ -98,8 +98,8 @@ A token expires, so the application asks for a new one before the end of its val
 
 - A gateway starts with one access point, HTTP on port 80. Add an HTTPS access point with a domain
   and a certificate in its **Access Points** tab before sending tokens to it from outside the platform.
-- The first model or tool server of a gateway, and the removal of the last one, restart it. Calls in
-  progress are cut.
+- Models and tool servers are added and removed without a restart of the gateway. A gateway last applied
+  before December 29, 2026 can be an [exception](/agent-router/gateways#what-restarts-a-gateway).
 - A gateway without a model answers with an error.
 - An answer, streaming included, is given 60 seconds. A longer time is set on the
   [model](/agent-router/models#time-limits).
