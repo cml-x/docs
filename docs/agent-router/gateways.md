@@ -85,6 +85,22 @@ tabs of the overview.
 
 A gateway may be healthy and have no model. It then answers every request with an error.
 
+## Deployment and revisions
+
+The revision shown in the first block of a gateway, a provider, a model or a tool server opens its
+deployment page.
+
+| Tab | What it holds |
+|---|---|
+| **Overview** | The deployment in progress and the revisions, with **Rollback** to return to an earlier one |
+| **Components** | What the deployment is made of |
+| **Services** | The addresses it opens inside the environment |
+| **Instances** | The instances that run |
+| **Policies** | The policies attached to it |
+
+A rollback concerns this object only: the other objects of the gateway keep their own revisions.
+Deletion stays on the page of the object.
+
 ## What restarts a gateway
 
 Adding the first model or tool server, and removing the last one, restart the instances. The calls in progress
