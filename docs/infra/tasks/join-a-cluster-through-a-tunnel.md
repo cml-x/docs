@@ -29,6 +29,10 @@ Both ways give the same runtime plane, with the same targets, environments and b
 | What the platform holds | the kubeconfig | a token of a service account of the cluster, valid 30 days, which it renews through the tunnel |
 | Installed on the cluster | nothing but the base | an agent, then the base |
 
+The console and the CLI tell how a registered cluster is connected. The card and the page of the
+cluster show **Direct** or **Tunnel**, `rmia cluster list` has a `CONNECTION` column, and
+`rmia cluster status` starts with the same line.
+
 ## Prerequisites
 
 - The CLI installed and signed in, with a business unit chosen:
