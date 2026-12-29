@@ -68,11 +68,18 @@ On a server of your own (VPS, EC2 instance, VM), the [rmia CLI](/infra/rmia-cli)
 over SSH and registers the cluster in two commands. See
 [Install k3s on a Server and Register It as a Runtime Plane](/infra/tasks/register-a-k3s-cluster).
 
+A cluster the platform cannot reach, or whose kubeconfig must stay with you, joins by itself: it
+registers and opens a tunnel to the platform, on outgoing connections only. See
+[Join a Cluster to the Platform through an Outbound Tunnel](/infra/tasks/join-a-cluster-through-a-tunnel).
+
 ### Requirements
 
-- A Kubernetes API reachable from the control plane.
+- A Kubernetes API reachable from the control plane, or, for a cluster that joins by itself,
+  outgoing TLS connections from the cluster to the registration and tunnel addresses of the
+  platform.
 - A kubeconfig whose identity may create namespaces, CRDs and cluster-wide roles, which the base
-  needs, and the resources of the environment services.
+  needs, and the resources of the environment services. A cluster that joins by itself gives the
+  platform a service account with those rights instead.
 - Outbound HTTPS access from the cluster to the platform, to read the configurations and to send
   the logs, metrics and traces.
 - Outbound access from the cluster to the container registry and the Maven repositories the

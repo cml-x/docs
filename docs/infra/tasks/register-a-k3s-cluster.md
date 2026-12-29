@@ -7,6 +7,9 @@ Install a single-node k3s on a server you rent or own, then register it with the
 [runtime plane](/infra/runtime-planes) of your business unit, or of your whole organization, so
 that targets and environments can be created on it.
 
+When the platform cannot reach the server, or when its kubeconfig must stay with you, see
+[Join a Cluster to the Platform through an Outbound Tunnel](/infra/tasks/join-a-cluster-through-a-tunnel).
+
 ## Use cases
 
 - Run environments on a VPS, an EC2 instance or a VM of your data center, with the same console as
@@ -116,6 +119,7 @@ organization, who also upgrades its base and removes it.
 
 ## Related pages
 
+- [Join a Cluster to the Platform through an Outbound Tunnel](/infra/tasks/join-a-cluster-through-a-tunnel)
 - [Check, Upgrade or Remove a Registered Cluster](/infra/tasks/check-upgrade-or-remove-a-cluster)
 - [Add a k3s Agent Node over WireGuard](/infra/tasks/add-a-k3s-node)
 - [Runtime Planes and BYOC](/infra/runtime-planes)

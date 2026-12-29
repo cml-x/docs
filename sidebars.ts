@@ -155,6 +155,7 @@ const sidebars: SidebarsConfig = {
           "collapsed": true,
           "items": [
             "infra/tasks/register-a-k3s-cluster",
+            "infra/tasks/join-a-cluster-through-a-tunnel",
             "infra/tasks/add-a-k3s-node",
             "infra/tasks/check-upgrade-or-remove-a-cluster",
             "infra/tasks/install-the-remote-side-of-a-private-link"

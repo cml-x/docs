@@ -164,6 +164,7 @@ walks through them.
 | `rmia remote list` | Lists the servers known on this workstation, with their user and key, the current one marked `*` |
 | `rmia remote kubectl <arguments>` | Runs `kubectl` on the current server, or on the one of `--host`, over SSH, such as `rmia remote kubectl get node` |
 | `rmia cluster create` | Registers a cluster with the platform: a k3s installed with `rmia`, or an existing Kubernetes with `--kubeconfig` |
+| `rmia cluster join` | Makes a cluster register by itself and open a tunnel to the platform, over SSH on a k3s server or with `--kubeconfig`: no port opened to the platform, no kubeconfig sent. `--cancel` gives up a join that did not end |
 | `rmia cluster status <name>` | Tells whether the cluster has what it needs to run environments, component by component |
 | `rmia cluster upgrade <name>` | Installs the base of the cluster, brings it to the versions of the platform, or tries again after a failure |
 | `rmia cluster delete` | Removes a cluster from the platform, with `--yes`; k3s and what runs on it stay on the servers |
