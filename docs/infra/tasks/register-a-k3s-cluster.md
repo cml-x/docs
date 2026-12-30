@@ -76,9 +76,10 @@ workstation; the hub does it when the cluster is registered.
      --provider ovh --region eu-west
    ```
 
-   The card of the cluster in the console shows its region with a flag. Start `--region` with the
-   two-letter code of the country (`fr-par`, `de`, `us-east-1`), or with `eu` for the flag of
-   Europe. A region named otherwise is shown without a flag.
+   The card of the cluster in the console shows its region with a flag. The platform knows the
+   region codes of AWS, so `eu-west-3` is shown as "Europe (Paris)" with the French flag. For a region
+   of your own, start with the two-letter code of the country, such as `fr-par`. Any other name is
+   shown without a flag.
 
    The platform checks your rights on the business unit, sets the labels `rmia.io/org` and
    `rmia.io/business-unit` itself, and the hub joins the cluster on port 6443. If the port is
