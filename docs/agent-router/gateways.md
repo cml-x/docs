@@ -15,7 +15,7 @@ Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway)
 
 | Tab | What it holds |
 |---|---|
-| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Access** tab holds the token asked and the [models each scope opens](/agent-router/access), its **Domains** tab, on a public gateway, the domains it answers on, its **Resources** tab sets the CPU, the memory and the number of instances, its **Autoscaling** tab their lowest and highest number |
+| **Overview** | The address, the state, who may call, the listeners, the instances and a request to copy. Its **Access** tab holds the token asked and the [models each scope opens](/agent-router/access), its **Domains** tab, on a public gateway, the domains it answers on, its **Resources** tab sets the CPU, the memory and the number of instances, its **Scaling** tab their lowest and highest number |
 | **Dashboard** | Charts of the [requests, the models and the tools](/agent-router/metrics) |
 | **Models** | The [models](/agent-router/models) of the gateway |
 | **Tools** | Its [tool servers](/agent-router/tool-servers) |
@@ -62,9 +62,9 @@ of the gateway. The [rules on domains](/api-manager/domains#limits-and-constrain
 | Memory of each instance | 128Mi reserved, 256Mi at most |
 
 Each instance also runs the process that reads the requests and counts the tokens, with the same
-reservation and the same limits, which cannot be changed. The number of instances, their resources
-and [autoscaling](/api-manager/gateway-settings/autoscaling) are set in the **Resources** and **Autoscaling**
-tabs of the overview.
+reservation and the same limits, which cannot be changed. The CPU and memory are set in the
+**Resources** tab of the overview, and the number of instances, fixed or
+[following the load](/api-manager/gateway-settings/autoscaling), in its **Scaling** tab.
 
 ## Limits
 

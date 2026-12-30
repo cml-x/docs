@@ -171,7 +171,7 @@ forms of the platform, not from the screens.
 
 | ID | After | Screen | How to reach it | Status |
 |---|---|---|---|---|
-| `gateway-settings-autoscaling` | Procedure | The Autoscaling tab of a gateway, with its defaults | API Manager > API Gateways > a gateway > Overview > Autoscaling | to do |
+| `gateway-settings-autoscaling` | Procedure | The Scaling tab of a gateway, with autoscaling on | API Manager > API Gateways > a gateway > Overview > Scaling | to do |
 
 ### `docs/api-manager/gateway-settings/resources.md`
 
