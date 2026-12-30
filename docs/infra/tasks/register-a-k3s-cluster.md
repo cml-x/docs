@@ -76,6 +76,10 @@ workstation; the hub does it when the cluster is registered.
      --provider ovh --region eu-west
    ```
 
+   The card of the cluster in the console shows its region, and the logo of its provider when there
+   is one (`ovh`, `aws`, `azure`, `gcp`, `hetzner`, `scaleway`,
+   `digitalocean`, `akamai`, `vultr` or `ibm`). Write `onprem` for your own servers.
+
    The platform checks your rights on the business unit, sets the labels `rmia.io/org` and
    `rmia.io/business-unit` itself, and the hub joins the cluster on port 6443. If the port is
    closed to the hub, the error shows here.
