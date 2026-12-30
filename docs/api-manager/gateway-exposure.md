@@ -67,7 +67,7 @@ keep an address inside the cluster (`ClusterIP`). The gateway is marked
 | Access point | Traefik route | Where TLS ends | Address of an API |
 |---|---|---|---|
 | HTTPS or TLS with a fixed domain | `IngressRouteTCP` on `HostSNI`, TLS passed through | At the gateway | `https://api.example.com/<environment>/<name>` |
-| HTTPS or TLS with a wildcard domain | `IngressRouteTCP` on `HostSNIRegexp`, TLS passed through | At the gateway | `https://<name>-<environment>.example.com` |
+| HTTPS or TLS with a wildcard domain | `IngressRouteTCP` on `HostSNIRegexp` for the access point, and one on `HostSNI` for the name of each API, TLS passed through | At the gateway | `https://<name>-<environment>.example.com` |
 | HTTP without domain | `IngressRoute` on the path of each API | At Traefik | `https://<platform>/<business unit>/<environment>/<name>` |
 
 Callers always use port 443, whatever the port of the access point, because Traefik forwards to that
@@ -84,8 +84,11 @@ Points to know:
   name of the platform (a `TLSStore` named `default`), and tell callers to use that name. For
   APIs open to partners, prefer an HTTPS access point with a domain. The certificate is then the
   one you chose for the gateway.
-- **A domain belongs to one gateway.** Two gateways that publish the same name on Traefik
-  compete for it. Register each domain on a single gateway.
+- **A fixed domain belongs to one gateway.** Two gateways that publish the same name on Traefik
+  compete for it. Register each fixed domain on a single gateway.
+- **Gateways can share a wildcard domain.** Each API published under it has a Traefik route on
+  its own name, which leads to its gateway and is read before any wildcard. A name under the
+  wildcard that no API holds reaches one of the gateways, and gets a 404 from it.
 - **A domain served by a gateway stays out of any CDN proxy.** A CDN that ends TLS (Cloudflare in
   proxied mode, for example) hides the name from Traefik and takes TLS away from the gateway.
   Create its record in DNS-only mode.
