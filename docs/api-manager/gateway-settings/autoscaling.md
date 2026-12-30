@@ -48,15 +48,18 @@ average. Raising **CPU Request** in Resources makes the gateway grow later.
 | **Autoscaling** | Lets the number of instances follow their load. The fields below appear once it is on. | Off |
 | **Min Replicas** | The number of instances kept running at all times. At least 1. | 2 |
 | **Max Replicas** | The most instances the gateway may grow to. At least 1. | 10 |
-| **CPU Target (%)** | The average CPU use, in percent of the reserved CPU, above which instances are added. From 1 to 100. | 80 |
-| **Memory Target (%)** | The same on memory, in percent of the reserved memory. Left empty, memory does not count. | Empty |
+| **CPU Target (%)** | The average CPU use, in percent of the reserved CPU, above which instances are added. With **No target**, CPU does not count. | 80 |
+| **Memory Target (%)** | The same on memory, in percent of the reserved memory. With **No target**, memory does not count. | 80 |
 | **Scale-down Stabilization** | The seconds the load must stay low before an instance is removed. | 300 |
 
 ## Behavior and limits
 
 - With autoscaling on, **Replicas** is no longer used, and the gateway runs between **Min Replicas**
   and **Max Replicas**.
-- With both targets set, instances are added as soon as one of the two is exceeded.
+- With both targets set, instances are added as soon as one of the two is exceeded. With neither,
+  the gateway follows its CPU at 80%.
+- A gateway seldom gives memory back, so the instances added for it may stay. Choose **No target**
+  to follow the CPU only.
 - **Max Replicas** is a ceiling on cost as well, since each instance takes its reserved CPU and memory.
 - A short waiting time on bursty traffic makes the gateway add and remove instances over and over;
   keep a few minutes.
