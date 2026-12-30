@@ -76,9 +76,9 @@ workstation; the hub does it when the cluster is registered.
      --provider ovh --region eu-west
    ```
 
-   The card of the cluster in the console shows its region, and the logo of its provider when there
-   is one (`ovh`, `aws`, `azure`, `gcp`, `hetzner`, `scaleway`,
-   `digitalocean`, `akamai`, `vultr` or `ibm`). Write `onprem` for your own servers.
+   The card of the cluster in the console shows its region with a flag. Start `--region` with the
+   two-letter code of the country (`fr-par`, `de`, `us-east-1`), or with `eu` for the flag of
+   Europe. A region named otherwise is shown without a flag.
 
    The platform checks your rights on the business unit, sets the labels `rmia.io/org` and
    `rmia.io/business-unit` itself, and the hub joins the cluster on port 6443. If the port is
