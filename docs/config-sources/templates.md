@@ -34,6 +34,8 @@ The table lists the templates by who consumes the configuration; the sections be
 | [Resources File](#resources-file) | One or several files | Integrations |
 | [Secure Resources File](#secure-resources-file) | One or several sensitive files | Integrations, the registry of an environment |
 | [Git Repository Credentials](#git-repository-credentials) | Access to a private Git repository | Integrations built from a private repository |
+| [SSH Key](#ssh-key) | A user name and its SSH private key | What reads the Secret by its name, for an SFTP server or a host that signs in with a key |
+| [Database Connection](#database-connection) | The JDBC address of a database, a user name and its password | What reads the Secret by its name |
 | [Image Registry](#image-registry) | Access to a container registry | RMIA Integration Engine |
 | [Maven Settings](#maven-settings) | Maven `settings.xml` | RMIA Integration Engine |
 | [TLS Certificate](#tls-certificate) | A certificate, its private key and its authority | Gateways, messaging brokers, the Kafka log destination |
@@ -115,6 +117,34 @@ Access to a private Git repository, for integrations built from it.
 | **Repository URL** | Such as `https://github.com/org/repo` or `git@github.com:org/repo.git` |
 | **Access Token** | Issued by the provider |
 | **Username**, **Email** | Optional; needed by some providers |
+
+### SSH Key
+
+A user name and its SSH private key, for an SFTP server or any host that signs in with a key.
+
+| Field | What it is |
+|---|---|
+| **Username** | The account on the server |
+| **Private Key** | The private key, in OpenSSH or PEM format |
+| **Passphrase** | Optional; only when the private key is protected by one |
+| **Known Hosts** | Optional; the public keys of the servers, one `known_hosts` line each, so that the connection is made only to them |
+
+In each environment the configuration is made available to, the Secret of its name holds
+`username`, `ssh-privatekey`, `passphrase` and `known_hosts`. The last two are empty when the
+fields are left empty. No setting of the console offers this template in a list yet.
+
+### Database Connection
+
+The address of a database reached by JDBC, with the user name and password that sign in to it.
+
+| Field | What it is |
+|---|---|
+| **JDBC URL** | Such as `jdbc:postgresql://db.example.com:5432/orders` |
+| **Username** | The account on the database |
+| **Password** | Its password |
+
+The Secret of its name holds `url`, `username` and `password`. As with an SSH Key, no setting of
+the console offers this template in a list yet.
 
 ## For the environment
 
