@@ -30,7 +30,7 @@ A `URLRewrite` filter on the route.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `hostname` | — | Host name set on the forwarded request, such as `backend.internal` |
+| `hostname` | The host name of the upstream, or the one the caller used for a service of the platform | Host name set on the forwarded request, such as `backend.internal` |
 | `path` | — | The new path |
 | `pathType` | `ReplaceFullPath` | `ReplaceFullPath`: the whole path. `ReplacePrefixMatch`: only the matched prefix |
 

@@ -39,11 +39,13 @@ When an API is published under a path the service does not know, or when the ser
 |---|---|---|
 | **New Path** | The path the request is forwarded with, such as `/api/v2`. | — |
 | **Path Rewrite Mode** | **Replace full path**, or **Replace matched prefix only**. | Replace full path |
-| **New Hostname** | The host name the request is forwarded with, such as `backend.internal`. | — |
+| **New Hostname** | The host name the request is forwarded with, such as `backend.internal`. | For an upstream, its own host name. For a service of the platform, the one the caller used. |
 
 ## Behavior and limits
 
 - An API published on a path of the gateway already has its prefix removed by default. This setting is for anything beyond that.
+- A **New Hostname** given alone leaves the path as it was.
+- An API that calls an upstream already sends the host name of that upstream. Give a **New Hostname** only when the upstream expects another one.
 
 ## See also
 
