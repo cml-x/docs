@@ -130,11 +130,11 @@ Once created, a gateway is tuned through its settings.
 | [**Scaling**](/api-manager/gateway-settings/autoscaling) | Number of instances: fixed, or following their load. | 2 instances; once autoscaling is on, 2 to 10 at 80% CPU |
 | **Shutdown** | How long an instance waits for the connections in progress before stopping. | — |
 
-## When a gateway has no room to start
+## When an environment lacks the capacity for a gateway
 
-A gateway shows **Update waiting for room** when its environment has reached its limits and refuses the instances
+A gateway shows **Update waiting for capacity** when its environment has reached its CPU or memory limit and refuses the instances
 of the last update. The previous version keeps answering. Undeploy what is no longer used in the environment,
-or ask for more room, and the update goes on by itself. **Waiting for room** means that some instances, or all
+or ask for a higher limit, and the deployment resumes by itself. **Waiting for capacity** means that some instances, or all
 of them, could not start for the same reason. **Usage and limits**, on the page of the environment, shows what is
 used and the limits.
 

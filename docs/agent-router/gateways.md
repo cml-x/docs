@@ -82,9 +82,9 @@ reservation and the same limits, which cannot be changed. The CPU and memory are
 | **Healthy** | The gateway takes requests | — |
 | **In progress** | A deployment is under way | Wait for it to settle |
 | **Unhealthy**, **Failed** | The gateway does not work, for example because an access point is refused | Read the cause, shown when you point at the state, and correct it |
-| **Update waiting for room** | The environment has reached its limits and refuses the new instances. The previous version keeps answering | Undeploy what is no longer used there, or ask for more room. The update then goes on by itself |
-| **Waiting for room** | Some instances, or all of them, have no room to start | The same |
-| **Update not finished**, **Not started**, **Instances missing** | Instances could not start, for another reason than room | Apply the changes again, then contact support if the state stays |
+| **Update waiting for capacity** | The environment has reached its CPU or memory limit and refuses the new instances. The previous version keeps answering | Undeploy what is no longer used there, or ask for a higher limit. The deployment then resumes by itself |
+| **Waiting for capacity** | Some instances, or all of them, cannot start for the same reason | The same |
+| **Update not finished**, **Not started**, **Instances missing** | Instances could not start, for another reason than the limits of the environment | Apply the changes again, then contact support if the state stays |
 | **Not deployed** | It exists in the console and not in this environment | Click **Apply changes** |
 
 In the list of gateways, a gateway with no instance at all reads **Unhealthy** or **In progress**. Its overview gives
