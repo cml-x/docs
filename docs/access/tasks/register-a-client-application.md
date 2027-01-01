@@ -50,7 +50,7 @@ The type is fixed once the application is created.
 
 ## Settings applied at creation
 
-Every application starts with these settings. Its page shows them, and the console does not change them.
+Every application is created with these settings. The console does not show or change them afterwards.
 
 | Setting | Value | Effect |
 |---|---|---|
