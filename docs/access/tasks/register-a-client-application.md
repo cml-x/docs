@@ -35,9 +35,9 @@ A program that calls the platform API without a person uses a [service account](
 
 | Type | Where sign-in is handled | Authentication |
 |---|---|---|
-| **Web application** | On your server | Secret in the header, secret in the body, or PKCE |
 | **Single-page application** | In the browser | PKCE, without a secret |
 | **Mobile or desktop application** | On the user's device | PKCE, without a secret |
+| **Web application** | On your server | Secret in the header, secret in the body, or PKCE |
 
 The type is fixed once the application is created.
 
