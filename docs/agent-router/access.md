@@ -13,16 +13,24 @@ Procedure: [Require a Token on an AI Gateway](/agent-router/require-a-token).
 | Choice | Who is accepted | Fields |
 |---|---|---|
 | **Anyone who reaches it** | Everyone, without a check | — |
-| **Callers with a token from an auth gateway** | The clients of an [auth gateway](/auth/auth-gateway) of the platform | The auth gateway |
+| **Callers with a token from a client application** | The users who sign in with a [client application](/access/tasks/register-a-client-application) of the business unit | The client application |
 | **Callers with a token from another identity provider** | The holders of a JWT of that provider | **Issuer**, exactly as in the tokens, and **Address of its keys** |
 
 :::danger[Without a token, every answer is billed for anyone]
-The console keeps a red warning on the card and on the page of such a gateway. An internal gateway without a
+The console keeps a warning on the card and on the page of such a gateway. An internal gateway without a
 token is open to everything that runs inside the platform.
 :::
 
 **Accepted audiences** limits the tokens to those issued for this gateway. Left empty, the audience
-is not checked.
+is not checked. With a client application, its client ID is always among the accepted audiences.
+
+:::note[What the token of a client application carries]
+It names every client application of its business unit as an audience, so the tokens of the others are
+accepted too. It holds no scope: a right per model or per tool refuses it. To separate callers by
+scope, choose another identity provider.
+:::
+
+A gateway or a tool server already set on an [auth gateway](/auth/auth-gateway) keeps that setting.
 
 The token is sent in the header `Authorization: Bearer <token>`. It covers the models, the list of
 models and the tools, except where a tool server asks for its own.
@@ -47,13 +55,13 @@ Rights without a token are refused at deployment. The console shows them only on
 | Setting of the [tool server](/agent-router/tool-servers) | What an agent presents |
 |---|---|
 | **Same as the gateway** | What the gateway asks for |
-| **Its own token**, from an auth gateway or from another identity provider | A token of that issuer, in place of the one of the gateway, on this path only |
+| **Its own token**, from a client application or from another identity provider | A token of that issuer, in place of the one of the gateway, on this path only |
 
 With a token of its own, a tool server takes these fields:
 
 | Field | What it does |
 |---|---|
-| **Auth gateway**, or **Issuer** and **Address of its keys** | Who issues the tokens accepted on this path |
+| **Client application**, or **Issuer** and **Address of its keys** | Who issues the tokens accepted on this path |
 | **Accepted audiences** | As on the gateway |
 | **Public address** | The address agents connect to, path included, such as `https://ai.example.com/mcp/erp`. An agent reads there which issuer to ask for a token |
 | **Rights per tool** | The tools each scope opens |

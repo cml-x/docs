@@ -14,7 +14,8 @@ Refuse the requests that carry no valid token, then decide which models each cal
 ## Prerequisites
 
 - An [AI gateway](/agent-router/gateways) that is deployed.
-- An [auth gateway](/auth/auth-gateway) of the environment, or an identity provider that issues JWT
+- A [client application](/access/tasks/register-a-client-application) of the
+  business unit, or an identity provider that issues JWT
   tokens and publishes its keys.
 - An HTTPS access point on the gateway if it is called from outside the platform, since a token sent
   over HTTP can be read on the way.
@@ -24,17 +25,21 @@ Refuse the requests that carry no valid token, then decide which models each cal
 {/* screenshot: ai-gateway-access */}
 
 1. Open **Agent Router › AI Gateways**, then the gateway, then the **Access** tab of its overview.
-2. Under **Who may call this gateway?**, choose **Callers with a token from an auth gateway** and the auth gateway. For your own provider,
+2. Under **Who may call this gateway?**, choose **Callers with a token from a client application** and the application. For your own provider,
    choose **Callers with a token from another identity provider** and give its **Issuer** and the
    **Address of its keys**.
-3. In **Accepted audiences**, type the audience that names this gateway, such as `ai`. Left empty, a
-   token issued for any other service by the same issuer is accepted.
+3. In **Accepted audiences**, type the audience that names this gateway, such as `ai`. Left empty with
+   your own provider, a token it issued for any other service is accepted. With a client application, its
+   client ID is added for you.
 4. Click **Save changes**, then click **Apply changes**.
 
-In the [list of clients](/auth/client-lists#register-a-client) of the auth gateway, each application
-that calls the gateway carries this audience under **APIs its tokens are for**.
+The client applications of a business unit share their audiences: the gateway also accepts the tokens of
+the others.
 
 ## Open models by scope
+
+The tokens of a client application hold no scope, so a right refuses them. Keep to your own identity
+provider for what follows.
 
 Without rights, a valid token opens every model of the gateway. To separate the callers, click
 **Add a right** under **Rights per model**, in the same tab. Each right names models and the scopes a token must hold to use them.
@@ -44,7 +49,7 @@ Without rights, a valid token opens every model of the gateway. To separate the 
 | `small` | `model.small` | A token with `model.small` uses `small` |
 | `small`, `large` | `model.all` | A token with `model.all` uses both |
 
-Then give each client the scopes it may ask for, under **Permissions it may ask for**.
+Then let each client ask for its scopes, in the settings of your identity provider.
 
 :::warning[The first right closes every model no right opens]
 As soon as one right exists, a model named in none of them is refused to everyone. When you add a
@@ -62,7 +67,7 @@ curl -i https://ai.example.com/v1/models
 With a token that holds `model.small`, `small` answers and `large` is refused with `403`:
 
 ```bash
-TOKEN=$(curl -s -u "<client-id>:<secret>" https://auth.example.com/api/oidc/token \
+TOKEN=$(curl -s -u "<client-id>:<secret>" https://idp.example.com/oauth/token \
   -d grant_type=client_credentials -d scope="model.small" | jq -r .access_token)
 
 curl -i https://ai.example.com/v1/chat/completions \
@@ -77,12 +82,12 @@ curl -i https://ai.example.com/v1/chat/completions \
 - `/v1/models` names every model of the gateway to any valid token, those it may not use included.
 - The rights on models do not cover the tools. A tool server has
   [its own token and rights](/agent-router/access#tool-servers).
-- A caller keeps its access until its token expires, even after it is removed from the list of clients.
+- A caller keeps its access until its token expires, even after it is removed from the identity provider.
 - There is no limit in tokens consumed. Use the [metrics](/agent-router/metrics) to follow the
   consumption, and the limits of the provider's own account to cap it.
 
 ## See also
 
 - [AI Gateway Tokens and Rights](/agent-router/access)
-- [Lists of Clients](/auth/client-lists)
+- [Register a Client Application](/access/tasks/register-a-client-application)
 - [Publish an MCP Server on an AI Gateway](/agent-router/publish-an-mcp-server)

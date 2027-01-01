@@ -19,8 +19,8 @@ request in the OpenAI format.
 - The [Secret Service](/infra/secret-service) active in that environment.
 - The key of a provider, such as OpenAI. It can be typed during the procedure. A model served in the
   environment without a key needs none.
-- To protect the gateway from the start, an [auth gateway](/auth/auth-gateway) with a
-  [list of clients](/auth/client-lists).
+- To protect the gateway from the start, a
+  [client application](/access/tasks/register-a-client-application) of the business unit.
 
 ## Procedure
 
@@ -33,7 +33,7 @@ request in the OpenAI format.
 {/* screenshot: ai-gateway-create-access */}
 
 3. **Access.** Choose who may call the gateway. For a public gateway, choose **Callers with a token
-   from an auth gateway** or **Callers with a token from another identity provider**.
+   from a client application** or **Callers with a token from another identity provider**.
 4. **Provider.** Choose **Use a provider of this environment** or **Create a provider**, with its
    **Provider key**.
    **New secret** creates the configuration that holds the key, and **Make available** opens an existing one
