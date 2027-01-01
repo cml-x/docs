@@ -56,6 +56,12 @@ forms of the platform, not from the screens.
 |---|---|---|---|---|
 | `access-tasks-add-an-identity-provider` | Procedure | The Add Identity Provider screen, with the popular providers and the generic one | Access Manager > Identity Providers > Add Provider | to do |
 
+### `docs/access/tasks/register-a-client-application.md`
+
+| ID | After | Screen | How to reach it | Status |
+|---|---|---|---|---|
+| `access-tasks-register-a-client-application` | Procedure | The Client Applications gallery of a business unit, with one application of each type | Organization > a business unit > Client Applications | to do |
+
 ### `docs/access/tasks/create-a-connected-app.md`
 
 | ID | After | Screen | How to reach it | Status |

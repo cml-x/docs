@@ -244,6 +244,7 @@ const sidebars: SidebarsConfig = {
             "access/tasks/grant-access-on-a-project",
             "access/tasks/lock-or-remove-a-user",
             "access/tasks/create-a-connected-app",
+            "access/tasks/register-a-client-application",
             "access/tasks/add-an-identity-provider",
             "access/tasks/require-mfa",
             "access/tasks/set-sign-in-rules",

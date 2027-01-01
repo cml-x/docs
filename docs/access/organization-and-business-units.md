@@ -44,6 +44,7 @@ A business unit owns:
 | **Configurations and secrets** | A credential of one unit cannot be mounted by another |
 | **Targets and environments** | Each unit has its own stages, on the clusters it chose |
 | **Integrations, gateways, APIs** | Everything deployed, through its environments |
+| **Client applications** | Each unit registers the [applications](/access/tasks/register-a-client-application) that sign their users in |
 | **Telemetry** | Logs, metrics and traces are read per business unit |
 
 :::warning[A business unit is a hard boundary]
@@ -109,6 +110,7 @@ Organization page opens, each application of the console is asked what the unit 
 | Targets | The **Targets** page | The targets you created. The platform's own target is not counted |
 | Repositories | The **Repositories** page | Every repository of the business unit |
 | Schemas | The **Schema Registry** page | Every schema of the registry group of the business unit |
+| Client applications | The **Client Applications** tab of the business unit | Every application registered there, active or not |
 
 While one of them remains:
 
@@ -125,7 +127,7 @@ Two further rules apply:
   dialog and the confirmation still blocks the deletion.
 
 :::note[Empty does not mean ended]
-These four resources are what the console checks. Integrations, gateways, configurations and
+These resources are what the console checks. Integrations, gateways, configurations and
 members are not part of the check, and removing them all does not end the service of the
 business unit. See below.
 :::
