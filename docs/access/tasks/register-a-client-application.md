@@ -72,6 +72,16 @@ The page of the application shows the values to configure, each with a copy butt
 | **Issuer** | The expected `iss` claim of the tokens |
 | **Client ID** | Identifies the application |
 
+It also lists the endpoints that the discovery document publishes, for a library that cannot read it.
+
+| Endpoint | Name in the discovery document |
+|---|---|
+| **Authorization** | `authorization_endpoint` |
+| **Token** | `token_endpoint` |
+| **User info** | `userinfo_endpoint` |
+| **Signing keys (JWKS)** | `jwks_uri` |
+| **Token introspection** | `introspection_endpoint` |
+
 ## Behavior and limits
 
 - A lost secret cannot be read again. **Regenerate the secret** gives another one, and the former stops working at once.
