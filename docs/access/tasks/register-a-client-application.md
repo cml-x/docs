@@ -26,8 +26,8 @@ A program that calls the platform API without a person uses a [service account](
 
 1. In **Organization**, open the business unit, then its **Client Applications** tab.
 2. Choose **Add an application**, then its type.
-3. Enter the name and the **Redirect URIs**, one per line.
-4. Set the tokens if the defaults do not suit your application, then add.
+3. Enter the name and the **Redirect URIs**. **Add a URL** gives another field.
+4. For a web application, choose the **Authentication method**, then add.
 5. Copy the **client secret** if the application has one. It is shown once.
 6. Set the client ID, the secret and the discovery URL in your application.
 
@@ -47,13 +47,20 @@ The type is fixed once the application is created.
 |---|---|---|
 | **Redirect URIs** | Where users return after they sign in. The application must send exactly one of them. | — |
 | **Post-logout redirect URIs** | Where users return after they sign out. | — |
-| **Additional origins** | Other addresses the browser may call the sign-in service from. Single-page applications only. | — |
-| **Accept http addresses** | Allows `http` redirect URIs, for development. | Off |
-| **Access token type** | **Opaque**, checked by asking the sign-in service, or **JWT**, which an API can check by itself. | Opaque |
-| **Refresh token** | Keeps users signed in after the access token expires. The application requests the `offline_access` scope. | Off |
-| **Roles in the access token**, **Roles in the ID token** | Adds the roles of the user in the business unit. | Off |
-| **Profile in the ID token** | Adds the name and the email address, when requested. | Off |
-| **Clock tolerance** | Accepted clock difference, from 0 to 5 seconds. | 0 |
+
+## Settings applied at creation
+
+Every application starts with these settings. Its page shows them, and the console does not change them.
+
+| Setting | Value | Effect |
+|---|---|---|
+| **Access token type** | JWT | An API can check the token by itself, with the signing keys |
+| **Refresh token** | Yes | Users stay signed in after the access token expires, if the application requests the `offline_access` scope |
+| **Roles in the access token** | Yes | The token carries the roles of the user in the business unit |
+| **Roles in the ID token** | No | |
+| **Profile in the ID token** | Yes | The name and the email address, when requested |
+| **Clock tolerance** | 0 seconds | |
+| **Accept http addresses** | Yes | `http` redirect URIs are accepted. Register only `https` ones for production |
 
 ## Connection values
 
