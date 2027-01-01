@@ -25,9 +25,9 @@ Refuse the requests that carry no valid token, then decide which models each cal
 {/* screenshot: ai-gateway-access */}
 
 1. Open **Agent Router › AI Gateways**, then the gateway, then the **Access** tab of its overview.
-2. Under **Who may call this gateway?**, choose **Callers with a token from a client application** and the application. For your own provider,
-   choose **Callers with a token from another identity provider** and give its **Issuer** and the
-   **Address of its keys**.
+2. Under **Authentication**, choose **Client application** and the application. For your own provider,
+   choose **Identity provider** and give its **Issuer** and the
+   **JWKS URI**.
 3. In **Accepted audiences**, type the audience that names this gateway, such as `ai`. Left empty with
    your own provider, a token it issued for any other service is accepted. With a client application, its
    client ID is added for you.
@@ -42,7 +42,7 @@ The tokens of a client application hold no scope, so a right refuses them. Keep 
 provider for what follows.
 
 Without rights, a valid token opens every model of the gateway. To separate the callers, click
-**Add a right** under **Rights per model**, in the same tab. Each right names models and the scopes a token must hold to use them.
+**Add permission** under **Model permissions**, in the same tab. Each permission names models and the scopes a token must hold to use them.
 
 | Models | Scopes | Effect |
 |---|---|---|

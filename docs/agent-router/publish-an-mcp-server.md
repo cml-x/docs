@@ -44,12 +44,11 @@ and let each agent call only those its token opens.
 A tool server follows the token of its gateway. To decide tool by tool, it needs a token setting of
 its own:
 
-1. Open the **Access** tab of the tool server. Under **Who may use these tools?**, choose **Its own
-   token, from a client application** or **Its own token, from another identity provider**. The rights
-   below need an identity provider that writes scopes in its tokens.
-2. Give the **Public address** of these tools, path included, such as
+1. Open the **Access** tab of the tool server. Under **Authentication**, choose
+   **Client application** or **Identity provider**. The permissions below need an identity provider that writes scopes in its tokens.
+2. Give the **Public URL** of these tools, path included, such as
    `https://ai.example.com/mcp/erp`. An agent reads there which issuer to ask for a token.
-3. Under **Rights per tool**, click **Add a right** for each group of tools, with the scopes they need:
+3. Under **Tool permissions**, click **Add permission** for each group of tools, with the scopes they need:
 
 | Tools | Scopes |
 |---|---|

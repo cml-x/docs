@@ -37,7 +37,7 @@ raises no error, and the tool is simply missing from the list agents receive.
 
 ## Token of the tool server
 
-By default, **Same as the gateway**, a tool server follows the token of its gateway. It can ask for its own, with rights tool
+By default, **Inherit from gateway**, a tool server follows the token of its gateway. It can ask for its own, with rights tool
 by tool. See [Tool servers](/agent-router/access#tool-servers) in the access reference.
 
 ## States

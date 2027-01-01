@@ -12,9 +12,9 @@ Procedure: [Require a Token on an AI Gateway](/agent-router/require-a-token).
 
 | Choice | Who is accepted | Fields |
 |---|---|---|
-| **Anyone who reaches it** | Everyone, without a check | — |
-| **Callers with a token from a client application** | The users who sign in with a [client application](/access/tasks/register-a-client-application) of the business unit | The client application |
-| **Callers with a token from another identity provider** | The holders of a JWT of that provider | **Issuer**, exactly as in the tokens, and **Address of its keys** |
+| **No authentication** | Everyone, without a check | — |
+| **Client application** | The users who sign in with a [client application](/access/tasks/register-a-client-application) of the business unit | The client application |
+| **Identity provider** | The holders of a JWT of that provider | **Issuer**, exactly as in the tokens, and **JWKS URI** |
 
 :::danger[Without a token, every answer is billed for anyone]
 The console keeps a warning on the card and on the page of such a gateway. An internal gateway without a
@@ -54,17 +54,17 @@ Rights without a token are refused at deployment. The console shows them only on
 
 | Setting of the [tool server](/agent-router/tool-servers) | What an agent presents |
 |---|---|
-| **Same as the gateway** | What the gateway asks for |
-| **Its own token**, from a client application or from another identity provider | A token of that issuer, in place of the one of the gateway, on this path only |
+| **Inherit from gateway** | What the gateway asks for |
+| **Client application** or **Identity provider** | A token of that issuer, in place of the one of the gateway, on this path only |
 
 With a token of its own, a tool server takes these fields:
 
 | Field | What it does |
 |---|---|
-| **Client application**, or **Issuer** and **Address of its keys** | Who issues the tokens accepted on this path |
+| **Client application**, or **Issuer** and **JWKS URI** | Who issues the tokens accepted on this path |
 | **Accepted audiences** | As on the gateway |
-| **Public address** | The address agents connect to, path included, such as `https://ai.example.com/mcp/erp`. An agent reads there which issuer to ask for a token |
-| **Rights per tool** | The tools each scope opens |
+| **Public URL** | The address agents connect to, path included, such as `https://ai.example.com/mcp/erp`. An agent reads there which issuer to ask for a token |
+| **Tool permissions** | The tools each scope opens |
 
 Without rights, a valid token opens every allowed tool. With at least one, an agent sees and calls
 only the tools its scopes open.

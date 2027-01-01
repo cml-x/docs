@@ -28,7 +28,7 @@ Procedure: [Put a First AI Gateway into Service](/agent-router/create-a-gateway)
 | **Exposure Mode** | **Public**, reachable from the internet, or **Internal**, from inside the platform only | Public |
 | **Load balancer** | An advanced option of a public gateway: a load balancer of its own at a cloud provider. Without it, the platform publishes the gateway through its own entry point | Off on k3s, on elsewhere |
 | **Cloud Provider** | The provider of that load balancer, asked only when it is on | DigitalOcean |
-| **Who may call this gateway?** | Anyone, or the holders of a token. See [Tokens and Rights](/agent-router/access) | None, a choice is required |
+| **Authentication** | None, a client application or an identity provider. See [Tokens and Rights](/agent-router/access) | None, a choice is required |
 
 The exposure works as on an [API gateway](/api-manager/gateway#exposure-mode), Traefik in front of
 a k3s cluster included.

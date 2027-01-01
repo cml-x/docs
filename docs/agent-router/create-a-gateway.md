@@ -32,8 +32,8 @@ request in the OpenAI format.
 
 {/* screenshot: ai-gateway-create-access */}
 
-3. **Access.** Choose who may call the gateway. For a public gateway, choose **Callers with a token
-   from a client application** or **Callers with a token from another identity provider**.
+3. **Access.** Choose who may call the gateway. For a public gateway, choose **Client
+   application** or **Identity provider**.
 4. **Provider.** Choose **Use a provider of this environment** or **Create a provider**, with its
    **Provider key**.
    **New secret** creates the configuration that holds the key, and **Make available** opens an existing one
